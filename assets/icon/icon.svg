@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Icono de NEXO: la marca sobre el fondo de la app (#202020). -->
+  <rect width="1024" height="1024" fill="#202020"/>
+  <defs>
+    <linearGradient id="join" x1="332" y1="312" x2="692" y2="712" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7AB4FB"/>
+      <stop offset="1" stop-color="#B39BFB"/>
+    </linearGradient>
+  </defs>
+  <line x1="332" y1="312" x2="692" y2="712" stroke="url(#join)" stroke-width="120" stroke-linecap="round"/>
+  <rect x="272" y="252" width="120" height="520" rx="60" fill="#7AB4FB"/>
+  <rect x="632" y="252" width="120" height="520" rx="60" fill="#B39BFB"/>
+</svg>

@@ -8,14 +8,14 @@
 La especificación (§4.3) fija Poppins para títulos y cifras, Open Sans para el texto, y pide dígitos tabulares en los importes y contraste WCAG AA en cada combinación de texto y fondo.
 
 1. **Dígitos tabulares.** Al revisar las fuentes con fontTools, Poppins (Medium y SemiBold) no tiene la función `tnum` y cada dígito tiene un ancho distinto (de 350 a 661 unidades). Open Sans tiene `tnum`, y además todos sus dígitos miden lo mismo por defecto (1171 unidades).
-2. **Contraste.** Varios tokens del prompt no llegan a 4,5:1 sobre alguna de las superficies (`background`, `surface`, `surfaceElevated`).
+2. **Contraste.** Varios tokens de la especificación no llegan a 4,5:1 sobre alguna de las superficies (`background`, `surface`, `surfaceElevated`).
 
 ## Decisión
 
-1. Los importes (`NexoTypography.amount` y `listAmount`) usan **Open Sans SemiBold** con `FontFeature.tabularFigures()`. El prompt permitía usar una fuente monoespaciada solo para los importes; Open Sans ya está incluida y sus dígitos son tabulares, así que se evita añadir otra fuente y que las cifras parezcan código. Poppins se queda para el saludo, los títulos, las etiquetas y los botones.
+1. Los importes (`NexoTypography.amount` y `listAmount`) usan **Open Sans SemiBold** con `FontFeature.tabularFigures()`. La especificación permitía usar una fuente monoespaciada solo para los importes; Open Sans ya está incluida y sus dígitos son tabulares, así que se evita añadir otra fuente y que las cifras parezcan código. Poppins se queda para el saludo, los títulos, las etiquetas y los botones.
 2. Se ajustan los tonos que no llegaban (contraste sobre la peor superficie):
 
-| Tema | Token | Prompt | NEXO | Antes → después |
+| Tema | Token | Especificación | NEXO | Antes → después |
 |---|---|---|---|---|
 | Oscuro | `primary` | `#3B82F6` | `#7AB4FB` | 2,95 → 5,04 |
 | Oscuro | `secondary` | `#8B5CF6` | `#B39BFB` | 2,57 → 4,65 |
@@ -32,4 +32,4 @@ La especificación (§4.3) fija Poppins para títulos y cifras, Open Sans para e
 ## Consecuencias
 
 - `test/shared/configurations/theme/contrast_test.dart` comprueba todas las combinaciones. Cambiar un token que rompa el contraste hace fallar los tests.
-- En oscuro, el azul y el violeta son algo más claros que en la paleta original del prompt.
+- En oscuro, el azul y el violeta son algo más claros que en la paleta original de la especificación.

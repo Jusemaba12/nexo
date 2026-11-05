@@ -27,7 +27,9 @@ dependencies:
 dev_dependencies:
   analyzer: ^14.5.0
   build_runner: ^2.15.1
+  flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
   flutter_test:
     sdk: flutter
   go_router_builder: ^4.5.0
@@ -54,3 +56,28 @@ flutter:
           weight: 400
         - asset: assets/fonts/OpenSans-SemiBold.ttf
           weight: 600
+
+# Icono de la app: `dart run flutter_launcher_icons`. Fuente en assets/icon
+# (SVG; los PNG se generan desde mark.svg e icon.svg). Después de generarlo,
+# volver a poner ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS
+# = YES en ios/Runner.xcodeproj/project.pbxproj (el paquete lo cambia).
+flutter_launcher_icons:
+  ios: true
+  android: true
+  image_path: assets/icon/icon.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#202020"
+  adaptive_icon_foreground: assets/icon/foreground.png
+  # La marca ya trae su margen dentro de la zona visible.
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 26
+
+# Pantalla de arranque: `dart run flutter_native_splash:create`. Fondo de la
+# app en oscuro (#202020, el tema por defecto) con la marca en el centro.
+flutter_native_splash:
+  color: "#202020"
+  image: assets/icon/splash.png
+  android_12:
+    color: "#202020"
+    image: assets/icon/splash_android12.png
+  fullscreen: false

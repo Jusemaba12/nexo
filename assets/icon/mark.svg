@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Marca de NEXO: una N con dos trazos (azul y violeta, los dos
+       miembros del hogar) unidos por la diagonal. Colores de NexoColors
+       en oscuro. Fondo transparente: se usa sobre #202020. -->
+  <defs>
+    <linearGradient id="join" x1="332" y1="312" x2="692" y2="712" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7AB4FB"/>
+      <stop offset="1" stop-color="#B39BFB"/>
+    </linearGradient>
+  </defs>
+  <line x1="332" y1="312" x2="692" y2="712" stroke="url(#join)" stroke-width="120" stroke-linecap="round"/>
+  <rect x="272" y="252" width="120" height="520" rx="60" fill="#7AB4FB"/>
+  <rect x="632" y="252" width="120" height="520" rx="60" fill="#B39BFB"/>
+</svg>
