@@ -1,0 +1,497 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'NEXO';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabActivity => 'Activity';
+
+  @override
+  String get tabIntelligence => 'Intelligence';
+
+  @override
+  String get tabGoals => 'Goals';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get profileAvatar => 'Household profile';
+
+  @override
+  String get homeGreeting => 'Hi';
+
+  @override
+  String get homeNoDataSubtitle =>
+      'There is no data to summarize your month yet';
+
+  @override
+  String get homeSummaryEmptyTitle => 'Your financial summary';
+
+  @override
+  String get homeSummaryEmptyMessage =>
+      'Once you add your starting balance or the first bank movement arrives, you will see here how much you have, how much is committed and how much you can spend.';
+
+  @override
+  String get activityEmptyTitle => 'No movements yet';
+
+  @override
+  String get activityEmptyMessage =>
+      'Income, expenses and transfers will show up here once you connect your bank\'s alert emails or import a statement.';
+
+  @override
+  String get intelligenceEmptyTitle => 'NEXO needs data to help';
+
+  @override
+  String get intelligenceEmptyMessage =>
+      'Once there are movements, you will find recommendations to approve, purchase simulations and the financial chat here. NEXO prepares; you decide.';
+
+  @override
+  String get goalsEmptyTitle => 'No goals yet';
+
+  @override
+  String get goalsEmptyMessage =>
+      'Emergency fund, travel, housing, a car… You will be able to create goals and see how much to save each month to get there on time.';
+
+  @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsUpcoming =>
+      'Bank accounts and notifications will appear here as they\'re turned on.';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceSystem => 'Same as the phone';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get genericError => 'Something went wrong. Please try again.';
+
+  @override
+  String get saveError => 'Could not save.';
+
+  @override
+  String get errorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get aiErrorDailyLimit =>
+      'You have used NEXO Intelligence the maximum number of times today. It will be available again tomorrow.';
+
+  @override
+  String get aiErrorRateLimited =>
+      'Too many requests in a row. Please wait a moment.';
+
+  @override
+  String get aiErrorBusy =>
+      'The AI is busy. Please try again in a few minutes.';
+
+  @override
+  String get settingsSecurity => 'Security';
+
+  @override
+  String get settingsPinLock => 'PIN lock';
+
+  @override
+  String get settingsPinLockOn => 'On: NEXO asks for the PIN when opened';
+
+  @override
+  String get settingsPinLockOff => 'Off';
+
+  @override
+  String settingsBiometricUnlock(String method) {
+    return 'Unlock with $method';
+  }
+
+  @override
+  String get settingsChangePin => 'Change PIN';
+
+  @override
+  String get settingsDisableLock => 'Turn off lock';
+
+  @override
+  String get biometricFaceId => 'Face ID';
+
+  @override
+  String get biometricTouchId => 'Touch ID';
+
+  @override
+  String get biometricFace => 'face';
+
+  @override
+  String get biometricFingerprint => 'fingerprint';
+
+  @override
+  String get biometricOther => 'fingerprint or face';
+
+  @override
+  String get lockTitle => 'NEXO is locked';
+
+  @override
+  String get lockSubtitle => 'Enter your PIN to continue';
+
+  @override
+  String lockUseBiometrics(String method) {
+    return 'Use $method';
+  }
+
+  @override
+  String get lockBiometricReason => 'Unlock NEXO';
+
+  @override
+  String get lockBiometricEnableReason => 'Confirm to use it to unlock NEXO';
+
+  @override
+  String get lockForgotPin => 'Forgot your PIN?';
+
+  @override
+  String get lockForgotPinTitle => 'If you forget your PIN';
+
+  @override
+  String get lockForgotPinMessage =>
+      'The PIN only exists on this phone and NEXO can\'t recover it. To remove it, delete the app and install it again: the settings saved on this phone, such as the appearance, are lost.';
+
+  @override
+  String get lockLoadError => 'Couldn\'t read this phone\'s lock settings.';
+
+  @override
+  String pinDigits(int count, int total) {
+    return '$count of $total digits';
+  }
+
+  @override
+  String get pinDelete => 'Delete';
+
+  @override
+  String pinWrong(int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: 'Wrong PIN. $remaining attempts left before you have to wait.',
+      one: 'Wrong PIN. 1 attempt left before you have to wait.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pinWaitSeconds(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Too many attempts. Wait $seconds seconds.',
+      one: 'Too many attempts. Wait 1 second.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pinWaitMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Too many attempts. Wait $minutes minutes.',
+      one: 'Too many attempts. Wait 1 minute.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pinInvalid(int length) {
+    return 'The PIN must have $length digits.';
+  }
+
+  @override
+  String get pinWeak =>
+      'That PIN is easy to guess. Avoid repeated or consecutive numbers.';
+
+  @override
+  String get pinMismatch => 'The PINs don\'t match. Enter the new one again.';
+
+  @override
+  String get biometricsCancelled => 'Couldn\'t verify. Use your PIN.';
+
+  @override
+  String get biometricsUnavailable =>
+      'This phone has no fingerprint or face set up.';
+
+  @override
+  String get pinCreateTitle => 'Create PIN';
+
+  @override
+  String get pinChangeTitle => 'Change PIN';
+
+  @override
+  String get pinDisableTitle => 'Turn off lock';
+
+  @override
+  String get pinStepCurrent => 'Enter your current PIN';
+
+  @override
+  String pinStepNew(int length) {
+    return 'Enter a new $length-digit PIN';
+  }
+
+  @override
+  String get pinStepConfirm => 'Repeat the new PIN';
+
+  @override
+  String get pinCreated => 'Lock turned on';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get lockDisabled => 'Lock turned off';
+
+  @override
+  String homeGreetingName(String name) {
+    return 'Hi, $name';
+  }
+
+  @override
+  String get signInTitle => 'Sign in to NEXO';
+
+  @override
+  String get signInSubtitle =>
+      'We\'ll email you a code. Each household member signs in with their own email.';
+
+  @override
+  String signInCodeSent(String email) {
+    return 'Enter the code sent to $email. If you don\'t see it, check your spam folder.';
+  }
+
+  @override
+  String get signInEmail => 'Email';
+
+  @override
+  String get signInEmailInvalid => 'Enter a valid email.';
+
+  @override
+  String get signInCode => 'Code';
+
+  @override
+  String get signInCodeInvalid => 'The code has 6 to 10 digits.';
+
+  @override
+  String get signInSend => 'Send code';
+
+  @override
+  String get signInVerify => 'Sign in';
+
+  @override
+  String get signInSendError =>
+      'Couldn\'t send the code. Check the email and your connection and try again.';
+
+  @override
+  String get signInVerifyError =>
+      'The code is wrong or expired. Check it or request a new one.';
+
+  @override
+  String get signInChangeEmail => 'Use another email';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutConfirmTitle => 'Sign out?';
+
+  @override
+  String get signOutConfirmMessage =>
+      'You\'ll need a new code by email to sign in again. This phone\'s PIN is kept.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get welcomeTitle => 'Welcome to NEXO';
+
+  @override
+  String get welcomeIntro =>
+      'Before you start: the name your household will see and how NEXO uses your data.';
+
+  @override
+  String get welcomeNameLabel => 'Your name';
+
+  @override
+  String get welcomeNameHint => 'What your partner calls you';
+
+  @override
+  String get welcomeNameRequired => 'Enter your name.';
+
+  @override
+  String get welcomeDataTitle => 'Your data in NEXO';
+
+  @override
+  String get welcomeShared =>
+      'Everyone in the household sees its transactions, budgets and goals. Each bank account keeps its owner.';
+
+  @override
+  String get welcomeStorage =>
+      'They\'re stored on NEXO\'s server (Supabase), protected so only your household can see them. NEXO never asks for or stores bank passwords.';
+
+  @override
+  String get welcomeAi =>
+      'When you use NEXO Intelligence, only what\'s needed is sent to the AI: amounts, dates and categories, never account numbers or IDs.';
+
+  @override
+  String get welcomeApproval =>
+      'NEXO prepares and you decide: it never moves money or changes your plan without your approval.';
+
+  @override
+  String get welcomeRights =>
+      'You have the right to access, correct and request deletion of your data (Colombian Law 1581 of 2012).';
+
+  @override
+  String get welcomeAccept => 'I accept and continue';
+
+  @override
+  String get welcomeLeave => 'Leave';
+
+  @override
+  String get householdSetupTitle => 'Your household';
+
+  @override
+  String get householdSetupSubtitle =>
+      'NEXO manages a household\'s money. One of you creates it and invites the other with a code.';
+
+  @override
+  String get householdSetupCreate => 'Create';
+
+  @override
+  String get householdSetupJoin => 'I have a code';
+
+  @override
+  String get householdSetupCreateHelp =>
+      'Give it a name. You can then invite your partner from Settings.';
+
+  @override
+  String get householdSetupJoinHelp =>
+      'Enter the 8-character code your partner gave you. It expires after 48 hours.';
+
+  @override
+  String get householdNameLabel => 'Household name';
+
+  @override
+  String get householdNameHint => 'Home, Our place…';
+
+  @override
+  String get householdCodeLabel => 'Invitation code';
+
+  @override
+  String get householdCodeHint => 'ABCD-EFGH';
+
+  @override
+  String get householdSetupCreateAction => 'Create household';
+
+  @override
+  String get householdSetupJoinAction => 'Join';
+
+  @override
+  String get householdErrorAlreadyMember =>
+      'You already belong to a household.';
+
+  @override
+  String get householdErrorFull => 'The household already has two members.';
+
+  @override
+  String get householdErrorInvalidCode =>
+      'The code is invalid, already used or expired. Ask for a new one.';
+
+  @override
+  String get householdErrorName => 'Enter a name of up to 60 characters.';
+
+  @override
+  String get householdErrorNotMember => 'First create a household or join one.';
+
+  @override
+  String get settingsHousehold => 'Household';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String householdMembersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get householdRoleOwner => 'Created the household';
+
+  @override
+  String get householdRoleMember => 'Member';
+
+  @override
+  String get householdMemberUnnamed => 'No name';
+
+  @override
+  String householdMemberYou(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get householdInvite => 'Invite your partner';
+
+  @override
+  String get householdInviteHelp => 'With a code valid for 48 hours';
+
+  @override
+  String get householdInviteTitle => 'Invitation code';
+
+  @override
+  String get householdInviteMessage =>
+      'Give this code to your partner. On their phone, after signing in with their email, they choose «I have a code». It only works once.';
+
+  @override
+  String householdInviteCodeLabel(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String householdInviteExpires(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get householdInviteCopy => 'Copy code';
+
+  @override
+  String get householdInviteCopied => 'Code copied';
+
+  @override
+  String get accountEmail => 'Email';
+}

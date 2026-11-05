@@ -1,0 +1,146 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
+import 'package:nexo/features/auth/domain/failures/lock_failures.dart';
+import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
+import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
+import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_state.dart';
+import 'package:nexo/features/auth/presentation/widgets/pin_entry.dart';
+import 'package:nexo/shared/application/services/clock.dart';
+import 'package:nexo/shared/configurations/language/app_localizations.dart';
+import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
+import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
+import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/domain/failures/failure.dart';
+import 'package:nexo/shared/domain/result.dart';
+import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
+
+/// Pantalla del PIN (pantalla 1 del Figma). La pinta `AppLockGate` encima
+/// de la app; al abrirse pide la huella o el rostro si están activados.
+class LockScreen extends ConsumerStatefulWidget {
+  const LockScreen({super.key});
+
+  @override
+  ConsumerState<LockScreen> createState() => _LockScreenState();
+}
+
+class _LockScreenState extends ConsumerState<LockScreen> {
+  /// Mensaje de la última huella o rostro fallidos.
+  String? _biometricError;
+  int _attempt = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final AppLockState? lock = ref.read(appLockControllerProvider).value;
+      if (lock != null && lock.biometricUnlock) _biometrics();
+    });
+  }
+
+  Future<void> _biometrics() async {
+    final AppLocalizations l10n = context.l10n;
+    final Result<void> result = await ref
+        .read(appLockControllerProvider.notifier)
+        .unlockWithBiometrics(reason: l10n.lockBiometricReason);
+    if (!mounted) return;
+    if (result case Err<void>(:final Failure failure)) {
+      // Cancelar no es un error: basta con escribir el PIN.
+      if (failure is BiometricsCancelledFailure) return;
+      setState(() {
+        _biometricError = lockFailureMessage(
+          l10n,
+          failure: failure,
+          now: ref.read(clockProvider)(),
+        );
+        _attempt++;
+      });
+    }
+  }
+
+  Future<String?> _pin(String pin) async {
+    final AppLocalizations l10n = context.l10n;
+    final Result<void> result = await ref
+        .read(appLockControllerProvider.notifier)
+        .unlockWithPin(pin);
+    return switch (result) {
+      Ok<void>() => null,
+      Err<void>(:final Failure failure) => lockFailureMessage(
+        l10n,
+        failure: failure,
+        now: ref.read(clockProvider)(),
+      ),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    final NexoColors colors = context.colors;
+    final AppLockState? lock = ref.watch(appLockControllerProvider).value;
+    final BiometricKind? kind = lock != null && lock.biometricUnlock
+        ? lock.biometricKind
+        : null;
+    final String? method = kind == null
+        ? null
+        : biometricName(l10n, kind: kind, platform: Theme.of(context).platform);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: NexoSizes.gutter,
+              vertical: NexoSizes.blockGap,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  width: 88,
+                  height: 88,
+                  decoration: BoxDecoration(
+                    color: colors.surfaceElevated,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.lock_rounded,
+                    size: 40,
+                    color: colors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: NexoSizes.blockGap),
+                PinEntry(
+                  key: ValueKey<int>(_attempt),
+                  title: l10n.lockTitle,
+                  subtitle: l10n.lockSubtitle,
+                  initialError: _biometricError,
+                  onCompleted: _pin,
+                  onBiometrics: kind == null ? null : _biometrics,
+                  biometricsIcon: kind == null ? null : biometricIcon(kind),
+                  biometricsLabel: method == null
+                      ? null
+                      : l10n.lockUseBiometrics(method),
+                ),
+                const SizedBox(height: NexoSizes.gap),
+                TextButton(
+                  onPressed: () => showNexoBottomSheet<void>(
+                    context: context,
+                    title: l10n.lockForgotPinTitle,
+                    child: Text(
+                      l10n.lockForgotPinMessage,
+                      style: NexoTypography.text.copyWith(
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                  ),
+                  child: Text(l10n.lockForgotPin),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

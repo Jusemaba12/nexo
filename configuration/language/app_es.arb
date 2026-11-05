@@ -1,0 +1,239 @@
+{
+  "@@locale": "es",
+  "appName": "NEXO",
+  "tabHome": "Inicio",
+  "tabActivity": "Actividad",
+  "tabIntelligence": "Inteligencia",
+  "tabGoals": "Metas",
+  "tabSettings": "Ajustes",
+  "openSettings": "Abrir ajustes",
+  "profileAvatar": "Perfil del hogar",
+  "homeGreeting": "Hola",
+  "homeNoDataSubtitle": "Aún no hay datos para resumir su mes",
+  "homeSummaryEmptyTitle": "Su resumen financiero",
+  "homeSummaryEmptyMessage": "Cuando registren el saldo inicial o llegue el primer movimiento del banco, aquí verán cuánto tienen, cuánto está comprometido y cuánto pueden gastar.",
+  "activityEmptyTitle": "Todavía no hay movimientos",
+  "activityEmptyMessage": "Los ingresos, gastos y transferencias aparecerán aquí cuando conecten el correo del banco o importen un extracto.",
+  "intelligenceEmptyTitle": "NEXO necesita datos para ayudar",
+  "intelligenceEmptyMessage": "Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.",
+  "goalsEmptyTitle": "Sin metas por ahora",
+  "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Podrán crear metas y ver cuánto aportar cada mes para llegar a tiempo.",
+  "settingsPreferences": "Preferencias",
+  "settingsAppearance": "Apariencia",
+  "settingsUpcoming": "Las cuentas del banco y las notificaciones aparecerán aquí a medida que se activen.",
+  "appearanceDark": "Oscuro",
+  "appearanceLight": "Claro",
+  "appearanceSystem": "Como el teléfono",
+  "loading": "Cargando",
+  "retry": "Reintentar",
+  "genericError": "Algo salió mal. Inténtenlo de nuevo.",
+  "saveError": "No se pudo guardar.",
+  "errorNetwork": "Sin conexión. Revisen su internet e inténtenlo de nuevo.",
+  "aiErrorDailyLimit": "Hoy ya usaron NEXO Intelligence el máximo de veces. Mañana vuelve a estar disponible.",
+  "aiErrorRateLimited": "Demasiadas consultas seguidas. Esperen un momento.",
+  "aiErrorBusy": "La IA está saturada. Inténtenlo en unos minutos.",
+  "settingsSecurity": "Seguridad",
+  "settingsPinLock": "Bloqueo con PIN",
+  "settingsPinLockOn": "Activado: NEXO pide el PIN al abrirse",
+  "settingsPinLockOff": "Desactivado",
+  "settingsBiometricUnlock": "Desbloquear con {method}",
+  "@settingsBiometricUnlock": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsChangePin": "Cambiar PIN",
+  "settingsDisableLock": "Desactivar bloqueo",
+  "biometricFaceId": "Face ID",
+  "biometricTouchId": "Touch ID",
+  "biometricFace": "rostro",
+  "biometricFingerprint": "huella",
+  "biometricOther": "huella o rostro",
+  "lockTitle": "NEXO está bloqueado",
+  "lockSubtitle": "Escriban su PIN para entrar",
+  "lockUseBiometrics": "Usar {method}",
+  "@lockUseBiometrics": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "lockBiometricReason": "Desbloquear NEXO",
+  "lockBiometricEnableReason": "Confirmen para usarlo al desbloquear NEXO",
+  "lockForgotPin": "¿Olvidaron el PIN?",
+  "lockForgotPinTitle": "Si olvidan el PIN",
+  "lockForgotPinMessage": "El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Para quitarlo, borren la app y vuelvan a instalarla: se pierden los ajustes guardados en este teléfono, como la apariencia.",
+  "lockLoadError": "No se pudo leer el bloqueo de este teléfono.",
+  "pinDigits": "{count} de {total} dígitos",
+  "@pinDigits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pinDelete": "Borrar",
+  "pinWrong": "{remaining, plural, =1{PIN incorrecto. Queda 1 intento antes de tener que esperar.} other{PIN incorrecto. Quedan {remaining} intentos antes de tener que esperar.}}",
+  "@pinWrong": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "pinWaitSeconds": "{seconds, plural, =1{Demasiados intentos. Esperen 1 segundo.} other{Demasiados intentos. Esperen {seconds} segundos.}}",
+  "@pinWaitSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinWaitMinutes": "{minutes, plural, =1{Demasiados intentos. Esperen 1 minuto.} other{Demasiados intentos. Esperen {minutes} minutos.}}",
+  "@pinWaitMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "pinInvalid": "El PIN debe tener {length} dígitos.",
+  "@pinInvalid": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "pinWeak": "Ese PIN es fácil de adivinar. Eviten los números repetidos o seguidos.",
+  "pinMismatch": "Los PIN no coinciden. Escriban el nuevo otra vez.",
+  "biometricsCancelled": "No se pudo comprobar. Usen el PIN.",
+  "biometricsUnavailable": "Este teléfono no tiene huella ni rostro configurados.",
+  "pinCreateTitle": "Crear PIN",
+  "pinChangeTitle": "Cambiar PIN",
+  "pinDisableTitle": "Desactivar bloqueo",
+  "pinStepCurrent": "Escriban su PIN actual",
+  "pinStepNew": "Escriban un PIN nuevo de {length} dígitos",
+  "@pinStepNew": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "pinStepConfirm": "Repitan el PIN nuevo",
+  "pinCreated": "Bloqueo activado",
+  "pinChanged": "PIN cambiado",
+  "lockDisabled": "Bloqueo desactivado",
+  "homeGreetingName": "Hola, {name}",
+  "@homeGreetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signInTitle": "Entrar a NEXO",
+  "signInSubtitle": "Les enviaremos un código al correo. Cada miembro del hogar entra con el suyo.",
+  "signInCodeSent": "Escriban el código que llegó a {email}. Si no lo ven, revisen el correo no deseado.",
+  "@signInCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signInEmail": "Correo",
+  "signInEmailInvalid": "Escriban un correo válido.",
+  "signInCode": "Código",
+  "signInCodeInvalid": "El código tiene entre 6 y 10 dígitos.",
+  "signInSend": "Enviar código",
+  "signInVerify": "Entrar",
+  "signInSendError": "No se pudo enviar el código. Revisen el correo y la conexión e inténtenlo de nuevo.",
+  "signInVerifyError": "El código no es correcto o caducó. Revísenlo o pidan otro.",
+  "signInChangeEmail": "Usar otro correo",
+  "signOut": "Cerrar sesión",
+  "signOutConfirmTitle": "¿Cerrar sesión?",
+  "signOutConfirmMessage": "Para volver a entrar necesitarán un código nuevo en su correo. El PIN de este teléfono se conserva.",
+  "cancel": "Cancelar",
+  "welcomeTitle": "Bienvenidos a NEXO",
+  "welcomeIntro": "Antes de empezar: con qué nombre los verá su hogar y cómo usa NEXO sus datos.",
+  "welcomeNameLabel": "Su nombre",
+  "welcomeNameHint": "Como los llama su pareja",
+  "welcomeNameRequired": "Escriban su nombre.",
+  "welcomeDataTitle": "Sus datos en NEXO",
+  "welcomeShared": "Los movimientos, presupuestos y metas del hogar los ven todos sus miembros. Cada cuenta bancaria conserva su titular.",
+  "welcomeStorage": "Se guardan en el servidor de NEXO (Supabase), protegidos para que solo los vea su hogar. NEXO nunca pide ni guarda contraseñas del banco.",
+  "welcomeAi": "Cuando usen NEXO Intelligence, a la IA solo se envía lo necesario: importes, fechas y categorías, nunca números de cuenta ni documentos.",
+  "welcomeApproval": "NEXO prepara y ustedes deciden: no mueve dinero ni cambia su plan sin su aprobación.",
+  "welcomeRights": "Tienen derecho a conocer, corregir y pedir que se borren sus datos (Ley 1581 de 2012).",
+  "welcomeAccept": "Acepto y continúo",
+  "welcomeLeave": "Salir",
+  "householdSetupTitle": "Su hogar",
+  "householdSetupSubtitle": "NEXO organiza el dinero de un hogar. Uno de los dos lo crea e invita al otro con un código.",
+  "householdSetupCreate": "Crear",
+  "householdSetupJoin": "Tengo un código",
+  "householdSetupCreateHelp": "Pónganle un nombre. Después podrán invitar a su pareja desde Ajustes.",
+  "householdSetupJoinHelp": "Escriban el código de 8 caracteres que les pasó su pareja. Caduca a las 48 horas.",
+  "householdNameLabel": "Nombre del hogar",
+  "householdNameHint": "Casa, Nuestro hogar…",
+  "householdCodeLabel": "Código de invitación",
+  "householdCodeHint": "ABCD-EFGH",
+  "householdSetupCreateAction": "Crear hogar",
+  "householdSetupJoinAction": "Unirme",
+  "householdErrorAlreadyMember": "Ya pertenecen a un hogar.",
+  "householdErrorFull": "El hogar ya tiene dos miembros.",
+  "householdErrorInvalidCode": "El código no es válido, ya se usó o caducó. Pidan uno nuevo.",
+  "householdErrorName": "Escriban un nombre de hasta 60 caracteres.",
+  "householdErrorNotMember": "Primero tienen que crear un hogar o unirse a uno.",
+  "settingsHousehold": "Hogar",
+  "settingsAccount": "Cuenta",
+  "householdMembersCount": "{count, plural, =1{1 miembro} other{{count} miembros}}",
+  "@householdMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "householdRoleOwner": "Creó el hogar",
+  "householdRoleMember": "Miembro",
+  "householdMemberUnnamed": "Sin nombre",
+  "householdMemberYou": "{name} (tú)",
+  "@householdMemberYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "householdInvite": "Invitar a su pareja",
+  "householdInviteHelp": "Con un código que vale 48 horas",
+  "householdInviteTitle": "Código de invitación",
+  "householdInviteMessage": "Pásenle este código a su pareja. En su teléfono, después de entrar con su correo, elige «Tengo un código». Solo sirve una vez.",
+  "householdInviteCodeLabel": "Código {code}",
+  "@householdInviteCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "householdInviteExpires": "Vale hasta el {date}",
+  "@householdInviteExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "householdInviteCopy": "Copiar código",
+  "householdInviteCopied": "Código copiado",
+  "accountEmail": "Correo"
+}

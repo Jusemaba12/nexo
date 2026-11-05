@@ -1,0 +1,35 @@
+# ADR-008: Tipografía de los importes y ajuste de contraste
+
+- **Estado:** aceptada
+- **Fecha:** 3 de noviembre de 2026
+
+## Contexto
+
+La especificación (§4.3) fija Poppins para títulos y cifras, Open Sans para el texto, y pide dígitos tabulares en los importes y contraste WCAG AA en cada combinación de texto y fondo.
+
+1. **Dígitos tabulares.** Al revisar las fuentes con fontTools, Poppins (Medium y SemiBold) no tiene la función `tnum` y cada dígito tiene un ancho distinto (de 350 a 661 unidades). Open Sans tiene `tnum`, y además todos sus dígitos miden lo mismo por defecto (1171 unidades).
+2. **Contraste.** Varios tokens del prompt no llegan a 4,5:1 sobre alguna de las superficies (`background`, `surface`, `surfaceElevated`).
+
+## Decisión
+
+1. Los importes (`NexoTypography.amount` y `listAmount`) usan **Open Sans SemiBold** con `FontFeature.tabularFigures()`. El prompt permitía usar una fuente monoespaciada solo para los importes; Open Sans ya está incluida y sus dígitos son tabulares, así que se evita añadir otra fuente y que las cifras parezcan código. Poppins se queda para el saludo, los títulos, las etiquetas y los botones.
+2. Se ajustan los tonos que no llegaban (contraste sobre la peor superficie):
+
+| Tema | Token | Prompt | NEXO | Antes → después |
+|---|---|---|---|---|
+| Oscuro | `primary` | `#3B82F6` | `#7AB4FB` | 2,95 → 5,04 |
+| Oscuro | `secondary` | `#8B5CF6` | `#B39BFB` | 2,57 → 4,65 |
+| Oscuro | `error` | `#F87171` | `#FB8A8A` | 3,93 → 4,71 |
+| Claro | `textSecondary` (Figma) | `#727272` | `#636363` | 4,00 → 4,99 |
+| Claro | `primary` | `#2563EB` | `#1D4ED8` | 4,30 → 5,57 |
+| Claro | `success` | `#059669` | `#047857` | 3,13 → 4,56 |
+| Claro | `warning` | `#D97706` | `#A14A07` | 2,65 → 4,99 |
+| Claro | `error` | `#DC2626` | `#C81E1E` | 4,01 → 4,77 |
+
+   Sin cambios: en oscuro, `success`, `warning`, el texto y las superficies; en claro, `secondary`, el texto principal y las superficies.
+3. En oscuro, el texto sobre `primary` es `#202020` (7,56:1). El blanco sobre el azul claro no llega al mínimo (2,15:1); es el mismo criterio de Material 3, con un primario claro y texto oscuro encima. En claro, el texto sobre `primary` es blanco (6,70:1).
+
+## Consecuencias
+
+- `test/shared/configurations/theme/contrast_test.dart` comprueba todas las combinaciones. Cambiar un token que rompa el contraste hace fallar los tests.
+- En oscuro, el azul y el violeta son algo más claros que en la paleta original del prompt.
