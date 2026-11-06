@@ -137,6 +137,20 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           path: '/activity',
           hasOverriddenOnExit: false,
           factory: $ActivityRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'new',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: TransactionNewRoute.$parentNavigatorKey,
+              factory: $TransactionNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: ':id',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: TransactionDetailRoute.$parentNavigatorKey,
+              factory: $TransactionDetailRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -170,6 +184,12 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               hasOverriddenOnExit: false,
               parentNavigatorKey: PinChangeRoute.$parentNavigatorKey,
               factory: $PinChangeRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'accounts/new',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: AccountNewRoute.$parentNavigatorKey,
+              factory: $AccountNewRoute._fromState,
             ),
           ],
         ),
@@ -208,6 +228,51 @@ mixin $ActivityRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/activity');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $TransactionNewRoute on GoRouteData {
+  static TransactionNewRoute _fromState(GoRouterState state) =>
+      const TransactionNewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/activity/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $TransactionDetailRoute on GoRouteData {
+  static TransactionDetailRoute _fromState(GoRouterState state) =>
+      TransactionDetailRoute(id: state.pathParameters['id']!);
+
+  TransactionDetailRoute get _self => this as TransactionDetailRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/activity/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -290,6 +355,27 @@ mixin $PinChangeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings/pin/edit');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $AccountNewRoute on GoRouteData {
+  static AccountNewRoute _fromState(GoRouterState state) =>
+      const AccountNewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/settings/accounts/new');
 
   @override
   void go(BuildContext context) => context.go(location);

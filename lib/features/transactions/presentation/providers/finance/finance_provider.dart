@@ -1,0 +1,106 @@
+import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
+import 'package:nexo/features/household/domain/entities/household.dart';
+import 'package:nexo/features/household/presentation/providers/household/household_provider.dart';
+import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/create_account_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/create_manual_transaction_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/read_finance_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/record_balance_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/reverse_transaction_use_case.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
+import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
+import 'package:nexo/shared/application/services/clock.dart';
+import 'package:nexo/shared/domain/money.dart';
+import 'package:nexo/shared/domain/result.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'finance_provider.g.dart';
+
+/// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
+/// movimientos del servidor, que es quien calcula las cifras.
+@Riverpod(keepAlive: true)
+class FinanceController extends _$FinanceController {
+  @override
+  Future<FinanceState> build() async {
+    ref.watch(sessionChangesProvider);
+    final Household? household = await ref.watch(
+      householdControllerProvider.future,
+    );
+    if (household == null) {
+      return FinanceState(
+        snapshot: FinancialSnapshot.empty(today: ref.read(clockProvider)()),
+        transactions: const <Transaction>[],
+      );
+    }
+    final ReadFinanceUseCase read = ref.watch(readFinanceUseCaseProvider);
+    final Result<FinancialSnapshot> snapshot = await read.snapshot();
+    final Result<List<Transaction>> transactions = await read.transactions();
+    return FinanceState(
+      snapshot: snapshot.getOrThrow(),
+      transactions: transactions.getOrThrow(),
+    );
+  }
+
+  /// Vuelve a leer todo (deslizar para actualizar).
+  Future<void> refresh() async {
+    ref.invalidateSelf();
+    await future;
+  }
+
+  Future<Result<void>> _reloadIfOk(Result<void> result) async {
+    if (result.isOk) await refresh();
+    return result;
+  }
+
+  Future<Result<void>> createAccount({
+    required String name,
+    required String institution,
+    required AccountKind kind,
+    required Money balance,
+  }) async => _reloadIfOk(
+    await ref
+        .read(createAccountUseCaseProvider)
+        .call(
+          name: name,
+          institution: institution,
+          kind: kind,
+          balance: balance,
+        ),
+  );
+
+  Future<Result<void>> recordBalance({
+    required String accountId,
+    required Money balance,
+  }) async => _reloadIfOk(
+    await ref
+        .read(recordBalanceUseCaseProvider)
+        .call(accountId: accountId, balance: balance),
+  );
+
+  Future<Result<void>> addTransaction({
+    required ManualTransactionDraft draft,
+    required String idempotencyKey,
+  }) async => _reloadIfOk(
+    await ref
+        .read(createManualTransactionUseCaseProvider)
+        .call(draft: draft, idempotencyKey: idempotencyKey),
+  );
+
+  Future<Result<void>> annotate({
+    required Transaction transaction,
+    required TransactionCategory? category,
+    required String note,
+  }) async => _reloadIfOk(
+    await ref
+        .read(annotateTransactionUseCaseProvider)
+        .call(transaction: transaction, category: category, note: note),
+  );
+
+  Future<Result<void>> reverse(Transaction transaction) async => _reloadIfOk(
+    await ref.read(reverseTransactionUseCaseProvider).call(transaction),
+  );
+}

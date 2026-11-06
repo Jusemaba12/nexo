@@ -9,6 +9,7 @@ import 'package:nexo/features/settings/domain/entities/appearance.dart';
 import 'package:nexo/features/settings/presentation/helpers/appearance_helpers.dart';
 import 'package:nexo/features/settings/presentation/providers/appearance/appearance_provider.dart';
 import 'package:nexo/features/settings/presentation/widgets/appearance_sheet.dart';
+import 'package:nexo/features/transactions/presentation/widgets/accounts_settings.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -18,7 +19,7 @@ import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 
-/// Ajustes: hogar, preferencias, seguridad y cuenta. El resto (§5) se
+/// Ajustes: hogar, cuentas, preferencias, seguridad y cuenta. El resto (§5) se
 /// añade con cada fase, sin opciones que todavía no hagan nada.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -39,6 +40,11 @@ class SettingsScreen extends ConsumerWidget {
           _Section(
             label: l10n.settingsHousehold,
             child: const HouseholdSettings(),
+          ),
+        if (hasHousehold)
+          _Section(
+            label: l10n.settingsAccounts,
+            child: const AccountsSettings(),
           ),
         _Section(
           label: l10n.settingsPreferences,

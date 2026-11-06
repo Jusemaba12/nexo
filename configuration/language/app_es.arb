@@ -11,9 +11,9 @@
   "homeGreeting": "Hola",
   "homeNoDataSubtitle": "Aún no hay datos para resumir su mes",
   "homeSummaryEmptyTitle": "Su resumen financiero",
-  "homeSummaryEmptyMessage": "Cuando registren el saldo inicial o llegue el primer movimiento del banco, aquí verán cuánto tienen, cuánto está comprometido y cuánto pueden gastar.",
+  "homeSummaryEmptyMessage": "Añadan la cuenta del hogar con lo que tiene hoy. Desde ahí NEXO sabrá cuánto tienen, cuánto entra y cuánto sale.",
   "activityEmptyTitle": "Todavía no hay movimientos",
-  "activityEmptyMessage": "Los ingresos, gastos y transferencias aparecerán aquí cuando conecten el correo del banco o importen un extracto.",
+  "activityEmptyMessage": "Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.",
   "intelligenceEmptyTitle": "NEXO necesita datos para ayudar",
   "intelligenceEmptyMessage": "Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.",
   "goalsEmptyTitle": "Sin metas por ahora",
@@ -273,5 +273,173 @@
       }
     }
   },
-  "biometricOfferSkip": "Ahora no"
+  "biometricOfferSkip": "Ahora no",
+  "accountAdd": "Añadir cuenta",
+  "accountBalanceHelp": "Es el punto de partida: desde aquí NEXO suma los ingresos y resta los gastos que registren.",
+  "accountBalanceLabel": "Saldo actual",
+  "accountCreate": "Guardar cuenta",
+  "accountCreated": "Cuenta guardada",
+  "accountFormSubtitle": "Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.",
+  "accountFormTitle": "Nueva cuenta",
+  "accountInstitutionHint": "Bancolombia, Nequi…",
+  "accountInstitutionLabel": "Banco (opcional)",
+  "accountKindCash": "Efectivo",
+  "accountKindChecking": "Cuenta corriente",
+  "accountKindCreditCard": "Tarjeta de crédito",
+  "accountKindLabel": "Tipo de cuenta",
+  "accountKindOther": "Otra",
+  "accountKindSavings": "Cuenta de ahorros",
+  "accountNameHint": "Cuenta del hogar",
+  "accountNameLabel": "Nombre",
+  "activityNoResultsMessage": "Prueben con otro texto o quiten los filtros.",
+  "activityNoResultsTitle": "Nada coincide",
+  "activitySearchHint": "Buscar por descripción o nota",
+  "amountHint": "$ 0",
+  "balanceUpdate": "Actualizar con el saldo del banco",
+  "balanceUpdateMessage": "Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.",
+  "balanceUpdateTitle": "Saldo de {account}",
+  "@balanceUpdateTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceUpdated": "Saldo actualizado",
+  "categoryAutomatic": "Automática (por el comercio)",
+  "categoryChoose": "Elegir categoría",
+  "categoryDebt": "Deudas",
+  "categoryEducation": "Educación",
+  "categoryEntertainment": "Entretenimiento",
+  "categoryFood": "Alimentación",
+  "categoryHealth": "Salud",
+  "categoryHousing": "Vivienda",
+  "categoryInvestments": "Inversiones",
+  "categoryNone": "Sin categoría",
+  "categoryOtherExpense": "Otros gastos",
+  "categoryOtherIncome": "Otros ingresos",
+  "categoryRestaurants": "Restaurantes y domicilios",
+  "categorySalary": "Ingresos laborales",
+  "categorySavings": "Ahorro",
+  "categoryShopping": "Compras",
+  "categorySubscriptions": "Suscripciones",
+  "categoryTransport": "Transporte",
+  "categoryUtilities": "Servicios",
+  "classificationAi": "la puso la IA",
+  "classificationHistory": "aprendida de ustedes",
+  "classificationRule": "la puso NEXO",
+  "classificationUser": "la eligieron ustedes",
+  "dayToday": "Hoy",
+  "dayYesterday": "Ayer",
+  "filterAll": "Todos",
+  "filterAnyCategory": "Cualquier categoría",
+  "filterCategoryHelp": "Elijan Ingresos o Gastos para filtrar por categoría.",
+  "filterExpense": "Gastos",
+  "filterIncome": "Ingresos",
+  "financeErrorAccount": "Esa cuenta ya no existe.",
+  "financeErrorAccountName": "Escriban un nombre de hasta 60 caracteres.",
+  "financeErrorAmount": "Escriban un valor mayor que cero.",
+  "financeErrorAmountEmpty": "Escriban el valor.",
+  "financeErrorCategory": "Esa categoría no sirve para este tipo de movimiento.",
+  "financeErrorDate": "La fecha no puede ser futura.",
+  "financeErrorNotReversible": "Solo se pueden anular los movimientos registrados a mano.",
+  "financeErrorTransaction": "Ese movimiento ya no existe.",
+  "homeAddTransaction": "Registrar un movimiento",
+  "homeBalanceAccounts": "{count, plural, =1{1 cuenta} other{{count} cuentas}}",
+  "@homeBalanceAccounts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBalanceConfirmed": "{count, plural, =1{Confirmado: {date} · 1 cuenta} other{Confirmado: {date} · {count} cuentas}}",
+  "@homeBalanceConfirmed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBalanceLabel": "Saldo del hogar",
+  "homeMonthExpense": "Salió",
+  "homeMonthIncome": "Entró",
+  "homeMonthLessThanLast": "Gastaron {percent} % menos que el mes pasado",
+  "@homeMonthLessThanLast": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMonthMoreThanLast": "Gastaron {percent} % más que el mes pasado",
+  "@homeMonthMoreThanLast": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeMonthSameAsLast": "Gastaron lo mismo que el mes pasado",
+  "homeMonthSubtitle": "Este mes entraron {income} y salieron {expense}",
+  "@homeMonthSubtitle": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMonthTitle": "Así va {month}",
+  "@homeMonthTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuietMonth": "Este mes todavía no hay movimientos",
+  "homeRecentAll": "Ver todos",
+  "homeRecentEmpty": "Cuando registren ingresos o gastos, aparecerán aquí.",
+  "homeRecentTitle": "Últimos movimientos",
+  "settingsAccounts": "Cuentas",
+  "sourceEmail": "Correo del banco",
+  "sourceManual": "Registrado a mano",
+  "sourceNotification": "Notificación del banco",
+  "sourceOpenFinance": "Conexión con el banco",
+  "sourceStatement": "Extracto importado",
+  "transactionAccountLabel": "Cuenta",
+  "transactionAdd": "Registrar movimiento",
+  "transactionAmountLabel": "Valor",
+  "transactionCategoryLabel": "Categoría",
+  "transactionCategoryLearned": "Categoría cambiada. NEXO la usará para este comercio.",
+  "transactionDateLabel": "Fecha",
+  "transactionDescriptionExpenseHint": "Mercado, arriendo, taxi…",
+  "transactionDescriptionIncomeHint": "Nómina, venta, transferencia…",
+  "transactionDescriptionLabel": "Descripción",
+  "transactionExpenseSaved": "Gasto registrado",
+  "transactionFormTitle": "Nuevo movimiento",
+  "transactionIncomeSaved": "Ingreso registrado",
+  "transactionKindExpense": "Gasto",
+  "transactionKindIncome": "Ingreso",
+  "transactionNeedsAccountMessage": "Para registrar movimientos, primero añadan la cuenta con su saldo de hoy.",
+  "transactionNeedsAccountTitle": "Falta la cuenta",
+  "transactionNoDescription": "Sin descripción",
+  "transactionNoNote": "Sin nota",
+  "transactionNoteLabel": "Nota (opcional)",
+  "transactionReverse": "Anular movimiento",
+  "transactionReverseAction": "Anular",
+  "transactionReverseConfirmMessage": "Deja de contar en el saldo y en el resumen del mes. No se borra: queda en Actividad como anulado.",
+  "transactionReverseConfirmTitle": "¿Anular este movimiento?",
+  "transactionReverseDone": "Movimiento anulado",
+  "transactionReversed": "Anulado",
+  "transactionReversedHelp": "Anulado: no cuenta en el saldo ni en el resumen.",
+  "transactionSaveExpense": "Guardar gasto",
+  "transactionSaveIncome": "Guardar ingreso",
+  "transactionSourceLabel": "Origen"
 }

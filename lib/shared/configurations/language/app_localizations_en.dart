@@ -45,14 +45,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSummaryEmptyMessage =>
-      'Once you add your starting balance or the first bank movement arrives, you will see here how much you have, how much is committed and how much you can spend.';
+      'Add your household account with today\'s balance. From there NEXO will know how much you have, what comes in and what goes out.';
 
   @override
   String get activityEmptyTitle => 'No movements yet';
 
   @override
   String get activityEmptyMessage =>
-      'Income, expenses and transfers will show up here once you connect your bank\'s alert emails or import a statement.';
+      'Record your income and expenses here. Later they\'ll arrive on their own from your bank\'s emails.';
 
   @override
   String get intelligenceEmptyTitle => 'NEXO needs data to help';
@@ -533,4 +533,381 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biometricOfferSkip => 'Not now';
+
+  @override
+  String get accountAdd => 'Add account';
+
+  @override
+  String get accountBalanceHelp =>
+      'It\'s the starting point: from here NEXO adds the income and subtracts the expenses you record.';
+
+  @override
+  String get accountBalanceLabel => 'Current balance';
+
+  @override
+  String get accountCreate => 'Save account';
+
+  @override
+  String get accountCreated => 'Account saved';
+
+  @override
+  String get accountFormSubtitle =>
+      'Enter how much this account has today, as your bank shows it.';
+
+  @override
+  String get accountFormTitle => 'New account';
+
+  @override
+  String get accountInstitutionHint => 'Your bank';
+
+  @override
+  String get accountInstitutionLabel => 'Bank (optional)';
+
+  @override
+  String get accountKindCash => 'Cash';
+
+  @override
+  String get accountKindChecking => 'Checking account';
+
+  @override
+  String get accountKindCreditCard => 'Credit card';
+
+  @override
+  String get accountKindLabel => 'Account type';
+
+  @override
+  String get accountKindOther => 'Other';
+
+  @override
+  String get accountKindSavings => 'Savings account';
+
+  @override
+  String get accountNameHint => 'Household account';
+
+  @override
+  String get accountNameLabel => 'Name';
+
+  @override
+  String get activityNoResultsMessage =>
+      'Try other words or clear the filters.';
+
+  @override
+  String get activityNoResultsTitle => 'No matches';
+
+  @override
+  String get activitySearchHint => 'Search by description or note';
+
+  @override
+  String get amountHint => '\$ 0';
+
+  @override
+  String get balanceUpdate => 'Update with the bank balance';
+
+  @override
+  String get balanceUpdateMessage =>
+      'Enter the balance your bank shows now. NEXO takes it as confirmed and keeps adding and subtracting from here.';
+
+  @override
+  String balanceUpdateTitle(String account) {
+    return '$account balance';
+  }
+
+  @override
+  String get balanceUpdated => 'Balance updated';
+
+  @override
+  String get categoryAutomatic => 'Automatic (by merchant)';
+
+  @override
+  String get categoryChoose => 'Choose a category';
+
+  @override
+  String get categoryDebt => 'Debt';
+
+  @override
+  String get categoryEducation => 'Education';
+
+  @override
+  String get categoryEntertainment => 'Entertainment';
+
+  @override
+  String get categoryFood => 'Groceries';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryHousing => 'Housing';
+
+  @override
+  String get categoryInvestments => 'Investments';
+
+  @override
+  String get categoryNone => 'Uncategorized';
+
+  @override
+  String get categoryOtherExpense => 'Other expenses';
+
+  @override
+  String get categoryOtherIncome => 'Other income';
+
+  @override
+  String get categoryRestaurants => 'Restaurants and delivery';
+
+  @override
+  String get categorySalary => 'Salary';
+
+  @override
+  String get categorySavings => 'Savings';
+
+  @override
+  String get categoryShopping => 'Shopping';
+
+  @override
+  String get categorySubscriptions => 'Subscriptions';
+
+  @override
+  String get categoryTransport => 'Transport';
+
+  @override
+  String get categoryUtilities => 'Utilities';
+
+  @override
+  String get classificationAi => 'set by AI';
+
+  @override
+  String get classificationHistory => 'learned from you';
+
+  @override
+  String get classificationRule => 'set by NEXO';
+
+  @override
+  String get classificationUser => 'chosen by you';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterAnyCategory => 'Any category';
+
+  @override
+  String get filterCategoryHelp =>
+      'Choose Income or Expenses to filter by category.';
+
+  @override
+  String get filterExpense => 'Expenses';
+
+  @override
+  String get filterIncome => 'Income';
+
+  @override
+  String get financeErrorAccount => 'That account no longer exists.';
+
+  @override
+  String get financeErrorAccountName => 'Enter a name of up to 60 characters.';
+
+  @override
+  String get financeErrorAmount => 'Enter an amount greater than zero.';
+
+  @override
+  String get financeErrorAmountEmpty => 'Enter the amount.';
+
+  @override
+  String get financeErrorCategory =>
+      'That category doesn\'t fit this kind of transaction.';
+
+  @override
+  String get financeErrorDate => 'The date can\'t be in the future.';
+
+  @override
+  String get financeErrorNotReversible =>
+      'Only manually recorded transactions can be voided.';
+
+  @override
+  String get financeErrorTransaction => 'That transaction no longer exists.';
+
+  @override
+  String get homeAddTransaction => 'Record a transaction';
+
+  @override
+  String homeBalanceAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeBalanceConfirmed(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmed: $date · $count accounts',
+      one: 'Confirmed: $date · 1 account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeBalanceLabel => 'Household balance';
+
+  @override
+  String get homeMonthExpense => 'Out';
+
+  @override
+  String get homeMonthIncome => 'In';
+
+  @override
+  String homeMonthLessThanLast(int percent) {
+    return 'You spent $percent% less than last month';
+  }
+
+  @override
+  String homeMonthMoreThanLast(int percent) {
+    return 'You spent $percent% more than last month';
+  }
+
+  @override
+  String get homeMonthSameAsLast => 'You spent the same as last month';
+
+  @override
+  String homeMonthSubtitle(String income, String expense) {
+    return 'This month $income came in and $expense went out';
+  }
+
+  @override
+  String homeMonthTitle(String month) {
+    return 'How $month is going';
+  }
+
+  @override
+  String get homeQuietMonth => 'No transactions this month yet';
+
+  @override
+  String get homeRecentAll => 'See all';
+
+  @override
+  String get homeRecentEmpty =>
+      'Income and expenses you record will show up here.';
+
+  @override
+  String get homeRecentTitle => 'Recent transactions';
+
+  @override
+  String get settingsAccounts => 'Accounts';
+
+  @override
+  String get sourceEmail => 'Bank email';
+
+  @override
+  String get sourceManual => 'Recorded manually';
+
+  @override
+  String get sourceNotification => 'Bank notification';
+
+  @override
+  String get sourceOpenFinance => 'Bank connection';
+
+  @override
+  String get sourceStatement => 'Imported statement';
+
+  @override
+  String get transactionAccountLabel => 'Account';
+
+  @override
+  String get transactionAdd => 'Record transaction';
+
+  @override
+  String get transactionAmountLabel => 'Amount';
+
+  @override
+  String get transactionCategoryLabel => 'Category';
+
+  @override
+  String get transactionCategoryLearned =>
+      'Category changed. NEXO will use it for this merchant.';
+
+  @override
+  String get transactionDateLabel => 'Date';
+
+  @override
+  String get transactionDescriptionExpenseHint => 'Groceries, rent, taxi…';
+
+  @override
+  String get transactionDescriptionIncomeHint => 'Salary, sale, transfer…';
+
+  @override
+  String get transactionDescriptionLabel => 'Description';
+
+  @override
+  String get transactionExpenseSaved => 'Expense recorded';
+
+  @override
+  String get transactionFormTitle => 'New transaction';
+
+  @override
+  String get transactionIncomeSaved => 'Income recorded';
+
+  @override
+  String get transactionKindExpense => 'Expense';
+
+  @override
+  String get transactionKindIncome => 'Income';
+
+  @override
+  String get transactionNeedsAccountMessage =>
+      'To record transactions, first add your account with today\'s balance.';
+
+  @override
+  String get transactionNeedsAccountTitle => 'No account yet';
+
+  @override
+  String get transactionNoDescription => 'No description';
+
+  @override
+  String get transactionNoNote => 'No note';
+
+  @override
+  String get transactionNoteLabel => 'Note (optional)';
+
+  @override
+  String get transactionReverse => 'Void transaction';
+
+  @override
+  String get transactionReverseAction => 'Void';
+
+  @override
+  String get transactionReverseConfirmMessage =>
+      'It stops counting in the balance and the month summary. It isn\'t deleted: it stays in Activity as voided.';
+
+  @override
+  String get transactionReverseConfirmTitle => 'Void this transaction?';
+
+  @override
+  String get transactionReverseDone => 'Transaction voided';
+
+  @override
+  String get transactionReversed => 'Voided';
+
+  @override
+  String get transactionReversedHelp =>
+      'Voided: it doesn\'t count in the balance or the summary.';
+
+  @override
+  String get transactionSaveExpense => 'Save expense';
+
+  @override
+  String get transactionSaveIncome => 'Save income';
+
+  @override
+  String get transactionSourceLabel => 'Source';
 }

@@ -9,7 +9,10 @@ import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
+import 'package:nexo/features/transactions/presentation/screens/account_form_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/activity_screen.dart';
+import 'package:nexo/features/transactions/presentation/screens/transaction_detail_screen.dart';
+import 'package:nexo/features/transactions/presentation/screens/transaction_form_screen.dart';
 import 'package:nexo/shared/presentation/navigation/tabs_shell.dart';
 
 part 'routes.g.dart';
@@ -70,7 +73,13 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
     ),
     TypedStatefulShellBranch<ActivityBranch>(
       routes: <TypedRoute<RouteData>>[
-        TypedGoRoute<ActivityRoute>(path: '/activity'),
+        TypedGoRoute<ActivityRoute>(
+          path: '/activity',
+          routes: <TypedRoute<RouteData>>[
+            TypedGoRoute<TransactionNewRoute>(path: 'new'),
+            TypedGoRoute<TransactionDetailRoute>(path: ':id'),
+          ],
+        ),
       ],
     ),
     TypedStatefulShellBranch<IntelligenceBranch>(
@@ -87,6 +96,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
           path: '/settings',
           routes: <TypedRoute<RouteData>>[
             TypedGoRoute<PinChangeRoute>(path: 'pin/edit'),
+            TypedGoRoute<AccountNewRoute>(path: 'accounts/new'),
           ],
         ),
       ],
@@ -171,4 +181,38 @@ class PinChangeRoute extends GoRouteData with $PinChangeRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ChangePinScreen();
+}
+
+/// Registrar un movimiento a mano, a pantalla completa.
+class TransactionNewRoute extends GoRouteData with $TransactionNewRoute {
+  const TransactionNewRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const TransactionFormScreen();
+}
+
+class TransactionDetailRoute extends GoRouteData with $TransactionDetailRoute {
+  const TransactionDetailRoute({required this.id});
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      TransactionDetailScreen(transactionId: id);
+}
+
+/// Añadir una cuenta con su saldo de hoy.
+class AccountNewRoute extends GoRouteData with $AccountNewRoute {
+  const AccountNewRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const AccountFormScreen();
 }

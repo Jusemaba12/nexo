@@ -1,0 +1,286 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
+import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
+import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
+import 'package:nexo/features/transactions/presentation/widgets/category_sheet.dart';
+import 'package:nexo/shared/configurations/language/app_localizations.dart';
+import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
+import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
+import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/domain/failures/failure.dart';
+import 'package:nexo/shared/domain/result.dart';
+import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
+
+/// Detalle de un movimiento: lo que llegó (no se edita), la categoría y la
+/// nota del hogar, y anularlo si se registró a mano.
+class TransactionDetailScreen extends ConsumerWidget {
+  const TransactionDetailScreen({super.key, required this.transactionId});
+
+  final String transactionId;
+
+  void _showError(
+    BuildContext context, {
+    required ScaffoldMessengerState messenger,
+    required Failure failure,
+  }) => messenger.showSnackBar(
+    SnackBar(
+      content: Text(financeFailureMessage(context.l10n, failure: failure)),
+    ),
+  );
+
+  Future<void> _changeCategory(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+  }) async {
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final AppLocalizations l10n = context.l10n;
+    final TransactionCategory? picked = await showCategorySheet(
+      context: context,
+      income: transaction.direction == TransactionDirection.incoming,
+      selected: transaction.category,
+    );
+    if (picked == null || picked == transaction.category) return;
+    final Result<void> result = await ref
+        .read(financeControllerProvider.notifier)
+        .annotate(
+          transaction: transaction,
+          category: picked,
+          note: transaction.note,
+        );
+    if (!context.mounted) return;
+    switch (result) {
+      case Ok<void>():
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.transactionCategoryLearned)),
+        );
+      case Err<void>(:final Failure failure):
+        _showError(context, messenger: messenger, failure: failure);
+    }
+  }
+
+  Future<void> _editNote(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    await showTextEditSheet(
+      context: context,
+      title: l10n.transactionNoteLabel,
+      label: l10n.transactionNoteLabel,
+      initialValue: transaction.note,
+      maxLength: AnnotateTransactionUseCase.maxNoteLength,
+      onSave: (String note) async {
+        final Result<void> result = await ref
+            .read(financeControllerProvider.notifier)
+            .annotate(
+              transaction: transaction,
+              category: transaction.classification == Classification.user
+                  ? transaction.category
+                  : null,
+              note: note,
+            );
+        return switch (result) {
+          Ok<void>() => null,
+          Err<void>(:final Failure failure) => financeFailureMessage(
+            l10n,
+            failure: failure,
+          ),
+        };
+      },
+    );
+  }
+
+  Future<void> _reverse(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
+        title: Text(l10n.transactionReverseConfirmTitle),
+        content: Text(l10n.transactionReverseConfirmMessage),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.transactionReverseAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final Result<void> result = await ref
+        .read(financeControllerProvider.notifier)
+        .reverse(transaction);
+    if (!context.mounted) return;
+    switch (result) {
+      case Ok<void>():
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.transactionReverseDone)),
+        );
+      case Err<void>(:final Failure failure):
+        _showError(context, messenger: messenger, failure: failure);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final NexoColors colors = context.colors;
+    final FinanceState? finance = ref.watch(financeControllerProvider).value;
+    final Transaction? t = finance?.byId(transactionId);
+    final Widget body;
+    if (finance == null) {
+      body = const NexoLoadingView();
+    } else if (t == null) {
+      body = Center(
+        child: NexoErrorView(message: l10n.financeErrorTransaction),
+      );
+    } else {
+      final FinancialAccount? account = finance.snapshot.accounts
+          .where((FinancialAccount a) => a.id == t.accountId)
+          .firstOrNull;
+      body = ListView(
+        padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
+        children: <Widget>[
+          Text(
+            t.description.isEmpty
+                ? l10n.transactionNoDescription
+                : t.description,
+            style: NexoTypography.cardTitle.copyWith(
+              color: colors.textPrimary,
+              decoration: t.isReversed ? TextDecoration.lineThrough : null,
+            ),
+          ),
+          const SizedBox(height: NexoSizes.gap),
+          NexoAmount(
+            money: t.signedAmount,
+            signed: true,
+            colorBySign: !t.isReversed,
+            showDecimals: false,
+          ),
+          if (t.isReversed) ...<Widget>[
+            const SizedBox(height: NexoSizes.gap),
+            Text(
+              l10n.transactionReversedHelp,
+              style: NexoTypography.listRow.copyWith(color: colors.warning),
+            ),
+          ],
+          const SizedBox(height: NexoSizes.blockGap),
+          NexoCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: <Widget>[
+                ListTile(
+                  leading: Icon(categoryIcon(t.category)),
+                  title: Text(l10n.transactionCategoryLabel),
+                  subtitle: Text(
+                    t.category == null
+                        ? l10n.categoryNone
+                        : '${categoryLabel(l10n, t.category!)} · '
+                              '${_classificationLabel(l10n, t.classification)}',
+                  ),
+                  trailing: t.isReversed
+                      ? null
+                      : const Icon(Icons.chevron_right_rounded),
+                  onTap: t.isReversed
+                      ? null
+                      : () => _changeCategory(context, ref, transaction: t),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.notes_rounded),
+                  title: Text(l10n.transactionNoteLabel),
+                  subtitle: Text(
+                    t.note.isEmpty ? l10n.transactionNoNote : t.note,
+                  ),
+                  trailing: const Icon(Icons.edit_outlined),
+                  onTap: () => _editNote(context, ref, transaction: t),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.event_outlined),
+                  title: Text(l10n.transactionDateLabel),
+                  subtitle: Text(
+                    dayLabel(
+                      l10n,
+                      day: t.occurredOn,
+                      today: finance.snapshot.today,
+                    ),
+                  ),
+                ),
+                if (account != null)
+                  ListTile(
+                    leading: const Icon(Icons.account_balance_outlined),
+                    title: Text(l10n.transactionAccountLabel),
+                    subtitle: Text(account.name),
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.input_rounded),
+                  title: Text(l10n.transactionSourceLabel),
+                  subtitle: Text(sourceLabel(l10n, t.source)),
+                ),
+              ],
+            ),
+          ),
+          if (t.canReverse) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            NexoSecondaryButton(
+              label: l10n.transactionReverse,
+              icon: Icons.undo_rounded,
+              onPressed: () => _reverse(context, ref, transaction: t),
+            ),
+          ],
+        ],
+      );
+    }
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: NexoSizes.gutter),
+          child: Column(
+            children: <Widget>[
+              const SizedBox(height: NexoSizes.gap),
+              NexoAppBar(
+                leading: NexoHeaderButton(
+                  icon: Icons.arrow_back_rounded,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: () => context.pop(),
+                ),
+                center: const SizedBox.shrink(),
+              ),
+              Expanded(child: body),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _classificationLabel(AppLocalizations l10n, Classification how) =>
+      switch (how) {
+        Classification.user => l10n.classificationUser,
+        Classification.history => l10n.classificationHistory,
+        Classification.rule => l10n.classificationRule,
+        Classification.ai => l10n.classificationAi,
+        Classification.unclassified => l10n.categoryNone,
+      };
+}

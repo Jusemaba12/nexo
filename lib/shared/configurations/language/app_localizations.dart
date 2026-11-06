@@ -167,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSummaryEmptyMessage.
   ///
   /// In es, this message translates to:
-  /// **'Cuando registren el saldo inicial o llegue el primer movimiento del banco, aquí verán cuánto tienen, cuánto está comprometido y cuánto pueden gastar.'**
+  /// **'Añadan la cuenta del hogar con lo que tiene hoy. Desde ahí NEXO sabrá cuánto tienen, cuánto entra y cuánto sale.'**
   String get homeSummaryEmptyMessage;
 
   /// No description provided for @activityEmptyTitle.
@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityEmptyMessage.
   ///
   /// In es, this message translates to:
-  /// **'Los ingresos, gastos y transferencias aparecerán aquí cuando conecten el correo del banco o importen un extracto.'**
+  /// **'Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.'**
   String get activityEmptyMessage;
 
   /// No description provided for @intelligenceEmptyTitle.
@@ -967,6 +967,684 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ahora no'**
   String get biometricOfferSkip;
+
+  /// No description provided for @accountAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir cuenta'**
+  String get accountAdd;
+
+  /// No description provided for @accountBalanceHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Es el punto de partida: desde aquí NEXO suma los ingresos y resta los gastos que registren.'**
+  String get accountBalanceHelp;
+
+  /// No description provided for @accountBalanceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo actual'**
+  String get accountBalanceLabel;
+
+  /// No description provided for @accountCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cuenta'**
+  String get accountCreate;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta guardada'**
+  String get accountCreated;
+
+  /// No description provided for @accountFormSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.'**
+  String get accountFormSubtitle;
+
+  /// No description provided for @accountFormTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva cuenta'**
+  String get accountFormTitle;
+
+  /// No description provided for @accountInstitutionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Bancolombia, Nequi…'**
+  String get accountInstitutionHint;
+
+  /// No description provided for @accountInstitutionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Banco (opcional)'**
+  String get accountInstitutionLabel;
+
+  /// No description provided for @accountKindCash.
+  ///
+  /// In es, this message translates to:
+  /// **'Efectivo'**
+  String get accountKindCash;
+
+  /// No description provided for @accountKindChecking.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta corriente'**
+  String get accountKindChecking;
+
+  /// No description provided for @accountKindCreditCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta de crédito'**
+  String get accountKindCreditCard;
+
+  /// No description provided for @accountKindLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tipo de cuenta'**
+  String get accountKindLabel;
+
+  /// No description provided for @accountKindOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra'**
+  String get accountKindOther;
+
+  /// No description provided for @accountKindSavings.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de ahorros'**
+  String get accountKindSavings;
+
+  /// No description provided for @accountNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta del hogar'**
+  String get accountNameHint;
+
+  /// No description provided for @accountNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get accountNameLabel;
+
+  /// No description provided for @activityNoResultsMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueben con otro texto o quiten los filtros.'**
+  String get activityNoResultsMessage;
+
+  /// No description provided for @activityNoResultsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada coincide'**
+  String get activityNoResultsTitle;
+
+  /// No description provided for @activitySearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por descripción o nota'**
+  String get activitySearchHint;
+
+  /// No description provided for @amountHint.
+  ///
+  /// In es, this message translates to:
+  /// **'\$ 0'**
+  String get amountHint;
+
+  /// No description provided for @balanceUpdate.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con el saldo del banco'**
+  String get balanceUpdate;
+
+  /// No description provided for @balanceUpdateMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.'**
+  String get balanceUpdateMessage;
+
+  /// No description provided for @balanceUpdateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo de {account}'**
+  String balanceUpdateTitle(String account);
+
+  /// No description provided for @balanceUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo actualizado'**
+  String get balanceUpdated;
+
+  /// No description provided for @categoryAutomatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Automática (por el comercio)'**
+  String get categoryAutomatic;
+
+  /// No description provided for @categoryChoose.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir categoría'**
+  String get categoryChoose;
+
+  /// No description provided for @categoryDebt.
+  ///
+  /// In es, this message translates to:
+  /// **'Deudas'**
+  String get categoryDebt;
+
+  /// No description provided for @categoryEducation.
+  ///
+  /// In es, this message translates to:
+  /// **'Educación'**
+  String get categoryEducation;
+
+  /// No description provided for @categoryEntertainment.
+  ///
+  /// In es, this message translates to:
+  /// **'Entretenimiento'**
+  String get categoryEntertainment;
+
+  /// No description provided for @categoryFood.
+  ///
+  /// In es, this message translates to:
+  /// **'Alimentación'**
+  String get categoryFood;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In es, this message translates to:
+  /// **'Salud'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryHousing.
+  ///
+  /// In es, this message translates to:
+  /// **'Vivienda'**
+  String get categoryHousing;
+
+  /// No description provided for @categoryInvestments.
+  ///
+  /// In es, this message translates to:
+  /// **'Inversiones'**
+  String get categoryInvestments;
+
+  /// No description provided for @categoryNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin categoría'**
+  String get categoryNone;
+
+  /// No description provided for @categoryOtherExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros gastos'**
+  String get categoryOtherExpense;
+
+  /// No description provided for @categoryOtherIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Otros ingresos'**
+  String get categoryOtherIncome;
+
+  /// No description provided for @categoryRestaurants.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurantes y domicilios'**
+  String get categoryRestaurants;
+
+  /// No description provided for @categorySalary.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos laborales'**
+  String get categorySalary;
+
+  /// No description provided for @categorySavings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorro'**
+  String get categorySavings;
+
+  /// No description provided for @categoryShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'Compras'**
+  String get categoryShopping;
+
+  /// No description provided for @categorySubscriptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Suscripciones'**
+  String get categorySubscriptions;
+
+  /// No description provided for @categoryTransport.
+  ///
+  /// In es, this message translates to:
+  /// **'Transporte'**
+  String get categoryTransport;
+
+  /// No description provided for @categoryUtilities.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios'**
+  String get categoryUtilities;
+
+  /// No description provided for @classificationAi.
+  ///
+  /// In es, this message translates to:
+  /// **'la puso la IA'**
+  String get classificationAi;
+
+  /// No description provided for @classificationHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'aprendida de ustedes'**
+  String get classificationHistory;
+
+  /// No description provided for @classificationRule.
+  ///
+  /// In es, this message translates to:
+  /// **'la puso NEXO'**
+  String get classificationRule;
+
+  /// No description provided for @classificationUser.
+  ///
+  /// In es, this message translates to:
+  /// **'la eligieron ustedes'**
+  String get classificationUser;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get dayToday;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer'**
+  String get dayYesterday;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get filterAll;
+
+  /// No description provided for @filterAnyCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier categoría'**
+  String get filterAnyCategory;
+
+  /// No description provided for @filterCategoryHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan Ingresos o Gastos para filtrar por categoría.'**
+  String get filterCategoryHelp;
+
+  /// No description provided for @filterExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos'**
+  String get filterExpense;
+
+  /// No description provided for @filterIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos'**
+  String get filterIncome;
+
+  /// No description provided for @financeErrorAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa cuenta ya no existe.'**
+  String get financeErrorAccount;
+
+  /// No description provided for @financeErrorAccountName.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban un nombre de hasta 60 caracteres.'**
+  String get financeErrorAccountName;
+
+  /// No description provided for @financeErrorAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban un valor mayor que cero.'**
+  String get financeErrorAmount;
+
+  /// No description provided for @financeErrorAmountEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban el valor.'**
+  String get financeErrorAmountEmpty;
+
+  /// No description provided for @financeErrorCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa categoría no sirve para este tipo de movimiento.'**
+  String get financeErrorCategory;
+
+  /// No description provided for @financeErrorDate.
+  ///
+  /// In es, this message translates to:
+  /// **'La fecha no puede ser futura.'**
+  String get financeErrorDate;
+
+  /// No description provided for @financeErrorNotReversible.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se pueden anular los movimientos registrados a mano.'**
+  String get financeErrorNotReversible;
+
+  /// No description provided for @financeErrorTransaction.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese movimiento ya no existe.'**
+  String get financeErrorTransaction;
+
+  /// No description provided for @homeAddTransaction.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar un movimiento'**
+  String get homeAddTransaction;
+
+  /// No description provided for @homeBalanceAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cuenta} other{{count} cuentas}}'**
+  String homeBalanceAccounts(int count);
+
+  /// No description provided for @homeBalanceConfirmed.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Confirmado: {date} · 1 cuenta} other{Confirmado: {date} · {count} cuentas}}'**
+  String homeBalanceConfirmed(String date, int count);
+
+  /// No description provided for @homeBalanceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo del hogar'**
+  String get homeBalanceLabel;
+
+  /// No description provided for @homeMonthExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió'**
+  String get homeMonthExpense;
+
+  /// No description provided for @homeMonthIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró'**
+  String get homeMonthIncome;
+
+  /// No description provided for @homeMonthLessThanLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaron {percent} % menos que el mes pasado'**
+  String homeMonthLessThanLast(int percent);
+
+  /// No description provided for @homeMonthMoreThanLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaron {percent} % más que el mes pasado'**
+  String homeMonthMoreThanLast(int percent);
+
+  /// No description provided for @homeMonthSameAsLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaron lo mismo que el mes pasado'**
+  String get homeMonthSameAsLast;
+
+  /// No description provided for @homeMonthSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes entraron {income} y salieron {expense}'**
+  String homeMonthSubtitle(String income, String expense);
+
+  /// No description provided for @homeMonthTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Así va {month}'**
+  String homeMonthTitle(String month);
+
+  /// No description provided for @homeQuietMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes todavía no hay movimientos'**
+  String get homeQuietMonth;
+
+  /// No description provided for @homeRecentAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos'**
+  String get homeRecentAll;
+
+  /// No description provided for @homeRecentEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando registren ingresos o gastos, aparecerán aquí.'**
+  String get homeRecentEmpty;
+
+  /// No description provided for @homeRecentTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos movimientos'**
+  String get homeRecentTitle;
+
+  /// No description provided for @settingsAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuentas'**
+  String get settingsAccounts;
+
+  /// No description provided for @sourceEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo del banco'**
+  String get sourceEmail;
+
+  /// No description provided for @sourceManual.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrado a mano'**
+  String get sourceManual;
+
+  /// No description provided for @sourceNotification.
+  ///
+  /// In es, this message translates to:
+  /// **'Notificación del banco'**
+  String get sourceNotification;
+
+  /// No description provided for @sourceOpenFinance.
+  ///
+  /// In es, this message translates to:
+  /// **'Conexión con el banco'**
+  String get sourceOpenFinance;
+
+  /// No description provided for @sourceStatement.
+  ///
+  /// In es, this message translates to:
+  /// **'Extracto importado'**
+  String get sourceStatement;
+
+  /// No description provided for @transactionAccountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get transactionAccountLabel;
+
+  /// No description provided for @transactionAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar movimiento'**
+  String get transactionAdd;
+
+  /// No description provided for @transactionAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get transactionAmountLabel;
+
+  /// No description provided for @transactionCategoryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get transactionCategoryLabel;
+
+  /// No description provided for @transactionCategoryLearned.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría cambiada. NEXO la usará para este comercio.'**
+  String get transactionCategoryLearned;
+
+  /// No description provided for @transactionDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get transactionDateLabel;
+
+  /// No description provided for @transactionDescriptionExpenseHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Mercado, arriendo, taxi…'**
+  String get transactionDescriptionExpenseHint;
+
+  /// No description provided for @transactionDescriptionIncomeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nómina, venta, transferencia…'**
+  String get transactionDescriptionIncomeHint;
+
+  /// No description provided for @transactionDescriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción'**
+  String get transactionDescriptionLabel;
+
+  /// No description provided for @transactionExpenseSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto registrado'**
+  String get transactionExpenseSaved;
+
+  /// No description provided for @transactionFormTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo movimiento'**
+  String get transactionFormTitle;
+
+  /// No description provided for @transactionIncomeSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso registrado'**
+  String get transactionIncomeSaved;
+
+  /// No description provided for @transactionKindExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto'**
+  String get transactionKindExpense;
+
+  /// No description provided for @transactionKindIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso'**
+  String get transactionKindIncome;
+
+  /// No description provided for @transactionNeedsAccountMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Para registrar movimientos, primero añadan la cuenta con su saldo de hoy.'**
+  String get transactionNeedsAccountMessage;
+
+  /// No description provided for @transactionNeedsAccountTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta la cuenta'**
+  String get transactionNeedsAccountTitle;
+
+  /// No description provided for @transactionNoDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin descripción'**
+  String get transactionNoDescription;
+
+  /// No description provided for @transactionNoNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nota'**
+  String get transactionNoNote;
+
+  /// No description provided for @transactionNoteLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nota (opcional)'**
+  String get transactionNoteLabel;
+
+  /// No description provided for @transactionReverse.
+  ///
+  /// In es, this message translates to:
+  /// **'Anular movimiento'**
+  String get transactionReverse;
+
+  /// No description provided for @transactionReverseAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Anular'**
+  String get transactionReverseAction;
+
+  /// No description provided for @transactionReverseConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja de contar en el saldo y en el resumen del mes. No se borra: queda en Actividad como anulado.'**
+  String get transactionReverseConfirmMessage;
+
+  /// No description provided for @transactionReverseConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Anular este movimiento?'**
+  String get transactionReverseConfirmTitle;
+
+  /// No description provided for @transactionReverseDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento anulado'**
+  String get transactionReverseDone;
+
+  /// No description provided for @transactionReversed.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulado'**
+  String get transactionReversed;
+
+  /// No description provided for @transactionReversedHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulado: no cuenta en el saldo ni en el resumen.'**
+  String get transactionReversedHelp;
+
+  /// No description provided for @transactionSaveExpense.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar gasto'**
+  String get transactionSaveExpense;
+
+  /// No description provided for @transactionSaveIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar ingreso'**
+  String get transactionSaveIncome;
+
+  /// No description provided for @transactionSourceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get transactionSourceLabel;
 }
 
 class _AppLocalizationsDelegate

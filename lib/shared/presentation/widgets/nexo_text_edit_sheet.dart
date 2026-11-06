@@ -8,17 +8,17 @@ import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
 
-/// Hoja para cambiar un texto corto (un nombre). [onSave] guarda y devuelve
-/// el mensaje de error, o nulo si salió bien; entonces la hoja se cierra y
-/// devuelve verdadero.
+/// Hoja para cambiar un texto corto (un nombre, una nota). [onSave] guarda y
+/// devuelve el mensaje de error, o nulo si salió bien; entonces la hoja se
+/// cierra y devuelve verdadero. Con [emptyMessage] el texto es obligatorio.
 Future<bool> showTextEditSheet({
   required BuildContext context,
   required String title,
   required String label,
   required String initialValue,
   required int maxLength,
-  required String emptyMessage,
   required Future<String?> Function(String value) onSave,
+  String? emptyMessage,
 }) async =>
     await showNexoBottomSheet<bool>(
       context: context,
@@ -45,7 +45,7 @@ class _TextEditForm extends StatefulWidget {
   final String label;
   final String initialValue;
   final int maxLength;
-  final String emptyMessage;
+  final String? emptyMessage;
   final Future<String?> Function(String value) onSave;
 
   @override
@@ -108,7 +108,9 @@ class _TextEditFormState extends State<_TextEditForm> {
               ],
               onSubmitted: (_) => _save(),
               validator: (String? value) =>
-                  (value?.trim().isEmpty ?? true) ? widget.emptyMessage : null,
+                  widget.emptyMessage != null && (value?.trim().isEmpty ?? true)
+                  ? widget.emptyMessage
+                  : null,
             ),
             if (_error case final String error?) ...<Widget>[
               const SizedBox(height: NexoSizes.gap * 1.5),

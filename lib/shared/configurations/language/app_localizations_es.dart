@@ -44,14 +44,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeSummaryEmptyMessage =>
-      'Cuando registren el saldo inicial o llegue el primer movimiento del banco, aquí verán cuánto tienen, cuánto está comprometido y cuánto pueden gastar.';
+      'Añadan la cuenta del hogar con lo que tiene hoy. Desde ahí NEXO sabrá cuánto tienen, cuánto entra y cuánto sale.';
 
   @override
   String get activityEmptyTitle => 'Todavía no hay movimientos';
 
   @override
   String get activityEmptyMessage =>
-      'Los ingresos, gastos y transferencias aparecerán aquí cuando conecten el correo del banco o importen un extracto.';
+      'Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.';
 
   @override
   String get intelligenceEmptyTitle => 'NEXO necesita datos para ayudar';
@@ -533,4 +533,383 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get biometricOfferSkip => 'Ahora no';
+
+  @override
+  String get accountAdd => 'Añadir cuenta';
+
+  @override
+  String get accountBalanceHelp =>
+      'Es el punto de partida: desde aquí NEXO suma los ingresos y resta los gastos que registren.';
+
+  @override
+  String get accountBalanceLabel => 'Saldo actual';
+
+  @override
+  String get accountCreate => 'Guardar cuenta';
+
+  @override
+  String get accountCreated => 'Cuenta guardada';
+
+  @override
+  String get accountFormSubtitle =>
+      'Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.';
+
+  @override
+  String get accountFormTitle => 'Nueva cuenta';
+
+  @override
+  String get accountInstitutionHint => 'Bancolombia, Nequi…';
+
+  @override
+  String get accountInstitutionLabel => 'Banco (opcional)';
+
+  @override
+  String get accountKindCash => 'Efectivo';
+
+  @override
+  String get accountKindChecking => 'Cuenta corriente';
+
+  @override
+  String get accountKindCreditCard => 'Tarjeta de crédito';
+
+  @override
+  String get accountKindLabel => 'Tipo de cuenta';
+
+  @override
+  String get accountKindOther => 'Otra';
+
+  @override
+  String get accountKindSavings => 'Cuenta de ahorros';
+
+  @override
+  String get accountNameHint => 'Cuenta del hogar';
+
+  @override
+  String get accountNameLabel => 'Nombre';
+
+  @override
+  String get activityNoResultsMessage =>
+      'Prueben con otro texto o quiten los filtros.';
+
+  @override
+  String get activityNoResultsTitle => 'Nada coincide';
+
+  @override
+  String get activitySearchHint => 'Buscar por descripción o nota';
+
+  @override
+  String get amountHint => '\$ 0';
+
+  @override
+  String get balanceUpdate => 'Actualizar con el saldo del banco';
+
+  @override
+  String get balanceUpdateMessage =>
+      'Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.';
+
+  @override
+  String balanceUpdateTitle(String account) {
+    return 'Saldo de $account';
+  }
+
+  @override
+  String get balanceUpdated => 'Saldo actualizado';
+
+  @override
+  String get categoryAutomatic => 'Automática (por el comercio)';
+
+  @override
+  String get categoryChoose => 'Elegir categoría';
+
+  @override
+  String get categoryDebt => 'Deudas';
+
+  @override
+  String get categoryEducation => 'Educación';
+
+  @override
+  String get categoryEntertainment => 'Entretenimiento';
+
+  @override
+  String get categoryFood => 'Alimentación';
+
+  @override
+  String get categoryHealth => 'Salud';
+
+  @override
+  String get categoryHousing => 'Vivienda';
+
+  @override
+  String get categoryInvestments => 'Inversiones';
+
+  @override
+  String get categoryNone => 'Sin categoría';
+
+  @override
+  String get categoryOtherExpense => 'Otros gastos';
+
+  @override
+  String get categoryOtherIncome => 'Otros ingresos';
+
+  @override
+  String get categoryRestaurants => 'Restaurantes y domicilios';
+
+  @override
+  String get categorySalary => 'Ingresos laborales';
+
+  @override
+  String get categorySavings => 'Ahorro';
+
+  @override
+  String get categoryShopping => 'Compras';
+
+  @override
+  String get categorySubscriptions => 'Suscripciones';
+
+  @override
+  String get categoryTransport => 'Transporte';
+
+  @override
+  String get categoryUtilities => 'Servicios';
+
+  @override
+  String get classificationAi => 'la puso la IA';
+
+  @override
+  String get classificationHistory => 'aprendida de ustedes';
+
+  @override
+  String get classificationRule => 'la puso NEXO';
+
+  @override
+  String get classificationUser => 'la eligieron ustedes';
+
+  @override
+  String get dayToday => 'Hoy';
+
+  @override
+  String get dayYesterday => 'Ayer';
+
+  @override
+  String get filterAll => 'Todos';
+
+  @override
+  String get filterAnyCategory => 'Cualquier categoría';
+
+  @override
+  String get filterCategoryHelp =>
+      'Elijan Ingresos o Gastos para filtrar por categoría.';
+
+  @override
+  String get filterExpense => 'Gastos';
+
+  @override
+  String get filterIncome => 'Ingresos';
+
+  @override
+  String get financeErrorAccount => 'Esa cuenta ya no existe.';
+
+  @override
+  String get financeErrorAccountName =>
+      'Escriban un nombre de hasta 60 caracteres.';
+
+  @override
+  String get financeErrorAmount => 'Escriban un valor mayor que cero.';
+
+  @override
+  String get financeErrorAmountEmpty => 'Escriban el valor.';
+
+  @override
+  String get financeErrorCategory =>
+      'Esa categoría no sirve para este tipo de movimiento.';
+
+  @override
+  String get financeErrorDate => 'La fecha no puede ser futura.';
+
+  @override
+  String get financeErrorNotReversible =>
+      'Solo se pueden anular los movimientos registrados a mano.';
+
+  @override
+  String get financeErrorTransaction => 'Ese movimiento ya no existe.';
+
+  @override
+  String get homeAddTransaction => 'Registrar un movimiento';
+
+  @override
+  String homeBalanceAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cuentas',
+      one: '1 cuenta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeBalanceConfirmed(String date, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Confirmado: $date · $count cuentas',
+      one: 'Confirmado: $date · 1 cuenta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeBalanceLabel => 'Saldo del hogar';
+
+  @override
+  String get homeMonthExpense => 'Salió';
+
+  @override
+  String get homeMonthIncome => 'Entró';
+
+  @override
+  String homeMonthLessThanLast(int percent) {
+    return 'Gastaron $percent % menos que el mes pasado';
+  }
+
+  @override
+  String homeMonthMoreThanLast(int percent) {
+    return 'Gastaron $percent % más que el mes pasado';
+  }
+
+  @override
+  String get homeMonthSameAsLast => 'Gastaron lo mismo que el mes pasado';
+
+  @override
+  String homeMonthSubtitle(String income, String expense) {
+    return 'Este mes entraron $income y salieron $expense';
+  }
+
+  @override
+  String homeMonthTitle(String month) {
+    return 'Así va $month';
+  }
+
+  @override
+  String get homeQuietMonth => 'Este mes todavía no hay movimientos';
+
+  @override
+  String get homeRecentAll => 'Ver todos';
+
+  @override
+  String get homeRecentEmpty =>
+      'Cuando registren ingresos o gastos, aparecerán aquí.';
+
+  @override
+  String get homeRecentTitle => 'Últimos movimientos';
+
+  @override
+  String get settingsAccounts => 'Cuentas';
+
+  @override
+  String get sourceEmail => 'Correo del banco';
+
+  @override
+  String get sourceManual => 'Registrado a mano';
+
+  @override
+  String get sourceNotification => 'Notificación del banco';
+
+  @override
+  String get sourceOpenFinance => 'Conexión con el banco';
+
+  @override
+  String get sourceStatement => 'Extracto importado';
+
+  @override
+  String get transactionAccountLabel => 'Cuenta';
+
+  @override
+  String get transactionAdd => 'Registrar movimiento';
+
+  @override
+  String get transactionAmountLabel => 'Valor';
+
+  @override
+  String get transactionCategoryLabel => 'Categoría';
+
+  @override
+  String get transactionCategoryLearned =>
+      'Categoría cambiada. NEXO la usará para este comercio.';
+
+  @override
+  String get transactionDateLabel => 'Fecha';
+
+  @override
+  String get transactionDescriptionExpenseHint => 'Mercado, arriendo, taxi…';
+
+  @override
+  String get transactionDescriptionIncomeHint =>
+      'Nómina, venta, transferencia…';
+
+  @override
+  String get transactionDescriptionLabel => 'Descripción';
+
+  @override
+  String get transactionExpenseSaved => 'Gasto registrado';
+
+  @override
+  String get transactionFormTitle => 'Nuevo movimiento';
+
+  @override
+  String get transactionIncomeSaved => 'Ingreso registrado';
+
+  @override
+  String get transactionKindExpense => 'Gasto';
+
+  @override
+  String get transactionKindIncome => 'Ingreso';
+
+  @override
+  String get transactionNeedsAccountMessage =>
+      'Para registrar movimientos, primero añadan la cuenta con su saldo de hoy.';
+
+  @override
+  String get transactionNeedsAccountTitle => 'Falta la cuenta';
+
+  @override
+  String get transactionNoDescription => 'Sin descripción';
+
+  @override
+  String get transactionNoNote => 'Sin nota';
+
+  @override
+  String get transactionNoteLabel => 'Nota (opcional)';
+
+  @override
+  String get transactionReverse => 'Anular movimiento';
+
+  @override
+  String get transactionReverseAction => 'Anular';
+
+  @override
+  String get transactionReverseConfirmMessage =>
+      'Deja de contar en el saldo y en el resumen del mes. No se borra: queda en Actividad como anulado.';
+
+  @override
+  String get transactionReverseConfirmTitle => '¿Anular este movimiento?';
+
+  @override
+  String get transactionReverseDone => 'Movimiento anulado';
+
+  @override
+  String get transactionReversed => 'Anulado';
+
+  @override
+  String get transactionReversedHelp =>
+      'Anulado: no cuenta en el saldo ni en el resumen.';
+
+  @override
+  String get transactionSaveExpense => 'Guardar gasto';
+
+  @override
+  String get transactionSaveIncome => 'Guardar ingreso';
+
+  @override
+  String get transactionSourceLabel => 'Origen';
 }

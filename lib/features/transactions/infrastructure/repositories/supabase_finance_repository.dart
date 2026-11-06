@@ -1,0 +1,130 @@
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
+import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/domain/repositories/finance_repository.dart';
+import 'package:nexo/features/transactions/infrastructure/mappers/finance_mapper.dart';
+import 'package:nexo/shared/domain/failures/failure.dart';
+import 'package:nexo/shared/domain/money.dart';
+import 'package:nexo/shared/domain/result.dart';
+import 'package:nexo/shared/infrastructure/helpers/guard.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Finanzas con las funciones de la migración `20261106000000_transactions`.
+class SupabaseFinanceRepository implements FinanceRepository {
+  const SupabaseFinanceRepository({required this._client});
+
+  final SupabaseClient _client;
+
+  static const String _tag = 'SupabaseFinanceRepository';
+
+  Future<Object?> _rpc(String function, {Map<String, Object?>? params}) async {
+    try {
+      return await _client.rpc<Object?>(function, params: params);
+    } on PostgrestException catch (error) {
+      final Failure? failure = financeFailureFromMessage(error.message);
+      if (failure != null) throw failure;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Result<FinancialSnapshot>> snapshot() => guard<FinancialSnapshot>(
+    tag: _tag,
+    run: () async => snapshotFromJson(
+      await _rpc('financial_snapshot') as Map<String, dynamic>,
+    ),
+  );
+
+  @override
+  Future<Result<List<Transaction>>> transactions() => guard<List<Transaction>>(
+    tag: _tag,
+    run: () async => <Transaction>[
+      for (final Object? row
+          in await _rpc('household_transactions') as List<Object?>)
+        transactionFromJson(row! as Map<String, dynamic>),
+    ],
+  );
+
+  @override
+  Future<Result<void>> createAccount({
+    required String name,
+    required String institution,
+    required AccountKind kind,
+    required Money balance,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'create_account',
+      params: <String, Object?>{
+        'p_name': name,
+        'p_institution': institution,
+        'p_kind': accountKindKey(kind),
+        'p_balance_cents': balance.minor,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> recordBalance({
+    required String accountId,
+    required Money balance,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'record_balance',
+      params: <String, Object?>{
+        'p_account_id': accountId,
+        'p_balance_cents': balance.minor,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> createManual({
+    required ManualTransactionDraft draft,
+    required String idempotencyKey,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'create_manual_transaction',
+      params: <String, Object?>{
+        'p_account_id': draft.accountId,
+        'p_type': draft.isIncome ? 'income' : 'expense',
+        'p_amount_cents': draft.amount.minor,
+        'p_occurred_on': dateKey(draft.occurredOn),
+        'p_description': draft.description,
+        'p_category': draft.category?.key,
+        'p_note': draft.note,
+        'p_idempotency_key': idempotencyKey,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> annotate({
+    required String transactionId,
+    required TransactionCategory? category,
+    required String note,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'annotate_transaction',
+      params: <String, Object?>{
+        'p_transaction_id': transactionId,
+        'p_category': category?.key,
+        'p_note': note,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> reverse(String transactionId) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'reverse_transaction',
+      params: <String, Object?>{'p_transaction_id': transactionId},
+    ),
+  );
+}
