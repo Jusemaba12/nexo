@@ -1,52 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexo/app.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
-import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
+import 'package:nexo/features/auth/infrastructure/repositories/in_memory_auth_repository.dart';
 import 'package:nexo/features/auth/infrastructure/repositories/in_memory_lock_repository.dart';
 import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_authenticator.dart';
-import 'package:nexo/features/settings/infrastructure/di/settings_providers.dart';
-import 'package:nexo/features/settings/infrastructure/repositories/in_memory_appearance_repository.dart';
-import 'package:nexo/shared/application/services/clock.dart';
 
-const String _pin = '482915';
+import '../../helpers/app_harness.dart';
+
 const String _home = 'Su resumen financiero';
 const String _locked = 'NEXO está bloqueado';
 
 late DateTime _now;
 
-Future<void> _pumpApp(
-  WidgetTester tester, {
-  required InMemoryLockRepository lock,
-  InMemoryBiometricAuthenticator? biometrics,
-}) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: <Override>[
-        appearanceRepositoryProvider.overrideWithValue(
-          InMemoryAppearanceRepository(),
-        ),
-        lockRepositoryProvider.overrideWithValue(lock),
-        biometricAuthenticatorProvider.overrideWithValue(
-          biometrics ?? InMemoryBiometricAuthenticator(),
-        ),
-        clockProvider.overrideWithValue(() => _now),
-      ],
-      child: const NexoApp(locale: Locale('es')),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
-
-Future<void> _type(WidgetTester tester, String pin) async {
-  for (final String digit in pin.split('')) {
-    await tester.tap(find.bySemanticsLabel(digit));
-    await tester.pump();
-  }
-  await tester.pumpAndSettle();
-}
+DateTime _clock() => _now;
 
 /// Lleva la app a segundo plano y la trae de vuelta tras [away].
 Future<void> _background(WidgetTester tester, {required Duration away}) async {
@@ -72,20 +38,82 @@ Future<void> _background(WidgetTester tester, {required Duration away}) async {
 void main() {
   setUp(() => _now = DateTime(2026, 11, 4, 9));
 
-  testWidgets('sin PIN la app abre directamente', (WidgetTester tester) async {
-    await _pumpApp(tester, lock: InMemoryLockRepository());
+  testWidgets('sin PIN en el teléfono pide crearlo', (
+    WidgetTester tester,
+  ) async {
+    final InMemoryLockRepository lock = InMemoryLockRepository();
+    await pumpNexoApp(tester, lock: lock);
+    expect(find.text('Creen su PIN'), findsOneWidget);
+    expect(find.text(_home), findsNothing);
+
+    await typePin(tester, '1234');
+    expect(
+      find.text(
+        'Ese PIN es fácil de adivinar. Eviten los números repetidos o '
+        'seguidos.',
+      ),
+      findsOneWidget,
+    );
+    await typePin(tester, testPin);
+    expect(find.text('Repitan el PIN nuevo'), findsOneWidget);
+    await typePin(tester, '7150');
+    expect(
+      find.text('Los PIN no coinciden. Escriban el nuevo otra vez.'),
+      findsOneWidget,
+    );
+    await typePin(tester, testPin);
+    await typePin(tester, testPin);
+    // Sin biometría en el teléfono no hay oferta: directo a Inicio.
     expect(find.text(_home), findsOneWidget);
-    expect(find.text(_locked), findsNothing);
+    expect(lock.pin, testPin);
+  });
+
+  testWidgets('al crear el PIN ofrece la huella y la deja activada', (
+    WidgetTester tester,
+  ) async {
+    final InMemoryLockRepository lock = InMemoryLockRepository();
+    final InMemoryBiometricAuthenticator biometrics =
+        InMemoryBiometricAuthenticator(kind: BiometricKind.fingerprint);
+    await pumpNexoApp(tester, lock: lock, biometrics: biometrics);
+    await typePin(tester, testPin);
+    await typePin(tester, testPin);
+    // En el test la plataforma es Android: «huella».
+    expect(find.text('¿Desbloquear con huella?'), findsOneWidget);
+    await tester.tap(find.text('Usar huella'));
+    await tester.pumpAndSettle();
+    expect(biometrics.requests, 1);
+    expect(lock.pin, testPin);
+    expect(lock.biometrics, isTrue);
+    expect(find.text(_home), findsOneWidget);
+  });
+
+  testWidgets('«Ahora no» crea el PIN sin biometría', (
+    WidgetTester tester,
+  ) async {
+    final InMemoryLockRepository lock = InMemoryLockRepository();
+    await pumpNexoApp(
+      tester,
+      lock: lock,
+      biometrics: InMemoryBiometricAuthenticator(kind: BiometricKind.face),
+    );
+    await typePin(tester, testPin);
+    await typePin(tester, testPin);
+    await tester.tap(find.text('Ahora no'));
+    await tester.pumpAndSettle();
+    expect(lock.pin, testPin);
+    expect(lock.biometrics, isFalse);
+    expect(find.text(_home), findsOneWidget);
   });
 
   testWidgets('con PIN abre bloqueada y el PIN correcto entra', (
     WidgetTester tester,
   ) async {
-    await _pumpApp(tester, lock: InMemoryLockRepository(pin: _pin));
+    await pumpNexoApp(tester);
     expect(find.text(_locked), findsOneWidget);
     expect(find.text(_home), findsNothing);
+    expect(find.bySemanticsLabel('0 de 4 dígitos'), findsOneWidget);
 
-    await _type(tester, _pin);
+    await typePin(tester, testPin);
     expect(find.text(_locked), findsNothing);
     expect(find.text(_home), findsOneWidget);
   });
@@ -93,15 +121,14 @@ void main() {
   testWidgets('un PIN incorrecto avisa cuántos intentos quedan', (
     WidgetTester tester,
   ) async {
-    await _pumpApp(tester, lock: InMemoryLockRepository(pin: _pin));
-    await _type(tester, '000001');
+    await pumpNexoApp(tester);
+    await typePin(tester, '0001');
     expect(
       find.text(
         'PIN incorrecto. Quedan 4 intentos antes de tener que esperar.',
       ),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('0 de 6 dígitos'), findsOneWidget);
     expect(find.text(_locked), findsOneWidget);
   });
 
@@ -110,9 +137,9 @@ void main() {
   ) async {
     final InMemoryBiometricAuthenticator biometrics =
         InMemoryBiometricAuthenticator(kind: BiometricKind.face);
-    await _pumpApp(
+    await pumpNexoApp(
       tester,
-      lock: InMemoryLockRepository(pin: _pin, biometrics: true),
+      lock: InMemoryLockRepository(pin: testPin, biometrics: true),
       biometrics: biometrics,
     );
     expect(biometrics.requests, 1);
@@ -127,13 +154,12 @@ void main() {
           kind: BiometricKind.fingerprint,
           succeeds: false,
         );
-    await _pumpApp(
+    await pumpNexoApp(
       tester,
-      lock: InMemoryLockRepository(pin: _pin, biometrics: true),
+      lock: InMemoryLockRepository(pin: testPin, biometrics: true),
       biometrics: biometrics,
     );
     expect(find.text(_locked), findsOneWidget);
-    // En el test la plataforma es Android: «huella».
     biometrics.succeeds = true;
     await tester.tap(find.bySemanticsLabel('Usar huella'));
     await tester.pumpAndSettle();
@@ -143,8 +169,8 @@ void main() {
   testWidgets('vuelve a pedir el PIN tras un minuto en segundo plano', (
     WidgetTester tester,
   ) async {
-    await _pumpApp(tester, lock: InMemoryLockRepository(pin: _pin));
-    await _type(tester, _pin);
+    await pumpNexoApp(tester, clock: _clock);
+    await typePin(tester, testPin);
 
     await _background(tester, away: const Duration(seconds: 30));
     expect(find.text(_home), findsOneWidget);
@@ -154,7 +180,7 @@ void main() {
   });
 
   testWidgets('fuera de primer plano tapa la app', (WidgetTester tester) async {
-    await _pumpApp(tester, lock: InMemoryLockRepository());
+    await pumpUnlockedApp(tester);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump();
     expect(find.text('NEXO'), findsOneWidget);
@@ -163,56 +189,41 @@ void main() {
     expect(find.text('NEXO'), findsNothing);
   });
 
-  testWidgets('se activa desde Ajustes con PIN y confirmación', (
-    WidgetTester tester,
-  ) async {
-    final InMemoryLockRepository lock = InMemoryLockRepository();
-    await _pumpApp(tester, lock: lock);
+  testWidgets('cambiar el PIN pide el actual', (WidgetTester tester) async {
+    final InMemoryLockRepository lock = InMemoryLockRepository(pin: testPin);
+    await pumpNexoApp(tester, lock: lock);
+    await typePin(tester, testPin);
     await tester.tap(find.bySemanticsLabel('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Bloqueo con PIN'));
+    await scrollTo(tester, 'Cambiar PIN');
+    await tester.tap(find.text('Cambiar PIN'));
     await tester.pumpAndSettle();
 
-    await _type(tester, '123456');
-    expect(
-      find.text(
-        'Ese PIN es fácil de adivinar. Eviten los números repetidos o '
-        'seguidos.',
-      ),
-      findsOneWidget,
-    );
-
-    await _type(tester, _pin);
-    expect(find.text('Repitan el PIN nuevo'), findsOneWidget);
-    await _type(tester, '715038');
-    expect(
-      find.text('Los PIN no coinciden. Escriban el nuevo otra vez.'),
-      findsOneWidget,
-    );
-
-    await _type(tester, _pin);
-    await _type(tester, _pin);
-    expect(find.text('Bloqueo activado'), findsOneWidget);
-    expect(find.text('Cambiar PIN'), findsOneWidget);
-    expect(lock.pin, _pin);
+    await typePin(tester, '0001');
+    expect(find.textContaining('PIN incorrecto'), findsOneWidget);
+    await typePin(tester, testPin);
+    await typePin(tester, '7150');
+    await typePin(tester, '7150');
+    expect(find.text('PIN cambiado'), findsOneWidget);
+    expect(lock.pin, '7150');
   });
 
-  testWidgets('desactivar el bloqueo pide el PIN', (WidgetTester tester) async {
-    final InMemoryLockRepository lock = InMemoryLockRepository(pin: _pin);
-    await _pumpApp(tester, lock: lock);
-    await _type(tester, _pin);
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Desactivar bloqueo'),
-      200,
-      scrollable: find.byType(Scrollable).first,
+  testWidgets('olvidar el PIN permite desvincular y volver a entrar', (
+    WidgetTester tester,
+  ) async {
+    final InMemoryLockRepository lock = InMemoryLockRepository(pin: testPin);
+    final InMemoryAuthRepository auth = InMemoryAuthRepository(
+      email: 'ana@nexo.test',
     );
+    await pumpNexoApp(tester, lock: lock, auth: auth);
+    await tester.ensureVisible(find.text('¿Olvidaron el PIN?'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Desactivar bloqueo'));
+    await tester.tap(find.text('¿Olvidaron el PIN?'));
     await tester.pumpAndSettle();
-    await _type(tester, _pin);
-    expect(find.text('Bloqueo desactivado'), findsOneWidget);
+    await tester.tap(find.text('Desvincular este teléfono'));
+    await tester.pumpAndSettle();
     expect(lock.pin, isNull);
+    expect(auth.isSignedIn, isFalse);
+    expect(find.text('Entrar a NEXO'), findsOneWidget);
   });
 }

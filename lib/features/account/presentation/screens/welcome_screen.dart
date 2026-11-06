@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nexo/features/account/application/use_cases/accept_privacy_use_case.dart';
+import 'package:nexo/features/account/domain/services/display_name.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
 import 'package:nexo/features/auth/application/use_cases/sign_out_use_case.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
@@ -91,9 +91,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 textInputAction: TextInputAction.done,
                 autofillHints: const <String>[AutofillHints.givenName],
                 inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(
-                    AcceptPrivacyUseCase.maxNameLength,
-                  ),
+                  LengthLimitingTextInputFormatter(displayNameMaxLength),
                 ],
                 validator: (String? value) => (value?.trim().isEmpty ?? true)
                     ? l10n.welcomeNameRequired

@@ -27,23 +27,23 @@ void main() {
 
   test('guarda un hash con sal, nunca el PIN', () async {
     final SecureLockRepository repository = await open();
-    await repository.savePin('482915');
+    await repository.savePin('4829');
     final Map<String, String> stored = await storage.readAll(
       iOptions: SecureLockRepository.iosOptions,
     );
-    expect(stored.values.join(), isNot(contains('482915')));
-    expect((await repository.matches('482915')).valueOrNull, isTrue);
-    expect((await repository.matches('482916')).valueOrNull, isFalse);
+    expect(stored.values.join(), isNot(contains('4829')));
+    expect((await repository.matches('4829')).valueOrNull, isTrue);
+    expect((await repository.matches('4830')).valueOrNull, isFalse);
   });
 
   test('dos PIN iguales dan hashes distintos (sal aleatoria)', () async {
     final SecureLockRepository repository = await open();
-    await repository.savePin('482915');
+    await repository.savePin('4829');
     final String? first = await storage.read(
       key: 'lock.pin',
       iOptions: SecureLockRepository.iosOptions,
     );
-    await repository.savePin('482915');
+    await repository.savePin('4829');
     final String? second = await storage.read(
       key: 'lock.pin',
       iOptions: SecureLockRepository.iosOptions,
@@ -54,7 +54,7 @@ void main() {
   test('lee los ajustes y los intentos al volver a abrir', () async {
     final SecureLockRepository first = await open();
     expect((await first.read()).valueOrNull, LockSettings.off);
-    await first.savePin('482915');
+    await first.savePin('4829');
     await first.saveBiometrics(true);
     final FailedAttempts attempts = FailedAttempts(
       count: 5,

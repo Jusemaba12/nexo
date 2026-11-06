@@ -39,7 +39,7 @@ final class AccountControllerProvider
   AccountController create() => AccountController();
 }
 
-String _$accountControllerHash() => r'3f80e4c70187810b08875275b0176b52d7ac5aaf';
+String _$accountControllerHash() => r'748aecb147bc5fc90f02487c4c9a292ef0ac2ab0';
 
 /// Perfil de la cuenta con sesión; nulo sin sesión. Se vuelve a leer al
 /// entrar o salir.

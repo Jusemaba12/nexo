@@ -15,34 +15,18 @@ import 'package:nexo/shared/presentation/extensions/build_context_extension.dart
 import 'package:nexo/shared/presentation/helpers/result_snack_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 
-/// Qué se hace con el PIN.
-enum PinFlow {
-  /// Activar el bloqueo: PIN nuevo y confirmación.
-  create,
-
-  /// PIN actual, nuevo y confirmación.
-  change,
-
-  /// PIN actual para desactivar el bloqueo.
-  disable,
-}
-
 enum _Step { current, fresh, confirm }
 
-/// Crear, cambiar o quitar el PIN, paso a paso con el teclado de NEXO.
-class PinFlowScreen extends ConsumerStatefulWidget {
-  const PinFlowScreen({super.key, required this.flow});
-
-  final PinFlow flow;
+/// Cambiar el PIN: el actual, el nuevo y la confirmación.
+class ChangePinScreen extends ConsumerStatefulWidget {
+  const ChangePinScreen({super.key});
 
   @override
-  ConsumerState<PinFlowScreen> createState() => _PinFlowScreenState();
+  ConsumerState<ChangePinScreen> createState() => _ChangePinScreenState();
 }
 
-class _PinFlowScreenState extends ConsumerState<PinFlowScreen> {
-  late _Step _step = widget.flow == PinFlow.create
-      ? _Step.fresh
-      : _Step.current;
+class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
+  _Step _step = _Step.current;
   String _current = '';
   String _fresh = '';
 
@@ -65,7 +49,14 @@ class _PinFlowScreenState extends ConsumerState<PinFlowScreen> {
   Future<String?> _onCompleted(String pin) async {
     switch (_step) {
       case _Step.current:
-        return _onCurrent(pin);
+        final Result<void> verified = await _lock.verifyPin(pin);
+        if (!mounted) return null;
+        if (verified case Err<void>(:final Failure failure)) {
+          return _message(failure);
+        }
+        _current = pin;
+        _goTo(_Step.fresh);
+        return null;
       case _Step.fresh:
         if (_lock.checkNewPin(pin) case Err<void>(:final Failure failure)) {
           return _message(failure);
@@ -74,65 +65,35 @@ class _PinFlowScreenState extends ConsumerState<PinFlowScreen> {
         _goTo(_Step.confirm);
         return null;
       case _Step.confirm:
-        return _onConfirm(pin);
+        final Result<void> result = await _lock.changePin(
+          current: _current,
+          pin: _fresh,
+          confirmation: pin,
+        );
+        if (!mounted) return null;
+        if (result case Err<void>(failure: PinMismatchFailure())) {
+          _goTo(_Step.fresh, error: context.l10n.pinMismatch);
+          return null;
+        }
+        if (result case Err<void>(:final Failure failure)) {
+          return _message(failure);
+        }
+        final AppLocalizations l10n = context.l10n;
+        showResultSnackBar(
+          messenger: ScaffoldMessenger.of(context),
+          l10n: l10n,
+          result: result,
+          success: l10n.pinChanged,
+        );
+        context.pop();
+        return null;
     }
-  }
-
-  Future<String?> _onCurrent(String pin) async {
-    final Result<void> result = widget.flow == PinFlow.disable
-        ? await _lock.disable(pin)
-        : await _lock.verifyPin(pin);
-    if (!mounted) return null;
-    if (widget.flow == PinFlow.disable) return _finish(result);
-    if (result case Err<void>(:final Failure failure)) return _message(failure);
-    _current = pin;
-    _goTo(_Step.fresh);
-    return null;
-  }
-
-  Future<String?> _onConfirm(String pin) async {
-    final Result<void> result = widget.flow == PinFlow.change
-        ? await _lock.changePin(
-            current: _current,
-            pin: _fresh,
-            confirmation: pin,
-          )
-        : await _lock.setUpPin(pin: _fresh, confirmation: pin);
-    if (!mounted) return null;
-    if (result case Err<void>(failure: PinMismatchFailure())) {
-      _goTo(_Step.fresh, error: context.l10n.pinMismatch);
-      return null;
-    }
-    return _finish(result);
-  }
-
-  /// Cierra la pantalla con el aviso de éxito, o devuelve el error.
-  String? _finish(Result<void> result) {
-    if (result case Err<void>(:final Failure failure)) return _message(failure);
-    final AppLocalizations l10n = context.l10n;
-    showResultSnackBar(
-      messenger: ScaffoldMessenger.of(context),
-      l10n: l10n,
-      result: result,
-      success: switch (widget.flow) {
-        PinFlow.create => l10n.pinCreated,
-        PinFlow.change => l10n.pinChanged,
-        PinFlow.disable => l10n.lockDisabled,
-      },
-    );
-    context.pop();
-    return null;
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final String title = switch (widget.flow) {
-      PinFlow.create => l10n.pinCreateTitle,
-      PinFlow.change => l10n.pinChangeTitle,
-      PinFlow.disable => l10n.pinDisableTitle,
-    };
-    final String prompt = switch (_step) {
+    final String instruction = switch (_step) {
       _Step.current => l10n.pinStepCurrent,
       _Step.fresh => l10n.pinStepNew(pinLength),
       _Step.confirm => l10n.pinStepConfirm,
@@ -163,8 +124,8 @@ class _PinFlowScreenState extends ConsumerState<PinFlowScreen> {
                   padding: const EdgeInsets.all(NexoSizes.gutter),
                   child: PinEntry(
                     key: ValueKey<_Step>(_step),
-                    title: title,
-                    subtitle: prompt,
+                    title: l10n.pinChangeTitle,
+                    subtitle: instruction,
                     initialError: _carriedError,
                     onCompleted: _onCompleted,
                   ),

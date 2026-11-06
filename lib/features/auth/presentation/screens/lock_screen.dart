@@ -14,7 +14,9 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/helpers/result_snack_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 
 /// Pantalla del PIN (pantalla 1 del Figma). La pinta `AppLockGate` encima
 /// de la app; al abrirse pide la huella o el rostro si están activados.
@@ -127,12 +129,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                   onPressed: () => showNexoBottomSheet<void>(
                     context: context,
                     title: l10n.lockForgotPinTitle,
-                    child: Text(
-                      l10n.lockForgotPinMessage,
-                      style: NexoTypography.text.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
+                    child: const _ForgotPin(),
                   ),
                   child: Text(l10n.lockForgotPin),
                 ),
@@ -141,6 +138,64 @@ class _LockScreenState extends ConsumerState<LockScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Si se olvida el PIN: desvincular el teléfono y volver a entrar con el
+/// correo. Los datos del hogar están en el servidor y no se pierden.
+class _ForgotPin extends ConsumerStatefulWidget {
+  const _ForgotPin();
+
+  @override
+  ConsumerState<_ForgotPin> createState() => _ForgotPinState();
+}
+
+class _ForgotPinState extends ConsumerState<_ForgotPin> {
+  bool _busy = false;
+
+  Future<void> _unlink() async {
+    final AppLocalizations l10n = context.l10n;
+    final NavigatorState navigator = Navigator.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    final Result<void> result = await ref
+        .read(appLockControllerProvider.notifier)
+        .unlink();
+    if (!mounted) return;
+    if (result.isOk) {
+      navigator.pop();
+      return;
+    }
+    setState(() => _busy = false);
+    showResultSnackBar(
+      messenger: messenger,
+      l10n: l10n,
+      result: result,
+      fallback: l10n.genericError,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Text(
+          l10n.lockForgotPinMessage,
+          style: NexoTypography.text.copyWith(
+            color: context.colors.textPrimary,
+          ),
+        ),
+        const SizedBox(height: NexoSizes.blockGap),
+        NexoPrimaryButton(
+          label: l10n.unlinkDevice,
+          icon: Icons.logout_rounded,
+          loading: _busy,
+          onPressed: _unlink,
+        ),
+      ],
     );
   }
 }

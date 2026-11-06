@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:nexo/features/auth/application/use_cases/sign_out_use_case.dart';
-import 'package:nexo/features/household/application/use_cases/create_household_use_case.dart';
+import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
+import 'package:nexo/features/household/domain/services/household_name.dart';
 import 'package:nexo/features/household/domain/services/invitation_code.dart';
 import 'package:nexo/features/household/presentation/helpers/household_messages.dart';
 import 'package:nexo/features/household/presentation/providers/household/household_provider.dart';
@@ -130,7 +130,7 @@ class _HouseholdSetupScreenState extends ConsumerState<HouseholdSetupScreen> {
                         textInputAction: TextInputAction.done,
                         inputFormatters: <TextInputFormatter>[
                           LengthLimitingTextInputFormatter(
-                            CreateHouseholdUseCase.maxNameLength,
+                            householdNameMaxLength,
                           ),
                         ],
                         onSubmitted: (_) => _submit(),
@@ -184,10 +184,12 @@ class _HouseholdSetupScreenState extends ConsumerState<HouseholdSetupScreen> {
               ),
               const SizedBox(height: NexoSizes.gap),
               TextButton(
+                // Ya hay PIN: salir es desvincular el teléfono.
                 onPressed: _busy
                     ? null
-                    : () => ref.read(signOutUseCaseProvider).call(),
-                child: Text(l10n.signOut),
+                    : () =>
+                          ref.read(appLockControllerProvider.notifier).unlink(),
+                child: Text(l10n.useAnotherAccount),
               ),
             ],
           ),

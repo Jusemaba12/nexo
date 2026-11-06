@@ -40,7 +40,7 @@ final class HouseholdControllerProvider
 }
 
 String _$householdControllerHash() =>
-    r'2dfbdffd85af4d728e5ed40b0bd024bc41f98e52';
+    r'e599e2f1f5c393593a7ee8162da94e753d6e9ea5';
 
 /// El hogar de la cuenta con sesión; nulo sin sesión o si aún no tiene. Se
 /// vuelve a leer al entrar o salir.

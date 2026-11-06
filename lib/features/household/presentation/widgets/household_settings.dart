@@ -7,6 +7,7 @@ import 'package:nexo/features/household/application/use_cases/invite_member_use_
 import 'package:nexo/features/household/domain/entities/household.dart';
 import 'package:nexo/features/household/domain/entities/household_invitation.dart';
 import 'package:nexo/features/household/domain/entities/household_member.dart';
+import 'package:nexo/features/household/domain/services/household_name.dart';
 import 'package:nexo/features/household/domain/services/invitation_code.dart';
 import 'package:nexo/features/household/presentation/helpers/household_messages.dart';
 import 'package:nexo/features/household/presentation/providers/household/household_provider.dart';
@@ -20,8 +21,10 @@ import 'package:nexo/shared/presentation/extensions/build_context_extension.dart
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
-/// Ajustes → Hogar: nombre, miembros y, si cabe alguien más, invitarlo.
+/// Ajustes → Hogar: nombre (se puede cambiar), miembros y, si cabe alguien
+/// más, invitarlo.
 class HouseholdSettings extends ConsumerWidget {
   const HouseholdSettings({super.key});
 
@@ -58,6 +61,38 @@ class HouseholdSettings extends ConsumerWidget {
     }
   }
 
+  Future<void> _rename(
+    BuildContext context,
+    WidgetRef ref, {
+    required String current,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final bool saved = await showTextEditSheet(
+      context: context,
+      title: l10n.householdRenameTitle,
+      label: l10n.householdNameLabel,
+      initialValue: current,
+      maxLength: householdNameMaxLength,
+      emptyMessage: l10n.householdErrorName,
+      onSave: (String name) async {
+        final Result<void> result = await ref
+            .read(householdControllerProvider.notifier)
+            .rename(name);
+        return switch (result) {
+          Ok<void>() => null,
+          Err<void>(:final Failure failure) => householdFailureMessage(
+            l10n,
+            failure: failure,
+          ),
+        };
+      },
+    );
+    if (saved) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.householdRenamed)));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
@@ -78,6 +113,11 @@ class HouseholdSettings extends ConsumerWidget {
             subtitle: Text(
               l10n.householdMembersCount(household.members.length),
             ),
+            trailing: Icon(
+              Icons.edit_outlined,
+              semanticLabel: l10n.householdRenameTitle,
+            ),
+            onTap: () => _rename(context, ref, current: household.name),
           ),
           for (final HouseholdMember member in household.members)
             ListTile(

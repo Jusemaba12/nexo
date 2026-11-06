@@ -81,6 +81,19 @@ class InMemoryHouseholdRepository implements HouseholdRepository {
   }
 
   @override
+  Future<Result<void>> rename(String name) async {
+    final Household? current = household;
+    if (current == null) return const Err<void>(NotHouseholdMemberFailure());
+    household = Household(
+      id: current.id,
+      name: name.trim(),
+      currency: current.currency,
+      members: current.members,
+    );
+    return ok;
+  }
+
+  @override
   Future<Result<void>> join(String code) async {
     if (household != null) {
       return const Err<void>(AlreadyInHouseholdFailure());

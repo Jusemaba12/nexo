@@ -11,9 +11,6 @@ part 'accept_privacy_use_case.g.dart';
 class AcceptPrivacyUseCase {
   const AcceptPrivacyUseCase({required this._repository, required this._clock});
 
-  /// Igual que la columna `display_name`.
-  static const int maxNameLength = 60;
-
   final AccountRepository _repository;
   final DateTime Function() _clock;
 

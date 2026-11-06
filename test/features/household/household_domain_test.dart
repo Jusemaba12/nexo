@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/features/household/application/use_cases/create_household_use_case.dart';
 import 'package:nexo/features/household/application/use_cases/invite_member_use_case.dart';
 import 'package:nexo/features/household/application/use_cases/join_household_use_case.dart';
+import 'package:nexo/features/household/application/use_cases/rename_household_use_case.dart';
 import 'package:nexo/features/household/domain/entities/household.dart';
 import 'package:nexo/features/household/domain/entities/household_member.dart';
 import 'package:nexo/features/household/domain/failures/household_failures.dart';
@@ -114,6 +115,19 @@ void main() {
       );
       expect((await join('nxhg-7k2q')).isOk, isTrue);
       expect(repository.household?.members, hasLength(2));
+    });
+
+    test('cambiar el nombre valida igual que al crear', () async {
+      await repository.create('Casa');
+      final RenameHouseholdUseCase rename = container.read(
+        renameHouseholdUseCaseProvider,
+      );
+      expect(
+        (await rename('  ')).failureOrNull,
+        const InvalidHouseholdNameFailure(),
+      );
+      expect((await rename('  Nuestro hogar ')).isOk, isTrue);
+      expect(repository.household?.name, 'Nuestro hogar');
     });
 
     test('en modo local no se puede invitar', () async {

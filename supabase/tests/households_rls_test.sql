@@ -1,5 +1,5 @@
 -- Prueba de aislamiento entre hogares (fase 1, paso 7). Pegar en el SQL
--- Editor de Supabase después de aplicar 20261104000000_households.sql.
+-- Editor de Supabase después de aplicar las migraciones de supabase/migrations.
 -- Crea tres usuarios de prueba, juega como cada uno con el rol
 -- `authenticated` y lo deshace todo al final (rollback): no deja datos.
 -- Si algo falla se detiene con el motivo; si todo va bien devuelve una fila
@@ -76,6 +76,10 @@ begin
   if (public.my_household() ->> 'id')::uuid <> home_c then
     raise exception 'my_household de C no es su hogar';
   end if;
+  perform public.rename_household('Hogar de C');
+  if (select name from public.households where id = home_c) <> 'Hogar de C' then
+    raise exception 'C no pudo renombrar su hogar';
+  end if;
 
   -- C no puede meterse en el hogar A ni tocar sus datos directamente.
   begin
@@ -101,6 +105,17 @@ begin
     raise exception 'el hogar lleno aceptó otra invitación';
   exception when others then
     if sqlerrm <> 'household_full' then raise; end if;
+  end;
+  -- A cambia el nombre del hogar; C no puede tocarlo.
+  perform public.rename_household('  Casa A  ');
+  if (public.my_household() ->> 'name') <> 'Casa A' then
+    raise exception 'rename_household no cambió el nombre';
+  end if;
+  begin
+    perform public.rename_household('');
+    raise exception 'aceptó un nombre vacío';
+  exception when others then
+    if sqlerrm <> 'invalid_name' then raise; end if;
   end;
   -- A sí ve el nombre de B.
   select count(*) into n from public.profiles

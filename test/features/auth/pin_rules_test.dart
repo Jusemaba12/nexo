@@ -2,24 +2,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 
 void main() {
-  test('el PIN tiene exactamente seis dígitos', () {
-    expect(isWellFormedPin('482915'), isTrue);
+  test('el PIN tiene exactamente cuatro dígitos', () {
+    expect(isWellFormedPin('4829'), isTrue);
+    expect(isWellFormedPin('482'), isFalse);
     expect(isWellFormedPin('48291'), isFalse);
-    expect(isWellFormedPin('4829153'), isFalse);
-    expect(isWellFormedPin('48a915'), isFalse);
+    expect(isWellFormedPin('48a9'), isFalse);
     expect(isWellFormedPin(''), isFalse);
   });
 
   test('repetidos y seguidos son débiles', () {
-    for (final String weak in <String>[
-      '000000',
-      '777777',
-      '123456',
-      '987654',
-    ]) {
+    for (final String weak in <String>['0000', '7777', '1234', '9876']) {
       expect(isWeakPin(weak), isTrue, reason: weak);
     }
-    for (final String strong in <String>['482915', '112233', '135790']) {
+    for (final String strong in <String>['4829', '1122', '1357']) {
       expect(isWeakPin(strong), isFalse, reason: strong);
     }
   });

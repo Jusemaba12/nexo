@@ -1,9 +1,9 @@
 /// Reglas del PIN de la app (especificación §14). Puras, sin estado.
 library;
 
-/// Dígitos del PIN. Seis en lugar de los cuatro del Figma: es una app con
-/// datos financieros.
-const int pinLength = 6;
+/// Dígitos del PIN, como en el Figma. Los intentos limitados
+/// ([freePinAttempts] y `pinLockoutFor`) compensan que sean pocos.
+const int pinLength = 4;
 
 /// Fallos seguidos permitidos antes de tener que esperar.
 const int freePinAttempts = 5;
@@ -16,7 +16,7 @@ final RegExp _digits = RegExp('^[0-9]{$pinLength}\$');
 /// Exactamente [pinLength] dígitos.
 bool isWellFormedPin(String pin) => _digits.hasMatch(pin);
 
-/// Todos los dígitos iguales (111111) o seguidos (123456, 987654).
+/// Todos los dígitos iguales (1111) o seguidos (1234, 9876).
 bool isWeakPin(String pin) {
   final List<int> digits = pin.codeUnits;
   bool step(int delta) =>

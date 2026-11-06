@@ -122,10 +122,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPinLock => 'PIN lock';
 
   @override
-  String get settingsPinLockOn => 'On: NEXO asks for the PIN when opened';
-
-  @override
-  String get settingsPinLockOff => 'Off';
+  String settingsPinLockOn(int length) {
+    return '$length-digit PIN. NEXO asks for it when opened and after a minute away.';
+  }
 
   @override
   String settingsBiometricUnlock(String method) {
@@ -134,9 +133,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsChangePin => 'Change PIN';
-
-  @override
-  String get settingsDisableLock => 'Turn off lock';
 
   @override
   String get biometricFaceId => 'Face ID';
@@ -178,7 +174,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockForgotPinMessage =>
-      'The PIN only exists on this phone and NEXO can\'t recover it. To remove it, delete the app and install it again: the settings saved on this phone, such as the appearance, are lost.';
+      'The PIN only exists on this phone and NEXO can\'t recover it. If you forgot it, unlink the phone: you\'ll sign in again with a code by email and create a new PIN. Your household data isn\'t lost.';
 
   @override
   String get lockLoadError => 'Couldn\'t read this phone\'s lock settings.';
@@ -244,13 +240,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This phone has no fingerprint or face set up.';
 
   @override
-  String get pinCreateTitle => 'Create PIN';
-
-  @override
   String get pinChangeTitle => 'Change PIN';
-
-  @override
-  String get pinDisableTitle => 'Turn off lock';
 
   @override
   String get pinStepCurrent => 'Enter your current PIN';
@@ -264,13 +254,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinStepConfirm => 'Repeat the new PIN';
 
   @override
-  String get pinCreated => 'Lock turned on';
-
-  @override
   String get pinChanged => 'PIN changed';
-
-  @override
-  String get lockDisabled => 'Lock turned off';
 
   @override
   String homeGreetingName(String name) {
@@ -320,13 +304,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
-
-  @override
-  String get signOutConfirmTitle => 'Sign out?';
-
-  @override
-  String get signOutConfirmMessage =>
-      'You\'ll need a new code by email to sign in again. This phone\'s PIN is kept.';
 
   @override
   String get cancel => 'Cancel';
@@ -494,4 +471,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountEmail => 'Email';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get householdRenameTitle => 'Rename household';
+
+  @override
+  String get householdRenamed => 'Household renamed';
+
+  @override
+  String get accountNameEdit => 'Change your name';
+
+  @override
+  String get accountNameSaved => 'Name saved';
+
+  @override
+  String get signOutHelp => 'Asks for the PIN again';
+
+  @override
+  String get unlinkDevice => 'Unlink this phone';
+
+  @override
+  String get unlinkDeviceHelp => 'Signs out here and deletes the PIN';
+
+  @override
+  String get unlinkConfirmTitle => 'Unlink this phone?';
+
+  @override
+  String get unlinkConfirmMessage =>
+      'You\'ll be signed out on this phone and its PIN will be deleted. To use NEXO again you\'ll sign in with a code by email and create a new PIN. Your household data isn\'t lost.';
+
+  @override
+  String get unlinkAction => 'Unlink';
+
+  @override
+  String get useAnotherAccount => 'Use another account';
+
+  @override
+  String get pinSetupTitle => 'Create your PIN';
+
+  @override
+  String pinSetupSubtitle(int length) {
+    return 'It opens NEXO on this phone. Enter $length digits.';
+  }
+
+  @override
+  String biometricOfferTitle(String method) {
+    return 'Unlock with $method?';
+  }
+
+  @override
+  String get biometricOfferMessage =>
+      'Open NEXO without typing the PIN. You can change it anytime in Settings.';
+
+  @override
+  String biometricOfferAccept(String method) {
+    return 'Use $method';
+  }
+
+  @override
+  String get biometricOfferSkip => 'Not now';
 }

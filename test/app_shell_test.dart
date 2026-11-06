@@ -1,33 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexo/app.dart';
-import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
-import 'package:nexo/features/auth/infrastructure/repositories/in_memory_lock_repository.dart';
-import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_authenticator.dart';
-import 'package:nexo/features/settings/infrastructure/di/settings_providers.dart';
-import 'package:nexo/features/settings/infrastructure/repositories/in_memory_appearance_repository.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
 
-Future<void> _pumpApp(WidgetTester tester, {Locale? locale}) async {
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: <Override>[
-        appearanceRepositoryProvider.overrideWithValue(
-          InMemoryAppearanceRepository(),
-        ),
-        lockRepositoryProvider.overrideWithValue(InMemoryLockRepository()),
-        biometricAuthenticatorProvider.overrideWithValue(
-          InMemoryBiometricAuthenticator(),
-        ),
-      ],
-      child: NexoApp(locale: locale ?? const Locale('es')),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import 'helpers/app_harness.dart';
+
+Future<void> _pumpApp(WidgetTester tester, {Locale? locale}) =>
+    pumpUnlockedApp(tester, locale: locale ?? const Locale('es'));
 
 Color _background(WidgetTester tester) =>
     Theme.of(tester.element(find.byType(NexoBottomNavigation)))

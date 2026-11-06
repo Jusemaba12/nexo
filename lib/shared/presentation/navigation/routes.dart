@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nexo/features/account/presentation/screens/welcome_screen.dart';
-import 'package:nexo/features/auth/presentation/screens/pin_flow_screen.dart';
+import 'package:nexo/features/auth/presentation/screens/change_pin_screen.dart';
+import 'package:nexo/features/auth/presentation/screens/pin_setup_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/home/presentation/screens/home_screen.dart';
@@ -41,6 +42,17 @@ class WelcomeRoute extends GoRouteData with $WelcomeRoute {
       const WelcomeScreen();
 }
 
+/// Crear el PIN de este teléfono (obligatorio) y, si hay, activar la
+/// biometría.
+@TypedGoRoute<PinSetupRoute>(path: '/pin')
+class PinSetupRoute extends GoRouteData with $PinSetupRoute {
+  const PinSetupRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const PinSetupScreen();
+}
+
 /// Crear el hogar o unirse con un código.
 @TypedGoRoute<HouseholdSetupRoute>(path: '/household')
 class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
@@ -74,9 +86,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
         TypedGoRoute<SettingsRoute>(
           path: '/settings',
           routes: <TypedRoute<RouteData>>[
-            TypedGoRoute<PinCreateRoute>(path: 'pin/new'),
             TypedGoRoute<PinChangeRoute>(path: 'pin/edit'),
-            TypedGoRoute<PinDisableRoute>(path: 'pin/off'),
           ],
         ),
       ],
@@ -153,16 +163,6 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
       const SettingsScreen();
 }
 
-class PinCreateRoute extends GoRouteData with $PinCreateRoute {
-  const PinCreateRoute();
-
-  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const PinFlowScreen(flow: PinFlow.create);
-}
-
 class PinChangeRoute extends GoRouteData with $PinChangeRoute {
   const PinChangeRoute();
 
@@ -170,15 +170,5 @@ class PinChangeRoute extends GoRouteData with $PinChangeRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      const PinFlowScreen(flow: PinFlow.change);
-}
-
-class PinDisableRoute extends GoRouteData with $PinDisableRoute {
-  const PinDisableRoute();
-
-  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const PinFlowScreen(flow: PinFlow.disable);
+      const ChangePinScreen();
 }

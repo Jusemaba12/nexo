@@ -62,4 +62,11 @@ class SupabaseHouseholdRepository implements HouseholdRepository {
       params: <String, Object>{'p_code': code},
     ),
   );
+
+  @override
+  Future<Result<void>> rename(String name) => guard<void>(
+    tag: _tag,
+    run: () =>
+        _rpc('rename_household', params: <String, Object>{'p_name': name}),
+  );
 }

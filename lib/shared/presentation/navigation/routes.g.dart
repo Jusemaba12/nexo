@@ -9,6 +9,7 @@ part of 'routes.dart';
 List<RouteBase> get $appRoutes => [
   $signInRoute,
   $welcomeRoute,
+  $pinSetupRoute,
   $householdSetupRoute,
   $tabsShellRoute,
 ];
@@ -50,6 +51,32 @@ mixin $WelcomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/welcome');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $pinSetupRoute => GoRouteData.$route(
+  path: '/pin',
+  hasOverriddenOnExit: false,
+  factory: $PinSetupRoute._fromState,
+);
+
+mixin $PinSetupRoute on GoRouteData {
+  static PinSetupRoute _fromState(GoRouterState state) => const PinSetupRoute();
+
+  @override
+  String get location => GoRouteData.$location('/pin');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -139,22 +166,10 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           factory: $SettingsRoute._fromState,
           routes: [
             GoRouteData.$route(
-              path: 'pin/new',
-              hasOverriddenOnExit: false,
-              parentNavigatorKey: PinCreateRoute.$parentNavigatorKey,
-              factory: $PinCreateRoute._fromState,
-            ),
-            GoRouteData.$route(
               path: 'pin/edit',
               hasOverriddenOnExit: false,
               parentNavigatorKey: PinChangeRoute.$parentNavigatorKey,
               factory: $PinChangeRoute._fromState,
-            ),
-            GoRouteData.$route(
-              path: 'pin/off',
-              hasOverriddenOnExit: false,
-              parentNavigatorKey: PinDisableRoute.$parentNavigatorKey,
-              factory: $PinDisableRoute._fromState,
             ),
           ],
         ),
@@ -269,54 +284,12 @@ mixin $SettingsRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin $PinCreateRoute on GoRouteData {
-  static PinCreateRoute _fromState(GoRouterState state) =>
-      const PinCreateRoute();
-
-  @override
-  String get location => GoRouteData.$location('/settings/pin/new');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
 mixin $PinChangeRoute on GoRouteData {
   static PinChangeRoute _fromState(GoRouterState state) =>
       const PinChangeRoute();
 
   @override
   String get location => GoRouteData.$location('/settings/pin/edit');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $PinDisableRoute on GoRouteData {
-  static PinDisableRoute _fromState(GoRouterState state) =>
-      const PinDisableRoute();
-
-  @override
-  String get location => GoRouteData.$location('/settings/pin/off');
 
   @override
   void go(BuildContext context) => context.go(location);

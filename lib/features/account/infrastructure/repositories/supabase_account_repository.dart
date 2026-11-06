@@ -44,4 +44,13 @@ class SupabaseAccountRepository implements AccountRepository {
         })
         .eq('user_id', _userId),
   );
+
+  @override
+  Future<Result<void>> updateDisplayName(String displayName) => guard<void>(
+    tag: _tag,
+    run: () => _client
+        .from('profiles')
+        .update(<String, Object>{'display_name': displayName})
+        .eq('user_id', _userId),
+  );
 }

@@ -2,21 +2,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/features/auth/application/use_cases/change_pin_use_case.dart';
-import 'package:nexo/features/auth/application/use_cases/disable_lock_use_case.dart';
 import 'package:nexo/features/auth/application/use_cases/set_biometrics_use_case.dart';
 import 'package:nexo/features/auth/application/use_cases/set_up_pin_use_case.dart';
+import 'package:nexo/features/auth/application/use_cases/unlink_device_use_case.dart';
 import 'package:nexo/features/auth/application/use_cases/verify_pin_use_case.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
 import 'package:nexo/features/auth/domain/entities/failed_attempts.dart';
 import 'package:nexo/features/auth/domain/failures/lock_failures.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
+import 'package:nexo/features/auth/infrastructure/repositories/in_memory_auth_repository.dart';
 import 'package:nexo/features/auth/infrastructure/repositories/in_memory_lock_repository.dart';
 import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_authenticator.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 
-const String _pin = '482915';
+const String _pin = '4829';
 
 void main() {
   late InMemoryLockRepository repository;
@@ -53,20 +54,46 @@ void main() {
       () async {
         final SetUpPinUseCase setUp = container.read(setUpPinUseCaseProvider);
         expect(
-          failureOf(await setUp(pin: '1234', confirmation: '1234')),
+          failureOf(await setUp(pin: '482', confirmation: '482')),
           const InvalidPinFailure(),
         );
         expect(
-          failureOf(await setUp(pin: '123456', confirmation: '123456')),
+          failureOf(await setUp(pin: '1234', confirmation: '1234')),
           const WeakPinFailure(),
         );
         expect(
-          failureOf(await setUp(pin: _pin, confirmation: '482916')),
+          failureOf(await setUp(pin: _pin, confirmation: '4830')),
           const PinMismatchFailure(),
         );
         expect(repository.pin, isNull);
       },
     );
+  });
+
+  test('al crearlo puede quedar activada la biometría', () async {
+    expect(
+      (await container
+              .read(setUpPinUseCaseProvider)
+              .call(pin: _pin, confirmation: _pin, biometrics: true))
+          .isOk,
+      isTrue,
+    );
+    expect(repository.biometrics, isTrue);
+  });
+
+  test('desvincular cierra la sesión y borra el PIN', () async {
+    final InMemoryAuthRepository auth = InMemoryAuthRepository();
+    repository
+      ..pin = _pin
+      ..biometrics = true;
+    final UnlinkDeviceUseCase unlink = UnlinkDeviceUseCase(
+      auth: auth,
+      lock: repository,
+    );
+    expect((await unlink()).isOk, isTrue);
+    expect(auth.isSignedIn, isFalse);
+    expect(repository.pin, isNull);
+    expect(repository.biometrics, isFalse);
   });
 
   group('comprobar el PIN', () {
@@ -84,11 +111,11 @@ void main() {
     test('cuenta los intentos que quedan', () async {
       final VerifyPinUseCase verify = container.read(verifyPinUseCaseProvider);
       expect(
-        failureOf(await verify('000001')),
+        failureOf(await verify('0001')),
         const WrongPinFailure(remaining: 4),
       );
       expect(
-        failureOf(await verify('000002')),
+        failureOf(await verify('0002')),
         const WrongPinFailure(remaining: 3),
       );
     });
@@ -100,13 +127,10 @@ void main() {
           verifyPinUseCaseProvider,
         );
         for (int i = 0; i < 4; i++) {
-          await verify('000001');
+          await verify('0001');
         }
         final DateTime until = now.add(const Duration(seconds: 30));
-        expect(
-          failureOf(await verify('000001')),
-          PinLockedFailure(until: until),
-        );
+        expect(failureOf(await verify('0001')), PinLockedFailure(until: until));
         expect(failureOf(await verify(_pin)), PinLockedFailure(until: until));
 
         now = now.add(const Duration(seconds: 31));
@@ -120,7 +144,7 @@ void main() {
         lockedUntil: now.subtract(const Duration(seconds: 1)),
       );
       expect(
-        failureOf(await container.read(verifyPinUseCaseProvider)('000001')),
+        failureOf(await container.read(verifyPinUseCaseProvider)('0001')),
         PinLockedFailure(until: now.add(const Duration(minutes: 1))),
       );
     });
@@ -131,30 +155,16 @@ void main() {
     final ChangePinUseCase change = container.read(changePinUseCaseProvider);
     expect(
       failureOf(
-        await change(current: '000001', pin: '715038', confirmation: '715038'),
+        await change(current: '0001', pin: '7150', confirmation: '7150'),
       ),
       const WrongPinFailure(remaining: 4),
     );
     expect(repository.pin, _pin);
     expect(
-      (await change(current: _pin, pin: '715038', confirmation: '715038')).isOk,
+      (await change(current: _pin, pin: '7150', confirmation: '7150')).isOk,
       isTrue,
     );
-    expect(repository.pin, '715038');
-  });
-
-  test('desactivar el bloqueo pide el PIN y lo borra todo', () async {
-    repository
-      ..pin = _pin
-      ..biometrics = true;
-    final DisableLockUseCase disable = container.read(
-      disableLockUseCaseProvider,
-    );
-    expect((await disable('000001')).isOk, isFalse);
-    expect(repository.pin, _pin);
-    expect((await disable(_pin)).isOk, isTrue);
-    expect(repository.pin, isNull);
-    expect(repository.biometrics, isFalse);
+    expect(repository.pin, '7150');
   });
 
   group('huella o rostro', () {

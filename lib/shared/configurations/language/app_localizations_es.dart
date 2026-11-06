@@ -120,10 +120,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsPinLock => 'Bloqueo con PIN';
 
   @override
-  String get settingsPinLockOn => 'Activado: NEXO pide el PIN al abrirse';
-
-  @override
-  String get settingsPinLockOff => 'Desactivado';
+  String settingsPinLockOn(int length) {
+    return 'PIN de $length dígitos. NEXO lo pide al abrirse y tras un minuto fuera.';
+  }
 
   @override
   String settingsBiometricUnlock(String method) {
@@ -132,9 +131,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsChangePin => 'Cambiar PIN';
-
-  @override
-  String get settingsDisableLock => 'Desactivar bloqueo';
 
   @override
   String get biometricFaceId => 'Face ID';
@@ -177,7 +173,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get lockForgotPinMessage =>
-      'El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Para quitarlo, borren la app y vuelvan a instalarla: se pierden los ajustes guardados en este teléfono, como la apariencia.';
+      'El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Si lo olvidaron, desvinculen el teléfono: tendrán que entrar otra vez con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.';
 
   @override
   String get lockLoadError => 'No se pudo leer el bloqueo de este teléfono.';
@@ -244,13 +240,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este teléfono no tiene huella ni rostro configurados.';
 
   @override
-  String get pinCreateTitle => 'Crear PIN';
-
-  @override
   String get pinChangeTitle => 'Cambiar PIN';
-
-  @override
-  String get pinDisableTitle => 'Desactivar bloqueo';
 
   @override
   String get pinStepCurrent => 'Escriban su PIN actual';
@@ -264,13 +254,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinStepConfirm => 'Repitan el PIN nuevo';
 
   @override
-  String get pinCreated => 'Bloqueo activado';
-
-  @override
   String get pinChanged => 'PIN cambiado';
-
-  @override
-  String get lockDisabled => 'Bloqueo desactivado';
 
   @override
   String homeGreetingName(String name) {
@@ -320,13 +304,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get signOut => 'Cerrar sesión';
-
-  @override
-  String get signOutConfirmTitle => '¿Cerrar sesión?';
-
-  @override
-  String get signOutConfirmMessage =>
-      'Para volver a entrar necesitarán un código nuevo en su correo. El PIN de este teléfono se conserva.';
 
   @override
   String get cancel => 'Cancelar';
@@ -494,4 +471,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accountEmail => 'Correo';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get householdRenameTitle => 'Cambiar el nombre del hogar';
+
+  @override
+  String get householdRenamed => 'Nombre del hogar cambiado';
+
+  @override
+  String get accountNameEdit => 'Cambiar su nombre';
+
+  @override
+  String get accountNameSaved => 'Nombre guardado';
+
+  @override
+  String get signOutHelp => 'Vuelve a pedir el PIN';
+
+  @override
+  String get unlinkDevice => 'Desvincular este teléfono';
+
+  @override
+  String get unlinkDeviceHelp => 'Cierra la cuenta aquí y borra el PIN';
+
+  @override
+  String get unlinkConfirmTitle => '¿Desvincular este teléfono?';
+
+  @override
+  String get unlinkConfirmMessage =>
+      'Se cierra la cuenta en este teléfono y se borra su PIN. Para volver a usar NEXO tendrán que entrar con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.';
+
+  @override
+  String get unlinkAction => 'Desvincular';
+
+  @override
+  String get useAnotherAccount => 'Usar otra cuenta';
+
+  @override
+  String get pinSetupTitle => 'Creen su PIN';
+
+  @override
+  String pinSetupSubtitle(int length) {
+    return 'Con él se abre NEXO en este teléfono. Escriban $length dígitos.';
+  }
+
+  @override
+  String biometricOfferTitle(String method) {
+    return '¿Desbloquear con $method?';
+  }
+
+  @override
+  String get biometricOfferMessage =>
+      'Así abren NEXO sin escribir el PIN. Pueden cambiarlo cuando quieran en Ajustes.';
+
+  @override
+  String biometricOfferAccept(String method) {
+    return 'Usar $method';
+  }
+
+  @override
+  String get biometricOfferSkip => 'Ahora no';
 }

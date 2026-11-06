@@ -1,0 +1,99 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nexo/app.dart';
+import 'package:nexo/features/account/infrastructure/di/account_providers.dart';
+import 'package:nexo/features/account/infrastructure/repositories/in_memory_account_repository.dart';
+import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
+import 'package:nexo/features/auth/infrastructure/repositories/in_memory_auth_repository.dart';
+import 'package:nexo/features/auth/infrastructure/repositories/in_memory_lock_repository.dart';
+import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_authenticator.dart';
+import 'package:nexo/features/household/application/use_cases/invite_member_use_case.dart';
+import 'package:nexo/features/household/infrastructure/di/household_providers.dart';
+import 'package:nexo/features/household/infrastructure/repositories/in_memory_household_repository.dart';
+import 'package:nexo/features/settings/infrastructure/di/settings_providers.dart';
+import 'package:nexo/features/settings/infrastructure/repositories/in_memory_appearance_repository.dart';
+import 'package:nexo/shared/application/services/clock.dart';
+
+/// PIN que usan los tests de la app.
+const String testPin = '4829';
+
+/// Abre NEXO con todo en memoria. Sin argumentos es el modo local con un
+/// PIN ya creado (la app abre bloqueada). Con [canInvite] se comporta como
+/// con servidor al invitar.
+Future<void> pumpNexoApp(
+  WidgetTester tester, {
+  InMemoryLockRepository? lock,
+  InMemoryBiometricAuthenticator? biometrics,
+  InMemoryAuthRepository? auth,
+  InMemoryAccountRepository? account,
+  InMemoryHouseholdRepository? household,
+  DateTime Function()? clock,
+  bool canInvite = false,
+  Locale locale = const Locale('es'),
+}) async {
+  final InMemoryHouseholdRepository households =
+      household ??
+      InMemoryHouseholdRepository(
+        household: InMemoryHouseholdRepository.localHousehold,
+      );
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: <Override>[
+        appearanceRepositoryProvider.overrideWithValue(
+          InMemoryAppearanceRepository(),
+        ),
+        lockRepositoryProvider.overrideWithValue(
+          lock ?? InMemoryLockRepository(pin: testPin),
+        ),
+        biometricAuthenticatorProvider.overrideWithValue(
+          biometrics ?? InMemoryBiometricAuthenticator(),
+        ),
+        authRepositoryProvider.overrideWithValue(
+          auth ?? InMemoryAuthRepository(),
+        ),
+        accountRepositoryProvider.overrideWithValue(
+          account ?? InMemoryAccountRepository(),
+        ),
+        householdRepositoryProvider.overrideWithValue(households),
+        if (clock != null) clockProvider.overrideWithValue(clock),
+        if (canInvite)
+          inviteMemberUseCaseProvider.overrideWithValue(
+            InviteMemberUseCase(repository: households, isAvailable: true),
+          ),
+      ],
+      child: NexoApp(locale: locale),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// Escribe [pin] en el teclado de NEXO.
+Future<void> typePin(WidgetTester tester, String pin) async {
+  for (final String digit in pin.split('')) {
+    await tester.tap(find.bySemanticsLabel(digit));
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
+/// Abre la app en modo local y la desbloquea con [testPin].
+Future<void> pumpUnlockedApp(
+  WidgetTester tester, {
+  Locale locale = const Locale('es'),
+}) async {
+  await pumpNexoApp(tester, locale: locale);
+  await typePin(tester, testPin);
+}
+
+/// Desplaza la lista principal hasta [text] (las filas de más abajo aún no
+/// están construidas).
+Future<void> scrollTo(WidgetTester tester, String text) async {
+  await tester.scrollUntilVisible(
+    find.text(text),
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}

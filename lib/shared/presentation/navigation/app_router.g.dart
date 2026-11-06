@@ -8,22 +8,22 @@ part of 'app_router.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Router de la app. Lleva a entrar, al aviso de privacidad o a crear el
-/// hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
+/// Router de la app. Lleva a entrar, al aviso de privacidad, a crear el PIN
+/// o a crear el hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
 /// el router: lo pone `AppLockGate` encima de todo.
 
 @ProviderFor(appRouter)
 final appRouterProvider = AppRouterProvider._();
 
-/// Router de la app. Lleva a entrar, al aviso de privacidad o a crear el
-/// hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
+/// Router de la app. Lleva a entrar, al aviso de privacidad, a crear el PIN
+/// o a crear el hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
 /// el router: lo pone `AppLockGate` encima de todo.
 
 final class AppRouterProvider
     extends $FunctionalProvider<GoRouter, GoRouter, GoRouter>
     with $Provider<GoRouter> {
-  /// Router de la app. Lleva a entrar, al aviso de privacidad o a crear el
-  /// hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
+  /// Router de la app. Lleva a entrar, al aviso de privacidad, a crear el PIN
+  /// o a crear el hogar según haga falta (`entryRedirect`). El bloqueo con PIN no pasa por
   /// el router: lo pone `AppLockGate` encima de todo.
   AppRouterProvider._()
     : super(
@@ -58,4 +58,4 @@ final class AppRouterProvider
   }
 }
 
-String _$appRouterHash() => r'fbf3a0d604da0a3e471422f1ef049cc78e8c11a8';
+String _$appRouterHash() => r'38f798b5a84a3cdc6b325fe750edee52a3869176';

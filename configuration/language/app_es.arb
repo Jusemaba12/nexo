@@ -34,8 +34,7 @@
   "aiErrorBusy": "La IA está saturada. Inténtenlo en unos minutos.",
   "settingsSecurity": "Seguridad",
   "settingsPinLock": "Bloqueo con PIN",
-  "settingsPinLockOn": "Activado: NEXO pide el PIN al abrirse",
-  "settingsPinLockOff": "Desactivado",
+  "settingsPinLockOn": "PIN de {length} dígitos. NEXO lo pide al abrirse y tras un minuto fuera.",
   "settingsBiometricUnlock": "Desbloquear con {method}",
   "@settingsBiometricUnlock": {
     "placeholders": {
@@ -45,7 +44,6 @@
     }
   },
   "settingsChangePin": "Cambiar PIN",
-  "settingsDisableLock": "Desactivar bloqueo",
   "biometricFaceId": "Face ID",
   "biometricTouchId": "Touch ID",
   "biometricFace": "rostro",
@@ -65,7 +63,7 @@
   "lockBiometricEnableReason": "Confirmen para usarlo al desbloquear NEXO",
   "lockForgotPin": "¿Olvidaron el PIN?",
   "lockForgotPinTitle": "Si olvidan el PIN",
-  "lockForgotPinMessage": "El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Para quitarlo, borren la app y vuelvan a instalarla: se pierden los ajustes guardados en este teléfono, como la apariencia.",
+  "lockForgotPinMessage": "El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Si lo olvidaron, desvinculen el teléfono: tendrán que entrar otra vez con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.",
   "lockLoadError": "No se pudo leer el bloqueo de este teléfono.",
   "pinDigits": "{count} de {total} dígitos",
   "@pinDigits": {
@@ -115,9 +113,7 @@
   "pinMismatch": "Los PIN no coinciden. Escriban el nuevo otra vez.",
   "biometricsCancelled": "No se pudo comprobar. Usen el PIN.",
   "biometricsUnavailable": "Este teléfono no tiene huella ni rostro configurados.",
-  "pinCreateTitle": "Crear PIN",
   "pinChangeTitle": "Cambiar PIN",
-  "pinDisableTitle": "Desactivar bloqueo",
   "pinStepCurrent": "Escriban su PIN actual",
   "pinStepNew": "Escriban un PIN nuevo de {length} dígitos",
   "@pinStepNew": {
@@ -128,9 +124,7 @@
     }
   },
   "pinStepConfirm": "Repitan el PIN nuevo",
-  "pinCreated": "Bloqueo activado",
   "pinChanged": "PIN cambiado",
-  "lockDisabled": "Bloqueo desactivado",
   "homeGreetingName": "Hola, {name}",
   "@homeGreetingName": {
     "placeholders": {
@@ -159,8 +153,6 @@
   "signInVerifyError": "El código no es correcto o caducó. Revísenlo o pidan otro.",
   "signInChangeEmail": "Usar otro correo",
   "signOut": "Cerrar sesión",
-  "signOutConfirmTitle": "¿Cerrar sesión?",
-  "signOutConfirmMessage": "Para volver a entrar necesitarán un código nuevo en su correo. El PIN de este teléfono se conserva.",
   "cancel": "Cancelar",
   "welcomeTitle": "Bienvenidos a NEXO",
   "welcomeIntro": "Antes de empezar: con qué nombre los verá su hogar y cómo usa NEXO sus datos.",
@@ -235,5 +227,51 @@
   },
   "householdInviteCopy": "Copiar código",
   "householdInviteCopied": "Código copiado",
-  "accountEmail": "Correo"
+  "accountEmail": "Correo",
+  "@settingsPinLockOn": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "save": "Guardar",
+  "householdRenameTitle": "Cambiar el nombre del hogar",
+  "householdRenamed": "Nombre del hogar cambiado",
+  "accountNameEdit": "Cambiar su nombre",
+  "accountNameSaved": "Nombre guardado",
+  "signOutHelp": "Vuelve a pedir el PIN",
+  "unlinkDevice": "Desvincular este teléfono",
+  "unlinkDeviceHelp": "Cierra la cuenta aquí y borra el PIN",
+  "unlinkConfirmTitle": "¿Desvincular este teléfono?",
+  "unlinkConfirmMessage": "Se cierra la cuenta en este teléfono y se borra su PIN. Para volver a usar NEXO tendrán que entrar con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.",
+  "unlinkAction": "Desvincular",
+  "useAnotherAccount": "Usar otra cuenta",
+  "pinSetupTitle": "Creen su PIN",
+  "pinSetupSubtitle": "Con él se abre NEXO en este teléfono. Escriban {length} dígitos.",
+  "@pinSetupSubtitle": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "biometricOfferTitle": "¿Desbloquear con {method}?",
+  "@biometricOfferTitle": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricOfferMessage": "Así abren NEXO sin escribir el PIN. Pueden cambiarlo cuando quieran en Ajustes.",
+  "biometricOfferAccept": "Usar {method}",
+  "@biometricOfferAccept": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "biometricOfferSkip": "Ahora no"
 }

@@ -10,4 +10,6 @@ abstract interface class AccountRepository {
     required String displayName,
     required DateTime acceptedAt,
   });
+
+  Future<Result<void>> updateDisplayName(String displayName);
 }

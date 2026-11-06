@@ -6,6 +6,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:nexo/features/auth/domain/entities/failed_attempts.dart';
 import 'package:nexo/features/auth/domain/entities/lock_settings.dart';
 import 'package:nexo/features/auth/domain/repositories/lock_repository.dart';
+import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/infrastructure/helpers/guard.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// En iOS el llavero sobrevive a desinstalar la app. Para que reinstalar
 /// sirva como salida si se olvida el PIN, se borra el bloqueo cuando las
 /// preferencias (que sí se borran) no tienen la marca de instalación.
+///
+/// Cada PIN guarda su número de dígitos; uno de otra longitud (los de 6 de
+/// las primeras versiones) se descarta y la app pide crear uno nuevo.
 class SecureLockRepository implements LockRepository {
   SecureLockRepository({
     required this._storage,
@@ -63,11 +67,25 @@ class SecureLockRepository implements LockRepository {
     }
   }
 
+  /// El PIN guardado, o nulo si no hay o es de otra longitud (y entonces se
+  /// borra).
+  Future<Map<String, dynamic>?> _readPin() async {
+    final String? stored = await _read(_pinKey);
+    if (stored == null) return null;
+    final Map<String, dynamic> json =
+        jsonDecode(stored) as Map<String, dynamic>;
+    if (json['length'] != pinLength) {
+      await _deleteAll();
+      return null;
+    }
+    return json;
+  }
+
   @override
   Future<Result<LockSettings>> read() => guard<LockSettings>(
     tag: _tag,
     run: () async {
-      final bool enabled = await _read(_pinKey) != null;
+      final bool enabled = await _readPin() != null;
       return LockSettings(
         enabled: enabled,
         biometrics: enabled && await _read(_biometricsKey) == 'true',
@@ -88,6 +106,7 @@ class SecureLockRepository implements LockRepository {
         value: jsonEncode(<String, Object>{
           'salt': base64Encode(salt),
           'hash': base64Encode(_hash(pin: pin, salt: salt)),
+          'length': pin.length,
         }),
       );
     },
@@ -97,10 +116,8 @@ class SecureLockRepository implements LockRepository {
   Future<Result<bool>> matches(String pin) => guard<bool>(
     tag: _tag,
     run: () async {
-      final String? stored = await _read(_pinKey);
-      if (stored == null) return false;
-      final Map<String, dynamic> json =
-          jsonDecode(stored) as Map<String, dynamic>;
+      final Map<String, dynamic>? json = await _readPin();
+      if (json == null) return false;
       final List<int> expected = base64Decode(json['hash'] as String);
       final List<int> actual = _hash(
         pin: pin,

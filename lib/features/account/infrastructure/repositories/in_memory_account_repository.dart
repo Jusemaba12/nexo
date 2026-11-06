@@ -21,4 +21,13 @@ class InMemoryAccountRepository implements AccountRepository {
     profile = AccountProfile(displayName: displayName, privacyAccepted: true);
     return ok;
   }
+
+  @override
+  Future<Result<void>> updateDisplayName(String displayName) async {
+    profile = AccountProfile(
+      displayName: displayName,
+      privacyAccepted: profile.privacyAccepted,
+    );
+    return ok;
+  }
 }

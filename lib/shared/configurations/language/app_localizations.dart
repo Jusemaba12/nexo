@@ -305,14 +305,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPinLockOn.
   ///
   /// In es, this message translates to:
-  /// **'Activado: NEXO pide el PIN al abrirse'**
-  String get settingsPinLockOn;
-
-  /// No description provided for @settingsPinLockOff.
-  ///
-  /// In es, this message translates to:
-  /// **'Desactivado'**
-  String get settingsPinLockOff;
+  /// **'PIN de {length} dígitos. NEXO lo pide al abrirse y tras un minuto fuera.'**
+  String settingsPinLockOn(int length);
 
   /// No description provided for @settingsBiometricUnlock.
   ///
@@ -325,12 +319,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cambiar PIN'**
   String get settingsChangePin;
-
-  /// No description provided for @settingsDisableLock.
-  ///
-  /// In es, this message translates to:
-  /// **'Desactivar bloqueo'**
-  String get settingsDisableLock;
 
   /// No description provided for @biometricFaceId.
   ///
@@ -407,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockForgotPinMessage.
   ///
   /// In es, this message translates to:
-  /// **'El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Para quitarlo, borren la app y vuelvan a instalarla: se pierden los ajustes guardados en este teléfono, como la apariencia.'**
+  /// **'El PIN solo existe en este teléfono y NEXO no puede recuperarlo. Si lo olvidaron, desvinculen el teléfono: tendrán que entrar otra vez con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.'**
   String get lockForgotPinMessage;
 
   /// No description provided for @lockLoadError.
@@ -476,23 +464,11 @@ abstract class AppLocalizations {
   /// **'Este teléfono no tiene huella ni rostro configurados.'**
   String get biometricsUnavailable;
 
-  /// No description provided for @pinCreateTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Crear PIN'**
-  String get pinCreateTitle;
-
   /// No description provided for @pinChangeTitle.
   ///
   /// In es, this message translates to:
   /// **'Cambiar PIN'**
   String get pinChangeTitle;
-
-  /// No description provided for @pinDisableTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Desactivar bloqueo'**
-  String get pinDisableTitle;
 
   /// No description provided for @pinStepCurrent.
   ///
@@ -512,23 +488,11 @@ abstract class AppLocalizations {
   /// **'Repitan el PIN nuevo'**
   String get pinStepConfirm;
 
-  /// No description provided for @pinCreated.
-  ///
-  /// In es, this message translates to:
-  /// **'Bloqueo activado'**
-  String get pinCreated;
-
   /// No description provided for @pinChanged.
   ///
   /// In es, this message translates to:
   /// **'PIN cambiado'**
   String get pinChanged;
-
-  /// No description provided for @lockDisabled.
-  ///
-  /// In es, this message translates to:
-  /// **'Bloqueo desactivado'**
-  String get lockDisabled;
 
   /// No description provided for @homeGreetingName.
   ///
@@ -613,18 +577,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cerrar sesión'**
   String get signOut;
-
-  /// No description provided for @signOutConfirmTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Cerrar sesión?'**
-  String get signOutConfirmTitle;
-
-  /// No description provided for @signOutConfirmMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Para volver a entrar necesitarán un código nuevo en su correo. El PIN de este teléfono se conserva.'**
-  String get signOutConfirmMessage;
 
   /// No description provided for @cancel.
   ///
@@ -907,6 +859,114 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Correo'**
   String get accountEmail;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @householdRenameTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el nombre del hogar'**
+  String get householdRenameTitle;
+
+  /// No description provided for @householdRenamed.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del hogar cambiado'**
+  String get householdRenamed;
+
+  /// No description provided for @accountNameEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar su nombre'**
+  String get accountNameEdit;
+
+  /// No description provided for @accountNameSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre guardado'**
+  String get accountNameSaved;
+
+  /// No description provided for @signOutHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelve a pedir el PIN'**
+  String get signOutHelp;
+
+  /// No description provided for @unlinkDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Desvincular este teléfono'**
+  String get unlinkDevice;
+
+  /// No description provided for @unlinkDeviceHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Cierra la cuenta aquí y borra el PIN'**
+  String get unlinkDeviceHelp;
+
+  /// No description provided for @unlinkConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desvincular este teléfono?'**
+  String get unlinkConfirmTitle;
+
+  /// No description provided for @unlinkConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se cierra la cuenta en este teléfono y se borra su PIN. Para volver a usar NEXO tendrán que entrar con un código en su correo y crear un PIN nuevo. Los datos del hogar no se pierden.'**
+  String get unlinkConfirmMessage;
+
+  /// No description provided for @unlinkAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Desvincular'**
+  String get unlinkAction;
+
+  /// No description provided for @useAnotherAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar otra cuenta'**
+  String get useAnotherAccount;
+
+  /// No description provided for @pinSetupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Creen su PIN'**
+  String get pinSetupTitle;
+
+  /// No description provided for @pinSetupSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Con él se abre NEXO en este teléfono. Escriban {length} dígitos.'**
+  String pinSetupSubtitle(int length);
+
+  /// No description provided for @biometricOfferTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desbloquear con {method}?'**
+  String biometricOfferTitle(String method);
+
+  /// No description provided for @biometricOfferMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Así abren NEXO sin escribir el PIN. Pueden cambiarlo cuando quieran en Ajustes.'**
+  String get biometricOfferMessage;
+
+  /// No description provided for @biometricOfferAccept.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar {method}'**
+  String biometricOfferAccept(String method);
+
+  /// No description provided for @biometricOfferSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get biometricOfferSkip;
 }
 
 class _AppLocalizationsDelegate
