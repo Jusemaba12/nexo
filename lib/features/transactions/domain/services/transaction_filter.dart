@@ -60,14 +60,15 @@ List<Transaction> filterTransactions(
   ];
 }
 
-bool _matchesKind(
-  Transaction t, {
-  required TransactionKindFilter kind,
-}) => switch (kind) {
-  TransactionKindFilter.all => true,
-  TransactionKindFilter.income => t.direction == TransactionDirection.incoming,
-  TransactionKindFilter.expense => t.direction == TransactionDirection.outgoing,
-};
+/// Las transferencias solo salen en «Todos»: no son ingreso ni gasto.
+bool _matchesKind(Transaction t, {required TransactionKindFilter kind}) =>
+    switch (kind) {
+      TransactionKindFilter.all => true,
+      TransactionKindFilter.income =>
+        !t.isTransfer && t.direction == TransactionDirection.incoming,
+      TransactionKindFilter.expense =>
+        !t.isTransfer && t.direction == TransactionDirection.outgoing,
+    };
 
 /// Agrupa por día ([Transaction.occurredOn]) manteniendo el orden.
 List<({DateTime day, List<Transaction> items})> groupByDay(

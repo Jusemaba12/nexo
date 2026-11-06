@@ -20,7 +20,9 @@ import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 
 /// Añadir una cuenta del hogar con lo que tiene hoy. Ese saldo es el punto
-/// de partida: desde ahí NEXO suma y resta los movimientos.
+/// de partida: desde ahí NEXO suma y resta los movimientos. En una tarjeta
+/// de crédito se escribe lo que se debe (se guarda como saldo negativo) y,
+/// si quieren, el cupo.
 class AccountFormScreen extends ConsumerStatefulWidget {
   const AccountFormScreen({super.key});
 
@@ -33,15 +35,19 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   final TextEditingController _name = TextEditingController();
   final TextEditingController _institution = TextEditingController();
   final TextEditingController _balance = TextEditingController();
+  final TextEditingController _limit = TextEditingController();
   AccountKind _kind = AccountKind.savings;
   bool _busy = false;
   String? _error;
+
+  bool get _card => _kind == AccountKind.creditCard;
 
   @override
   void dispose() {
     _name.dispose();
     _institution.dispose();
     _balance.dispose();
+    _limit.dispose();
     super.dispose();
   }
 
@@ -58,7 +64,10 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
           name: _name.text,
           institution: _institution.text,
           kind: _kind,
-          balance: parseMoneyInput(_balance.text)!,
+          balance: _card
+              ? -parseMoneyInput(_balance.text)!
+              : parseMoneyInput(_balance.text)!,
+          creditLimit: _card ? parseMoneyInput(_limit.text) : null,
         );
     if (!mounted) return;
     switch (result) {
@@ -141,24 +150,47 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
               ),
               const SizedBox(height: NexoSizes.gap * 1.5),
               NexoInput(
-                label: l10n.accountBalanceLabel,
+                label: _card ? l10n.accountDebtLabel : l10n.accountBalanceLabel,
                 hint: l10n.amountHint,
                 controller: _balance,
                 enabled: !_busy,
                 keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
+                textInputAction: _card
+                    ? TextInputAction.next
+                    : TextInputAction.done,
                 inputFormatters: <TextInputFormatter>[
                   MoneyInputFormatter(locale: l10n.localeName),
                 ],
-                onSubmitted: (_) => _save(),
+                onSubmitted: _card ? null : (_) => _save(),
                 validator: (String? value) =>
                     parseMoneyInput(value ?? '') == null
                     ? l10n.financeErrorAmountEmpty
                     : null,
               ),
+              if (_card) ...<Widget>[
+                const SizedBox(height: NexoSizes.gap * 1.5),
+                NexoInput(
+                  label: l10n.accountLimitLabel,
+                  hint: l10n.accountLimitHint,
+                  controller: _limit,
+                  enabled: !_busy,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: <TextInputFormatter>[
+                    MoneyInputFormatter(locale: l10n.localeName),
+                  ],
+                  onSubmitted: (_) => _save(),
+                  validator: (String? value) {
+                    if ((value ?? '').trim().isEmpty) return null;
+                    final bool positive =
+                        parseMoneyInput(value!)?.isPositive ?? false;
+                    return positive ? null : l10n.financeErrorAmount;
+                  },
+                ),
+              ],
               const SizedBox(height: NexoSizes.gap),
               Text(
-                l10n.accountBalanceHelp,
+                _card ? l10n.accountDebtHelp : l10n.accountBalanceHelp,
                 style: NexoTypography.label.copyWith(
                   color: colors.textSecondary,
                 ),

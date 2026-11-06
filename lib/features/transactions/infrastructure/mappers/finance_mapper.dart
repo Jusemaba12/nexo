@@ -41,6 +41,8 @@ FinancialSnapshot snapshotFromJson(Map<String, dynamic> json) =>
           _accountFromJson(a! as Map<String, dynamic>),
       ],
       total: _cop(json['total_cents']),
+      available: _cop(json['available_cents'] ?? json['total_cents']),
+      creditDebt: _cop(json['credit_debt_cents']),
       income: _cop(json['income_cents']),
       expense: _cop(json['expense_cents']),
       previousIncome: _cop(json['previous_income_cents']),
@@ -73,6 +75,9 @@ FinancialAccount _accountFromJson(Map<String, dynamic> json) =>
       confirmedAt: json['confirmed_at'] == null
           ? null
           : _date(json['confirmed_at']),
+      creditLimit: json['credit_limit_cents'] == null
+          ? null
+          : _cop(json['credit_limit_cents']),
     );
 
 /// Fila de `household_transactions`.
@@ -116,6 +121,7 @@ Transaction transactionFromJson(Map<String, dynamic> json) => Transaction(
   },
   note: json['note'] as String? ?? '',
   createdAt: _date(json['created_at']),
+  transferId: json['transfer_id'] as String?,
 );
 
 /// Las funciones financieras lanzan el motivo como mensaje; nulo si es otro
@@ -128,6 +134,7 @@ Failure? financeFailureFromMessage(String message) => switch (message) {
   'account_not_found' => const AccountNotFoundFailure(),
   'transaction_not_found' => const TransactionNotFoundFailure(),
   'not_reversible' => const NotReversibleFailure(),
+  'same_account' => const SameAccountFailure(),
   'not_a_member' => const NotHouseholdMemberFailure(),
   _ => null,
 };

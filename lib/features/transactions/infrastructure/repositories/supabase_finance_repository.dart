@@ -11,7 +11,8 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/infrastructure/helpers/guard.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Finanzas con las funciones de la migración `20261106000000_transactions`.
+/// Finanzas con las funciones de las migraciones `20261106000000_transactions`
+/// y `20261107000000_cards_transfers`.
 class SupabaseFinanceRepository implements FinanceRepository {
   const SupabaseFinanceRepository({required this._client});
 
@@ -53,6 +54,7 @@ class SupabaseFinanceRepository implements FinanceRepository {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    Money? creditLimit,
   }) => guard<void>(
     tag: _tag,
     run: () => _rpc(
@@ -62,6 +64,47 @@ class SupabaseFinanceRepository implements FinanceRepository {
         'p_institution': institution,
         'p_kind': accountKindKey(kind),
         'p_balance_cents': balance.minor,
+        'p_credit_limit_cents': creditLimit?.minor,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> setCreditLimit({
+    required String accountId,
+    required Money? limit,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'set_credit_limit',
+      params: <String, Object?>{
+        'p_account_id': accountId,
+        'p_limit_cents': limit?.minor,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> createTransfer({
+    required String fromAccountId,
+    required String toAccountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'create_transfer',
+      params: <String, Object?>{
+        'p_from_account_id': fromAccountId,
+        'p_to_account_id': toAccountId,
+        'p_amount_cents': amount.minor,
+        'p_occurred_on': dateKey(occurredOn),
+        'p_description': description,
+        'p_note': note,
+        'p_idempotency_key': idempotencyKey,
       },
     ),
   );

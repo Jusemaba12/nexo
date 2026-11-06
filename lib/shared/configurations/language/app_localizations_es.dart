@@ -912,4 +912,86 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transactionSourceLabel => 'Origen';
+
+  @override
+  String accountAvailableCredit(String amount) {
+    return 'Disponible: $amount';
+  }
+
+  @override
+  String get accountDebtHelp =>
+      'Escriban lo que deben hoy en la tarjeta (0 si está al día). Las compras con la tarjeta suben la deuda y los pagos desde otra cuenta la bajan.';
+
+  @override
+  String get accountDebtLabel => 'Deuda actual';
+
+  @override
+  String get accountDebtShort => 'debe';
+
+  @override
+  String get accountLimitHint => 'Opcional';
+
+  @override
+  String get accountLimitLabel => 'Cupo';
+
+  @override
+  String get creditLimitEdit => 'Cambiar el cupo';
+
+  @override
+  String get creditLimitMessage =>
+      'El cupo total que les da el banco. Con él NEXO calcula cuánto les queda disponible.';
+
+  @override
+  String get creditLimitSaved => 'Cupo guardado';
+
+  @override
+  String creditLimitTitle(String account) {
+    return 'Cupo de $account';
+  }
+
+  @override
+  String get debtUpdate => 'Actualizar con la deuda del banco';
+
+  @override
+  String get debtUpdateMessage =>
+      'Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.';
+
+  @override
+  String debtUpdateTitle(String account) {
+    return 'Deuda de $account';
+  }
+
+  @override
+  String get financeErrorSameAccount => 'Elijan dos cuentas distintas.';
+
+  @override
+  String get homeAvailableLabel => 'Disponible';
+
+  @override
+  String get homeCardDebtLabel => 'Deuda de tarjetas';
+
+  @override
+  String get homeNetLabel => 'Neto del hogar';
+
+  @override
+  String get transactionKindTransfer => 'Transferencia';
+
+  @override
+  String get transferDescriptionHint => 'Ej.: Pago tarjeta Davivienda';
+
+  @override
+  String get transferFromLabel => 'Desde';
+
+  @override
+  String get transferHelp =>
+      'Movimiento entre sus cuentas: no cuenta como ingreso ni como gasto.';
+
+  @override
+  String get transferSave => 'Guardar transferencia';
+
+  @override
+  String get transferSaved => 'Transferencia guardada';
+
+  @override
+  String get transferToLabel => 'Hacia';
 }

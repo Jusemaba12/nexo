@@ -58,6 +58,12 @@ String accountKindLabel(AppLocalizations l10n, AccountKind kind) =>
       AccountKind.other => l10n.accountKindOther,
     };
 
+IconData accountIcon(AccountKind kind) => switch (kind) {
+  AccountKind.creditCard => Icons.credit_card_rounded,
+  AccountKind.cash => Icons.payments_outlined,
+  _ => Icons.account_balance_outlined,
+};
+
 String sourceLabel(AppLocalizations l10n, TransactionSource source) =>
     switch (source) {
       TransactionSource.manual => l10n.sourceManual,
@@ -91,6 +97,7 @@ String financeFailureMessage(
   InvalidDateFailure() => l10n.financeErrorDate,
   InvalidCategoryFailure() => l10n.financeErrorCategory,
   InvalidAccountNameFailure() => l10n.financeErrorAccountName,
+  SameAccountFailure() => l10n.financeErrorSameAccount,
   AccountNotFoundFailure() => l10n.financeErrorAccount,
   TransactionNotFoundFailure() => l10n.financeErrorTransaction,
   NotReversibleFailure() => l10n.financeErrorNotReversible,

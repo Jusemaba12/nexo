@@ -10,7 +10,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'create_account_use_case.g.dart';
 
 /// Crea una cuenta del hogar con su saldo de hoy, que es el punto de partida
-/// del saldo conciliado.
+/// del saldo conciliado. En las tarjetas el saldo es la deuda en negativo y
+/// el cupo es opcional; en las demás cuentas el cupo se ignora.
 class CreateAccountUseCase {
   const CreateAccountUseCase({required this._repository});
 
@@ -21,6 +22,7 @@ class CreateAccountUseCase {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    Money? creditLimit,
   }) {
     if (!isValidAccountName(name) ||
         institution.trim().length > accountNameMaxLength) {
@@ -28,11 +30,18 @@ class CreateAccountUseCase {
         const Err<void>(InvalidAccountNameFailure()),
       );
     }
+    final Money? limit = kind == AccountKind.creditCard ? creditLimit : null;
+    if (limit != null && !limit.isPositive) {
+      return Future<Result<void>>.value(
+        const Err<void>(InvalidAmountFailure()),
+      );
+    }
     return _repository.createAccount(
       name: name.trim(),
       institution: institution.trim(),
       kind: kind,
       balance: balance,
+      creditLimit: limit,
     );
   }
 }

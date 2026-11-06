@@ -14,12 +14,33 @@ abstract interface class FinanceRepository {
   /// Del más reciente al más antiguo.
   Future<Result<List<Transaction>>> transactions();
 
-  /// Crea una cuenta con su saldo de hoy.
+  /// Crea una cuenta con su saldo de hoy (negativo si es la deuda de una
+  /// tarjeta) y, en tarjetas, su cupo.
   Future<Result<void>> createAccount({
     required String name,
     required String institution,
     required AccountKind kind,
     required Money balance,
+    Money? creditLimit,
+  });
+
+  /// Cupo de una tarjeta; nulo lo quita.
+  Future<Result<void>> setCreditLimit({
+    required String accountId,
+    required Money? limit,
+  });
+
+  /// Mueve [amount] de una cuenta a otra del hogar (también pagar una
+  /// tarjeta). No es ingreso ni gasto. Con la misma [idempotencyKey] no se
+  /// duplica.
+  Future<Result<void>> createTransfer({
+    required String fromAccountId,
+    required String toAccountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
   });
 
   /// Confirma el saldo actual de una cuenta.
@@ -43,6 +64,7 @@ abstract interface class FinanceRepository {
     required String note,
   });
 
-  /// Anula un movimiento registrado a mano.
+  /// Anula un movimiento registrado a mano (las dos partes si es una
+  /// transferencia).
   Future<Result<void>> reverse(String transactionId);
 }

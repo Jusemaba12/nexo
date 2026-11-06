@@ -910,4 +910,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transactionSourceLabel => 'Source';
+
+  @override
+  String accountAvailableCredit(String amount) {
+    return 'Available: $amount';
+  }
+
+  @override
+  String get accountDebtHelp =>
+      'Enter what you owe on the card today (0 if it\'s paid off). Card purchases raise the debt and payments from another account lower it.';
+
+  @override
+  String get accountDebtLabel => 'Current debt';
+
+  @override
+  String get accountDebtShort => 'owed';
+
+  @override
+  String get accountLimitHint => 'Optional';
+
+  @override
+  String get accountLimitLabel => 'Credit limit';
+
+  @override
+  String get creditLimitEdit => 'Change the credit limit';
+
+  @override
+  String get creditLimitMessage =>
+      'The total limit the bank gives you. NEXO uses it to work out how much is still available.';
+
+  @override
+  String get creditLimitSaved => 'Credit limit saved';
+
+  @override
+  String creditLimitTitle(String account) {
+    return '$account credit limit';
+  }
+
+  @override
+  String get debtUpdate => 'Update with the bank\'s debt';
+
+  @override
+  String get debtUpdateMessage =>
+      'Enter what you owe now according to the bank. NEXO takes it as confirmed and keeps adding purchases and subtracting payments from here.';
+
+  @override
+  String debtUpdateTitle(String account) {
+    return '$account debt';
+  }
+
+  @override
+  String get financeErrorSameAccount => 'Pick two different accounts.';
+
+  @override
+  String get homeAvailableLabel => 'Available';
+
+  @override
+  String get homeCardDebtLabel => 'Card debt';
+
+  @override
+  String get homeNetLabel => 'Household net';
+
+  @override
+  String get transactionKindTransfer => 'Transfer';
+
+  @override
+  String get transferDescriptionHint => 'E.g. Credit card payment';
+
+  @override
+  String get transferFromLabel => 'From';
+
+  @override
+  String get transferHelp =>
+      'A move between your accounts: it doesn\'t count as income or expense.';
+
+  @override
+  String get transferSave => 'Save transfer';
+
+  @override
+  String get transferSaved => 'Transfer saved';
+
+  @override
+  String get transferToLabel => 'To';
 }

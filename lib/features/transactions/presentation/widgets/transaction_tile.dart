@@ -24,12 +24,16 @@ class TransactionTile extends StatelessWidget {
     final Transaction t = transaction;
     final bool reversed = t.isReversed;
     final String title = t.description.isEmpty
-        ? (t.category == null
+        ? (t.isTransfer
+              ? l10n.transactionKindTransfer
+              : t.category == null
               ? l10n.transactionNoDescription
               : categoryLabel(l10n, t.category!))
         : t.description;
     final String subtitle = reversed
         ? l10n.transactionReversed
+        : t.isTransfer
+        ? l10n.transactionKindTransfer
         : (t.category == null
               ? l10n.categoryNone
               : categoryLabel(l10n, t.category!));
@@ -50,8 +54,12 @@ class TransactionTile extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  categoryIcon(t.category),
-                  color: t.direction == TransactionDirection.incoming
+                  t.isTransfer
+                      ? Icons.swap_horiz_rounded
+                      : categoryIcon(t.category),
+                  color:
+                      !t.isTransfer &&
+                          t.direction == TransactionDirection.incoming
                       ? colors.success
                       : colors.textPrimary,
                 ),
@@ -89,7 +97,8 @@ class TransactionTile extends StatelessWidget {
                 money: t.signedAmount,
                 size: NexoAmountSize.list,
                 signed: true,
-                colorBySign: !reversed,
+                // Una transferencia no es ingreso ni gasto: sin color.
+                colorBySign: !reversed && !t.isTransfer,
                 showDecimals: false,
               ),
             ],

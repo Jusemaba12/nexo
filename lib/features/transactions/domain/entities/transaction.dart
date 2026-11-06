@@ -39,6 +39,7 @@ class Transaction {
     required this.classification,
     required this.note,
     required this.createdAt,
+    this.transferId,
   });
 
   final String id;
@@ -63,6 +64,12 @@ class Transaction {
   final Classification classification;
   final String note;
   final DateTime createdAt;
+
+  /// Los dos lados de una transferencia entre cuentas comparten este id.
+  final String? transferId;
+
+  /// Movimiento entre cuentas del hogar: no es ingreso ni gasto.
+  bool get isTransfer => type == TransactionType.transfer;
 
   /// Con signo: positivo si entra, negativo si sale.
   Money get signedAmount =>

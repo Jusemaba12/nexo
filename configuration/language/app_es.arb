@@ -441,5 +441,50 @@
   "transactionReversedHelp": "Anulado: no cuenta en el saldo ni en el resumen.",
   "transactionSaveExpense": "Guardar gasto",
   "transactionSaveIncome": "Guardar ingreso",
-  "transactionSourceLabel": "Origen"
+  "transactionSourceLabel": "Origen",
+  "accountAvailableCredit": "Disponible: {amount}",
+  "@accountAvailableCredit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDebtHelp": "Escriban lo que deben hoy en la tarjeta (0 si está al día). Las compras con la tarjeta suben la deuda y los pagos desde otra cuenta la bajan.",
+  "accountDebtLabel": "Deuda actual",
+  "accountDebtShort": "debe",
+  "accountLimitHint": "Opcional",
+  "accountLimitLabel": "Cupo",
+  "creditLimitEdit": "Cambiar el cupo",
+  "creditLimitMessage": "El cupo total que les da el banco. Con él NEXO calcula cuánto les queda disponible.",
+  "creditLimitSaved": "Cupo guardado",
+  "creditLimitTitle": "Cupo de {account}",
+  "@creditLimitTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "debtUpdate": "Actualizar con la deuda del banco",
+  "debtUpdateMessage": "Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.",
+  "debtUpdateTitle": "Deuda de {account}",
+  "@debtUpdateTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "financeErrorSameAccount": "Elijan dos cuentas distintas.",
+  "homeAvailableLabel": "Disponible",
+  "homeCardDebtLabel": "Deuda de tarjetas",
+  "homeNetLabel": "Neto del hogar",
+  "transactionKindTransfer": "Transferencia",
+  "transferDescriptionHint": "Ej.: Pago tarjeta Davivienda",
+  "transferFromLabel": "Desde",
+  "transferHelp": "Movimiento entre sus cuentas: no cuenta como ingreso ni como gasto.",
+  "transferSave": "Guardar transferencia",
+  "transferSaved": "Transferencia guardada",
+  "transferToLabel": "Hacia"
 }

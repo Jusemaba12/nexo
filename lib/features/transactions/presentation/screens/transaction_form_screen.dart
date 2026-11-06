@@ -27,8 +27,13 @@ import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 
-/// Registrar a mano un gasto o un ingreso (p. ej. un pago en efectivo). Sin
-/// categoría, NEXO la pone sola por el comercio.
+/// Qué se registra: un gasto, un ingreso o una transferencia entre cuentas.
+enum _Kind { expense, income, transfer }
+
+/// Registrar a mano un gasto, un ingreso (p. ej. un pago en efectivo) o una
+/// transferencia entre cuentas (p. ej. pagar la tarjeta desde Nu). Sin
+/// categoría, NEXO la pone sola por el comercio; las transferencias no
+/// llevan categoría porque no son ingreso ni gasto.
 class TransactionFormScreen extends ConsumerStatefulWidget {
   const TransactionFormScreen({super.key});
 
@@ -46,9 +51,13 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   /// La misma clave en cada intento: guardar dos veces no duplica.
   late final String _key = ref.read(uniqueKeyProvider)();
   late DateTime _day = _today;
-  bool _income = false;
+  _Kind _kind = _Kind.expense;
   TransactionCategory? _category;
   String? _accountId;
+  String? _toAccountId;
+
+  bool get _income => _kind == _Kind.income;
+  bool get _transfer => _kind == _Kind.transfer;
   bool _busy = false;
   String? _error;
 
@@ -84,37 +93,51 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
     if (picked != null) setState(() => _day = picked);
   }
 
-  Future<void> _save({required String accountId}) async {
+  Future<void> _save({
+    required String accountId,
+    required String toAccountId,
+  }) async {
     if (!_form.currentState!.validate()) return;
     final AppLocalizations l10n = context.l10n;
     setState(() {
       _busy = true;
       _error = null;
     });
-    final Result<void> result = await ref
-        .read(financeControllerProvider.notifier)
-        .addTransaction(
-          draft: ManualTransactionDraft(
-            accountId: accountId,
-            isIncome: _income,
+    final FinanceController finance = ref.read(
+      financeControllerProvider.notifier,
+    );
+    final Result<void> result = _transfer
+        ? await finance.addTransfer(
+            fromAccountId: accountId,
+            toAccountId: toAccountId,
             amount: parseMoneyInput(_amount.text)!,
             occurredOn: _day,
             description: _description.text,
-            category: _category,
             note: _note.text,
-          ),
-          idempotencyKey: _key,
-        );
+            idempotencyKey: _key,
+          )
+        : await finance.addTransaction(
+            draft: ManualTransactionDraft(
+              accountId: accountId,
+              isIncome: _income,
+              amount: parseMoneyInput(_amount.text)!,
+              occurredOn: _day,
+              description: _description.text,
+              category: _category,
+              note: _note.text,
+            ),
+            idempotencyKey: _key,
+          );
     if (!mounted) return;
     switch (result) {
       case Ok<void>():
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              _income
-                  ? l10n.transactionIncomeSaved
-                  : l10n.transactionExpenseSaved,
-            ),
+            content: Text(switch (_kind) {
+              _Kind.expense => l10n.transactionExpenseSaved,
+              _Kind.income => l10n.transactionIncomeSaved,
+              _Kind.transfer => l10n.transferSaved,
+            }),
           ),
         );
         context.pop();
@@ -176,12 +199,33 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   }) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    final String accountId = accounts
-        .firstWhere(
-          (FinancialAccount a) => a.id == _accountId,
-          orElse: () => accounts.first,
-        )
-        .id;
+    // Por defecto la transferencia sale de una cuenta que no es tarjeta y
+    // llega a otra (una tarjeta si hay: pagarla es lo más común).
+    final FinancialAccount from = accounts.firstWhere(
+      (FinancialAccount a) => a.id == _accountId,
+      orElse: () => _transfer
+          ? accounts.firstWhere(
+              (FinancialAccount a) => !a.isCreditCard,
+              orElse: () => accounts.first,
+            )
+          : accounts.first,
+    );
+    final String accountId = from.id;
+    final List<FinancialAccount> targets = <FinancialAccount>[
+      for (final FinancialAccount a in accounts)
+        if (a.id != accountId) a,
+    ];
+    final String toAccountId = targets.isEmpty
+        ? accountId
+        : targets
+              .firstWhere(
+                (FinancialAccount a) => a.id == _toAccountId,
+                orElse: () => targets.firstWhere(
+                  (FinancialAccount a) => a.isCreditCard,
+                  orElse: () => targets.first,
+                ),
+              )
+              .id;
     return Form(
       key: _form,
       child: ListView(
@@ -192,26 +236,36 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
         children: <Widget>[
           NexoScreenHeader(title: l10n.transactionFormTitle),
           const SizedBox(height: NexoSizes.blockGap),
-          SegmentedButton<bool>(
-            segments: <ButtonSegment<bool>>[
-              ButtonSegment<bool>(
-                value: false,
+          SegmentedButton<_Kind>(
+            showSelectedIcon: false,
+            segments: <ButtonSegment<_Kind>>[
+              ButtonSegment<_Kind>(
+                value: _Kind.expense,
                 icon: const Icon(Icons.north_east_rounded),
                 label: Text(l10n.transactionKindExpense),
               ),
-              ButtonSegment<bool>(
-                value: true,
+              ButtonSegment<_Kind>(
+                value: _Kind.income,
                 icon: const Icon(Icons.south_west_rounded),
                 label: Text(l10n.transactionKindIncome),
               ),
+              if (accounts.length > 1)
+                ButtonSegment<_Kind>(
+                  value: _Kind.transfer,
+                  icon: const Icon(Icons.swap_horiz_rounded),
+                  label: Text(l10n.transactionKindTransfer),
+                ),
             ],
-            selected: <bool>{_income},
+            selected: <_Kind>{_kind},
             onSelectionChanged: _busy
                 ? null
-                : (Set<bool> selected) => setState(() {
-                    _income = selected.single;
-                    // Una categoría de gasto no vale para un ingreso.
-                    if (_category?.isIncome != _income) _category = null;
+                : (Set<_Kind> selected) => setState(() {
+                    _kind = selected.single;
+                    // Una categoría de gasto no vale para un ingreso, y una
+                    // transferencia no lleva categoría.
+                    if (_transfer || _category?.isIncome != _income) {
+                      _category = null;
+                    }
                   }),
           ),
           const SizedBox(height: NexoSizes.blockGap),
@@ -235,9 +289,11 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
           const SizedBox(height: NexoSizes.gap * 1.5),
           NexoInput(
             label: l10n.transactionDescriptionLabel,
-            hint: _income
-                ? l10n.transactionDescriptionIncomeHint
-                : l10n.transactionDescriptionExpenseHint,
+            hint: switch (_kind) {
+              _Kind.expense => l10n.transactionDescriptionExpenseHint,
+              _Kind.income => l10n.transactionDescriptionIncomeHint,
+              _Kind.transfer => l10n.transferDescriptionHint,
+            },
             controller: _description,
             enabled: !_busy,
             textInputAction: TextInputAction.next,
@@ -250,17 +306,18 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
-                ListTile(
-                  leading: Icon(categoryIcon(_category)),
-                  title: Text(l10n.transactionCategoryLabel),
-                  subtitle: Text(
-                    _category == null
-                        ? l10n.categoryAutomatic
-                        : categoryLabel(l10n, _category!),
+                if (!_transfer)
+                  ListTile(
+                    leading: Icon(categoryIcon(_category)),
+                    title: Text(l10n.transactionCategoryLabel),
+                    subtitle: Text(
+                      _category == null
+                          ? l10n.categoryAutomatic
+                          : categoryLabel(l10n, _category!),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: _busy ? null : _pickCategory,
                   ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: _busy ? null : _pickCategory,
-                ),
                 ListTile(
                   leading: const Icon(Icons.event_outlined),
                   title: Text(l10n.transactionDateLabel),
@@ -269,23 +326,28 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   onTap: _busy ? null : _pickDay,
                 ),
                 if (accounts.length > 1)
-                  ListTile(
-                    leading: const Icon(Icons.account_balance_outlined),
-                    title: Text(l10n.transactionAccountLabel),
-                    trailing: DropdownButton<String>(
-                      value: accountId,
-                      underline: const SizedBox.shrink(),
-                      items: <DropdownMenuItem<String>>[
-                        for (final FinancialAccount a in accounts)
-                          DropdownMenuItem<String>(
-                            value: a.id,
-                            child: Text(a.name),
-                          ),
-                      ],
-                      onChanged: _busy
-                          ? null
-                          : (String? id) => setState(() => _accountId = id),
-                    ),
+                  _AccountPicker(
+                    icon: _transfer
+                        ? Icons.logout_rounded
+                        : Icons.account_balance_outlined,
+                    label: _transfer
+                        ? l10n.transferFromLabel
+                        : l10n.transactionAccountLabel,
+                    accounts: accounts,
+                    value: accountId,
+                    onChanged: _busy
+                        ? null
+                        : (String id) => setState(() => _accountId = id),
+                  ),
+                if (_transfer && targets.isNotEmpty)
+                  _AccountPicker(
+                    icon: Icons.login_rounded,
+                    label: l10n.transferToLabel,
+                    accounts: targets,
+                    value: toAccountId,
+                    onChanged: _busy
+                        ? null
+                        : (String id) => setState(() => _toAccountId = id),
                   ),
               ],
             ),
@@ -314,14 +376,53 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
           ],
           const SizedBox(height: NexoSizes.blockGap),
           NexoPrimaryButton(
-            label: _income
-                ? l10n.transactionSaveIncome
-                : l10n.transactionSaveExpense,
+            label: switch (_kind) {
+              _Kind.expense => l10n.transactionSaveExpense,
+              _Kind.income => l10n.transactionSaveIncome,
+              _Kind.transfer => l10n.transferSave,
+            },
             loading: _busy,
-            onPressed: () => _save(accountId: accountId),
+            onPressed: () =>
+                _save(accountId: accountId, toAccountId: toAccountId),
           ),
         ],
       ),
     );
   }
+}
+
+/// Fila con el selector de cuenta.
+class _AccountPicker extends StatelessWidget {
+  const _AccountPicker({
+    required this.icon,
+    required this.label,
+    required this.accounts,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final IconData icon;
+  final String label;
+  final List<FinancialAccount> accounts;
+  final String value;
+  final ValueChanged<String>? onChanged;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: Icon(icon),
+    title: Text(label),
+    trailing: DropdownButton<String>(
+      value: value,
+      underline: const SizedBox.shrink(),
+      items: <DropdownMenuItem<String>>[
+        for (final FinancialAccount a in accounts)
+          DropdownMenuItem<String>(value: a.id, child: Text(a.name)),
+      ],
+      onChanged: onChanged == null
+          ? null
+          : (String? id) {
+              if (id != null) onChanged!(id);
+            },
+    ),
+  );
 }

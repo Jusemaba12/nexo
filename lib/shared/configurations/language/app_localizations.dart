@@ -1645,6 +1645,150 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Origen'**
   String get transactionSourceLabel;
+
+  /// No description provided for @accountAvailableCredit.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible: {amount}'**
+  String accountAvailableCredit(String amount);
+
+  /// No description provided for @accountDebtHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban lo que deben hoy en la tarjeta (0 si está al día). Las compras con la tarjeta suben la deuda y los pagos desde otra cuenta la bajan.'**
+  String get accountDebtHelp;
+
+  /// No description provided for @accountDebtLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Deuda actual'**
+  String get accountDebtLabel;
+
+  /// No description provided for @accountDebtShort.
+  ///
+  /// In es, this message translates to:
+  /// **'debe'**
+  String get accountDebtShort;
+
+  /// No description provided for @accountLimitHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get accountLimitHint;
+
+  /// No description provided for @accountLimitLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cupo'**
+  String get accountLimitLabel;
+
+  /// No description provided for @creditLimitEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar el cupo'**
+  String get creditLimitEdit;
+
+  /// No description provided for @creditLimitMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'El cupo total que les da el banco. Con él NEXO calcula cuánto les queda disponible.'**
+  String get creditLimitMessage;
+
+  /// No description provided for @creditLimitSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Cupo guardado'**
+  String get creditLimitSaved;
+
+  /// No description provided for @creditLimitTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cupo de {account}'**
+  String creditLimitTitle(String account);
+
+  /// No description provided for @debtUpdate.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar con la deuda del banco'**
+  String get debtUpdate;
+
+  /// No description provided for @debtUpdateMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.'**
+  String get debtUpdateMessage;
+
+  /// No description provided for @debtUpdateTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Deuda de {account}'**
+  String debtUpdateTitle(String account);
+
+  /// No description provided for @financeErrorSameAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan dos cuentas distintas.'**
+  String get financeErrorSameAccount;
+
+  /// No description provided for @homeAvailableLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible'**
+  String get homeAvailableLabel;
+
+  /// No description provided for @homeCardDebtLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Deuda de tarjetas'**
+  String get homeCardDebtLabel;
+
+  /// No description provided for @homeNetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Neto del hogar'**
+  String get homeNetLabel;
+
+  /// No description provided for @transactionKindTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia'**
+  String get transactionKindTransfer;
+
+  /// No description provided for @transferDescriptionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: Pago tarjeta Davivienda'**
+  String get transferDescriptionHint;
+
+  /// No description provided for @transferFromLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde'**
+  String get transferFromLabel;
+
+  /// No description provided for @transferHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento entre sus cuentas: no cuenta como ingreso ni como gasto.'**
+  String get transferHelp;
+
+  /// No description provided for @transferSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar transferencia'**
+  String get transferSave;
+
+  /// No description provided for @transferSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Transferencia guardada'**
+  String get transferSaved;
+
+  /// No description provided for @transferToLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacia'**
+  String get transferToLabel;
 }
 
 class _AppLocalizationsDelegate

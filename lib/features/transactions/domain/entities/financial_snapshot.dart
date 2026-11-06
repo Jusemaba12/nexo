@@ -13,6 +13,8 @@ class FinancialSnapshot {
     required this.monthStart,
     required this.accounts,
     required this.total,
+    required this.available,
+    required this.creditDebt,
     required this.income,
     required this.expense,
     required this.previousIncome,
@@ -27,6 +29,8 @@ class FinancialSnapshot {
         monthStart: DateTime(today.year, today.month),
         accounts: const <FinancialAccount>[],
         total: const Money.zero(currency: Currency.cop),
+        available: const Money.zero(currency: Currency.cop),
+        creditDebt: const Money.zero(currency: Currency.cop),
         income: const Money.zero(currency: Currency.cop),
         expense: const Money.zero(currency: Currency.cop),
         previousIncome: const Money.zero(currency: Currency.cop),
@@ -39,8 +43,15 @@ class FinancialSnapshot {
   final DateTime monthStart;
   final List<FinancialAccount> accounts;
 
-  /// Suma de los saldos conciliados.
+  /// Neto: suma de los saldos conciliados (lo disponible menos lo que se
+  /// debe en tarjetas).
   final Money total;
+
+  /// Plata en las cuentas que no son tarjetas.
+  final Money available;
+
+  /// Lo que se debe en las tarjetas de crédito (positivo).
+  final Money creditDebt;
 
   /// Ingresos y gastos (menos devoluciones) del mes en curso.
   final Money income;

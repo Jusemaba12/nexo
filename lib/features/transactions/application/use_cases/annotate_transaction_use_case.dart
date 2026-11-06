@@ -24,7 +24,9 @@ class AnnotateTransactionUseCase {
     required String note,
   }) {
     final bool income = transaction.direction == TransactionDirection.incoming;
-    if (category != null && category.isIncome != income) {
+    // Una transferencia no es ingreso ni gasto: no lleva categoría.
+    if (category != null &&
+        (transaction.isTransfer || category.isIncome != income)) {
       return Future<Result<void>>.value(
         const Err<void>(InvalidCategoryFailure()),
       );

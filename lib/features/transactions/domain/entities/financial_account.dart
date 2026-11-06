@@ -4,6 +4,10 @@ enum AccountKind { savings, checking, cash, creditCard, other }
 
 /// Cuenta del hogar con su saldo conciliado: el último saldo confirmado
 /// ([confirmedBalance], el [confirmedAt]) más los movimientos posteriores.
+///
+/// En las tarjetas de crédito el saldo es negativo cuando se debe: una
+/// deuda de $1.500.000 es un saldo de −$1.500.000. Comprar con la tarjeta
+/// la baja (más deuda); pagarla desde otra cuenta es una transferencia.
 class FinancialAccount {
   const FinancialAccount({
     required this.id,
@@ -13,6 +17,7 @@ class FinancialAccount {
     required this.balance,
     required this.confirmedBalance,
     required this.confirmedAt,
+    this.creditLimit,
   });
 
   final String id;
@@ -24,4 +29,18 @@ class FinancialAccount {
   final Money balance;
   final Money? confirmedBalance;
   final DateTime? confirmedAt;
+
+  /// Cupo de la tarjeta, si lo escribieron.
+  final Money? creditLimit;
+
+  bool get isCreditCard => kind == AccountKind.creditCard;
+
+  /// Lo que se debe en una tarjeta (positivo); cero si no hay deuda.
+  Money get debt => balance.isNegative ? -balance : balance - balance;
+
+  /// Cupo menos deuda, o nulo sin cupo.
+  Money? get availableCredit {
+    final Money? limit = creditLimit;
+    return limit == null ? null : limit - debt;
+  }
 }

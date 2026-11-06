@@ -4,9 +4,11 @@ import 'package:nexo/features/household/presentation/providers/household/househo
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_account_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_manual_transaction_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/create_transfer_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/read_finance_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/record_balance_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/reverse_transaction_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/set_credit_limit_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
@@ -61,6 +63,7 @@ class FinanceController extends _$FinanceController {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    Money? creditLimit,
   }) async => _reloadIfOk(
     await ref
         .read(createAccountUseCaseProvider)
@@ -69,6 +72,38 @@ class FinanceController extends _$FinanceController {
           institution: institution,
           kind: kind,
           balance: balance,
+          creditLimit: creditLimit,
+        ),
+  );
+
+  Future<Result<void>> setCreditLimit({
+    required String accountId,
+    required Money? limit,
+  }) async => _reloadIfOk(
+    await ref
+        .read(setCreditLimitUseCaseProvider)
+        .call(accountId: accountId, limit: limit),
+  );
+
+  Future<Result<void>> addTransfer({
+    required String fromAccountId,
+    required String toAccountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  }) async => _reloadIfOk(
+    await ref
+        .read(createTransferUseCaseProvider)
+        .call(
+          fromAccountId: fromAccountId,
+          toAccountId: toAccountId,
+          amount: amount,
+          occurredOn: occurredOn,
+          description: description,
+          note: note,
+          idempotencyKey: idempotencyKey,
         ),
   );
 

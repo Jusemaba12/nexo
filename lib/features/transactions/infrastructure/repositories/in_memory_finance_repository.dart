@@ -89,6 +89,14 @@ class InMemoryFinanceRepository implements FinanceRepository {
         monthStart: monthStart,
         accounts: accounts,
         total: sum(accounts.map((FinancialAccount a) => a.balance)),
+        available: sum(<Money>[
+          for (final FinancialAccount a in accounts)
+            if (!a.isCreditCard) a.balance,
+        ]),
+        creditDebt: sum(<Money>[
+          for (final FinancialAccount a in accounts)
+            if (a.isCreditCard) a.debt,
+        ]),
         income: earned(monthStart, nextMonth),
         expense: spent(monthStart, nextMonth),
         previousIncome: earned(previousStart, monthStart),
@@ -124,6 +132,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
       balance: balance,
       confirmedBalance: account.confirmed,
       confirmedAt: account.confirmedAt,
+      creditLimit: account.creditLimit,
     );
   }
 
@@ -137,7 +146,11 @@ class InMemoryFinanceRepository implements FinanceRepository {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    Money? creditLimit,
   }) async {
+    if (creditLimit != null && kind != AccountKind.creditCard) {
+      return const Err<void>(InvalidAccountNameFailure());
+    }
     _accounts.add(
       _Account(
         id: _id('account'),
@@ -147,8 +160,72 @@ class InMemoryFinanceRepository implements FinanceRepository {
         confirmed: balance,
         confirmedAt: _clock(),
         confirmedOrder: ++_ids,
+        creditLimit: creditLimit,
       ),
     );
+    return ok;
+  }
+
+  _Account? _account(String id) =>
+      _accounts.where((_Account a) => a.id == id).firstOrNull;
+
+  @override
+  Future<Result<void>> setCreditLimit({
+    required String accountId,
+    required Money? limit,
+  }) async {
+    final _Account? account = _account(accountId);
+    if (account == null) return const Err<void>(AccountNotFoundFailure());
+    account.creditLimit = limit;
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> createTransfer({
+    required String fromAccountId,
+    required String toAccountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  }) async {
+    if (_keys.containsKey('transfer:$idempotencyKey')) return ok;
+    if (_account(fromAccountId) == null || _account(toAccountId) == null) {
+      return const Err<void>(AccountNotFoundFailure());
+    }
+    if (fromAccountId == toAccountId) {
+      return const Err<void>(SameAccountFailure());
+    }
+    final String transferId = _id('transfer');
+    _keys['transfer:$idempotencyKey'] = transferId;
+    for (final (String accountId, TransactionDirection direction)
+        in <(String, TransactionDirection)>[
+          (fromAccountId, TransactionDirection.outgoing),
+          (toAccountId, TransactionDirection.incoming),
+        ]) {
+      final String id = _id('tx');
+      _order[id] = _ids;
+      _transactions.add(
+        Transaction(
+          id: id,
+          accountId: accountId,
+          source: TransactionSource.manual,
+          description: description.trim(),
+          merchant: description.trim().toLowerCase(),
+          amount: amount,
+          type: TransactionType.transfer,
+          direction: direction,
+          occurredOn: occurredOn,
+          status: TransactionStatus.posted,
+          category: null,
+          classification: Classification.user,
+          note: note.trim(),
+          createdAt: _clock(),
+          transferId: transferId,
+        ),
+      );
+    }
     return ok;
   }
 
@@ -157,9 +234,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
     required String accountId,
     required Money balance,
   }) async {
-    final _Account? account = _accounts
-        .where((_Account a) => a.id == accountId)
-        .firstOrNull;
+    final _Account? account = _account(accountId);
     if (account == null) return const Err<void>(AccountNotFoundFailure());
     account
       ..confirmed = balance
@@ -220,6 +295,9 @@ class InMemoryFinanceRepository implements FinanceRepository {
     );
     if (index < 0) return const Err<void>(TransactionNotFoundFailure());
     final Transaction tx = _transactions[index];
+    if (tx.isTransfer && category != null) {
+      return const Err<void>(InvalidCategoryFailure());
+    }
     _transactions[index] = _copy(
       tx,
       category: category,
@@ -254,7 +332,14 @@ class InMemoryFinanceRepository implements FinanceRepository {
     if (index < 0) return const Err<void>(TransactionNotFoundFailure());
     final Transaction tx = _transactions[index];
     if (!tx.canReverse) return const Err<void>(NotReversibleFailure());
-    _transactions[index] = _copy(tx, status: TransactionStatus.reversed);
+    for (int i = 0; i < _transactions.length; i++) {
+      final Transaction other = _transactions[i];
+      final bool sameTransfer =
+          tx.transferId != null && other.transferId == tx.transferId;
+      if (i == index || sameTransfer) {
+        _transactions[i] = _copy(other, status: TransactionStatus.reversed);
+      }
+    }
     return ok;
   }
 
@@ -279,6 +364,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
     classification: classification ?? t.classification,
     note: note ?? t.note,
     createdAt: t.createdAt,
+    transferId: t.transferId,
   );
 }
 
@@ -291,6 +377,7 @@ class _Account {
     required this.confirmed,
     required this.confirmedAt,
     required this.confirmedOrder,
+    this.creditLimit,
   });
 
   final String id;
@@ -300,4 +387,5 @@ class _Account {
   Money confirmed;
   DateTime confirmedAt;
   int confirmedOrder;
+  Money? creditLimit;
 }

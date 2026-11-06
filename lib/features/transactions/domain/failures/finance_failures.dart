@@ -20,6 +20,11 @@ final class InvalidAccountNameFailure extends Failure {
   const InvalidAccountNameFailure();
 }
 
+/// Transferencia de una cuenta a sí misma.
+final class SameAccountFailure extends Failure {
+  const SameAccountFailure();
+}
+
 /// La cuenta no existe o no es del hogar.
 final class AccountNotFoundFailure extends Failure {
   const AccountNotFoundFailure();

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+
 import '../../helpers/app_harness.dart';
 
 /// Modo local con PIN: la app abre en Inicio tras desbloquear.
@@ -130,5 +132,76 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Saldo actualizado'), findsOneWidget);
     expect(find.text(r'$ 1.200.000', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('tarjeta de crédito y pagarla con una transferencia', (
+    WidgetTester tester,
+  ) async {
+    await pumpUnlockedApp(tester);
+    await _addAccount(tester);
+    await _waitForSnackBar(tester);
+
+    // La tarjeta se añade desde Ajustes → Cuentas.
+    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await tester.pumpAndSettle();
+    await scrollTo(tester, 'Añadir cuenta');
+    await tester.tap(find.text('Añadir cuenta'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Nombre'),
+      'Visa',
+    );
+    await tester.tap(find.byType(DropdownButtonFormField<AccountKind>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tarjeta de crédito').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Deuda actual'),
+      '300000',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Cupo'),
+      '1000000',
+    );
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Guardar cuenta'));
+    await tester.pumpAndSettle();
+    await _waitForSnackBar(tester);
+    expect(find.textContaining(r'Disponible: $ 700.000'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Inicio'));
+    await tester.pumpAndSettle();
+    expect(find.text('Neto del hogar'), findsOneWidget);
+    expect(find.text(r'$ 700.000', findRichText: true), findsOneWidget);
+    expect(find.text(r'$ 300.000', findRichText: true), findsOneWidget);
+
+    // Pagar parte de la tarjeta desde la cuenta del hogar.
+    await tester.tap(find.text('Registrar un movimiento'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Transferencia'));
+    await tester.pumpAndSettle();
+    expect(find.text('Categoría'), findsNothing);
+    expect(find.text('Desde'), findsOneWidget);
+    expect(find.text('Hacia'), findsOneWidget);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Valor'),
+      '100000',
+    );
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Guardar transferencia'));
+    await tester.pumpAndSettle();
+    expect(find.text('Transferencia guardada'), findsOneWidget);
+    await _waitForSnackBar(tester);
+
+    // El neto no cambia; baja la deuda y no hay gasto del mes.
+    expect(find.text(r'$ 700.000', findRichText: true), findsOneWidget);
+    expect(find.text(r'$ 200.000', findRichText: true), findsOneWidget);
+    expect(find.text('Este mes todavía no hay movimientos'), findsOneWidget);
   });
 }

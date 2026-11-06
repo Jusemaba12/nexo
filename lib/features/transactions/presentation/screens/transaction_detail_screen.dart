@@ -157,16 +157,33 @@ class TransactionDetailScreen extends ConsumerWidget {
         child: NexoErrorView(message: l10n.financeErrorTransaction),
       );
     } else {
-      final FinancialAccount? account = finance.snapshot.accounts
-          .where((FinancialAccount a) => a.id == t.accountId)
+      FinancialAccount? accountOf(String? id) => finance.snapshot.accounts
+          .where((FinancialAccount a) => a.id == id)
           .firstOrNull;
+      final FinancialAccount? account = accountOf(t.accountId);
+      // La otra parte de la transferencia dice de dónde salió o a dónde
+      // llegó la plata.
+      final Transaction? other = t.transferId == null
+          ? null
+          : finance.transactions
+                .where(
+                  (Transaction o) =>
+                      o.transferId == t.transferId && o.id != t.id,
+                )
+                .firstOrNull;
+      final FinancialAccount? otherAccount = accountOf(other?.accountId);
+      final bool outgoing = t.direction == TransactionDirection.outgoing;
+      final FinancialAccount? from = outgoing ? account : otherAccount;
+      final FinancialAccount? to = outgoing ? otherAccount : account;
       body = ListView(
         padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
         children: <Widget>[
           Text(
-            t.description.isEmpty
-                ? l10n.transactionNoDescription
-                : t.description,
+            t.description.isNotEmpty
+                ? t.description
+                : t.isTransfer
+                ? l10n.transactionKindTransfer
+                : l10n.transactionNoDescription,
             style: NexoTypography.cardTitle.copyWith(
               color: colors.textPrimary,
               decoration: t.isReversed ? TextDecoration.lineThrough : null,
@@ -176,9 +193,18 @@ class TransactionDetailScreen extends ConsumerWidget {
           NexoAmount(
             money: t.signedAmount,
             signed: true,
-            colorBySign: !t.isReversed,
+            colorBySign: !t.isReversed && !t.isTransfer,
             showDecimals: false,
           ),
+          if (t.isTransfer) ...<Widget>[
+            const SizedBox(height: NexoSizes.gap),
+            Text(
+              l10n.transferHelp,
+              style: NexoTypography.listRow.copyWith(
+                color: colors.textSecondary,
+              ),
+            ),
+          ],
           if (t.isReversed) ...<Widget>[
             const SizedBox(height: NexoSizes.gap),
             Text(
@@ -191,22 +217,25 @@ class TransactionDetailScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
-                ListTile(
-                  leading: Icon(categoryIcon(t.category)),
-                  title: Text(l10n.transactionCategoryLabel),
-                  subtitle: Text(
-                    t.category == null
-                        ? l10n.categoryNone
-                        : '${categoryLabel(l10n, t.category!)} · '
-                              '${_classificationLabel(l10n, t.classification)}',
+                if (!t.isTransfer)
+                  ListTile(
+                    leading: Icon(categoryIcon(t.category)),
+                    title: Text(l10n.transactionCategoryLabel),
+                    subtitle: Text(
+                      t.category == null
+                          ? l10n.categoryNone
+                          : <String>[
+                              categoryLabel(l10n, t.category!),
+                              _classificationLabel(l10n, t.classification),
+                            ].join(' · '),
+                    ),
+                    trailing: t.isReversed
+                        ? null
+                        : const Icon(Icons.chevron_right_rounded),
+                    onTap: t.isReversed
+                        ? null
+                        : () => _changeCategory(context, ref, transaction: t),
                   ),
-                  trailing: t.isReversed
-                      ? null
-                      : const Icon(Icons.chevron_right_rounded),
-                  onTap: t.isReversed
-                      ? null
-                      : () => _changeCategory(context, ref, transaction: t),
-                ),
                 ListTile(
                   leading: const Icon(Icons.notes_rounded),
                   title: Text(l10n.transactionNoteLabel),
@@ -227,9 +256,22 @@ class TransactionDetailScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-                if (account != null)
+                if (t.isTransfer) ...<Widget>[
+                  if (from != null)
+                    ListTile(
+                      leading: const Icon(Icons.logout_rounded),
+                      title: Text(l10n.transferFromLabel),
+                      subtitle: Text(from.name),
+                    ),
+                  if (to != null)
+                    ListTile(
+                      leading: const Icon(Icons.login_rounded),
+                      title: Text(l10n.transferToLabel),
+                      subtitle: Text(to.name),
+                    ),
+                ] else if (account != null)
                   ListTile(
-                    leading: const Icon(Icons.account_balance_outlined),
+                    leading: Icon(accountIcon(account.kind)),
                     title: Text(l10n.transactionAccountLabel),
                     subtitle: Text(account.name),
                   ),

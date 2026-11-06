@@ -39,7 +39,7 @@ final class FinanceControllerProvider
   FinanceController create() => FinanceController();
 }
 
-String _$financeControllerHash() => r'e11603e7fd235d501e02f07a81c50f2b9b6d0359';
+String _$financeControllerHash() => r'ba21cef2786bf1bd9eda7d4624ec3b5deb9c9425';
 
 /// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
 /// movimientos del servidor, que es quien calcula las cifras.
