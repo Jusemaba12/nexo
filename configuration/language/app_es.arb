@@ -592,5 +592,62 @@
   "bankReviewAssigned": "Movimiento registrado",
   "bankReviewRecordManually": "Registrar a mano",
   "bankReviewIgnore": "Ignorar",
-  "bankReviewIgnored": "Correo ignorado"
+  "bankReviewIgnored": "Correo ignorado",
+  "statementTitle": "Importar extracto",
+  "statementHelp": "Elijan el extracto mensual en PDF tal como lo descargan del banco. Por ahora NEXO lee los extractos de la cuenta de Nu. Antes de guardar nada verán los movimientos y si el extracto cuadra.",
+  "statementPick": "Elegir PDF",
+  "statementPickAnother": "Elegir otro PDF",
+  "statementPeriod": "Extracto de {month}",
+  "@statementPeriod": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "statementBalanced": "Cuadra: empezó en {opening} y terminó en {closing}.",
+  "@statementBalanced": {
+    "placeholders": {
+      "opening": {
+        "type": "String"
+      },
+      "closing": {
+        "type": "String"
+      }
+    }
+  },
+  "statementNotBalanced": "El extracto no cuadra, así que no se importa. Puede que tenga un tipo de movimiento que NEXO todavía no conoce.",
+  "statementUnknown": "{count, plural, =1{1 fila no se entendió y no se importa:} other{{count} filas no se entendieron y no se importan:}}",
+  "@statementUnknown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementDuplicatesHelp": "Lo que ya registraron a mano o por correo el mismo día y por el mismo valor no se repite. Importar el mismo extracto otra vez tampoco duplica nada.",
+  "statementImport": "{count, plural, =1{Importar 1 movimiento} other{Importar {count} movimientos}}",
+  "@statementImport": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statementImported": "Importados: {created}. Ya estaban: {existing}.",
+  "@statementImported": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      },
+      "existing": {
+        "type": "int"
+      }
+    }
+  },
+  "statementUnavailable": "Importar extractos necesita conexión con el servidor.",
+  "statementErrorUnsupported": "NEXO no reconoce ese PDF. Por ahora solo lee los extractos de la cuenta de Nu.",
+  "statementErrorUnreadable": "No se pudo leer el PDF. Descárguenlo otra vez del banco.",
+  "statementErrorTooLarge": "El archivo pesa más de 5 MB.",
+  "statementErrorInvalid": "El extracto tiene datos que no se pueden guardar."
 }

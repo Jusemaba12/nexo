@@ -1185,4 +1185,81 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bankReviewIgnored => 'Correo ignorado';
+
+  @override
+  String get statementTitle => 'Importar extracto';
+
+  @override
+  String get statementHelp =>
+      'Elijan el extracto mensual en PDF tal como lo descargan del banco. Por ahora NEXO lee los extractos de la cuenta de Nu. Antes de guardar nada verán los movimientos y si el extracto cuadra.';
+
+  @override
+  String get statementPick => 'Elegir PDF';
+
+  @override
+  String get statementPickAnother => 'Elegir otro PDF';
+
+  @override
+  String statementPeriod(String month) {
+    return 'Extracto de $month';
+  }
+
+  @override
+  String statementBalanced(String opening, String closing) {
+    return 'Cuadra: empezó en $opening y terminó en $closing.';
+  }
+
+  @override
+  String get statementNotBalanced =>
+      'El extracto no cuadra, así que no se importa. Puede que tenga un tipo de movimiento que NEXO todavía no conoce.';
+
+  @override
+  String statementUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filas no se entendieron y no se importan:',
+      one: '1 fila no se entendió y no se importa:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDuplicatesHelp =>
+      'Lo que ya registraron a mano o por correo el mismo día y por el mismo valor no se repite. Importar el mismo extracto otra vez tampoco duplica nada.';
+
+  @override
+  String statementImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importar $count movimientos',
+      one: 'Importar 1 movimiento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementImported(int created, int existing) {
+    return 'Importados: $created. Ya estaban: $existing.';
+  }
+
+  @override
+  String get statementUnavailable =>
+      'Importar extractos necesita conexión con el servidor.';
+
+  @override
+  String get statementErrorUnsupported =>
+      'NEXO no reconoce ese PDF. Por ahora solo lee los extractos de la cuenta de Nu.';
+
+  @override
+  String get statementErrorUnreadable =>
+      'No se pudo leer el PDF. Descárguenlo otra vez del banco.';
+
+  @override
+  String get statementErrorTooLarge => 'El archivo pesa más de 5 MB.';
+
+  @override
+  String get statementErrorInvalid =>
+      'El extracto tiene datos que no se pueden guardar.';
 }

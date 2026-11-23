@@ -10,6 +10,7 @@ environment:
 # dependencia se añade en la fase que la usa.
 dependencies:
   crypto: ^3.0.7
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
   flutter_localizations:

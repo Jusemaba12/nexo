@@ -203,6 +203,12 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               parentNavigatorKey: BankEmailRoute.$parentNavigatorKey,
               factory: $BankEmailRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'accounts/:id/import',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: StatementImportRoute.$parentNavigatorKey,
+              factory: $StatementImportRoute._fromState,
+            ),
           ],
         ),
       ],
@@ -430,6 +436,31 @@ mixin $BankEmailRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings/bank-email');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $StatementImportRoute on GoRouteData {
+  static StatementImportRoute _fromState(GoRouterState state) =>
+      StatementImportRoute(id: state.pathParameters['id']!);
+
+  StatementImportRoute get _self => this as StatementImportRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/settings/accounts/${Uri.encodeComponent(_self.id)}/import',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

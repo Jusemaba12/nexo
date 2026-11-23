@@ -2089,6 +2089,102 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Correo ignorado'**
   String get bankReviewIgnored;
+
+  /// No description provided for @statementTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar extracto'**
+  String get statementTitle;
+
+  /// No description provided for @statementHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan el extracto mensual en PDF tal como lo descargan del banco. Por ahora NEXO lee los extractos de la cuenta de Nu. Antes de guardar nada verán los movimientos y si el extracto cuadra.'**
+  String get statementHelp;
+
+  /// No description provided for @statementPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir PDF'**
+  String get statementPick;
+
+  /// No description provided for @statementPickAnother.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir otro PDF'**
+  String get statementPickAnother;
+
+  /// No description provided for @statementPeriod.
+  ///
+  /// In es, this message translates to:
+  /// **'Extracto de {month}'**
+  String statementPeriod(String month);
+
+  /// No description provided for @statementBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuadra: empezó en {opening} y terminó en {closing}.'**
+  String statementBalanced(String opening, String closing);
+
+  /// No description provided for @statementNotBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'El extracto no cuadra, así que no se importa. Puede que tenga un tipo de movimiento que NEXO todavía no conoce.'**
+  String get statementNotBalanced;
+
+  /// No description provided for @statementUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 fila no se entendió y no se importa:} other{{count} filas no se entendieron y no se importan:}}'**
+  String statementUnknown(int count);
+
+  /// No description provided for @statementDuplicatesHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que ya registraron a mano o por correo el mismo día y por el mismo valor no se repite. Importar el mismo extracto otra vez tampoco duplica nada.'**
+  String get statementDuplicatesHelp;
+
+  /// No description provided for @statementImport.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Importar 1 movimiento} other{Importar {count} movimientos}}'**
+  String statementImport(int count);
+
+  /// No description provided for @statementImported.
+  ///
+  /// In es, this message translates to:
+  /// **'Importados: {created}. Ya estaban: {existing}.'**
+  String statementImported(int created, int existing);
+
+  /// No description provided for @statementUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Importar extractos necesita conexión con el servidor.'**
+  String get statementUnavailable;
+
+  /// No description provided for @statementErrorUnsupported.
+  ///
+  /// In es, this message translates to:
+  /// **'NEXO no reconoce ese PDF. Por ahora solo lee los extractos de la cuenta de Nu.'**
+  String get statementErrorUnsupported;
+
+  /// No description provided for @statementErrorUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer el PDF. Descárguenlo otra vez del banco.'**
+  String get statementErrorUnreadable;
+
+  /// No description provided for @statementErrorTooLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'El archivo pesa más de 5 MB.'**
+  String get statementErrorTooLarge;
+
+  /// No description provided for @statementErrorInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'El extracto tiene datos que no se pueden guardar.'**
+  String get statementErrorInvalid;
 }
 
 class _AppLocalizationsDelegate

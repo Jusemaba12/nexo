@@ -1183,4 +1183,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankReviewIgnored => 'Email ignored';
+
+  @override
+  String get statementTitle => 'Import statement';
+
+  @override
+  String get statementHelp =>
+      'Choose the monthly PDF statement as downloaded from the bank. For now NEXO reads Nu account statements. Before anything is saved you\'ll see the transactions and whether the statement adds up.';
+
+  @override
+  String get statementPick => 'Choose PDF';
+
+  @override
+  String get statementPickAnother => 'Choose another PDF';
+
+  @override
+  String statementPeriod(String month) {
+    return '$month statement';
+  }
+
+  @override
+  String statementBalanced(String opening, String closing) {
+    return 'It adds up: it started at $opening and ended at $closing.';
+  }
+
+  @override
+  String get statementNotBalanced =>
+      'The statement doesn\'t add up, so it won\'t be imported. It may contain a transaction type NEXO doesn\'t know yet.';
+
+  @override
+  String statementUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows weren\'t understood and won\'t be imported:',
+      one: '1 row wasn\'t understood and won\'t be imported:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statementDuplicatesHelp =>
+      'Anything already recorded manually or by email on the same day and for the same amount isn\'t repeated. Importing the same statement again doesn\'t duplicate anything either.';
+
+  @override
+  String statementImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count transactions',
+      one: 'Import 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementImported(int created, int existing) {
+    return 'Imported: $created. Already there: $existing.';
+  }
+
+  @override
+  String get statementUnavailable =>
+      'Importing statements needs a connection to the server.';
+
+  @override
+  String get statementErrorUnsupported =>
+      'NEXO doesn\'t recognize that PDF. For now it only reads Nu account statements.';
+
+  @override
+  String get statementErrorUnreadable =>
+      'The PDF couldn\'t be read. Download it again from the bank.';
+
+  @override
+  String get statementErrorTooLarge => 'The file is larger than 5 MB.';
+
+  @override
+  String get statementErrorInvalid =>
+      'The statement has data that can\'t be saved.';
 }

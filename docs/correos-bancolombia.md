@@ -25,6 +25,8 @@ Estructura de las alertas de movimientos, sacada de correos reales (sept.–nov.
 | Transferencia recibida | entra | `Bancolombia: Recibiste una transferencia por $469,000 de NOMBRE APELLIDO en tu cuenta **1234, el 17/11/2026 a las 14:51.` |
 | Transferencia recibida por llave Bre‑B | entra | `Bancolombia: NOMBRE, recibiste una transferencia de NOMBRE APELLIDO por $112000.00 en tu cuenta *1234 conectada a la llave 3001234567 el 19/10/26 a las 19:45.` |
 | Pago recibido (nómina, proveedores) | entra | `Bancolombia: Recibiste un pago por $3500000.00 de EMPRESA EJEMPLO a tu cuenta AHORROS, el 15:32 a las 23/10/2026.` |
+| Pago recibido como proveedor | entra | `Bancolombia: Recibiste un pago PROVEEDOR de FONDO EJEMPLO por $3400000.00 en tu cuenta de Ahorros el 24/08/2026 a las 11:54.` |
+| Pago con Botón Bancolombia (plantilla «Notificación Transaccional») | sale | `Notificación Transaccional Bancolombia: Transferiste $33400.00 por Boton Bancolombia a Wompi SAS desde producto *1234. 22/11/2026 10:09:13` (hora con segundos) |
 
 No apareció ninguna alerta de la **tarjeta de crédito** Bancolombia (ni compras ni pagos) en los últimos meses: o no tiene alertas por correo activadas o no se usó. Hace falta un ejemplo antes de leerlas.
 

@@ -62,6 +62,11 @@ class AccountsSettings extends ConsumerWidget {
               l10n.creditLimitEdit,
             ),
           option(_AccountOption.digits, Icons.pin_outlined, l10n.digitsEdit),
+          option(
+            _AccountOption.statement,
+            Icons.upload_file_rounded,
+            l10n.statementTitle,
+          ),
         ],
       ),
     );
@@ -73,6 +78,8 @@ class AccountsSettings extends ConsumerWidget {
         await editCreditLimit(context, ref, account: account);
       case _AccountOption.digits:
         await _editDigits(context, ref, account: account);
+      case _AccountOption.statement:
+        await StatementImportRoute(id: account.id).push<void>(context);
     }
   }
 
@@ -177,4 +184,4 @@ class AccountsSettings extends ConsumerWidget {
   }
 }
 
-enum _AccountOption { balance, limit, digits }
+enum _AccountOption { balance, limit, digits, statement }

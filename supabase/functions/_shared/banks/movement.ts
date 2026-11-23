@@ -8,6 +8,7 @@ export type MovementKind =
   | 'transfer_out' // transferencia a una cuenta o un celular
   | 'key_transfer_out' // transferencia por llave Bre-B
   | 'qr_payment' // pago con código QR
+  | 'button_payment' // pago con Botón Bancolombia (p. ej. a Wompi)
   | 'transfer_in' // transferencia recibida
   | 'key_transfer_in' // transferencia recibida por llave Bre-B
   | 'payment_in'; // pago recibido (nómina, proveedores)

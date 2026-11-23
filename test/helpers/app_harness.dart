@@ -35,6 +35,7 @@ Future<void> pumpNexoApp(
   DateTime Function()? clock,
   bool canInvite = false,
   Locale locale = const Locale('es'),
+  List<Override> overrides = const <Override>[],
 }) async {
   final InMemoryHouseholdRepository households =
       household ??
@@ -67,6 +68,7 @@ Future<void> pumpNexoApp(
           inviteMemberUseCaseProvider.overrideWithValue(
             InviteMemberUseCase(repository: households, isAvailable: true),
           ),
+        ...overrides,
       ],
       child: NexoApp(locale: locale),
     ),
@@ -89,12 +91,14 @@ Future<void> pumpUnlockedApp(
   Locale locale = const Locale('es'),
   InMemoryBankEmailRepository? bankEmails,
   DateTime Function()? clock,
+  List<Override> overrides = const <Override>[],
 }) async {
   await pumpNexoApp(
     tester,
     locale: locale,
     bankEmails: bankEmails,
     clock: clock,
+    overrides: overrides,
   );
   await typePin(tester, testPin);
 }

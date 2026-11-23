@@ -28,6 +28,7 @@ const SENTENCE_END = [
   'Si tienes dudas',
   '¿Tienes dudas',
   'Con Bre-b',
+  'Con llaves',
   'Con codigo',
   'Con código',
   'Estamos cerca',
@@ -55,6 +56,8 @@ export function alertSentence(body: string): string | null {
 const MONEY = String.raw`\$\s?([\d.,]+)`;
 const DATE = String.raw`(\d{1,2}/\d{1,2}/\d{2,4})`;
 const TIME = String.raw`(\d{1,2}:\d{2})`;
+// Algunas plantillas traen segundos («10:09:13»); se ignoran.
+const TIME_SECONDS = String.raw`(\d{1,2}:\d{2})(?::\d{2})?`;
 const DIGITS = String.raw`\*{1,2}(\d{4})`;
 
 interface Rule {
@@ -72,6 +75,7 @@ const OUT: readonly MovementKind[] = [
   'transfer_out',
   'key_transfer_out',
   'qr_payment',
+  'button_payment',
 ];
 
 function clean(text: string): string {
@@ -141,6 +145,20 @@ const RULES: readonly Rule[] = [
     }),
   },
   {
+    // Plantilla «Notificación Transaccional»: «Transferiste $33400.00 por
+    // Boton Bancolombia a Wompi SAS desde producto *1234. 22/11/2026 10:09:13».
+    kind: 'button_payment',
+    pattern: new RegExp(
+      String.raw`^Transferiste ${MONEY} por Bot[oó]n Bancolombia a (.+?) desde producto ${DIGITS}\.? ${DATE} ${TIME_SECONDS}`,
+      'i',
+    ),
+    read: (m) => ({
+      amount: m[1], date: m[4], time: m[5],
+      counterparty: clean(m[2]), description: `Pago a ${clean(m[2])}`,
+      accountDigits: m[3], cardDigits: null, accountType: null,
+    }),
+  },
+  {
     kind: 'key_transfer_in',
     pattern: new RegExp(
       String.raw`recibiste una transferencia de (.+?) por ${MONEY} en tu cuenta ${DIGITS} conectada a la llave (\S+) el ${DATE} a las ${TIME}`,
@@ -176,6 +194,21 @@ const RULES: readonly Rule[] = [
       counterparty: clean(m[2]), description: `Pago de ${clean(m[2])}`,
       accountDigits: null, cardDigits: null,
       accountType: m[3].toUpperCase() === 'AHORROS' ? 'savings' : 'checking',
+    }),
+  },
+  {
+    // «Recibiste un pago PROVEEDOR de FONDO DE CESANT por $3400000.00 en tu
+    // cuenta de Ahorros el 24/08/2026 a las 11:54».
+    kind: 'payment_in',
+    pattern: new RegExp(
+      String.raw`^Recibiste un pago (?:\S+ )?de (.+?) por ${MONEY} en tu cuenta de (Ahorros|Corriente),? el ${DATE} a las ${TIME}`,
+      'i',
+    ),
+    read: (m) => ({
+      amount: m[2], date: m[4], time: m[5],
+      counterparty: clean(m[1]), description: `Pago de ${clean(m[1])}`,
+      accountDigits: null, cardDigits: null,
+      accountType: m[3].toLowerCase() === 'ahorros' ? 'savings' : 'checking',
     }),
   },
 ];

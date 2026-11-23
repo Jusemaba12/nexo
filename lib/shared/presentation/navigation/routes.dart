@@ -11,6 +11,7 @@ import 'package:nexo/features/intelligence/presentation/screens/intelligence_scr
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_email_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_review_screen.dart';
+import 'package:nexo/features/sources/presentation/screens/statement_import_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/account_form_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/activity_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/transaction_detail_screen.dart';
@@ -101,6 +102,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
             TypedGoRoute<PinChangeRoute>(path: 'pin/edit'),
             TypedGoRoute<AccountNewRoute>(path: 'accounts/new'),
             TypedGoRoute<BankEmailRoute>(path: 'bank-email'),
+            TypedGoRoute<StatementImportRoute>(path: 'accounts/:id/import'),
           ],
         ),
       ],
@@ -241,4 +243,17 @@ class BankEmailRoute extends GoRouteData with $BankEmailRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const BankEmailScreen();
+}
+
+/// Importar el extracto en PDF de una cuenta.
+class StatementImportRoute extends GoRouteData with $StatementImportRoute {
+  const StatementImportRoute({required this.id});
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      StatementImportScreen(accountId: id);
 }

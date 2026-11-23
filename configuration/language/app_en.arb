@@ -331,5 +331,21 @@
   "bankReviewAssigned": "Transaction recorded",
   "bankReviewRecordManually": "Record manually",
   "bankReviewIgnore": "Ignore",
-  "bankReviewIgnored": "Email ignored"
+  "bankReviewIgnored": "Email ignored",
+  "statementTitle": "Import statement",
+  "statementHelp": "Choose the monthly PDF statement as downloaded from the bank. For now NEXO reads Nu account statements. Before anything is saved you'll see the transactions and whether the statement adds up.",
+  "statementPick": "Choose PDF",
+  "statementPickAnother": "Choose another PDF",
+  "statementPeriod": "{month} statement",
+  "statementBalanced": "It adds up: it started at {opening} and ended at {closing}.",
+  "statementNotBalanced": "The statement doesn't add up, so it won't be imported. It may contain a transaction type NEXO doesn't know yet.",
+  "statementUnknown": "{count, plural, =1{1 row wasn't understood and won't be imported:} other{{count} rows weren't understood and won't be imported:}}",
+  "statementDuplicatesHelp": "Anything already recorded manually or by email on the same day and for the same amount isn't repeated. Importing the same statement again doesn't duplicate anything either.",
+  "statementImport": "{count, plural, =1{Import 1 transaction} other{Import {count} transactions}}",
+  "statementImported": "Imported: {created}. Already there: {existing}.",
+  "statementUnavailable": "Importing statements needs a connection to the server.",
+  "statementErrorUnsupported": "NEXO doesn't recognize that PDF. For now it only reads Nu account statements.",
+  "statementErrorUnreadable": "The PDF couldn't be read. Download it again from the bank.",
+  "statementErrorTooLarge": "The file is larger than 5 MB.",
+  "statementErrorInvalid": "The statement has data that can't be saved."
 }

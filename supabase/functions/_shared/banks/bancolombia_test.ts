@@ -60,6 +60,12 @@ Deno.test('solo los remitentes de alertas del banco', () => {
   assertEquals(fake.movement, null);
 });
 
+Deno.test('la plantilla «Notificación Transaccional» también se lee', () => {
+  const body = 'Notificación Transaccional Bancolombia: Transferiste $33400.00 por Boton Bancolombia a Wompi SAS desde producto *1234. 22/11/2026 10:09:13 ¿Dudas? 018000931987. Este es una notificación automática';
+  const { movement } = parseBancolombiaEmail({ from: SENDER, subject: '', body });
+  assertObjectMatch(movement!, { kind: 'button_payment', amountCents: 3340000 });
+});
+
 Deno.test('saca la frase de los dos formatos de cuerpo', () => {
   assertEquals(
     alertSentence(TABLE_BODY),
@@ -141,6 +147,14 @@ const CASES: ReadonlyArray<[string, Record<string, unknown>]> = [
   [
     'Recibiste un pago por $3500000.00 de EMPRESA EJEMPLO a tu cuenta AHORROS, el 15:32 a las 23/10/2026',
     { kind: 'payment_in', direction: 'in', amountCents: 350000000, accountDigits: null, accountType: 'savings', counterparty: 'EMPRESA EJEMPLO', occurredAt: '2026-10-23T15:32:00-05:00' },
+  ],
+  [
+    'Transferiste $33400.00 por Boton Bancolombia a Wompi SAS desde producto *1234. 22/11/2026 10:09:13',
+    { kind: 'button_payment', direction: 'out', amountCents: 3340000, accountDigits: '1234', counterparty: 'Wompi SAS', description: 'Pago a Wompi SAS', occurredAt: '2026-11-22T10:09:00-05:00' },
+  ],
+  [
+    'Recibiste un pago PROVEEDOR de FONDO EJEMPLO por $3400000.00 en tu cuenta de Ahorros el 24/08/2026 a las 11:54',
+    { kind: 'payment_in', direction: 'in', amountCents: 340000000, accountType: 'savings', counterparty: 'FONDO EJEMPLO', occurredAt: '2026-08-24T11:54:00-05:00' },
   ],
 ];
 
