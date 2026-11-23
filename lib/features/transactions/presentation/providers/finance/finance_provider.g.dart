@@ -9,17 +9,20 @@ part of 'finance_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
-/// movimientos del servidor, que es quien calcula las cifras.
+/// movimientos del servidor, que es quien calcula las cifras. Al volver a la
+/// app también, porque los correos del banco llegan mientras está cerrada.
 
 @ProviderFor(FinanceController)
 final financeControllerProvider = FinanceControllerProvider._();
 
 /// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
-/// movimientos del servidor, que es quien calcula las cifras.
+/// movimientos del servidor, que es quien calcula las cifras. Al volver a la
+/// app también, porque los correos del banco llegan mientras está cerrada.
 final class FinanceControllerProvider
     extends $AsyncNotifierProvider<FinanceController, FinanceState> {
   /// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
-  /// movimientos del servidor, que es quien calcula las cifras.
+  /// movimientos del servidor, que es quien calcula las cifras. Al volver a la
+  /// app también, porque los correos del banco llegan mientras está cerrada.
   FinanceControllerProvider._()
     : super(
         from: null,
@@ -39,10 +42,11 @@ final class FinanceControllerProvider
   FinanceController create() => FinanceController();
 }
 
-String _$financeControllerHash() => r'ba21cef2786bf1bd9eda7d4624ec3b5deb9c9425';
+String _$financeControllerHash() => r'dc11ebec7c88b4b62a2f7a1d80c959b6abb0d946';
 
 /// Finanzas del hogar con sesión. Cada cambio vuelve a leer el resumen y los
-/// movimientos del servidor, que es quien calcula las cifras.
+/// movimientos del servidor, que es quien calcula las cifras. Al volver a la
+/// app también, porque los correos del banco llegan mientras está cerrada.
 
 abstract class _$FinanceController extends $AsyncNotifier<FinanceState> {
   FutureOr<FinanceState> build();

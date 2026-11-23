@@ -9,6 +9,8 @@ import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
+import 'package:nexo/features/sources/presentation/screens/bank_email_screen.dart';
+import 'package:nexo/features/sources/presentation/screens/bank_review_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/account_form_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/activity_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/transaction_detail_screen.dart';
@@ -77,6 +79,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
           path: '/activity',
           routes: <TypedRoute<RouteData>>[
             TypedGoRoute<TransactionNewRoute>(path: 'new'),
+            TypedGoRoute<BankReviewRoute>(path: 'review'),
             TypedGoRoute<TransactionDetailRoute>(path: ':id'),
           ],
         ),
@@ -97,6 +100,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
           routes: <TypedRoute<RouteData>>[
             TypedGoRoute<PinChangeRoute>(path: 'pin/edit'),
             TypedGoRoute<AccountNewRoute>(path: 'accounts/new'),
+            TypedGoRoute<BankEmailRoute>(path: 'bank-email'),
           ],
         ),
       ],
@@ -215,4 +219,26 @@ class AccountNewRoute extends GoRouteData with $AccountNewRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const AccountFormScreen();
+}
+
+/// Correos del banco por revisar.
+class BankReviewRoute extends GoRouteData with $BankReviewRoute {
+  const BankReviewRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const BankReviewScreen();
+}
+
+/// Script de Gmail para las alertas del banco.
+class BankEmailRoute extends GoRouteData with $BankEmailRoute {
+  const BankEmailRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const BankEmailScreen();
 }

@@ -1789,6 +1789,306 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hacia'**
   String get transferToLabel;
+
+  /// No description provided for @financeErrorDigits.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban grupos de 4 números separados por comas (máximo 10).'**
+  String get financeErrorDigits;
+
+  /// No description provided for @financeErrorDigitsInUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Esos dígitos ya son de otra cuenta.'**
+  String get financeErrorDigitsInUse;
+
+  /// No description provided for @financeErrorNotConvertible.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo un ingreso o un gasto vigente se puede marcar como transferencia.'**
+  String get financeErrorNotConvertible;
+
+  /// No description provided for @digitsEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos 4 dígitos'**
+  String get digitsEdit;
+
+  /// No description provided for @digitsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dígitos de {account}'**
+  String digitsTitle(String account);
+
+  /// No description provided for @digitsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta y tarjetas débito, separados por comas'**
+  String get digitsLabel;
+
+  /// No description provided for @digitsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Dígitos guardados'**
+  String get digitsSaved;
+
+  /// No description provided for @digitsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'•••• {digits}'**
+  String digitsShort(String digits);
+
+  /// No description provided for @convertTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Fue entre nuestras cuentas'**
+  String get convertTransfer;
+
+  /// No description provided for @convertTransferTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Con qué cuenta fue?'**
+  String get convertTransferTitle;
+
+  /// No description provided for @convertTransferMessageIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan la cuenta de donde salió la plata. Dejará de contar como ingreso y quedará como transferencia.'**
+  String get convertTransferMessageIn;
+
+  /// No description provided for @convertTransferMessageOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan la cuenta a la que llegó la plata. Dejará de contar como gasto y quedará como transferencia.'**
+  String get convertTransferMessageOut;
+
+  /// No description provided for @convertTransferDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora es una transferencia entre sus cuentas'**
+  String get convertTransferDone;
+
+  /// No description provided for @settingsSources.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuentes de datos'**
+  String get settingsSources;
+
+  /// No description provided for @bankEmailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo de Bancolombia'**
+  String get bankEmailTitle;
+
+  /// No description provided for @bankEmailSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Un script en su Gmail envía a NEXO las alertas de movimientos del banco. Solo lee esos correos.'**
+  String get bankEmailSubtitle;
+
+  /// No description provided for @bankEmailConnected.
+  ///
+  /// In es, this message translates to:
+  /// **'Script instalado'**
+  String get bankEmailConnected;
+
+  /// No description provided for @bankEmailNotConnected.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin conectar'**
+  String get bankEmailNotConnected;
+
+  /// No description provided for @bankEmailLastEmail.
+  ///
+  /// In es, this message translates to:
+  /// **'Último correo: {when}'**
+  String bankEmailLastEmail(String when);
+
+  /// No description provided for @bankEmailNoEmailsYet.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no ha llegado ningún correo'**
+  String get bankEmailNoEmailsYet;
+
+  /// No description provided for @bankEmailSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'1. Generen el script y cópienlo.\n2. Abran script.google.com con la cuenta de Gmail que recibe las alertas y creen un proyecto nuevo.\n3. Peguen el script, elijan la función «instalar» y pulsen Ejecutar. Acepten los permisos.\nDesde ahí revisa el correo cada 5 minutos.'**
+  String get bankEmailSteps;
+
+  /// No description provided for @bankEmailDigitsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Para que NEXO sepa a qué cuenta va cada alerta, escriban en Ajustes → Cuentas los últimos 4 dígitos de la cuenta y de la tarjeta débito.'**
+  String get bankEmailDigitsHint;
+
+  /// No description provided for @bankEmailKeyOnce.
+  ///
+  /// In es, this message translates to:
+  /// **'El script lleva una clave que no se vuelve a mostrar. Si lo pierden, generen otro.'**
+  String get bankEmailKeyOnce;
+
+  /// No description provided for @bankEmailCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar script'**
+  String get bankEmailCopy;
+
+  /// No description provided for @bankEmailCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Script copiado'**
+  String get bankEmailCopied;
+
+  /// No description provided for @bankEmailGenerate.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar script'**
+  String get bankEmailGenerate;
+
+  /// No description provided for @bankEmailGenerateAgain.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar un script nuevo'**
+  String get bankEmailGenerateAgain;
+
+  /// No description provided for @bankEmailNewScriptTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Generar un script nuevo?'**
+  String get bankEmailNewScriptTitle;
+
+  /// No description provided for @bankEmailNewScriptMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'El script que tienen instalado dejará de funcionar. Tendrán que pegar el nuevo en script.google.com.'**
+  String get bankEmailNewScriptMessage;
+
+  /// No description provided for @bankEmailRevoke.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconectar'**
+  String get bankEmailRevoke;
+
+  /// No description provided for @bankEmailRevokeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Desconectar el correo?'**
+  String get bankEmailRevokeTitle;
+
+  /// No description provided for @bankEmailRevokeMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'El script dejará de enviar alertas. Los movimientos que ya llegaron se quedan.'**
+  String get bankEmailRevokeMessage;
+
+  /// No description provided for @bankEmailRevoked.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo desconectado'**
+  String get bankEmailRevoked;
+
+  /// No description provided for @bankEmailStale.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{Hace 1 día} other{Hace {days} días}} que no llegan correos del banco. Revisen el script.'**
+  String bankEmailStale(int days);
+
+  /// No description provided for @bankEmailErrorNotPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese correo ya se revisó.'**
+  String get bankEmailErrorNotPending;
+
+  /// No description provided for @bankReviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Correos por revisar'**
+  String get bankReviewTitle;
+
+  /// No description provided for @bankReviewSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Alertas del banco que NEXO no pudo registrar solo.'**
+  String get bankReviewSubtitle;
+
+  /// No description provided for @bankReviewBanner.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 correo del banco por revisar} other{{count} correos del banco por revisar}}'**
+  String bankReviewBanner(int count);
+
+  /// No description provided for @bankReviewEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada por revisar'**
+  String get bankReviewEmptyTitle;
+
+  /// No description provided for @bankReviewEmptyMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las alertas del banco quedaron registradas.'**
+  String get bankReviewEmptyMessage;
+
+  /// No description provided for @bankReviewUnreadable.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo sin entender'**
+  String get bankReviewUnreadable;
+
+  /// No description provided for @bankReviewNoAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegó el {when}. No sabemos a qué cuenta va.'**
+  String bankReviewNoAccount(String when);
+
+  /// No description provided for @bankReviewUnreadableHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegó el {when}. Si es un movimiento, regístrenlo a mano.'**
+  String bankReviewUnreadableHelp(String when);
+
+  /// No description provided for @bankReviewAssign.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir cuenta'**
+  String get bankReviewAssign;
+
+  /// No description provided for @bankReviewAssignTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A qué cuenta va?'**
+  String get bankReviewAssignTitle;
+
+  /// No description provided for @bankReviewAssignDigits.
+  ///
+  /// In es, this message translates to:
+  /// **'El correo menciona los dígitos {digits}. NEXO los recordará para esa cuenta.'**
+  String bankReviewAssignDigits(String digits);
+
+  /// No description provided for @bankReviewAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento registrado'**
+  String get bankReviewAssigned;
+
+  /// No description provided for @bankReviewRecordManually.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar a mano'**
+  String get bankReviewRecordManually;
+
+  /// No description provided for @bankReviewIgnore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ignorar'**
+  String get bankReviewIgnore;
+
+  /// No description provided for @bankReviewIgnored.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo ignorado'**
+  String get bankReviewIgnored;
 }
 
 class _AppLocalizationsDelegate

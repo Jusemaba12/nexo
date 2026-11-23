@@ -8,17 +8,21 @@ import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/money.dart';
+import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
-/// Ajustes → Cuentas: el saldo de cada cuenta, actualizarlo con el del banco
-/// y añadir otra. Las tarjetas muestran lo que se debe y, con cupo, lo
-/// disponible; al tocarlas se elige entre actualizar la deuda o el cupo.
+/// Ajustes → Cuentas: el saldo de cada cuenta y añadir otra. Las tarjetas
+/// muestran lo que se debe y, con cupo, lo disponible. Al tocar una cuenta se
+/// elige entre actualizar el saldo (o la deuda), el cupo o los últimos 4
+/// dígitos con los que la encuentran los correos del banco.
 class AccountsSettings extends ConsumerWidget {
   const AccountsSettings({super.key});
 
@@ -27,40 +31,79 @@ class AccountsSettings extends ConsumerWidget {
     vertical: 4,
   );
 
-  Future<void> _cardOptions(
+  Future<void> _accountOptions(
     BuildContext context,
     WidgetRef ref, {
     required FinancialAccount account,
   }) async {
     final AppLocalizations l10n = context.l10n;
-    final bool? limit = await showNexoBottomSheet<bool>(
+    Widget option(_AccountOption value, IconData icon, String label) => Builder(
+      builder: (BuildContext context) => ListTile(
+        leading: Icon(icon),
+        title: Text(label),
+        onTap: () => Navigator.of(context).pop(value),
+      ),
+    );
+    final _AccountOption? picked = await showNexoBottomSheet<_AccountOption>(
       context: context,
       title: account.name,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Builder(
-            builder: (BuildContext context) => ListTile(
-              leading: const Icon(Icons.sync_rounded),
-              title: Text(l10n.debtUpdate),
-              onTap: () => Navigator.of(context).pop(false),
-            ),
+          option(
+            _AccountOption.balance,
+            Icons.sync_rounded,
+            account.isCreditCard ? l10n.debtUpdate : l10n.balanceUpdate,
           ),
-          Builder(
-            builder: (BuildContext context) => ListTile(
-              leading: const Icon(Icons.tune_rounded),
-              title: Text(l10n.creditLimitEdit),
-              onTap: () => Navigator.of(context).pop(true),
+          if (account.isCreditCard)
+            option(
+              _AccountOption.limit,
+              Icons.tune_rounded,
+              l10n.creditLimitEdit,
             ),
-          ),
+          option(_AccountOption.digits, Icons.pin_outlined, l10n.digitsEdit),
         ],
       ),
     );
-    if (limit == null || !context.mounted) return;
-    if (limit) {
-      await editCreditLimit(context, ref, account: account);
-    } else {
-      await confirmAccountBalance(context, ref, account: account);
+    if (picked == null || !context.mounted) return;
+    switch (picked) {
+      case _AccountOption.balance:
+        await confirmAccountBalance(context, ref, account: account);
+      case _AccountOption.limit:
+        await editCreditLimit(context, ref, account: account);
+      case _AccountOption.digits:
+        await _editDigits(context, ref, account: account);
+    }
+  }
+
+  Future<void> _editDigits(
+    BuildContext context,
+    WidgetRef ref, {
+    required FinancialAccount account,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final bool saved = await showTextEditSheet(
+      context: context,
+      title: l10n.digitsTitle(account.name),
+      label: l10n.digitsLabel,
+      initialValue: account.matchDigits.join(', '),
+      maxLength: 60,
+      onSave: (String text) async {
+        final Result<void> result = await ref
+            .read(financeControllerProvider.notifier)
+            .setAccountDigits(accountId: account.id, text: text);
+        return switch (result) {
+          Ok<void>() => null,
+          Err<void>(:final Failure failure) => financeFailureMessage(
+            l10n,
+            failure: failure,
+          ),
+        };
+      },
+    );
+    if (saved) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.digitsSaved)));
     }
   }
 
@@ -84,6 +127,8 @@ class AccountsSettings extends ConsumerWidget {
                 <String>[
                   accountKindLabel(l10n, account.kind),
                   if (account.institution.isNotEmpty) account.institution,
+                  if (account.matchDigits.isNotEmpty)
+                    l10n.digitsShort(account.matchDigits.join(' · ')),
                   if (account.availableCredit case final Money available?)
                     l10n.accountAvailableCredit(
                       formatMoney(
@@ -117,9 +162,7 @@ class AccountsSettings extends ConsumerWidget {
                       size: NexoAmountSize.list,
                       showDecimals: false,
                     ),
-              onTap: () => account.isCreditCard
-                  ? _cardOptions(context, ref, account: account)
-                  : confirmAccountBalance(context, ref, account: account),
+              onTap: () => _accountOptions(context, ref, account: account),
             ),
           ListTile(
             contentPadding: _tilePadding,
@@ -133,3 +176,5 @@ class AccountsSettings extends ConsumerWidget {
     );
   }
 }
+
+enum _AccountOption { balance, limit, digits }

@@ -9,6 +9,7 @@ import 'package:nexo/features/settings/domain/entities/appearance.dart';
 import 'package:nexo/features/settings/presentation/helpers/appearance_helpers.dart';
 import 'package:nexo/features/settings/presentation/providers/appearance/appearance_provider.dart';
 import 'package:nexo/features/settings/presentation/widgets/appearance_sheet.dart';
+import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/presentation/widgets/accounts_settings.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
@@ -45,6 +46,11 @@ class SettingsScreen extends ConsumerWidget {
           _Section(
             label: l10n.settingsAccounts,
             child: const AccountsSettings(),
+          ),
+        if (hasHousehold)
+          _Section(
+            label: l10n.settingsSources,
+            child: const BankEmailSettings(),
           ),
         _Section(
           label: l10n.settingsPreferences,

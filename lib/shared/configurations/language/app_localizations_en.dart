@@ -992,4 +992,195 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transferToLabel => 'To';
+
+  @override
+  String get financeErrorDigits =>
+      'Enter groups of 4 digits separated by commas (up to 10).';
+
+  @override
+  String get financeErrorDigitsInUse =>
+      'Those digits already belong to another account.';
+
+  @override
+  String get financeErrorNotConvertible =>
+      'Only an active income or expense can be marked as a transfer.';
+
+  @override
+  String get digitsEdit => 'Last 4 digits';
+
+  @override
+  String digitsTitle(String account) {
+    return '$account digits';
+  }
+
+  @override
+  String get digitsLabel => 'Account and debit cards, separated by commas';
+
+  @override
+  String get digitsSaved => 'Digits saved';
+
+  @override
+  String digitsShort(String digits) {
+    return '•••• $digits';
+  }
+
+  @override
+  String get convertTransfer => 'It was between our accounts';
+
+  @override
+  String get convertTransferTitle => 'Which account was it?';
+
+  @override
+  String get convertTransferMessageIn =>
+      'Pick the account the money came from. It will stop counting as income and become a transfer.';
+
+  @override
+  String get convertTransferMessageOut =>
+      'Pick the account the money went to. It will stop counting as an expense and become a transfer.';
+
+  @override
+  String get convertTransferDone =>
+      'It\'s now a transfer between your accounts';
+
+  @override
+  String get settingsSources => 'Data sources';
+
+  @override
+  String get bankEmailTitle => 'Bancolombia email';
+
+  @override
+  String get bankEmailSubtitle =>
+      'A script in your Gmail sends the bank\'s transaction alerts to NEXO. It only reads those emails.';
+
+  @override
+  String get bankEmailConnected => 'Script installed';
+
+  @override
+  String get bankEmailNotConnected => 'Not connected';
+
+  @override
+  String bankEmailLastEmail(String when) {
+    return 'Last email: $when';
+  }
+
+  @override
+  String get bankEmailNoEmailsYet => 'No emails have arrived yet';
+
+  @override
+  String get bankEmailSteps =>
+      '1. Generate the script and copy it.\n2. Open script.google.com with the Gmail account that receives the alerts and create a new project.\n3. Paste the script, choose the «instalar» function and press Run. Accept the permissions.\nFrom then on it checks the inbox every 5 minutes.';
+
+  @override
+  String get bankEmailDigitsHint =>
+      'So NEXO knows which account each alert belongs to, enter the last 4 digits of the account and the debit card in Settings → Accounts.';
+
+  @override
+  String get bankEmailKeyOnce =>
+      'The script contains a key that won\'t be shown again. If you lose it, generate another one.';
+
+  @override
+  String get bankEmailCopy => 'Copy script';
+
+  @override
+  String get bankEmailCopied => 'Script copied';
+
+  @override
+  String get bankEmailGenerate => 'Generate script';
+
+  @override
+  String get bankEmailGenerateAgain => 'Generate a new script';
+
+  @override
+  String get bankEmailNewScriptTitle => 'Generate a new script?';
+
+  @override
+  String get bankEmailNewScriptMessage =>
+      'The script you have installed will stop working. You\'ll need to paste the new one in script.google.com.';
+
+  @override
+  String get bankEmailRevoke => 'Disconnect';
+
+  @override
+  String get bankEmailRevokeTitle => 'Disconnect the email?';
+
+  @override
+  String get bankEmailRevokeMessage =>
+      'The script will stop sending alerts. Transactions that already arrived stay.';
+
+  @override
+  String get bankEmailRevoked => 'Email disconnected';
+
+  @override
+  String bankEmailStale(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'No bank emails for $days days',
+      one: 'No bank emails for 1 day',
+    );
+    return '$_temp0. Check the script.';
+  }
+
+  @override
+  String get bankEmailErrorNotPending => 'That email was already reviewed.';
+
+  @override
+  String get bankReviewTitle => 'Emails to review';
+
+  @override
+  String get bankReviewSubtitle =>
+      'Bank alerts NEXO couldn\'t record on its own.';
+
+  @override
+  String bankReviewBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bank emails to review',
+      one: '1 bank email to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankReviewEmptyTitle => 'Nothing to review';
+
+  @override
+  String get bankReviewEmptyMessage => 'Every bank alert was recorded.';
+
+  @override
+  String get bankReviewUnreadable => 'Email not understood';
+
+  @override
+  String bankReviewNoAccount(String when) {
+    return 'Arrived $when. We don\'t know which account it belongs to.';
+  }
+
+  @override
+  String bankReviewUnreadableHelp(String when) {
+    return 'Arrived $when. If it\'s a transaction, record it manually.';
+  }
+
+  @override
+  String get bankReviewAssign => 'Choose account';
+
+  @override
+  String get bankReviewAssignTitle => 'Which account is it?';
+
+  @override
+  String bankReviewAssignDigits(String digits) {
+    return 'The email mentions the digits $digits. NEXO will remember them for that account.';
+  }
+
+  @override
+  String get bankReviewAssigned => 'Transaction recorded';
+
+  @override
+  String get bankReviewRecordManually => 'Record manually';
+
+  @override
+  String get bankReviewIgnore => 'Ignore';
+
+  @override
+  String get bankReviewIgnored => 'Email ignored';
 }

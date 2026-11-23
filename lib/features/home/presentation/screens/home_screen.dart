@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
+import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
@@ -40,6 +41,7 @@ class HomeScreen extends ConsumerWidget {
     );
     final FinanceState? data = finance.value;
     return NexoScaffold(
+      onRefresh: () => ref.read(financeControllerProvider.notifier).refresh(),
       header: NexoAppBar(
         leading: NexoHeaderButton(
           icon: Icons.menu_rounded,
@@ -63,6 +65,7 @@ class HomeScreen extends ConsumerWidget {
         ),
         if (data != null && !data.snapshot.hasAccounts) const HomeNoAccount(),
         if (data != null && data.snapshot.hasAccounts) ...<Widget>[
+          const BankFreshnessNotice(),
           const HomeAddTransaction(),
           HomeBalanceCard(snapshot: data.snapshot),
           HomeMonthCard(snapshot: data.snapshot),

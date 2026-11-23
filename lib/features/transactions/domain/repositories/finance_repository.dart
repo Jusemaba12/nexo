@@ -43,6 +43,20 @@ abstract interface class FinanceRepository {
     required String idempotencyKey,
   });
 
+  /// Últimos 4 dígitos de la cuenta y sus tarjetas débito (para los correos
+  /// del banco). Una lista vacía los quita.
+  Future<Result<void>> setAccountDigits({
+    required String accountId,
+    required List<String> digits,
+  });
+
+  /// «Fue entre nuestras cuentas»: anula el ingreso o gasto y deja en su
+  /// lugar una transferencia con [otherAccountId].
+  Future<Result<void>> convertToTransfer({
+    required String transactionId,
+    required String otherAccountId,
+  });
+
   /// Confirma el saldo actual de una cuenta.
   Future<Result<void>> recordBalance({
     required String accountId,

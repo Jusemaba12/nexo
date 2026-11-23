@@ -18,6 +18,7 @@ class FinancialAccount {
     required this.confirmedBalance,
     required this.confirmedAt,
     this.creditLimit,
+    this.matchDigits = const <String>[],
   });
 
   final String id;
@@ -32,6 +33,10 @@ class FinancialAccount {
 
   /// Cupo de la tarjeta, si lo escribieron.
   final Money? creditLimit;
+
+  /// Últimos 4 dígitos de la cuenta y de sus tarjetas débito: con ellos los
+  /// correos del banco encuentran la cuenta.
+  final List<String> matchDigits;
 
   bool get isCreditCard => kind == AccountKind.creditCard;
 

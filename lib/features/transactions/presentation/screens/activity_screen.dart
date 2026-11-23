@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/domain/services/transaction_filter.dart';
@@ -54,14 +55,23 @@ class ActivityScreen extends ConsumerWidget {
     final TransactionFilter filter = ref.watch(
       activityFilterControllerProvider,
     );
-    final Widget header = Row(
+    final Future<void> Function() refresh = ref
+        .read(financeControllerProvider.notifier)
+        .refresh;
+    final Widget header = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Expanded(child: NexoScreenHeader(title: l10n.tabActivity)),
-        NexoHeaderButton(
-          icon: Icons.add_rounded,
-          tooltip: l10n.transactionAdd,
-          onPressed: () => const TransactionNewRoute().push(context),
+        Row(
+          children: <Widget>[
+            Expanded(child: NexoScreenHeader(title: l10n.tabActivity)),
+            NexoHeaderButton(
+              icon: Icons.add_rounded,
+              tooltip: l10n.transactionAdd,
+              onPressed: () => const TransactionNewRoute().push(context),
+            ),
+          ],
         ),
+        const BankReviewBanner(),
       ],
     );
     return switch (finance) {
@@ -73,12 +83,17 @@ class ActivityScreen extends ConsumerWidget {
         filter: filter,
       ),
       AsyncError<FinanceState>() => NexoScaffold(
+        onRefresh: refresh,
         header: header,
         fill: NexoErrorView(
           onRetry: () => ref.read(financeControllerProvider.notifier).refresh(),
         ),
       ),
-      _ => NexoScaffold(header: header, fill: const NexoLoadingView()),
+      _ => NexoScaffold(
+        onRefresh: refresh,
+        header: header,
+        fill: const NexoLoadingView(),
+      ),
     };
   }
 
@@ -91,8 +106,12 @@ class ActivityScreen extends ConsumerWidget {
   }) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
+    final Future<void> Function() refresh = ref
+        .read(financeControllerProvider.notifier)
+        .refresh;
     if (finance.transactions.isEmpty) {
       return NexoScaffold(
+        onRefresh: refresh,
         header: header,
         fill: NexoEmptyState(
           icon: Icons.receipt_long_rounded,
@@ -117,6 +136,7 @@ class ActivityScreen extends ConsumerWidget {
       shown,
     );
     return NexoScaffold(
+      onRefresh: refresh,
       header: header,
       children: <Widget>[
         Column(

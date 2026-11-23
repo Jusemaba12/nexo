@@ -14,6 +14,8 @@ import 'package:nexo/features/household/infrastructure/di/household_providers.da
 import 'package:nexo/features/household/infrastructure/repositories/in_memory_household_repository.dart';
 import 'package:nexo/features/settings/infrastructure/di/settings_providers.dart';
 import 'package:nexo/features/settings/infrastructure/repositories/in_memory_appearance_repository.dart';
+import 'package:nexo/features/sources/infrastructure/di/bank_email_providers.dart';
+import 'package:nexo/features/sources/infrastructure/repositories/in_memory_bank_email_repository.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 
 /// PIN que usan los tests de la app.
@@ -29,6 +31,7 @@ Future<void> pumpNexoApp(
   InMemoryAuthRepository? auth,
   InMemoryAccountRepository? account,
   InMemoryHouseholdRepository? household,
+  InMemoryBankEmailRepository? bankEmails,
   DateTime Function()? clock,
   bool canInvite = false,
   Locale locale = const Locale('es'),
@@ -57,6 +60,8 @@ Future<void> pumpNexoApp(
           account ?? InMemoryAccountRepository(),
         ),
         householdRepositoryProvider.overrideWithValue(households),
+        if (bankEmails != null)
+          bankEmailRepositoryProvider.overrideWithValue(bankEmails),
         if (clock != null) clockProvider.overrideWithValue(clock),
         if (canInvite)
           inviteMemberUseCaseProvider.overrideWithValue(
@@ -82,8 +87,15 @@ Future<void> typePin(WidgetTester tester, String pin) async {
 Future<void> pumpUnlockedApp(
   WidgetTester tester, {
   Locale locale = const Locale('es'),
+  InMemoryBankEmailRepository? bankEmails,
+  DateTime Function()? clock,
 }) async {
-  await pumpNexoApp(tester, locale: locale);
+  await pumpNexoApp(
+    tester,
+    locale: locale,
+    bankEmails: bankEmails,
+    clock: clock,
+  );
   await typePin(tester, testPin);
 }
 

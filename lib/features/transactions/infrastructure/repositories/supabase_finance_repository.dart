@@ -110,6 +110,33 @@ class SupabaseFinanceRepository implements FinanceRepository {
   );
 
   @override
+  Future<Result<void>> setAccountDigits({
+    required String accountId,
+    required List<String> digits,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'set_account_digits',
+      params: <String, Object?>{'p_account_id': accountId, 'p_digits': digits},
+    ),
+  );
+
+  @override
+  Future<Result<void>> convertToTransfer({
+    required String transactionId,
+    required String otherAccountId,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'convert_to_transfer',
+      params: <String, Object?>{
+        'p_transaction_id': transactionId,
+        'p_other_account_id': otherAccountId,
+      },
+    ),
+  );
+
+  @override
   Future<Result<void>> recordBalance({
     required String accountId,
     required Money balance,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/convert_to_transfer_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
@@ -18,6 +19,7 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
@@ -137,6 +139,58 @@ class TransactionDetailScreen extends ConsumerWidget {
       case Ok<void>():
         messenger.showSnackBar(
           SnackBar(content: Text(l10n.transactionReverseDone)),
+        );
+      case Err<void>(:final Failure failure):
+        _showError(context, messenger: messenger, failure: failure);
+    }
+  }
+
+  Future<void> _convert(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+    required List<FinancialAccount> others,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final bool incoming =
+        transaction.direction == TransactionDirection.incoming;
+    final FinancialAccount? other = await showNexoBottomSheet<FinancialAccount>(
+      context: context,
+      title: l10n.convertTransferTitle,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            incoming
+                ? l10n.convertTransferMessageIn
+                : l10n.convertTransferMessageOut,
+            style: NexoTypography.listRow.copyWith(
+              color: context.colors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: NexoSizes.gap),
+          for (final FinancialAccount account in others)
+            Builder(
+              builder: (BuildContext context) => ListTile(
+                leading: Icon(accountIcon(account.kind)),
+                title: Text(account.name),
+                onTap: () => Navigator.of(context).pop(account),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (other == null || !context.mounted) return;
+    final Result<void> result = await ref
+        .read(financeControllerProvider.notifier)
+        .convertToTransfer(transaction: transaction, otherAccountId: other.id);
+    if (!context.mounted) return;
+    switch (result) {
+      case Ok<void>():
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.convertTransferDone)),
         );
       case Err<void>(:final Failure failure):
         _showError(context, messenger: messenger, failure: failure);
@@ -283,6 +337,23 @@ class TransactionDetailScreen extends ConsumerWidget {
               ],
             ),
           ),
+          if (ConvertToTransferUseCase.canConvert(t) &&
+              finance.snapshot.accounts.length > 1) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            NexoSecondaryButton(
+              label: l10n.convertTransfer,
+              icon: Icons.swap_horiz_rounded,
+              onPressed: () => _convert(
+                context,
+                ref,
+                transaction: t,
+                others: <FinancialAccount>[
+                  for (final FinancialAccount a in finance.snapshot.accounts)
+                    if (a.id != t.accountId) a,
+                ],
+              ),
+            ),
+          ],
           if (t.canReverse) ...<Widget>[
             const SizedBox(height: NexoSizes.blockGap),
             NexoSecondaryButton(

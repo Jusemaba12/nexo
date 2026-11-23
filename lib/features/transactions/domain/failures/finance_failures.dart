@@ -25,6 +25,21 @@ final class SameAccountFailure extends Failure {
   const SameAccountFailure();
 }
 
+/// Dígitos que no son grupos de 4 números (o más de 10).
+final class InvalidDigitsFailure extends Failure {
+  const InvalidDigitsFailure();
+}
+
+/// Esos dígitos ya son de otra cuenta del hogar.
+final class DigitsInUseFailure extends Failure {
+  const DigitsInUseFailure();
+}
+
+/// Solo un ingreso o un gasto vigente se puede volver transferencia.
+final class NotConvertibleFailure extends Failure {
+  const NotConvertibleFailure();
+}
+
 /// La cuenta no existe o no es del hogar.
 final class AccountNotFoundFailure extends Failure {
   const AccountNotFoundFailure();

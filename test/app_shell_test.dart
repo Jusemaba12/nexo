@@ -61,6 +61,8 @@ void main() {
     await _pumpApp(tester);
     await tester.tap(find.bySemanticsLabel('Ajustes'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Apariencia'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Apariencia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Claro'));
@@ -73,6 +75,8 @@ void main() {
   ) async {
     await _pumpApp(tester);
     await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Apariencia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Apariencia'));
     await tester.pumpAndSettle();

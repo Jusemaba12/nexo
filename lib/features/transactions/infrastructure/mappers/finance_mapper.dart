@@ -75,6 +75,11 @@ FinancialAccount _accountFromJson(Map<String, dynamic> json) =>
       confirmedAt: json['confirmed_at'] == null
           ? null
           : _date(json['confirmed_at']),
+      matchDigits: <String>[
+        for (final Object? d
+            in json['match_digits'] as List<Object?>? ?? const <Object?>[])
+          d! as String,
+      ],
       creditLimit: json['credit_limit_cents'] == null
           ? null
           : _cop(json['credit_limit_cents']),
@@ -135,6 +140,9 @@ Failure? financeFailureFromMessage(String message) => switch (message) {
   'transaction_not_found' => const TransactionNotFoundFailure(),
   'not_reversible' => const NotReversibleFailure(),
   'same_account' => const SameAccountFailure(),
+  'invalid_digits' => const InvalidDigitsFailure(),
+  'digits_in_use' => const DigitsInUseFailure(),
+  'not_convertible' => const NotConvertibleFailure(),
   'not_a_member' => const NotHouseholdMemberFailure(),
   _ => null,
 };

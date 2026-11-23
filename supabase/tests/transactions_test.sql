@@ -142,6 +142,9 @@ begin
   if (snap ->> 'total_cents')::bigint <> 500000000 then
     raise exception 'saldo confirmado: %', snap ->> 'total_cents';
   end if;
+  -- Pausa corta: algunos entornos de prueba tienen un reloj de poca
+  -- resolución y el taxi quedaría con la misma hora que el saldo.
+  perform pg_sleep(0.02);
   perform public.create_manual_transaction(
     account, 'expense', 1000000, today, 'Taxi', null, '', 'clave-taxi-1');
   snap := public.financial_snapshot();

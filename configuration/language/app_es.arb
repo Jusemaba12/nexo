@@ -486,5 +486,111 @@
   "transferHelp": "Movimiento entre sus cuentas: no cuenta como ingreso ni como gasto.",
   "transferSave": "Guardar transferencia",
   "transferSaved": "Transferencia guardada",
-  "transferToLabel": "Hacia"
+  "transferToLabel": "Hacia",
+  "financeErrorDigits": "Escriban grupos de 4 números separados por comas (máximo 10).",
+  "financeErrorDigitsInUse": "Esos dígitos ya son de otra cuenta.",
+  "financeErrorNotConvertible": "Solo un ingreso o un gasto vigente se puede marcar como transferencia.",
+  "digitsEdit": "Últimos 4 dígitos",
+  "digitsTitle": "Dígitos de {account}",
+  "@digitsTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "digitsLabel": "Cuenta y tarjetas débito, separados por comas",
+  "digitsSaved": "Dígitos guardados",
+  "digitsShort": "•••• {digits}",
+  "@digitsShort": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "convertTransfer": "Fue entre nuestras cuentas",
+  "convertTransferTitle": "¿Con qué cuenta fue?",
+  "convertTransferMessageIn": "Elijan la cuenta de donde salió la plata. Dejará de contar como ingreso y quedará como transferencia.",
+  "convertTransferMessageOut": "Elijan la cuenta a la que llegó la plata. Dejará de contar como gasto y quedará como transferencia.",
+  "convertTransferDone": "Ahora es una transferencia entre sus cuentas",
+  "settingsSources": "Fuentes de datos",
+  "bankEmailTitle": "Correo de Bancolombia",
+  "bankEmailSubtitle": "Un script en su Gmail envía a NEXO las alertas de movimientos del banco. Solo lee esos correos.",
+  "bankEmailConnected": "Script instalado",
+  "bankEmailNotConnected": "Sin conectar",
+  "bankEmailLastEmail": "Último correo: {when}",
+  "@bankEmailLastEmail": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "bankEmailNoEmailsYet": "Todavía no ha llegado ningún correo",
+  "bankEmailSteps": "1. Generen el script y cópienlo.\n2. Abran script.google.com con la cuenta de Gmail que recibe las alertas y creen un proyecto nuevo.\n3. Peguen el script, elijan la función «instalar» y pulsen Ejecutar. Acepten los permisos.\nDesde ahí revisa el correo cada 5 minutos.",
+  "bankEmailDigitsHint": "Para que NEXO sepa a qué cuenta va cada alerta, escriban en Ajustes → Cuentas los últimos 4 dígitos de la cuenta y de la tarjeta débito.",
+  "bankEmailKeyOnce": "El script lleva una clave que no se vuelve a mostrar. Si lo pierden, generen otro.",
+  "bankEmailCopy": "Copiar script",
+  "bankEmailCopied": "Script copiado",
+  "bankEmailGenerate": "Generar script",
+  "bankEmailGenerateAgain": "Generar un script nuevo",
+  "bankEmailNewScriptTitle": "¿Generar un script nuevo?",
+  "bankEmailNewScriptMessage": "El script que tienen instalado dejará de funcionar. Tendrán que pegar el nuevo en script.google.com.",
+  "bankEmailRevoke": "Desconectar",
+  "bankEmailRevokeTitle": "¿Desconectar el correo?",
+  "bankEmailRevokeMessage": "El script dejará de enviar alertas. Los movimientos que ya llegaron se quedan.",
+  "bankEmailRevoked": "Correo desconectado",
+  "bankEmailStale": "{days, plural, =1{Hace 1 día} other{Hace {days} días}} que no llegan correos del banco. Revisen el script.",
+  "@bankEmailStale": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "bankEmailErrorNotPending": "Ese correo ya se revisó.",
+  "bankReviewTitle": "Correos por revisar",
+  "bankReviewSubtitle": "Alertas del banco que NEXO no pudo registrar solo.",
+  "bankReviewBanner": "{count, plural, =1{1 correo del banco por revisar} other{{count} correos del banco por revisar}}",
+  "@bankReviewBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bankReviewEmptyTitle": "Nada por revisar",
+  "bankReviewEmptyMessage": "Todas las alertas del banco quedaron registradas.",
+  "bankReviewUnreadable": "Correo sin entender",
+  "bankReviewNoAccount": "Llegó el {when}. No sabemos a qué cuenta va.",
+  "@bankReviewNoAccount": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewUnreadableHelp": "Llegó el {when}. Si es un movimiento, regístrenlo a mano.",
+  "@bankReviewUnreadableHelp": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAssign": "Elegir cuenta",
+  "bankReviewAssignTitle": "¿A qué cuenta va?",
+  "bankReviewAssignDigits": "El correo menciona los dígitos {digits}. NEXO los recordará para esa cuenta.",
+  "@bankReviewAssignDigits": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "bankReviewAssigned": "Movimiento registrado",
+  "bankReviewRecordManually": "Registrar a mano",
+  "bankReviewIgnore": "Ignorar",
+  "bankReviewIgnored": "Correo ignorado"
 }

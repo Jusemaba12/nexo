@@ -56,3 +56,6 @@ supabase/.temp/
 
 # Scripts con secretos para pegar en el SQL Editor (no versionar)
 supabase/manual/
+
+# Supabase CLI
+supabase/.temp/

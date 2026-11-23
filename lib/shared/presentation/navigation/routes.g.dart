@@ -145,6 +145,12 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               factory: $TransactionNewRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'review',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: BankReviewRoute.$parentNavigatorKey,
+              factory: $BankReviewRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: ':id',
               hasOverriddenOnExit: false,
               parentNavigatorKey: TransactionDetailRoute.$parentNavigatorKey,
@@ -190,6 +196,12 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               hasOverriddenOnExit: false,
               parentNavigatorKey: AccountNewRoute.$parentNavigatorKey,
               factory: $AccountNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'bank-email',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: BankEmailRoute.$parentNavigatorKey,
+              factory: $BankEmailRoute._fromState,
             ),
           ],
         ),
@@ -249,6 +261,27 @@ mixin $TransactionNewRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/activity/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BankReviewRoute on GoRouteData {
+  static BankReviewRoute _fromState(GoRouterState state) =>
+      const BankReviewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/activity/review');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -376,6 +409,27 @@ mixin $AccountNewRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings/accounts/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BankEmailRoute on GoRouteData {
+  static BankEmailRoute _fromState(GoRouterState state) =>
+      const BankEmailRoute();
+
+  @override
+  String get location => GoRouteData.$location('/settings/bank-email');
 
   @override
   void go(BuildContext context) => context.go(location);

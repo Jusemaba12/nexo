@@ -994,4 +994,195 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transferToLabel => 'Hacia';
+
+  @override
+  String get financeErrorDigits =>
+      'Escriban grupos de 4 números separados por comas (máximo 10).';
+
+  @override
+  String get financeErrorDigitsInUse => 'Esos dígitos ya son de otra cuenta.';
+
+  @override
+  String get financeErrorNotConvertible =>
+      'Solo un ingreso o un gasto vigente se puede marcar como transferencia.';
+
+  @override
+  String get digitsEdit => 'Últimos 4 dígitos';
+
+  @override
+  String digitsTitle(String account) {
+    return 'Dígitos de $account';
+  }
+
+  @override
+  String get digitsLabel => 'Cuenta y tarjetas débito, separados por comas';
+
+  @override
+  String get digitsSaved => 'Dígitos guardados';
+
+  @override
+  String digitsShort(String digits) {
+    return '•••• $digits';
+  }
+
+  @override
+  String get convertTransfer => 'Fue entre nuestras cuentas';
+
+  @override
+  String get convertTransferTitle => '¿Con qué cuenta fue?';
+
+  @override
+  String get convertTransferMessageIn =>
+      'Elijan la cuenta de donde salió la plata. Dejará de contar como ingreso y quedará como transferencia.';
+
+  @override
+  String get convertTransferMessageOut =>
+      'Elijan la cuenta a la que llegó la plata. Dejará de contar como gasto y quedará como transferencia.';
+
+  @override
+  String get convertTransferDone =>
+      'Ahora es una transferencia entre sus cuentas';
+
+  @override
+  String get settingsSources => 'Fuentes de datos';
+
+  @override
+  String get bankEmailTitle => 'Correo de Bancolombia';
+
+  @override
+  String get bankEmailSubtitle =>
+      'Un script en su Gmail envía a NEXO las alertas de movimientos del banco. Solo lee esos correos.';
+
+  @override
+  String get bankEmailConnected => 'Script instalado';
+
+  @override
+  String get bankEmailNotConnected => 'Sin conectar';
+
+  @override
+  String bankEmailLastEmail(String when) {
+    return 'Último correo: $when';
+  }
+
+  @override
+  String get bankEmailNoEmailsYet => 'Todavía no ha llegado ningún correo';
+
+  @override
+  String get bankEmailSteps =>
+      '1. Generen el script y cópienlo.\n2. Abran script.google.com con la cuenta de Gmail que recibe las alertas y creen un proyecto nuevo.\n3. Peguen el script, elijan la función «instalar» y pulsen Ejecutar. Acepten los permisos.\nDesde ahí revisa el correo cada 5 minutos.';
+
+  @override
+  String get bankEmailDigitsHint =>
+      'Para que NEXO sepa a qué cuenta va cada alerta, escriban en Ajustes → Cuentas los últimos 4 dígitos de la cuenta y de la tarjeta débito.';
+
+  @override
+  String get bankEmailKeyOnce =>
+      'El script lleva una clave que no se vuelve a mostrar. Si lo pierden, generen otro.';
+
+  @override
+  String get bankEmailCopy => 'Copiar script';
+
+  @override
+  String get bankEmailCopied => 'Script copiado';
+
+  @override
+  String get bankEmailGenerate => 'Generar script';
+
+  @override
+  String get bankEmailGenerateAgain => 'Generar un script nuevo';
+
+  @override
+  String get bankEmailNewScriptTitle => '¿Generar un script nuevo?';
+
+  @override
+  String get bankEmailNewScriptMessage =>
+      'El script que tienen instalado dejará de funcionar. Tendrán que pegar el nuevo en script.google.com.';
+
+  @override
+  String get bankEmailRevoke => 'Desconectar';
+
+  @override
+  String get bankEmailRevokeTitle => '¿Desconectar el correo?';
+
+  @override
+  String get bankEmailRevokeMessage =>
+      'El script dejará de enviar alertas. Los movimientos que ya llegaron se quedan.';
+
+  @override
+  String get bankEmailRevoked => 'Correo desconectado';
+
+  @override
+  String bankEmailStale(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Hace $days días',
+      one: 'Hace 1 día',
+    );
+    return '$_temp0 que no llegan correos del banco. Revisen el script.';
+  }
+
+  @override
+  String get bankEmailErrorNotPending => 'Ese correo ya se revisó.';
+
+  @override
+  String get bankReviewTitle => 'Correos por revisar';
+
+  @override
+  String get bankReviewSubtitle =>
+      'Alertas del banco que NEXO no pudo registrar solo.';
+
+  @override
+  String bankReviewBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count correos del banco por revisar',
+      one: '1 correo del banco por revisar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bankReviewEmptyTitle => 'Nada por revisar';
+
+  @override
+  String get bankReviewEmptyMessage =>
+      'Todas las alertas del banco quedaron registradas.';
+
+  @override
+  String get bankReviewUnreadable => 'Correo sin entender';
+
+  @override
+  String bankReviewNoAccount(String when) {
+    return 'Llegó el $when. No sabemos a qué cuenta va.';
+  }
+
+  @override
+  String bankReviewUnreadableHelp(String when) {
+    return 'Llegó el $when. Si es un movimiento, regístrenlo a mano.';
+  }
+
+  @override
+  String get bankReviewAssign => 'Elegir cuenta';
+
+  @override
+  String get bankReviewAssignTitle => '¿A qué cuenta va?';
+
+  @override
+  String bankReviewAssignDigits(String digits) {
+    return 'El correo menciona los dígitos $digits. NEXO los recordará para esa cuenta.';
+  }
+
+  @override
+  String get bankReviewAssigned => 'Movimiento registrado';
+
+  @override
+  String get bankReviewRecordManually => 'Registrar a mano';
+
+  @override
+  String get bankReviewIgnore => 'Ignorar';
+
+  @override
+  String get bankReviewIgnored => 'Correo ignorado';
 }

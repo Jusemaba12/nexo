@@ -133,6 +133,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
       confirmedBalance: account.confirmed,
       confirmedAt: account.confirmedAt,
       creditLimit: account.creditLimit,
+      matchDigits: List<String>.unmodifiable(account.matchDigits),
     );
   }
 
@@ -221,6 +222,85 @@ class InMemoryFinanceRepository implements FinanceRepository {
           category: null,
           classification: Classification.user,
           note: note.trim(),
+          createdAt: _clock(),
+          transferId: transferId,
+        ),
+      );
+    }
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> setAccountDigits({
+    required String accountId,
+    required List<String> digits,
+  }) async {
+    final _Account? account = _account(accountId);
+    if (account == null) return const Err<void>(AccountNotFoundFailure());
+    final List<String> clean = digits.toSet().toList()..sort();
+    if (clean.length > 10 ||
+        clean.any((String d) => !RegExp(r'^\d{4}$').hasMatch(d))) {
+      return const Err<void>(InvalidDigitsFailure());
+    }
+    final bool inUse = _accounts.any(
+      (_Account a) => a.id != accountId && a.matchDigits.any(clean.contains),
+    );
+    if (inUse) return const Err<void>(DigitsInUseFailure());
+    account.matchDigits = clean;
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> convertToTransfer({
+    required String transactionId,
+    required String otherAccountId,
+  }) async {
+    final int index = _transactions.indexWhere(
+      (Transaction t) => t.id == transactionId,
+    );
+    if (index < 0) return const Err<void>(TransactionNotFoundFailure());
+    final Transaction tx = _transactions[index];
+    if (_account(otherAccountId) == null) {
+      return const Err<void>(AccountNotFoundFailure());
+    }
+    if (tx.status != TransactionStatus.posted ||
+        (tx.type != TransactionType.income &&
+            tx.type != TransactionType.expense)) {
+      return const Err<void>(NotConvertibleFailure());
+    }
+    if (tx.accountId == otherAccountId) {
+      return const Err<void>(SameAccountFailure());
+    }
+    _transactions[index] = _copy(tx, status: TransactionStatus.reversed);
+    final String transferId = _id('transfer');
+    final bool incoming = tx.direction == TransactionDirection.incoming;
+    for (final (String accountId, TransactionDirection direction)
+        in <(String, TransactionDirection)>[
+          (tx.accountId, tx.direction),
+          (
+            otherAccountId,
+            incoming
+                ? TransactionDirection.outgoing
+                : TransactionDirection.incoming,
+          ),
+        ]) {
+      final String id = _id('tx');
+      _order[id] = _order[tx.id] ?? _ids;
+      _transactions.add(
+        Transaction(
+          id: id,
+          accountId: accountId,
+          source: TransactionSource.manual,
+          description: tx.description,
+          merchant: tx.merchant,
+          amount: tx.amount,
+          type: TransactionType.transfer,
+          direction: direction,
+          occurredOn: tx.occurredOn,
+          status: TransactionStatus.posted,
+          category: null,
+          classification: Classification.user,
+          note: '',
           createdAt: _clock(),
           transferId: transferId,
         ),
@@ -388,4 +468,5 @@ class _Account {
   DateTime confirmedAt;
   int confirmedOrder;
   Money? creditLimit;
+  List<String> matchDigits = <String>[];
 }
