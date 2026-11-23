@@ -5,6 +5,7 @@ import 'package:nexo/features/auth/presentation/screens/change_pin_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/pin_setup_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:nexo/features/budgets/presentation/screens/budgets_screen.dart';
+import 'package:nexo/features/goals/presentation/screens/goal_form_screen.dart';
 import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
@@ -105,7 +106,15 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
       ],
     ),
     TypedStatefulShellBranch<GoalsBranch>(
-      routes: <TypedRoute<RouteData>>[TypedGoRoute<GoalsRoute>(path: '/goals')],
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<GoalsRoute>(
+          path: '/goals',
+          routes: <TypedRoute<RouteData>>[
+            TypedGoRoute<GoalNewRoute>(path: 'new'),
+            TypedGoRoute<GoalEditRoute>(path: ':id'),
+          ],
+        ),
+      ],
     ),
     TypedStatefulShellBranch<SettingsBranch>(
       routes: <TypedRoute<RouteData>>[
@@ -315,4 +324,28 @@ class ObligationEditRoute extends GoRouteData with $ObligationEditRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       ObligationFormScreen(obligationId: id);
+}
+
+/// Crear una meta.
+class GoalNewRoute extends GoRouteData with $GoalNewRoute {
+  const GoalNewRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const GoalFormScreen();
+}
+
+/// Editar una meta.
+class GoalEditRoute extends GoRouteData with $GoalEditRoute {
+  const GoalEditRoute({required this.id});
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      GoalFormScreen(goalId: id);
 }

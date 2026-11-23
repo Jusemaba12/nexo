@@ -17,7 +17,7 @@
   "intelligenceEmptyTitle": "NEXO necesita datos para ayudar",
   "intelligenceEmptyMessage": "Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.",
   "goalsEmptyTitle": "Sin metas por ahora",
-  "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Podrán crear metas y ver cuánto aportar cada mes para llegar a tiempo.",
+  "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.",
   "settingsPreferences": "Preferencias",
   "settingsAppearance": "Apariencia",
   "settingsUpcoming": "Las cuentas del banco y las notificaciones aparecerán aquí a medida que se activen.",
@@ -836,5 +836,101 @@
     }
   },
   "obligationArchiveMessage": "Deja de aparecer en Próximos pagos. Los pagos ya registrados se conservan.",
-  "obligationArchived": "Pago fijo archivado"
+  "obligationArchived": "Pago fijo archivado",
+  "goalAdd": "Nueva meta",
+  "goalKindEmergency": "Fondo de emergencias",
+  "goalKindTravel": "Viaje",
+  "goalKindHousing": "Vivienda",
+  "goalKindVehicle": "Vehículo",
+  "goalKindPurchase": "Compra importante",
+  "goalKindCustom": "Otra",
+  "goalErrorNotFound": "Esa meta ya no existe.",
+  "goalErrorInsufficient": "No pueden retirar más de lo ahorrado.",
+  "goalErrorName": "Escriban un nombre de hasta 60 caracteres.",
+  "goalContribute": "Aportar",
+  "goalWithdraw": "Retirar",
+  "goalContributeTitle": "Aportar a {name}",
+  "@goalContributeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalWithdrawTitle": "Retirar de {name}",
+  "@goalWithdrawTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalContributeMessage": "¿Cuánto apartan para esta meta? Es un apartado en NEXO: la plata sigue en su cuenta.",
+  "goalWithdrawMessage": "¿Cuánto sacan de esta meta para usarlo en otra cosa?",
+  "goalAmountLabel": "Valor",
+  "goalContributed": "Aporte registrado",
+  "goalWithdrawn": "Retiro registrado",
+  "goalAchieved": "¡Meta alcanzada!",
+  "goalMissing": "Faltan {amount}",
+  "@goalMissing": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalBy": "para {date}",
+  "@goalBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalMonthly": "Aporten {amount} al mes para llegar a tiempo",
+  "@goalMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalProgress": "{percent} % de la meta",
+  "@goalProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalNewTitle": "Nueva meta",
+  "goalEditTitle": "Editar meta",
+  "goalNameLabel": "Nombre",
+  "goalTargetLabel": "¿Cuánto necesitan?",
+  "goalEmergencySuggestion": "Sugerido: 6 meses de gasto, unos {amount}.",
+  "@goalEmergencySuggestion": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalUseSuggestion": "Usar la sugerencia",
+  "goalDateLabel": "¿Para cuándo?",
+  "goalNoDate": "Sin fecha",
+  "goalClearDate": "Quitar la fecha",
+  "goalVirtualHelp": "Con fecha, NEXO calcula cuánto aportar cada mes. Los aportes son apartados en NEXO: la plata no se mueve de sus cuentas.",
+  "goalSave": "Guardar",
+  "goalSaved": "Meta guardada",
+  "goalArchive": "Dejar de seguir",
+  "goalArchiveTitle": "¿Dejar de seguir {name}?",
+  "@goalArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "goalArchiveMessage": "Deja de aparecer en Metas. Lo aportado queda registrado.",
+  "goalArchived": "Meta archivada"
 }

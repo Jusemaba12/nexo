@@ -65,7 +65,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalsEmptyMessage =>
-      'Fondo de emergencias, viajes, vivienda, vehículo… Podrán crear metas y ver cuánto aportar cada mes para llegar a tiempo.';
+      'Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.';
 
   @override
   String get settingsPreferences => 'Preferencias';
@@ -1526,4 +1526,144 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get obligationArchived => 'Pago fijo archivado';
+
+  @override
+  String get goalAdd => 'Nueva meta';
+
+  @override
+  String get goalKindEmergency => 'Fondo de emergencias';
+
+  @override
+  String get goalKindTravel => 'Viaje';
+
+  @override
+  String get goalKindHousing => 'Vivienda';
+
+  @override
+  String get goalKindVehicle => 'Vehículo';
+
+  @override
+  String get goalKindPurchase => 'Compra importante';
+
+  @override
+  String get goalKindCustom => 'Otra';
+
+  @override
+  String get goalErrorNotFound => 'Esa meta ya no existe.';
+
+  @override
+  String get goalErrorInsufficient => 'No pueden retirar más de lo ahorrado.';
+
+  @override
+  String get goalErrorName => 'Escriban un nombre de hasta 60 caracteres.';
+
+  @override
+  String get goalContribute => 'Aportar';
+
+  @override
+  String get goalWithdraw => 'Retirar';
+
+  @override
+  String goalContributeTitle(String name) {
+    return 'Aportar a $name';
+  }
+
+  @override
+  String goalWithdrawTitle(String name) {
+    return 'Retirar de $name';
+  }
+
+  @override
+  String get goalContributeMessage =>
+      '¿Cuánto apartan para esta meta? Es un apartado en NEXO: la plata sigue en su cuenta.';
+
+  @override
+  String get goalWithdrawMessage =>
+      '¿Cuánto sacan de esta meta para usarlo en otra cosa?';
+
+  @override
+  String get goalAmountLabel => 'Valor';
+
+  @override
+  String get goalContributed => 'Aporte registrado';
+
+  @override
+  String get goalWithdrawn => 'Retiro registrado';
+
+  @override
+  String get goalAchieved => '¡Meta alcanzada!';
+
+  @override
+  String goalMissing(String amount) {
+    return 'Faltan $amount';
+  }
+
+  @override
+  String goalBy(String date) {
+    return 'para $date';
+  }
+
+  @override
+  String goalMonthly(String amount) {
+    return 'Aporten $amount al mes para llegar a tiempo';
+  }
+
+  @override
+  String goalProgress(int percent) {
+    return '$percent % de la meta';
+  }
+
+  @override
+  String get goalNewTitle => 'Nueva meta';
+
+  @override
+  String get goalEditTitle => 'Editar meta';
+
+  @override
+  String get goalNameLabel => 'Nombre';
+
+  @override
+  String get goalTargetLabel => '¿Cuánto necesitan?';
+
+  @override
+  String goalEmergencySuggestion(String amount) {
+    return 'Sugerido: 6 meses de gasto, unos $amount.';
+  }
+
+  @override
+  String get goalUseSuggestion => 'Usar la sugerencia';
+
+  @override
+  String get goalDateLabel => '¿Para cuándo?';
+
+  @override
+  String get goalNoDate => 'Sin fecha';
+
+  @override
+  String get goalClearDate => 'Quitar la fecha';
+
+  @override
+  String get goalVirtualHelp =>
+      'Con fecha, NEXO calcula cuánto aportar cada mes. Los aportes son apartados en NEXO: la plata no se mueve de sus cuentas.';
+
+  @override
+  String get goalSave => 'Guardar';
+
+  @override
+  String get goalSaved => 'Meta guardada';
+
+  @override
+  String get goalArchive => 'Dejar de seguir';
+
+  @override
+  String goalArchiveTitle(String name) {
+    return '¿Dejar de seguir $name?';
+  }
+
+  @override
+  String get goalArchiveMessage =>
+      'Deja de aparecer en Metas. Lo aportado queda registrado.';
+
+  @override
+  String get goalArchived => 'Meta archivada';
 }

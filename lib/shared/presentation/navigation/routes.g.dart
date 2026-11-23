@@ -201,6 +201,20 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           path: '/goals',
           hasOverriddenOnExit: false,
           factory: $GoalsRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'new',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: GoalNewRoute.$parentNavigatorKey,
+              factory: $GoalNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: ':id',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: GoalEditRoute.$parentNavigatorKey,
+              factory: $GoalEditRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -466,6 +480,50 @@ mixin $GoalsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/goals');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $GoalNewRoute on GoRouteData {
+  static GoalNewRoute _fromState(GoRouterState state) => const GoalNewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/goals/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $GoalEditRoute on GoRouteData {
+  static GoalEditRoute _fromState(GoRouterState state) =>
+      GoalEditRoute(id: state.pathParameters['id']!);
+
+  GoalEditRoute get _self => this as GoalEditRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/goals/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);

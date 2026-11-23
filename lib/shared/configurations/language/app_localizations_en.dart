@@ -66,7 +66,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalsEmptyMessage =>
-      'Emergency fund, travel, housing, a car… You will be able to create goals and see how much to save each month to get there on time.';
+      'Emergency fund, trips, home, vehicle… Create a goal and NEXO tells you how much to add each month to get there on time.';
 
   @override
   String get settingsPreferences => 'Preferences';
@@ -1522,4 +1522,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obligationArchived => 'Fixed payment archived';
+
+  @override
+  String get goalAdd => 'New goal';
+
+  @override
+  String get goalKindEmergency => 'Emergency fund';
+
+  @override
+  String get goalKindTravel => 'Trip';
+
+  @override
+  String get goalKindHousing => 'Home';
+
+  @override
+  String get goalKindVehicle => 'Vehicle';
+
+  @override
+  String get goalKindPurchase => 'Big purchase';
+
+  @override
+  String get goalKindCustom => 'Other';
+
+  @override
+  String get goalErrorNotFound => 'That goal no longer exists.';
+
+  @override
+  String get goalErrorInsufficient =>
+      'You can\'t withdraw more than you\'ve saved.';
+
+  @override
+  String get goalErrorName => 'Enter a name of up to 60 characters.';
+
+  @override
+  String get goalContribute => 'Add money';
+
+  @override
+  String get goalWithdraw => 'Withdraw';
+
+  @override
+  String goalContributeTitle(String name) {
+    return 'Add to $name';
+  }
+
+  @override
+  String goalWithdrawTitle(String name) {
+    return 'Withdraw from $name';
+  }
+
+  @override
+  String get goalContributeMessage =>
+      'How much are you setting aside for this goal? It\'s a set-aside in NEXO: the money stays in your account.';
+
+  @override
+  String get goalWithdrawMessage =>
+      'How much are you taking from this goal to use elsewhere?';
+
+  @override
+  String get goalAmountLabel => 'Amount';
+
+  @override
+  String get goalContributed => 'Contribution recorded';
+
+  @override
+  String get goalWithdrawn => 'Withdrawal recorded';
+
+  @override
+  String get goalAchieved => 'Goal reached!';
+
+  @override
+  String goalMissing(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String goalBy(String date) {
+    return 'by $date';
+  }
+
+  @override
+  String goalMonthly(String amount) {
+    return 'Add $amount a month to get there on time';
+  }
+
+  @override
+  String goalProgress(int percent) {
+    return '$percent% of the goal';
+  }
+
+  @override
+  String get goalNewTitle => 'New goal';
+
+  @override
+  String get goalEditTitle => 'Edit goal';
+
+  @override
+  String get goalNameLabel => 'Name';
+
+  @override
+  String get goalTargetLabel => 'How much do you need?';
+
+  @override
+  String goalEmergencySuggestion(String amount) {
+    return 'Suggested: 6 months of spending, about $amount.';
+  }
+
+  @override
+  String get goalUseSuggestion => 'Use the suggestion';
+
+  @override
+  String get goalDateLabel => 'By when?';
+
+  @override
+  String get goalNoDate => 'No date';
+
+  @override
+  String get goalClearDate => 'Clear the date';
+
+  @override
+  String get goalVirtualHelp =>
+      'With a date, NEXO works out how much to add each month. Contributions are set-asides in NEXO: the money doesn\'t leave your accounts.';
+
+  @override
+  String get goalSave => 'Save';
+
+  @override
+  String get goalSaved => 'Goal saved';
+
+  @override
+  String get goalArchive => 'Stop tracking';
+
+  @override
+  String goalArchiveTitle(String name) {
+    return 'Stop tracking $name?';
+  }
+
+  @override
+  String get goalArchiveMessage =>
+      'It stops appearing in Goals. What you contributed stays recorded.';
+
+  @override
+  String get goalArchived => 'Goal archived';
 }

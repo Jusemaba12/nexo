@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @goalsEmptyMessage.
   ///
   /// In es, this message translates to:
-  /// **'Fondo de emergencias, viajes, vivienda, vehículo… Podrán crear metas y ver cuánto aportar cada mes para llegar a tiempo.'**
+  /// **'Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.'**
   String get goalsEmptyMessage;
 
   /// No description provided for @settingsPreferences.
@@ -2605,6 +2605,246 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pago fijo archivado'**
   String get obligationArchived;
+
+  /// No description provided for @goalAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva meta'**
+  String get goalAdd;
+
+  /// No description provided for @goalKindEmergency.
+  ///
+  /// In es, this message translates to:
+  /// **'Fondo de emergencias'**
+  String get goalKindEmergency;
+
+  /// No description provided for @goalKindTravel.
+  ///
+  /// In es, this message translates to:
+  /// **'Viaje'**
+  String get goalKindTravel;
+
+  /// No description provided for @goalKindHousing.
+  ///
+  /// In es, this message translates to:
+  /// **'Vivienda'**
+  String get goalKindHousing;
+
+  /// No description provided for @goalKindVehicle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vehículo'**
+  String get goalKindVehicle;
+
+  /// No description provided for @goalKindPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra importante'**
+  String get goalKindPurchase;
+
+  /// No description provided for @goalKindCustom.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra'**
+  String get goalKindCustom;
+
+  /// No description provided for @goalErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa meta ya no existe.'**
+  String get goalErrorNotFound;
+
+  /// No description provided for @goalErrorInsufficient.
+  ///
+  /// In es, this message translates to:
+  /// **'No pueden retirar más de lo ahorrado.'**
+  String get goalErrorInsufficient;
+
+  /// No description provided for @goalErrorName.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban un nombre de hasta 60 caracteres.'**
+  String get goalErrorName;
+
+  /// No description provided for @goalContribute.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportar'**
+  String get goalContribute;
+
+  /// No description provided for @goalWithdraw.
+  ///
+  /// In es, this message translates to:
+  /// **'Retirar'**
+  String get goalWithdraw;
+
+  /// No description provided for @goalContributeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aportar a {name}'**
+  String goalContributeTitle(String name);
+
+  /// No description provided for @goalWithdrawTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Retirar de {name}'**
+  String goalWithdrawTitle(String name);
+
+  /// No description provided for @goalContributeMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto apartan para esta meta? Es un apartado en NEXO: la plata sigue en su cuenta.'**
+  String get goalContributeMessage;
+
+  /// No description provided for @goalWithdrawMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto sacan de esta meta para usarlo en otra cosa?'**
+  String get goalWithdrawMessage;
+
+  /// No description provided for @goalAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get goalAmountLabel;
+
+  /// No description provided for @goalContributed.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporte registrado'**
+  String get goalContributed;
+
+  /// No description provided for @goalWithdrawn.
+  ///
+  /// In es, this message translates to:
+  /// **'Retiro registrado'**
+  String get goalWithdrawn;
+
+  /// No description provided for @goalAchieved.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Meta alcanzada!'**
+  String get goalAchieved;
+
+  /// No description provided for @goalMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan {amount}'**
+  String goalMissing(String amount);
+
+  /// No description provided for @goalBy.
+  ///
+  /// In es, this message translates to:
+  /// **'para {date}'**
+  String goalBy(String date);
+
+  /// No description provided for @goalMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Aporten {amount} al mes para llegar a tiempo'**
+  String goalMonthly(String amount);
+
+  /// No description provided for @goalProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} % de la meta'**
+  String goalProgress(int percent);
+
+  /// No description provided for @goalNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva meta'**
+  String get goalNewTitle;
+
+  /// No description provided for @goalEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar meta'**
+  String get goalEditTitle;
+
+  /// No description provided for @goalNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get goalNameLabel;
+
+  /// No description provided for @goalTargetLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto necesitan?'**
+  String get goalTargetLabel;
+
+  /// No description provided for @goalEmergencySuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerido: 6 meses de gasto, unos {amount}.'**
+  String goalEmergencySuggestion(String amount);
+
+  /// No description provided for @goalUseSuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar la sugerencia'**
+  String get goalUseSuggestion;
+
+  /// No description provided for @goalDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para cuándo?'**
+  String get goalDateLabel;
+
+  /// No description provided for @goalNoDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get goalNoDate;
+
+  /// No description provided for @goalClearDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar la fecha'**
+  String get goalClearDate;
+
+  /// No description provided for @goalVirtualHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Con fecha, NEXO calcula cuánto aportar cada mes. Los aportes son apartados en NEXO: la plata no se mueve de sus cuentas.'**
+  String get goalVirtualHelp;
+
+  /// No description provided for @goalSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get goalSave;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta guardada'**
+  String get goalSaved;
+
+  /// No description provided for @goalArchive.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar de seguir'**
+  String get goalArchive;
+
+  /// No description provided for @goalArchiveTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dejar de seguir {name}?'**
+  String goalArchiveTitle(String name);
+
+  /// No description provided for @goalArchiveMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja de aparecer en Metas. Lo aportado queda registrado.'**
+  String get goalArchiveMessage;
+
+  /// No description provided for @goalArchived.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta archivada'**
+  String get goalArchived;
 }
 
 class _AppLocalizationsDelegate
