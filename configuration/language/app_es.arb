@@ -649,5 +649,192 @@
   "statementErrorUnsupported": "NEXO no reconoce ese PDF. Por ahora solo lee los extractos de la cuenta de Nu.",
   "statementErrorUnreadable": "No se pudo leer el PDF. Descárguenlo otra vez del banco.",
   "statementErrorTooLarge": "El archivo pesa más de 5 MB.",
-  "statementErrorInvalid": "El extracto tiene datos que no se pueden guardar."
+  "statementErrorInvalid": "El extracto tiene datos que no se pueden guardar.",
+  "budgetsTitle": "Presupuestos",
+  "budgetsEmptyHome": "Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.",
+  "budgetsEmpty": "Todavía no tienen presupuestos. Empiecen por las categorías donde más gastan.",
+  "budgetSpentOf": "{spent} de {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPercent": "{percent} % del presupuesto",
+  "@budgetPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetLeft": "Quedan {amount}",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Se pasaron por {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPrevious": "El mes pasado: {amount}",
+  "@budgetPrevious": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsTotal": "Llevan {spent} de {limit} presupuestados",
+  "@budgetsTotal": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsUnbudgeted": "En categorías sin presupuesto: {amount}",
+  "@budgetsUnbudgeted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAdd": "Añadir presupuesto",
+  "budgetRemoveHelp": "Para quitar un presupuesto, tóquenlo y escriban 0.",
+  "budgetEditTitle": "Presupuesto de {category}",
+  "@budgetEditTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetNewMessage": "¿Cuánto quieren gastar al mes en esta categoría? Vale desde este mes.",
+  "budgetEditMessage": "El límite nuevo vale desde este mes; los meses anteriores conservan el suyo. Escriban 0 para quitarlo.",
+  "budgetLimitLabel": "Límite mensual",
+  "budgetSaved": "Presupuesto guardado",
+  "frequencyOnce": "Una vez",
+  "frequencyWeekly": "Semanal",
+  "frequencyBiweekly": "Quincenal",
+  "frequencyMonthly": "Mensual",
+  "frequencyQuarterly": "Trimestral",
+  "frequencyYearly": "Anual",
+  "templateRent": "Arriendo",
+  "templateAdministration": "Administración",
+  "templateUtilities": "Servicios públicos",
+  "templateInternet": "Internet",
+  "templatePhone": "Celular",
+  "templateCreditCard": "Cuota de la tarjeta",
+  "templateSoat": "SOAT",
+  "templateVehicleTax": "Impuesto vehicular",
+  "templatePropertyTax": "Impuesto predial",
+  "templateIncomeTax": "Declaración de renta",
+  "obligationDueToday": "Vence hoy",
+  "obligationDueIn": "{days, plural, =1{Vence mañana} other{Vence en {days} días}}",
+  "@obligationDueIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "obligationOverdue": "{days, plural, =1{Venció ayer} other{Venció hace {days} días}}",
+  "@obligationOverdue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "obligationDueOn": "Vence el {date}",
+  "@obligationDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "obligationErrorNotFound": "Ese pago ya no existe.",
+  "obligationErrorName": "Escriban un nombre de hasta 60 caracteres.",
+  "obligationErrorNotPayable": "Ese movimiento no puede ser el pago: no sale dinero o ya paga otra obligación.",
+  "obligationPayTitle": "¿Ya pagaron {name}?",
+  "@obligationPayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "obligationPayMessage": "Se marca como pagado el vencimiento actual y pasa al siguiente.",
+  "obligationMarkPaid": "Marcar como pagado",
+  "obligationPaid": "Pago registrado",
+  "obligationSuggestion": "¿Es este el pago? {description} · {amount} · {date}",
+  "@obligationSuggestion": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "obligationConfirmSuggestion": "Sí, es el pago",
+  "obligationsUpcomingTitle": "Próximos pagos",
+  "obligationsEmptyHome": "Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.",
+  "obligationsNoneSoon": "Nada vence en los próximos 30 días.",
+  "obligationsTitle": "Pagos fijos",
+  "obligationsSubtitle": "Arriendo, servicios, cuotas e impuestos con su próximo vencimiento.",
+  "obligationsEmpty": "Todavía no tienen pagos fijos.",
+  "obligationsMonthlyTotal": "Suman unos {amount} al mes",
+  "@obligationsMonthlyTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "obligationAdd": "Añadir pago fijo",
+  "obligationNewTitle": "Nuevo pago fijo",
+  "obligationEditTitle": "Editar pago fijo",
+  "obligationTemplates": "Plantillas",
+  "obligationNameLabel": "Nombre",
+  "obligationAmountLabel": "Valor",
+  "obligationFrequencyLabel": "Se repite",
+  "obligationDueLabel": "Próximo vencimiento",
+  "obligationAccountLabel": "Se paga desde",
+  "obligationAnyAccount": "Cualquier cuenta",
+  "obligationMatchHelp": "Cuando llegue un movimiento parecido cerca del vencimiento, NEXO les preguntará si es el pago. Nada se marca como pagado sin que lo confirmen.",
+  "obligationSave": "Guardar",
+  "obligationSaved": "Pago fijo guardado",
+  "obligationArchive": "Dejar de seguir",
+  "obligationArchiveTitle": "¿Dejar de seguir {name}?",
+  "@obligationArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "obligationArchiveMessage": "Deja de aparecer en Próximos pagos. Los pagos ya registrados se conservan.",
+  "obligationArchived": "Pago fijo archivado"
 }

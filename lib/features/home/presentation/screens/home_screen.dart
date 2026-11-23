@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
+import 'package:nexo/features/budgets/presentation/widgets/home_budgets_card.dart';
+import 'package:nexo/features/obligations/presentation/widgets/home_obligations_card.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
@@ -68,7 +70,9 @@ class HomeScreen extends ConsumerWidget {
           const BankFreshnessNotice(),
           const HomeAddTransaction(),
           HomeBalanceCard(snapshot: data.snapshot),
+          const HomeObligationsCard(),
           HomeMonthCard(snapshot: data.snapshot),
+          const HomeBudgetsCard(),
           HomeRecentTransactions(transactions: data.transactions),
         ],
       ],

@@ -2185,6 +2185,426 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El extracto tiene datos que no se pueden guardar.'**
   String get statementErrorInvalid;
+
+  /// No description provided for @budgetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuestos'**
+  String get budgetsTitle;
+
+  /// No description provided for @budgetsEmptyHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.'**
+  String get budgetsEmptyHome;
+
+  /// No description provided for @budgetsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienen presupuestos. Empiecen por las categorías donde más gastan.'**
+  String get budgetsEmpty;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In es, this message translates to:
+  /// **'{spent} de {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetPercent.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} % del presupuesto'**
+  String budgetPercent(int percent);
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {amount}'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pasaron por {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'El mes pasado: {amount}'**
+  String budgetPrevious(String amount);
+
+  /// No description provided for @budgetsTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevan {spent} de {limit} presupuestados'**
+  String budgetsTotal(String spent, String limit);
+
+  /// No description provided for @budgetsUnbudgeted.
+  ///
+  /// In es, this message translates to:
+  /// **'En categorías sin presupuesto: {amount}'**
+  String budgetsUnbudgeted(String amount);
+
+  /// No description provided for @budgetAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir presupuesto'**
+  String get budgetAdd;
+
+  /// No description provided for @budgetRemoveHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Para quitar un presupuesto, tóquenlo y escriban 0.'**
+  String get budgetRemoveHelp;
+
+  /// No description provided for @budgetEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto de {category}'**
+  String budgetEditTitle(String category);
+
+  /// No description provided for @budgetNewMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto quieren gastar al mes en esta categoría? Vale desde este mes.'**
+  String get budgetNewMessage;
+
+  /// No description provided for @budgetEditMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'El límite nuevo vale desde este mes; los meses anteriores conservan el suyo. Escriban 0 para quitarlo.'**
+  String get budgetEditMessage;
+
+  /// No description provided for @budgetLimitLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Límite mensual'**
+  String get budgetLimitLabel;
+
+  /// No description provided for @budgetSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto guardado'**
+  String get budgetSaved;
+
+  /// No description provided for @frequencyOnce.
+  ///
+  /// In es, this message translates to:
+  /// **'Una vez'**
+  String get frequencyOnce;
+
+  /// No description provided for @frequencyWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanal'**
+  String get frequencyWeekly;
+
+  /// No description provided for @frequencyBiweekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Quincenal'**
+  String get frequencyBiweekly;
+
+  /// No description provided for @frequencyMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensual'**
+  String get frequencyMonthly;
+
+  /// No description provided for @frequencyQuarterly.
+  ///
+  /// In es, this message translates to:
+  /// **'Trimestral'**
+  String get frequencyQuarterly;
+
+  /// No description provided for @frequencyYearly.
+  ///
+  /// In es, this message translates to:
+  /// **'Anual'**
+  String get frequencyYearly;
+
+  /// No description provided for @templateRent.
+  ///
+  /// In es, this message translates to:
+  /// **'Arriendo'**
+  String get templateRent;
+
+  /// No description provided for @templateAdministration.
+  ///
+  /// In es, this message translates to:
+  /// **'Administración'**
+  String get templateAdministration;
+
+  /// No description provided for @templateUtilities.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicios públicos'**
+  String get templateUtilities;
+
+  /// No description provided for @templateInternet.
+  ///
+  /// In es, this message translates to:
+  /// **'Internet'**
+  String get templateInternet;
+
+  /// No description provided for @templatePhone.
+  ///
+  /// In es, this message translates to:
+  /// **'Celular'**
+  String get templatePhone;
+
+  /// No description provided for @templateCreditCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuota de la tarjeta'**
+  String get templateCreditCard;
+
+  /// No description provided for @templateSoat.
+  ///
+  /// In es, this message translates to:
+  /// **'SOAT'**
+  String get templateSoat;
+
+  /// No description provided for @templateVehicleTax.
+  ///
+  /// In es, this message translates to:
+  /// **'Impuesto vehicular'**
+  String get templateVehicleTax;
+
+  /// No description provided for @templatePropertyTax.
+  ///
+  /// In es, this message translates to:
+  /// **'Impuesto predial'**
+  String get templatePropertyTax;
+
+  /// No description provided for @templateIncomeTax.
+  ///
+  /// In es, this message translates to:
+  /// **'Declaración de renta'**
+  String get templateIncomeTax;
+
+  /// No description provided for @obligationDueToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence hoy'**
+  String get obligationDueToday;
+
+  /// No description provided for @obligationDueIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{Vence mañana} other{Vence en {days} días}}'**
+  String obligationDueIn(int days);
+
+  /// No description provided for @obligationOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{Venció ayer} other{Venció hace {days} días}}'**
+  String obligationOverdue(int days);
+
+  /// No description provided for @obligationDueOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Vence el {date}'**
+  String obligationDueOn(String date);
+
+  /// No description provided for @obligationErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese pago ya no existe.'**
+  String get obligationErrorNotFound;
+
+  /// No description provided for @obligationErrorName.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban un nombre de hasta 60 caracteres.'**
+  String get obligationErrorName;
+
+  /// No description provided for @obligationErrorNotPayable.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese movimiento no puede ser el pago: no sale dinero o ya paga otra obligación.'**
+  String get obligationErrorNotPayable;
+
+  /// No description provided for @obligationPayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Ya pagaron {name}?'**
+  String obligationPayTitle(String name);
+
+  /// No description provided for @obligationPayMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se marca como pagado el vencimiento actual y pasa al siguiente.'**
+  String get obligationPayMessage;
+
+  /// No description provided for @obligationMarkPaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como pagado'**
+  String get obligationMarkPaid;
+
+  /// No description provided for @obligationPaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago registrado'**
+  String get obligationPaid;
+
+  /// No description provided for @obligationSuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Es este el pago? {description} · {amount} · {date}'**
+  String obligationSuggestion(String description, String amount, String date);
+
+  /// No description provided for @obligationConfirmSuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, es el pago'**
+  String get obligationConfirmSuggestion;
+
+  /// No description provided for @obligationsUpcomingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos pagos'**
+  String get obligationsUpcomingTitle;
+
+  /// No description provided for @obligationsEmptyHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.'**
+  String get obligationsEmptyHome;
+
+  /// No description provided for @obligationsNoneSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Nada vence en los próximos 30 días.'**
+  String get obligationsNoneSoon;
+
+  /// No description provided for @obligationsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos fijos'**
+  String get obligationsTitle;
+
+  /// No description provided for @obligationsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Arriendo, servicios, cuotas e impuestos con su próximo vencimiento.'**
+  String get obligationsSubtitle;
+
+  /// No description provided for @obligationsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienen pagos fijos.'**
+  String get obligationsEmpty;
+
+  /// No description provided for @obligationsMonthlyTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Suman unos {amount} al mes'**
+  String obligationsMonthlyTotal(String amount);
+
+  /// No description provided for @obligationAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir pago fijo'**
+  String get obligationAdd;
+
+  /// No description provided for @obligationNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo pago fijo'**
+  String get obligationNewTitle;
+
+  /// No description provided for @obligationEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar pago fijo'**
+  String get obligationEditTitle;
+
+  /// No description provided for @obligationTemplates.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas'**
+  String get obligationTemplates;
+
+  /// No description provided for @obligationNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get obligationNameLabel;
+
+  /// No description provided for @obligationAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get obligationAmountLabel;
+
+  /// No description provided for @obligationFrequencyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Se repite'**
+  String get obligationFrequencyLabel;
+
+  /// No description provided for @obligationDueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo vencimiento'**
+  String get obligationDueLabel;
+
+  /// No description provided for @obligationAccountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Se paga desde'**
+  String get obligationAccountLabel;
+
+  /// No description provided for @obligationAnyAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cualquier cuenta'**
+  String get obligationAnyAccount;
+
+  /// No description provided for @obligationMatchHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando llegue un movimiento parecido cerca del vencimiento, NEXO les preguntará si es el pago. Nada se marca como pagado sin que lo confirmen.'**
+  String get obligationMatchHelp;
+
+  /// No description provided for @obligationSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get obligationSave;
+
+  /// No description provided for @obligationSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago fijo guardado'**
+  String get obligationSaved;
+
+  /// No description provided for @obligationArchive.
+  ///
+  /// In es, this message translates to:
+  /// **'Dejar de seguir'**
+  String get obligationArchive;
+
+  /// No description provided for @obligationArchiveTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dejar de seguir {name}?'**
+  String obligationArchiveTitle(String name);
+
+  /// No description provided for @obligationArchiveMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja de aparecer en Próximos pagos. Los pagos ya registrados se conservan.'**
+  String get obligationArchiveMessage;
+
+  /// No description provided for @obligationArchived.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago fijo archivado'**
+  String get obligationArchived;
 }
 
 class _AppLocalizationsDelegate

@@ -1262,4 +1262,268 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get statementErrorInvalid =>
       'El extracto tiene datos que no se pueden guardar.';
+
+  @override
+  String get budgetsTitle => 'Presupuestos';
+
+  @override
+  String get budgetsEmptyHome =>
+      'Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.';
+
+  @override
+  String get budgetsEmpty =>
+      'Todavía no tienen presupuestos. Empiecen por las categorías donde más gastan.';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent de $limit';
+  }
+
+  @override
+  String budgetPercent(int percent) {
+    return '$percent % del presupuesto';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return 'Quedan $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'Se pasaron por $amount';
+  }
+
+  @override
+  String budgetPrevious(String amount) {
+    return 'El mes pasado: $amount';
+  }
+
+  @override
+  String budgetsTotal(String spent, String limit) {
+    return 'Llevan $spent de $limit presupuestados';
+  }
+
+  @override
+  String budgetsUnbudgeted(String amount) {
+    return 'En categorías sin presupuesto: $amount';
+  }
+
+  @override
+  String get budgetAdd => 'Añadir presupuesto';
+
+  @override
+  String get budgetRemoveHelp =>
+      'Para quitar un presupuesto, tóquenlo y escriban 0.';
+
+  @override
+  String budgetEditTitle(String category) {
+    return 'Presupuesto de $category';
+  }
+
+  @override
+  String get budgetNewMessage =>
+      '¿Cuánto quieren gastar al mes en esta categoría? Vale desde este mes.';
+
+  @override
+  String get budgetEditMessage =>
+      'El límite nuevo vale desde este mes; los meses anteriores conservan el suyo. Escriban 0 para quitarlo.';
+
+  @override
+  String get budgetLimitLabel => 'Límite mensual';
+
+  @override
+  String get budgetSaved => 'Presupuesto guardado';
+
+  @override
+  String get frequencyOnce => 'Una vez';
+
+  @override
+  String get frequencyWeekly => 'Semanal';
+
+  @override
+  String get frequencyBiweekly => 'Quincenal';
+
+  @override
+  String get frequencyMonthly => 'Mensual';
+
+  @override
+  String get frequencyQuarterly => 'Trimestral';
+
+  @override
+  String get frequencyYearly => 'Anual';
+
+  @override
+  String get templateRent => 'Arriendo';
+
+  @override
+  String get templateAdministration => 'Administración';
+
+  @override
+  String get templateUtilities => 'Servicios públicos';
+
+  @override
+  String get templateInternet => 'Internet';
+
+  @override
+  String get templatePhone => 'Celular';
+
+  @override
+  String get templateCreditCard => 'Cuota de la tarjeta';
+
+  @override
+  String get templateSoat => 'SOAT';
+
+  @override
+  String get templateVehicleTax => 'Impuesto vehicular';
+
+  @override
+  String get templatePropertyTax => 'Impuesto predial';
+
+  @override
+  String get templateIncomeTax => 'Declaración de renta';
+
+  @override
+  String get obligationDueToday => 'Vence hoy';
+
+  @override
+  String obligationDueIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Vence en $days días',
+      one: 'Vence mañana',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String obligationOverdue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Venció hace $days días',
+      one: 'Venció ayer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String obligationDueOn(String date) {
+    return 'Vence el $date';
+  }
+
+  @override
+  String get obligationErrorNotFound => 'Ese pago ya no existe.';
+
+  @override
+  String get obligationErrorName =>
+      'Escriban un nombre de hasta 60 caracteres.';
+
+  @override
+  String get obligationErrorNotPayable =>
+      'Ese movimiento no puede ser el pago: no sale dinero o ya paga otra obligación.';
+
+  @override
+  String obligationPayTitle(String name) {
+    return '¿Ya pagaron $name?';
+  }
+
+  @override
+  String get obligationPayMessage =>
+      'Se marca como pagado el vencimiento actual y pasa al siguiente.';
+
+  @override
+  String get obligationMarkPaid => 'Marcar como pagado';
+
+  @override
+  String get obligationPaid => 'Pago registrado';
+
+  @override
+  String obligationSuggestion(String description, String amount, String date) {
+    return '¿Es este el pago? $description · $amount · $date';
+  }
+
+  @override
+  String get obligationConfirmSuggestion => 'Sí, es el pago';
+
+  @override
+  String get obligationsUpcomingTitle => 'Próximos pagos';
+
+  @override
+  String get obligationsEmptyHome =>
+      'Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.';
+
+  @override
+  String get obligationsNoneSoon => 'Nada vence en los próximos 30 días.';
+
+  @override
+  String get obligationsTitle => 'Pagos fijos';
+
+  @override
+  String get obligationsSubtitle =>
+      'Arriendo, servicios, cuotas e impuestos con su próximo vencimiento.';
+
+  @override
+  String get obligationsEmpty => 'Todavía no tienen pagos fijos.';
+
+  @override
+  String obligationsMonthlyTotal(String amount) {
+    return 'Suman unos $amount al mes';
+  }
+
+  @override
+  String get obligationAdd => 'Añadir pago fijo';
+
+  @override
+  String get obligationNewTitle => 'Nuevo pago fijo';
+
+  @override
+  String get obligationEditTitle => 'Editar pago fijo';
+
+  @override
+  String get obligationTemplates => 'Plantillas';
+
+  @override
+  String get obligationNameLabel => 'Nombre';
+
+  @override
+  String get obligationAmountLabel => 'Valor';
+
+  @override
+  String get obligationFrequencyLabel => 'Se repite';
+
+  @override
+  String get obligationDueLabel => 'Próximo vencimiento';
+
+  @override
+  String get obligationAccountLabel => 'Se paga desde';
+
+  @override
+  String get obligationAnyAccount => 'Cualquier cuenta';
+
+  @override
+  String get obligationMatchHelp =>
+      'Cuando llegue un movimiento parecido cerca del vencimiento, NEXO les preguntará si es el pago. Nada se marca como pagado sin que lo confirmen.';
+
+  @override
+  String get obligationSave => 'Guardar';
+
+  @override
+  String get obligationSaved => 'Pago fijo guardado';
+
+  @override
+  String get obligationArchive => 'Dejar de seguir';
+
+  @override
+  String obligationArchiveTitle(String name) {
+    return '¿Dejar de seguir $name?';
+  }
+
+  @override
+  String get obligationArchiveMessage =>
+      'Deja de aparecer en Próximos pagos. Los pagos ya registrados se conservan.';
+
+  @override
+  String get obligationArchived => 'Pago fijo archivado';
 }

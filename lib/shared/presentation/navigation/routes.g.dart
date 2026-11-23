@@ -128,6 +128,32 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           path: '/home',
           hasOverriddenOnExit: false,
           factory: $HomeRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'budgets',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: BudgetsRoute.$parentNavigatorKey,
+              factory: $BudgetsRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'obligations',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ObligationsRoute.$parentNavigatorKey,
+              factory: $ObligationsRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'obligations/new',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ObligationNewRoute.$parentNavigatorKey,
+              factory: $ObligationNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'obligations/:id',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ObligationEditRoute.$parentNavigatorKey,
+              factory: $ObligationEditRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -226,6 +252,93 @@ mixin $HomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/home');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BudgetsRoute on GoRouteData {
+  static BudgetsRoute _fromState(GoRouterState state) => const BudgetsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/budgets');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ObligationsRoute on GoRouteData {
+  static ObligationsRoute _fromState(GoRouterState state) =>
+      const ObligationsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/obligations');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ObligationNewRoute on GoRouteData {
+  static ObligationNewRoute _fromState(GoRouterState state) =>
+      const ObligationNewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/obligations/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ObligationEditRoute on GoRouteData {
+  static ObligationEditRoute _fromState(GoRouterState state) =>
+      ObligationEditRoute(id: state.pathParameters['id']!);
+
+  ObligationEditRoute get _self => this as ObligationEditRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/home/obligations/${Uri.encodeComponent(_self.id)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

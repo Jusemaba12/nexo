@@ -4,10 +4,13 @@ import 'package:nexo/features/account/presentation/screens/welcome_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/change_pin_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/pin_setup_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/sign_in_screen.dart';
+import 'package:nexo/features/budgets/presentation/screens/budgets_screen.dart';
 import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
+import 'package:nexo/features/obligations/presentation/screens/obligation_form_screen.dart';
+import 'package:nexo/features/obligations/presentation/screens/obligations_screen.dart';
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_email_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_review_screen.dart';
@@ -72,7 +75,17 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
 @TypedStatefulShellRoute<TabsShellRoute>(
   branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
     TypedStatefulShellBranch<HomeBranch>(
-      routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/home')],
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<HomeRoute>(
+          path: '/home',
+          routes: <TypedRoute<RouteData>>[
+            TypedGoRoute<BudgetsRoute>(path: 'budgets'),
+            TypedGoRoute<ObligationsRoute>(path: 'obligations'),
+            TypedGoRoute<ObligationNewRoute>(path: 'obligations/new'),
+            TypedGoRoute<ObligationEditRoute>(path: 'obligations/:id'),
+          ],
+        ),
+      ],
     ),
     TypedStatefulShellBranch<ActivityBranch>(
       routes: <TypedRoute<RouteData>>[
@@ -256,4 +269,50 @@ class StatementImportRoute extends GoRouteData with $StatementImportRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       StatementImportScreen(accountId: id);
+}
+
+/// Presupuestos del mes por categoría.
+class BudgetsRoute extends GoRouteData with $BudgetsRoute {
+  const BudgetsRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const BudgetsScreen();
+}
+
+/// Pagos fijos del hogar.
+class ObligationsRoute extends GoRouteData with $ObligationsRoute {
+  const ObligationsRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ObligationsScreen();
+}
+
+/// Crear un pago fijo.
+class ObligationNewRoute extends GoRouteData with $ObligationNewRoute {
+  const ObligationNewRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ObligationFormScreen();
+}
+
+/// Editar un pago fijo.
+class ObligationEditRoute extends GoRouteData with $ObligationEditRoute {
+  const ObligationEditRoute({required this.id});
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ObligationFormScreen(obligationId: id);
 }
