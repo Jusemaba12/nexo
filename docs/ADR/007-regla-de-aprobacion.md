@@ -1,6 +1,6 @@
 # ADR-007: Quién aprueba lo que prepara NEXO
 
-- **Estado:** propuesta (pendiente de confirmar por el hogar)
+- **Estado:** aceptada (el hogar la confirmó el 23 de noviembre de 2026)
 - **Fecha:** 5 de noviembre de 2026
 
 ## Contexto
@@ -10,7 +10,7 @@ NEXO prepara y el hogar aprueba: distribuciones de ingresos, presupuestos, ajust
 - Exigir a los dos da más control, pero una propuesta puede quedar días esperando y la app pierde utilidad.
 - Que baste uno es ágil, pero el otro puede enterarse tarde de una decisión que lo afecta.
 
-## Propuesta
+## Decisión
 
 - **Basta con un miembro** para aprobar o rechazar cualquier propuesta.
 - El otro miembro ve en Inicio quién aprobó qué y cuándo (desde `audit_logs` y `recommendation_decisions`).

@@ -122,6 +122,18 @@ class SupabaseFinanceRepository implements FinanceRepository {
   );
 
   @override
+  Future<Result<void>> setGmfExempt({
+    required String accountId,
+    required bool exempt,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'set_account_gmf_exempt',
+      params: <String, Object?>{'p_account_id': accountId, 'p_exempt': exempt},
+    ),
+  );
+
+  @override
   Future<Result<void>> convertToTransfer({
     required String transactionId,
     required String otherAccountId,

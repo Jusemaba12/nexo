@@ -80,6 +80,7 @@ FinancialAccount _accountFromJson(Map<String, dynamic> json) =>
             in json['match_digits'] as List<Object?>? ?? const <Object?>[])
           d! as String,
       ],
+      gmfExempt: json['gmf_exempt'] as bool? ?? false,
       creditLimit: json['credit_limit_cents'] == null
           ? null
           : _cop(json['credit_limit_cents']),

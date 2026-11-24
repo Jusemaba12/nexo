@@ -136,6 +136,24 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               factory: $BudgetsRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'available',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: AvailableRoute.$parentNavigatorKey,
+              factory: $AvailableRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'incomes/new',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: IncomeNewRoute.$parentNavigatorKey,
+              factory: $IncomeNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'incomes/:id',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: IncomeEditRoute.$parentNavigatorKey,
+              factory: $IncomeEditRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: 'obligations',
               hasOverriddenOnExit: false,
               parentNavigatorKey: ObligationsRoute.$parentNavigatorKey,
@@ -286,6 +304,72 @@ mixin $BudgetsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/home/budgets');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $AvailableRoute on GoRouteData {
+  static AvailableRoute _fromState(GoRouterState state) =>
+      const AvailableRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/available');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $IncomeNewRoute on GoRouteData {
+  static IncomeNewRoute _fromState(GoRouterState state) =>
+      const IncomeNewRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/incomes/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $IncomeEditRoute on GoRouteData {
+  static IncomeEditRoute _fromState(GoRouterState state) =>
+      IncomeEditRoute(id: state.pathParameters['id']!);
+
+  IncomeEditRoute get _self => this as IncomeEditRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/home/incomes/${Uri.encodeComponent(_self.id)}');
 
   @override
   void go(BuildContext context) => context.go(location);

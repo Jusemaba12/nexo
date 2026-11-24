@@ -2845,6 +2845,234 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Meta archivada'**
   String get goalArchived;
+
+  /// No description provided for @gmfMarkExempt.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar exenta del 4x1000'**
+  String get gmfMarkExempt;
+
+  /// No description provided for @gmfUnmarkExempt.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar la exención del 4x1000'**
+  String get gmfUnmarkExempt;
+
+  /// No description provided for @gmfMarked.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta marcada como exenta del 4x1000'**
+  String get gmfMarked;
+
+  /// No description provided for @gmfUnmarked.
+  ///
+  /// In es, this message translates to:
+  /// **'La cuenta ya no está exenta del 4x1000'**
+  String get gmfUnmarked;
+
+  /// No description provided for @gmfExemptShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Exenta 4x1000'**
+  String get gmfExemptShort;
+
+  /// No description provided for @availableTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pueden gastar'**
+  String get availableTitle;
+
+  /// No description provided for @availableUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'hasta el {date} ({income})'**
+  String availableUntil(String date, String income);
+
+  /// No description provided for @availableNext30.
+  ///
+  /// In es, this message translates to:
+  /// **'en los próximos 30 días'**
+  String get availableNext30;
+
+  /// No description provided for @availableShort.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanza para los pagos fijos y lo reservado'**
+  String get availableShort;
+
+  /// No description provided for @availableBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'En las cuentas'**
+  String get availableBalance;
+
+  /// No description provided for @availableCommitted.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos fijos (con 4x1000)'**
+  String get availableCommitted;
+
+  /// No description provided for @availableReserved.
+  ///
+  /// In es, this message translates to:
+  /// **'Reservado en metas'**
+  String get availableReserved;
+
+  /// No description provided for @availableCommittedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos que se cuentan hasta el {date}'**
+  String availableCommittedTitle(String date);
+
+  /// No description provided for @availableNoCommitted.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún pago fijo vence antes del próximo ingreso.'**
+  String get availableNoCommitted;
+
+  /// No description provided for @availableItemGmf.
+  ///
+  /// In es, this message translates to:
+  /// **'{date} · incluye {gmf} de 4x1000'**
+  String availableItemGmf(String date, String gmf);
+
+  /// No description provided for @availableHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.'**
+  String get availableHelp;
+
+  /// No description provided for @incomesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingresos esperados'**
+  String get incomesTitle;
+
+  /// No description provided for @incomesEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadan sus ingresos (sueldo, quincena, prima) para saber hasta cuándo tiene que alcanzar la plata. Sin ingresos se cuentan 30 días.'**
+  String get incomesEmpty;
+
+  /// No description provided for @incomeAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir ingreso esperado'**
+  String get incomeAdd;
+
+  /// No description provided for @incomeNewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo ingreso esperado'**
+  String get incomeNewTitle;
+
+  /// No description provided for @incomeEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar ingreso esperado'**
+  String get incomeEditTitle;
+
+  /// No description provided for @incomeDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Próxima fecha'**
+  String get incomeDateLabel;
+
+  /// No description provided for @incomeAccountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Llega a'**
+  String get incomeAccountLabel;
+
+  /// No description provided for @incomeHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando llegue un movimiento parecido cerca de la fecha, NEXO les preguntará si es este ingreso.'**
+  String get incomeHelp;
+
+  /// No description provided for @incomeSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso esperado guardado'**
+  String get incomeSaved;
+
+  /// No description provided for @incomeArchived.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso esperado archivado'**
+  String get incomeArchived;
+
+  /// No description provided for @incomeNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo: {date}'**
+  String incomeNext(String date);
+
+  /// No description provided for @incomeSuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Es este? {description} · {amount} · {date}'**
+  String incomeSuggestion(String description, String amount, String date);
+
+  /// No description provided for @incomeConfirmSuggestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, es este ingreso'**
+  String get incomeConfirmSuggestion;
+
+  /// No description provided for @incomeMarkReceived.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como recibido'**
+  String get incomeMarkReceived;
+
+  /// No description provided for @incomeReceived.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingreso registrado'**
+  String get incomeReceived;
+
+  /// No description provided for @incomeErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese ingreso ya no existe.'**
+  String get incomeErrorNotFound;
+
+  /// No description provided for @incomeErrorNotReceivable.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese movimiento no puede ser el ingreso: no entra dinero o ya está asignado.'**
+  String get incomeErrorNotReceivable;
+
+  /// No description provided for @incomeTemplateSalary.
+  ///
+  /// In es, this message translates to:
+  /// **'Sueldo'**
+  String get incomeTemplateSalary;
+
+  /// No description provided for @incomeTemplateBiweekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Quincena'**
+  String get incomeTemplateBiweekly;
+
+  /// No description provided for @incomeTemplateJuneBonus.
+  ///
+  /// In es, this message translates to:
+  /// **'Prima de junio'**
+  String get incomeTemplateJuneBonus;
+
+  /// No description provided for @incomeTemplateDecemberBonus.
+  ///
+  /// In es, this message translates to:
+  /// **'Prima de diciembre'**
+  String get incomeTemplateDecemberBonus;
+
+  /// No description provided for @incomeTemplateSeverance.
+  ///
+  /// In es, this message translates to:
+  /// **'Cesantías (si las retiran)'**
+  String get incomeTemplateSeverance;
 }
 
 class _AppLocalizationsDelegate

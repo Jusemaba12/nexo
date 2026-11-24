@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
 
 import '../../helpers/app_harness.dart';
 
@@ -20,6 +21,13 @@ Future<void> _addAccount(WidgetTester tester) async {
   await tester.tap(find.text('Guardar cuenta'));
   await tester.pumpAndSettle();
 }
+
+/// [text] dentro de la tarjeta de saldo de Inicio (la de disponible también
+/// muestra cifras).
+Finder _inBalance(String text) => find.descendant(
+  of: find.byType(HomeBalanceCard),
+  matching: find.text(text, findRichText: true),
+);
 
 /// Deja que se vaya el aviso inferior, que tapa los botones de abajo.
 Future<void> _waitForSnackBar(WidgetTester tester) async {
@@ -61,13 +69,13 @@ void main() {
     await pumpUnlockedApp(tester);
     await _addAccount(tester);
     expect(find.text('Cuenta guardada'), findsOneWidget);
-    expect(find.text(r'$ 1.000.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 1.000.000'), findsOneWidget);
     await _waitForSnackBar(tester);
 
     await _addExpense(tester, amount: '150000', description: 'Mercado Éxito');
     expect(find.text('Gasto registrado'), findsOneWidget);
     await _waitForSnackBar(tester);
-    expect(find.text(r'$ 850.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 850.000'), findsOneWidget);
     expect(
       find.text(r'Este mes entraron $ 0 y salieron $ 150.000'),
       findsOneWidget,
@@ -113,7 +121,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
-    expect(find.text(r'$ 1.000.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 1.000.000'), findsOneWidget);
   });
 
   testWidgets('actualizar el saldo con el del banco', (
@@ -131,7 +139,7 @@ void main() {
     await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
     expect(find.text('Saldo actualizado'), findsOneWidget);
-    expect(find.text(r'$ 1.200.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 1.200.000'), findsOneWidget);
   });
 
   testWidgets('tarjeta de crédito y pagarla con una transferencia', (
@@ -175,8 +183,8 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
     expect(find.text('Neto del hogar'), findsOneWidget);
-    expect(find.text(r'$ 700.000', findRichText: true), findsOneWidget);
-    expect(find.text(r'$ 300.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 700.000'), findsOneWidget);
+    expect(_inBalance(r'$ 300.000'), findsOneWidget);
 
     // Pagar parte de la tarjeta desde la cuenta del hogar.
     await tester.tap(find.text('Registrar un movimiento'));
@@ -200,8 +208,8 @@ void main() {
     await _waitForSnackBar(tester);
 
     // El neto no cambia; baja la deuda y no hay gasto del mes.
-    expect(find.text(r'$ 700.000', findRichText: true), findsOneWidget);
-    expect(find.text(r'$ 200.000', findRichText: true), findsOneWidget);
+    expect(_inBalance(r'$ 700.000'), findsOneWidget);
+    expect(_inBalance(r'$ 200.000'), findsOneWidget);
     expect(find.text('Este mes todavía no hay movimientos'), findsOneWidget);
   });
 }

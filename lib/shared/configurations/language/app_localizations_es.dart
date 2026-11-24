@@ -1666,4 +1666,133 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalArchived => 'Meta archivada';
+
+  @override
+  String get gmfMarkExempt => 'Marcar exenta del 4x1000';
+
+  @override
+  String get gmfUnmarkExempt => 'Quitar la exención del 4x1000';
+
+  @override
+  String get gmfMarked => 'Cuenta marcada como exenta del 4x1000';
+
+  @override
+  String get gmfUnmarked => 'La cuenta ya no está exenta del 4x1000';
+
+  @override
+  String get gmfExemptShort => 'Exenta 4x1000';
+
+  @override
+  String get availableTitle => 'Pueden gastar';
+
+  @override
+  String availableUntil(String date, String income) {
+    return 'hasta el $date ($income)';
+  }
+
+  @override
+  String get availableNext30 => 'en los próximos 30 días';
+
+  @override
+  String get availableShort => 'No alcanza para los pagos fijos y lo reservado';
+
+  @override
+  String get availableBalance => 'En las cuentas';
+
+  @override
+  String get availableCommitted => 'Pagos fijos (con 4x1000)';
+
+  @override
+  String get availableReserved => 'Reservado en metas';
+
+  @override
+  String availableCommittedTitle(String date) {
+    return 'Pagos que se cuentan hasta el $date';
+  }
+
+  @override
+  String get availableNoCommitted =>
+      'Ningún pago fijo vence antes del próximo ingreso.';
+
+  @override
+  String availableItemGmf(String date, String gmf) {
+    return '$date · incluye $gmf de 4x1000';
+  }
+
+  @override
+  String get availableHelp =>
+      'El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.';
+
+  @override
+  String get incomesTitle => 'Ingresos esperados';
+
+  @override
+  String get incomesEmpty =>
+      'Añadan sus ingresos (sueldo, quincena, prima) para saber hasta cuándo tiene que alcanzar la plata. Sin ingresos se cuentan 30 días.';
+
+  @override
+  String get incomeAdd => 'Añadir ingreso esperado';
+
+  @override
+  String get incomeNewTitle => 'Nuevo ingreso esperado';
+
+  @override
+  String get incomeEditTitle => 'Editar ingreso esperado';
+
+  @override
+  String get incomeDateLabel => 'Próxima fecha';
+
+  @override
+  String get incomeAccountLabel => 'Llega a';
+
+  @override
+  String get incomeHelp =>
+      'Cuando llegue un movimiento parecido cerca de la fecha, NEXO les preguntará si es este ingreso.';
+
+  @override
+  String get incomeSaved => 'Ingreso esperado guardado';
+
+  @override
+  String get incomeArchived => 'Ingreso esperado archivado';
+
+  @override
+  String incomeNext(String date) {
+    return 'Próximo: $date';
+  }
+
+  @override
+  String incomeSuggestion(String description, String amount, String date) {
+    return '¿Es este? $description · $amount · $date';
+  }
+
+  @override
+  String get incomeConfirmSuggestion => 'Sí, es este ingreso';
+
+  @override
+  String get incomeMarkReceived => 'Marcar como recibido';
+
+  @override
+  String get incomeReceived => 'Ingreso registrado';
+
+  @override
+  String get incomeErrorNotFound => 'Ese ingreso ya no existe.';
+
+  @override
+  String get incomeErrorNotReceivable =>
+      'Ese movimiento no puede ser el ingreso: no entra dinero o ya está asignado.';
+
+  @override
+  String get incomeTemplateSalary => 'Sueldo';
+
+  @override
+  String get incomeTemplateBiweekly => 'Quincena';
+
+  @override
+  String get incomeTemplateJuneBonus => 'Prima de junio';
+
+  @override
+  String get incomeTemplateDecemberBonus => 'Prima de diciembre';
+
+  @override
+  String get incomeTemplateSeverance => 'Cesantías (si las retiran)';
 }

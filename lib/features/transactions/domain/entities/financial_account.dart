@@ -19,6 +19,7 @@ class FinancialAccount {
     required this.confirmedAt,
     this.creditLimit,
     this.matchDigits = const <String>[],
+    this.gmfExempt = false,
   });
 
   final String id;
@@ -37,6 +38,9 @@ class FinancialAccount {
   /// Últimos 4 dígitos de la cuenta y de sus tarjetas débito: con ellos los
   /// correos del banco encuentran la cuenta.
   final List<String> matchDigits;
+
+  /// Exenta del 4x1000 (cada persona puede tener una cuenta exenta).
+  final bool gmfExempt;
 
   bool get isCreditCard => kind == AccountKind.creditCard;
 

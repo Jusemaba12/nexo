@@ -932,5 +932,90 @@
     }
   },
   "goalArchiveMessage": "Deja de aparecer en Metas. Lo aportado queda registrado.",
-  "goalArchived": "Meta archivada"
+  "goalArchived": "Meta archivada",
+  "gmfMarkExempt": "Marcar exenta del 4x1000",
+  "gmfUnmarkExempt": "Quitar la exención del 4x1000",
+  "gmfMarked": "Cuenta marcada como exenta del 4x1000",
+  "gmfUnmarked": "La cuenta ya no está exenta del 4x1000",
+  "gmfExemptShort": "Exenta 4x1000",
+  "availableTitle": "Pueden gastar",
+  "availableUntil": "hasta el {date} ({income})",
+  "@availableUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      }
+    }
+  },
+  "availableNext30": "en los próximos 30 días",
+  "availableShort": "No alcanza para los pagos fijos y lo reservado",
+  "availableBalance": "En las cuentas",
+  "availableCommitted": "Pagos fijos (con 4x1000)",
+  "availableReserved": "Reservado en metas",
+  "availableCommittedTitle": "Pagos que se cuentan hasta el {date}",
+  "@availableCommittedTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "availableNoCommitted": "Ningún pago fijo vence antes del próximo ingreso.",
+  "availableItemGmf": "{date} · incluye {gmf} de 4x1000",
+  "@availableItemGmf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "gmf": {
+        "type": "String"
+      }
+    }
+  },
+  "availableHelp": "El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.",
+  "incomesTitle": "Ingresos esperados",
+  "incomesEmpty": "Añadan sus ingresos (sueldo, quincena, prima) para saber hasta cuándo tiene que alcanzar la plata. Sin ingresos se cuentan 30 días.",
+  "incomeAdd": "Añadir ingreso esperado",
+  "incomeNewTitle": "Nuevo ingreso esperado",
+  "incomeEditTitle": "Editar ingreso esperado",
+  "incomeDateLabel": "Próxima fecha",
+  "incomeAccountLabel": "Llega a",
+  "incomeHelp": "Cuando llegue un movimiento parecido cerca de la fecha, NEXO les preguntará si es este ingreso.",
+  "incomeSaved": "Ingreso esperado guardado",
+  "incomeArchived": "Ingreso esperado archivado",
+  "incomeNext": "Próximo: {date}",
+  "@incomeNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeSuggestion": "¿Es este? {description} · {amount} · {date}",
+  "@incomeSuggestion": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeConfirmSuggestion": "Sí, es este ingreso",
+  "incomeMarkReceived": "Marcar como recibido",
+  "incomeReceived": "Ingreso registrado",
+  "incomeErrorNotFound": "Ese ingreso ya no existe.",
+  "incomeErrorNotReceivable": "Ese movimiento no puede ser el ingreso: no entra dinero o ya está asignado.",
+  "incomeTemplateSalary": "Sueldo",
+  "incomeTemplateBiweekly": "Quincena",
+  "incomeTemplateJuneBonus": "Prima de junio",
+  "incomeTemplateDecemberBonus": "Prima de diciembre",
+  "incomeTemplateSeverance": "Cesantías (si las retiran)"
 }

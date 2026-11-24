@@ -17,6 +17,7 @@ import 'package:nexo/features/transactions/domain/entities/financial_snapshot.da
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/infrastructure/di/finance_providers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/domain/money.dart';
@@ -150,6 +151,15 @@ class FinanceController extends _$FinanceController {
     await ref
         .read(setAccountDigitsUseCaseProvider)
         .call(accountId: accountId, text: text),
+  );
+
+  Future<Result<void>> setGmfExempt({
+    required String accountId,
+    required bool exempt,
+  }) async => _reloadIfOk(
+    await ref
+        .read(financeRepositoryProvider)
+        .setGmfExempt(accountId: accountId, exempt: exempt),
   );
 
   Future<Result<void>> convertToTransfer({

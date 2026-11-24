@@ -50,6 +50,12 @@ abstract interface class FinanceRepository {
     required List<String> digits,
   });
 
+  /// Marca la cuenta como exenta (o no) del 4x1000.
+  Future<Result<void>> setGmfExempt({
+    required String accountId,
+    required bool exempt,
+  });
+
   /// «Fue entre nuestras cuentas»: anula el ingreso o gasto y deja en su
   /// lugar una transferencia con [otherAccountId].
   Future<Result<void>> convertToTransfer({

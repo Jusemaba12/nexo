@@ -134,6 +134,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
       confirmedAt: account.confirmedAt,
       creditLimit: account.creditLimit,
       matchDigits: List<String>.unmodifiable(account.matchDigits),
+      gmfExempt: account.gmfExempt,
     );
   }
 
@@ -247,6 +248,17 @@ class InMemoryFinanceRepository implements FinanceRepository {
     );
     if (inUse) return const Err<void>(DigitsInUseFailure());
     account.matchDigits = clean;
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> setGmfExempt({
+    required String accountId,
+    required bool exempt,
+  }) async {
+    final _Account? account = _account(accountId);
+    if (account == null) return const Err<void>(AccountNotFoundFailure());
+    account.gmfExempt = exempt;
     return ok;
   }
 
@@ -469,4 +481,5 @@ class _Account {
   int confirmedOrder;
   Money? creditLimit;
   List<String> matchDigits = <String>[];
+  bool gmfExempt = false;
 }

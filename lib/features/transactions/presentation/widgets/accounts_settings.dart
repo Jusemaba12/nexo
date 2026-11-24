@@ -62,6 +62,12 @@ class AccountsSettings extends ConsumerWidget {
               l10n.creditLimitEdit,
             ),
           option(_AccountOption.digits, Icons.pin_outlined, l10n.digitsEdit),
+          if (!account.isCreditCard)
+            option(
+              _AccountOption.gmf,
+              Icons.percent_rounded,
+              account.gmfExempt ? l10n.gmfUnmarkExempt : l10n.gmfMarkExempt,
+            ),
           option(
             _AccountOption.statement,
             Icons.upload_file_rounded,
@@ -80,6 +86,23 @@ class AccountsSettings extends ConsumerWidget {
         await _editDigits(context, ref, account: account);
       case _AccountOption.statement:
         await StatementImportRoute(id: account.id).push<void>(context);
+      case _AccountOption.gmf:
+        final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+        final Result<void> result = await ref
+            .read(financeControllerProvider.notifier)
+            .setGmfExempt(accountId: account.id, exempt: !account.gmfExempt);
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(switch (result) {
+              Ok<void>() =>
+                account.gmfExempt ? l10n.gmfUnmarked : l10n.gmfMarked,
+              Err<void>(:final Failure failure) => financeFailureMessage(
+                l10n,
+                failure: failure,
+              ),
+            }),
+          ),
+        );
     }
   }
 
@@ -134,6 +157,7 @@ class AccountsSettings extends ConsumerWidget {
                 <String>[
                   accountKindLabel(l10n, account.kind),
                   if (account.institution.isNotEmpty) account.institution,
+                  if (account.gmfExempt) l10n.gmfExemptShort,
                   if (account.matchDigits.isNotEmpty)
                     l10n.digitsShort(account.matchDigits.join(' · ')),
                   if (account.availableCredit case final Money available?)
@@ -184,4 +208,4 @@ class AccountsSettings extends ConsumerWidget {
   }
 }
 
-enum _AccountOption { balance, limit, digits, statement }
+enum _AccountOption { balance, limit, digits, statement, gmf }

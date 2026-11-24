@@ -4,6 +4,7 @@ import 'package:nexo/features/account/presentation/providers/account/account_pro
 import 'package:nexo/features/budgets/presentation/widgets/home_budgets_card.dart';
 import 'package:nexo/features/goals/presentation/widgets/home_goals_card.dart';
 import 'package:nexo/features/obligations/presentation/widgets/home_obligations_card.dart';
+import 'package:nexo/features/planning/presentation/widgets/home_available_card.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
@@ -71,6 +72,7 @@ class HomeScreen extends ConsumerWidget {
           const BankFreshnessNotice(),
           const HomeAddTransaction(),
           HomeBalanceCard(snapshot: data.snapshot),
+          const HomeAvailableCard(),
           const HomeObligationsCard(),
           HomeMonthCard(snapshot: data.snapshot),
           const HomeBudgetsCard(),

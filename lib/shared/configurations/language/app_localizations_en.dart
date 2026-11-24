@@ -1663,4 +1663,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalArchived => 'Goal archived';
+
+  @override
+  String get gmfMarkExempt => 'Mark as exempt from the 4x1000 tax';
+
+  @override
+  String get gmfUnmarkExempt => 'Remove the 4x1000 exemption';
+
+  @override
+  String get gmfMarked => 'Account marked as exempt from the 4x1000 tax';
+
+  @override
+  String get gmfUnmarked =>
+      'The account is no longer exempt from the 4x1000 tax';
+
+  @override
+  String get gmfExemptShort => '4x1000 exempt';
+
+  @override
+  String get availableTitle => 'You can spend';
+
+  @override
+  String availableUntil(String date, String income) {
+    return 'until $date ($income)';
+  }
+
+  @override
+  String get availableNext30 => 'over the next 30 days';
+
+  @override
+  String get availableShort => 'Not enough for fixed payments and set-asides';
+
+  @override
+  String get availableBalance => 'In your accounts';
+
+  @override
+  String get availableCommitted => 'Fixed payments (with 4x1000)';
+
+  @override
+  String get availableReserved => 'Set aside for goals';
+
+  @override
+  String availableCommittedTitle(String date) {
+    return 'Payments counted until $date';
+  }
+
+  @override
+  String get availableNoCommitted =>
+      'No fixed payment is due before the next income.';
+
+  @override
+  String availableItemGmf(String date, String gmf) {
+    return '$date · includes $gmf of 4x1000';
+  }
+
+  @override
+  String get availableHelp =>
+      'Available is what\'s in your accounts (excluding cards), minus fixed payments due before the next expected income, minus what\'s set aside for goals. Card debt counts through its fixed payment.';
+
+  @override
+  String get incomesTitle => 'Expected income';
+
+  @override
+  String get incomesEmpty =>
+      'Add your income (salary, bonuses) to know how long the money has to last. Without income, 30 days are counted.';
+
+  @override
+  String get incomeAdd => 'Add expected income';
+
+  @override
+  String get incomeNewTitle => 'New expected income';
+
+  @override
+  String get incomeEditTitle => 'Edit expected income';
+
+  @override
+  String get incomeDateLabel => 'Next date';
+
+  @override
+  String get incomeAccountLabel => 'Arrives in';
+
+  @override
+  String get incomeHelp =>
+      'When a similar transaction arrives near the date, NEXO will ask whether it\'s this income.';
+
+  @override
+  String get incomeSaved => 'Expected income saved';
+
+  @override
+  String get incomeArchived => 'Expected income archived';
+
+  @override
+  String incomeNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String incomeSuggestion(String description, String amount, String date) {
+    return 'Is this it? $description · $amount · $date';
+  }
+
+  @override
+  String get incomeConfirmSuggestion => 'Yes, that\'s it';
+
+  @override
+  String get incomeMarkReceived => 'Mark as received';
+
+  @override
+  String get incomeReceived => 'Income recorded';
+
+  @override
+  String get incomeErrorNotFound => 'That income no longer exists.';
+
+  @override
+  String get incomeErrorNotReceivable =>
+      'That transaction can\'t be the income: no money comes in or it\'s already assigned.';
+
+  @override
+  String get incomeTemplateSalary => 'Salary';
+
+  @override
+  String get incomeTemplateBiweekly => 'Biweekly pay';
+
+  @override
+  String get incomeTemplateJuneBonus => 'June bonus';
+
+  @override
+  String get incomeTemplateDecemberBonus => 'December bonus';
+
+  @override
+  String get incomeTemplateSeverance => 'Severance fund (if withdrawn)';
 }
