@@ -54,13 +54,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.';
 
   @override
-  String get intelligenceEmptyTitle => 'NEXO necesita datos para ayudar';
-
-  @override
-  String get intelligenceEmptyMessage =>
-      'Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.';
-
-  @override
   String get goalsEmptyTitle => 'Sin metas por ahora';
 
   @override
@@ -1930,4 +1923,224 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get availableReservedAll => 'Reservado (metas y montos libres)';
+
+  @override
+  String get intelligenceSubtitle => 'NEXO prepara; ustedes deciden.';
+
+  @override
+  String get intelligenceChatSoon => 'El chat financiero llega más adelante.';
+
+  @override
+  String get forecastUnavailable =>
+      'La proyección y el simulador necesitan conexión con el servidor.';
+
+  @override
+  String get projectionTitle => 'Proyección';
+
+  @override
+  String get projectionEntry =>
+      'Cómo quedaría la plata en los próximos días y meses.';
+
+  @override
+  String horizonDays(int days) {
+    return '$days días';
+  }
+
+  @override
+  String get horizon12Months => '12 meses';
+
+  @override
+  String projectionEnd(String date) {
+    return 'Saldo proyectado al $date';
+  }
+
+  @override
+  String projectionChartLabel(String amount, String date) {
+    return 'Gráfica del saldo proyectado; el punto más bajo es $amount el $date';
+  }
+
+  @override
+  String projectionLowest(String amount, String date) {
+    return 'Punto más bajo: $amount el $date';
+  }
+
+  @override
+  String get riskOk => 'No toca lo reservado.';
+
+  @override
+  String get riskTight =>
+      'Justo: tocaría lo reservado para metas y montos libres.';
+
+  @override
+  String get riskShort => 'No alcanza: el saldo quedaría en negativo.';
+
+  @override
+  String projectionVariableHistory(String amount) {
+    return 'Gasto variable estimado: $amount al día (promedio de los últimos días).';
+  }
+
+  @override
+  String projectionVariableBudgets(String amount) {
+    return 'Gasto variable estimado: $amount al día (según sus presupuestos; aún hay poca historia).';
+  }
+
+  @override
+  String get projectionVariableNone =>
+      'Todavía no hay gastos para estimar el gasto variable.';
+
+  @override
+  String projectionCapacity(String amount) {
+    return 'Capacidad de ahorro: $amount al mes';
+  }
+
+  @override
+  String projectionMonthDetail(
+    String incomes,
+    String obligations,
+    String variable,
+  ) {
+    return 'Entra $incomes · pagos fijos $obligations · variable estimado $variable';
+  }
+
+  @override
+  String get projectionUpcoming => 'Lo que viene';
+
+  @override
+  String get projectionNoEvents =>
+      'Ningún pago fijo ni ingreso esperado en este periodo.';
+
+  @override
+  String get projectionHelp =>
+      'Parte del saldo de hoy en sus cuentas (sin tarjetas), suma los ingresos esperados, resta los pagos fijos con su 4x1000 y un gasto variable estimado cada día. Lo programado y lo esperado son datos suyos; el gasto variable es una estimación.';
+
+  @override
+  String get certaintyScheduled => 'Programado';
+
+  @override
+  String get certaintyExpected => 'Esperado';
+
+  @override
+  String get certaintyEstimated => 'Estimado';
+
+  @override
+  String get certaintyPurchase => 'Compra';
+
+  @override
+  String get simulatorTitle => 'Simulador de compras';
+
+  @override
+  String get simulatorEntry =>
+      '¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.';
+
+  @override
+  String get simulatorSubtitle =>
+      'NEXO mira el año completo, no solo el saldo de hoy.';
+
+  @override
+  String get simulatorNameLabel => '¿Qué quieren comprar?';
+
+  @override
+  String get simulatorDefaultName => 'Compra';
+
+  @override
+  String get simulatorAmountLabel => 'Valor';
+
+  @override
+  String get simulatorFromAccount => 'Desde una cuenta';
+
+  @override
+  String get simulatorWithCard => 'Con tarjeta';
+
+  @override
+  String get simulatorInstallments => 'Cuotas';
+
+  @override
+  String get simulatorRate => 'Interés mensual %';
+
+  @override
+  String get simulatorExtraLabel => 'Gastos asociados (envío, instalación…)';
+
+  @override
+  String get simulatorDateLabel => '¿Cuándo?';
+
+  @override
+  String get simulatorRun => 'Simular';
+
+  @override
+  String get simulatorErrorInvalid =>
+      'Revisen el valor, las cuotas (1 a 48) y el interés (0 a 10 %).';
+
+  @override
+  String get simulatorErrorInstallments => 'Entre 1 y 48';
+
+  @override
+  String get simulatorErrorRate => 'Entre 0 y 10';
+
+  @override
+  String simulatorTotal(String amount) {
+    return 'Costo total: $amount';
+  }
+
+  @override
+  String simulatorMonthly(String amount) {
+    return 'cuota de $amount';
+  }
+
+  @override
+  String simulatorInterest(String amount) {
+    return '$amount de intereses';
+  }
+
+  @override
+  String get simulatorNowTitle => 'Comprar en la fecha elegida';
+
+  @override
+  String simulatorTouchesReserved(String amount) {
+    return 'Tocaría $amount de lo reservado para metas y montos libres.';
+  }
+
+  @override
+  String get simulatorLaterTitle => 'Comprar más adelante';
+
+  @override
+  String get simulatorLaterNotNeeded => 'No hace falta esperar.';
+
+  @override
+  String simulatorLaterDate(String date) {
+    return 'Desde el $date se puede sin tocar lo reservado.';
+  }
+
+  @override
+  String get simulatorLaterNone =>
+      'En el próximo año no hay una fecha en que alcance sin tocar lo reservado.';
+
+  @override
+  String get simulatorAdjustTitle => 'Ajustando otros gastos';
+
+  @override
+  String get simulatorAdjustNotNeeded => 'No hace falta ajustar nada.';
+
+  @override
+  String simulatorAdjustCut(String amount, int months) {
+    String _temp0 = intl.Intl.pluralLogic(
+      months,
+      locale: localeName,
+      other: 'Gastar $amount menos al mes durante $months meses:',
+      one: 'Gastar $amount menos este mes:',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String simulatorAdjustCategory(String category, String amount) {
+    return '$category: $amount menos al mes';
+  }
+
+  @override
+  String get simulatorAdjustNotEnough =>
+      'Ni recortando a la mitad lo flexible alcanza.';
+
+  @override
+  String get simulatorHelp =>
+      'Es una simulación con sus datos de hoy; no compra ni reserva nada.';
 }

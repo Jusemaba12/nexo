@@ -14,8 +14,6 @@
   "homeSummaryEmptyMessage": "Añadan la cuenta del hogar con lo que tiene hoy. Desde ahí NEXO sabrá cuánto tienen, cuánto entra y cuánto sale.",
   "activityEmptyTitle": "Todavía no hay movimientos",
   "activityEmptyMessage": "Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.",
-  "intelligenceEmptyTitle": "NEXO necesita datos para ayudar",
-  "intelligenceEmptyMessage": "Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.",
   "goalsEmptyTitle": "Sin metas por ahora",
   "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.",
   "settingsPreferences": "Preferencias",
@@ -1128,5 +1126,184 @@
   "reservationErrorNotFound": "Ese monto ya se usó.",
   "reservationsTitle": "Montos libres reservados",
   "reservationRelease": "Ya lo usé",
-  "availableReservedAll": "Reservado (metas y montos libres)"
+  "availableReservedAll": "Reservado (metas y montos libres)",
+  "intelligenceSubtitle": "NEXO prepara; ustedes deciden.",
+  "intelligenceChatSoon": "El chat financiero llega más adelante.",
+  "forecastUnavailable": "La proyección y el simulador necesitan conexión con el servidor.",
+  "projectionTitle": "Proyección",
+  "projectionEntry": "Cómo quedaría la plata en los próximos días y meses.",
+  "horizonDays": "{days} días",
+  "@horizonDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "horizon12Months": "12 meses",
+  "projectionEnd": "Saldo proyectado al {date}",
+  "@projectionEnd": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionChartLabel": "Gráfica del saldo proyectado; el punto más bajo es {amount} el {date}",
+  "@projectionChartLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionLowest": "Punto más bajo: {amount} el {date}",
+  "@projectionLowest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "riskOk": "No toca lo reservado.",
+  "riskTight": "Justo: tocaría lo reservado para metas y montos libres.",
+  "riskShort": "No alcanza: el saldo quedaría en negativo.",
+  "projectionVariableHistory": "Gasto variable estimado: {amount} al día (promedio de los últimos días).",
+  "@projectionVariableHistory": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionVariableBudgets": "Gasto variable estimado: {amount} al día (según sus presupuestos; aún hay poca historia).",
+  "@projectionVariableBudgets": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionVariableNone": "Todavía no hay gastos para estimar el gasto variable.",
+  "projectionCapacity": "Capacidad de ahorro: {amount} al mes",
+  "@projectionCapacity": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionMonthDetail": "Entra {incomes} · pagos fijos {obligations} · variable estimado {variable}",
+  "@projectionMonthDetail": {
+    "placeholders": {
+      "incomes": {
+        "type": "String"
+      },
+      "obligations": {
+        "type": "String"
+      },
+      "variable": {
+        "type": "String"
+      }
+    }
+  },
+  "projectionUpcoming": "Lo que viene",
+  "projectionNoEvents": "Ningún pago fijo ni ingreso esperado en este periodo.",
+  "projectionHelp": "Parte del saldo de hoy en sus cuentas (sin tarjetas), suma los ingresos esperados, resta los pagos fijos con su 4x1000 y un gasto variable estimado cada día. Lo programado y lo esperado son datos suyos; el gasto variable es una estimación.",
+  "certaintyScheduled": "Programado",
+  "certaintyExpected": "Esperado",
+  "certaintyEstimated": "Estimado",
+  "certaintyPurchase": "Compra",
+  "simulatorTitle": "Simulador de compras",
+  "simulatorEntry": "¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.",
+  "simulatorSubtitle": "NEXO mira el año completo, no solo el saldo de hoy.",
+  "simulatorNameLabel": "¿Qué quieren comprar?",
+  "simulatorDefaultName": "Compra",
+  "simulatorAmountLabel": "Valor",
+  "simulatorFromAccount": "Desde una cuenta",
+  "simulatorWithCard": "Con tarjeta",
+  "simulatorInstallments": "Cuotas",
+  "simulatorRate": "Interés mensual %",
+  "simulatorExtraLabel": "Gastos asociados (envío, instalación…)",
+  "simulatorDateLabel": "¿Cuándo?",
+  "simulatorRun": "Simular",
+  "simulatorErrorInvalid": "Revisen el valor, las cuotas (1 a 48) y el interés (0 a 10 %).",
+  "simulatorErrorInstallments": "Entre 1 y 48",
+  "simulatorErrorRate": "Entre 0 y 10",
+  "simulatorTotal": "Costo total: {amount}",
+  "@simulatorTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorMonthly": "cuota de {amount}",
+  "@simulatorMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorInterest": "{amount} de intereses",
+  "@simulatorInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorNowTitle": "Comprar en la fecha elegida",
+  "simulatorTouchesReserved": "Tocaría {amount} de lo reservado para metas y montos libres.",
+  "@simulatorTouchesReserved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorLaterTitle": "Comprar más adelante",
+  "simulatorLaterNotNeeded": "No hace falta esperar.",
+  "simulatorLaterDate": "Desde el {date} se puede sin tocar lo reservado.",
+  "@simulatorLaterDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorLaterNone": "En el próximo año no hay una fecha en que alcance sin tocar lo reservado.",
+  "simulatorAdjustTitle": "Ajustando otros gastos",
+  "simulatorAdjustNotNeeded": "No hace falta ajustar nada.",
+  "simulatorAdjustCut": "{months, plural, =1{Gastar {amount} menos este mes:} other{Gastar {amount} menos al mes durante {months} meses:}}",
+  "@simulatorAdjustCut": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "simulatorAdjustCategory": "{category}: {amount} menos al mes",
+  "@simulatorAdjustCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "simulatorAdjustNotEnough": "Ni recortando a la mitad lo flexible alcanza.",
+  "simulatorHelp": "Es una simulación con sus datos de hoy; no compra ni reserva nada."
 }

@@ -182,18 +182,6 @@ abstract class AppLocalizations {
   /// **'Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.'**
   String get activityEmptyMessage;
 
-  /// No description provided for @intelligenceEmptyTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'NEXO necesita datos para ayudar'**
-  String get intelligenceEmptyTitle;
-
-  /// No description provided for @intelligenceEmptyMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Cuando haya movimientos, aquí encontrarán recomendaciones para aprobar, simulaciones de compra y el chat financiero. NEXO prepara; ustedes deciden.'**
-  String get intelligenceEmptyMessage;
-
   /// No description provided for @goalsEmptyTitle.
   ///
   /// In es, this message translates to:
@@ -3289,6 +3277,346 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reservado (metas y montos libres)'**
   String get availableReservedAll;
+
+  /// No description provided for @intelligenceSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'NEXO prepara; ustedes deciden.'**
+  String get intelligenceSubtitle;
+
+  /// No description provided for @intelligenceChatSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'El chat financiero llega más adelante.'**
+  String get intelligenceChatSoon;
+
+  /// No description provided for @forecastUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'La proyección y el simulador necesitan conexión con el servidor.'**
+  String get forecastUnavailable;
+
+  /// No description provided for @projectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Proyección'**
+  String get projectionTitle;
+
+  /// No description provided for @projectionEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo quedaría la plata en los próximos días y meses.'**
+  String get projectionEntry;
+
+  /// No description provided for @horizonDays.
+  ///
+  /// In es, this message translates to:
+  /// **'{days} días'**
+  String horizonDays(int days);
+
+  /// No description provided for @horizon12Months.
+  ///
+  /// In es, this message translates to:
+  /// **'12 meses'**
+  String get horizon12Months;
+
+  /// No description provided for @projectionEnd.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo proyectado al {date}'**
+  String projectionEnd(String date);
+
+  /// No description provided for @projectionChartLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Gráfica del saldo proyectado; el punto más bajo es {amount} el {date}'**
+  String projectionChartLabel(String amount, String date);
+
+  /// No description provided for @projectionLowest.
+  ///
+  /// In es, this message translates to:
+  /// **'Punto más bajo: {amount} el {date}'**
+  String projectionLowest(String amount, String date);
+
+  /// No description provided for @riskOk.
+  ///
+  /// In es, this message translates to:
+  /// **'No toca lo reservado.'**
+  String get riskOk;
+
+  /// No description provided for @riskTight.
+  ///
+  /// In es, this message translates to:
+  /// **'Justo: tocaría lo reservado para metas y montos libres.'**
+  String get riskTight;
+
+  /// No description provided for @riskShort.
+  ///
+  /// In es, this message translates to:
+  /// **'No alcanza: el saldo quedaría en negativo.'**
+  String get riskShort;
+
+  /// No description provided for @projectionVariableHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto variable estimado: {amount} al día (promedio de los últimos días).'**
+  String projectionVariableHistory(String amount);
+
+  /// No description provided for @projectionVariableBudgets.
+  ///
+  /// In es, this message translates to:
+  /// **'Gasto variable estimado: {amount} al día (según sus presupuestos; aún hay poca historia).'**
+  String projectionVariableBudgets(String amount);
+
+  /// No description provided for @projectionVariableNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay gastos para estimar el gasto variable.'**
+  String get projectionVariableNone;
+
+  /// No description provided for @projectionCapacity.
+  ///
+  /// In es, this message translates to:
+  /// **'Capacidad de ahorro: {amount} al mes'**
+  String projectionCapacity(String amount);
+
+  /// No description provided for @projectionMonthDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra {incomes} · pagos fijos {obligations} · variable estimado {variable}'**
+  String projectionMonthDetail(
+    String incomes,
+    String obligations,
+    String variable,
+  );
+
+  /// No description provided for @projectionUpcoming.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que viene'**
+  String get projectionUpcoming;
+
+  /// No description provided for @projectionNoEvents.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún pago fijo ni ingreso esperado en este periodo.'**
+  String get projectionNoEvents;
+
+  /// No description provided for @projectionHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Parte del saldo de hoy en sus cuentas (sin tarjetas), suma los ingresos esperados, resta los pagos fijos con su 4x1000 y un gasto variable estimado cada día. Lo programado y lo esperado son datos suyos; el gasto variable es una estimación.'**
+  String get projectionHelp;
+
+  /// No description provided for @certaintyScheduled.
+  ///
+  /// In es, this message translates to:
+  /// **'Programado'**
+  String get certaintyScheduled;
+
+  /// No description provided for @certaintyExpected.
+  ///
+  /// In es, this message translates to:
+  /// **'Esperado'**
+  String get certaintyExpected;
+
+  /// No description provided for @certaintyEstimated.
+  ///
+  /// In es, this message translates to:
+  /// **'Estimado'**
+  String get certaintyEstimated;
+
+  /// No description provided for @certaintyPurchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra'**
+  String get certaintyPurchase;
+
+  /// No description provided for @simulatorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulador de compras'**
+  String get simulatorTitle;
+
+  /// No description provided for @simulatorEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.'**
+  String get simulatorEntry;
+
+  /// No description provided for @simulatorSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'NEXO mira el año completo, no solo el saldo de hoy.'**
+  String get simulatorSubtitle;
+
+  /// No description provided for @simulatorNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué quieren comprar?'**
+  String get simulatorNameLabel;
+
+  /// No description provided for @simulatorDefaultName.
+  ///
+  /// In es, this message translates to:
+  /// **'Compra'**
+  String get simulatorDefaultName;
+
+  /// No description provided for @simulatorAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get simulatorAmountLabel;
+
+  /// No description provided for @simulatorFromAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde una cuenta'**
+  String get simulatorFromAccount;
+
+  /// No description provided for @simulatorWithCard.
+  ///
+  /// In es, this message translates to:
+  /// **'Con tarjeta'**
+  String get simulatorWithCard;
+
+  /// No description provided for @simulatorInstallments.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuotas'**
+  String get simulatorInstallments;
+
+  /// No description provided for @simulatorRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Interés mensual %'**
+  String get simulatorRate;
+
+  /// No description provided for @simulatorExtraLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos asociados (envío, instalación…)'**
+  String get simulatorExtraLabel;
+
+  /// No description provided for @simulatorDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuándo?'**
+  String get simulatorDateLabel;
+
+  /// No description provided for @simulatorRun.
+  ///
+  /// In es, this message translates to:
+  /// **'Simular'**
+  String get simulatorRun;
+
+  /// No description provided for @simulatorErrorInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisen el valor, las cuotas (1 a 48) y el interés (0 a 10 %).'**
+  String get simulatorErrorInvalid;
+
+  /// No description provided for @simulatorErrorInstallments.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 1 y 48'**
+  String get simulatorErrorInstallments;
+
+  /// No description provided for @simulatorErrorRate.
+  ///
+  /// In es, this message translates to:
+  /// **'Entre 0 y 10'**
+  String get simulatorErrorRate;
+
+  /// No description provided for @simulatorTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Costo total: {amount}'**
+  String simulatorTotal(String amount);
+
+  /// No description provided for @simulatorMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'cuota de {amount}'**
+  String simulatorMonthly(String amount);
+
+  /// No description provided for @simulatorInterest.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} de intereses'**
+  String simulatorInterest(String amount);
+
+  /// No description provided for @simulatorNowTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprar en la fecha elegida'**
+  String get simulatorNowTitle;
+
+  /// No description provided for @simulatorTouchesReserved.
+  ///
+  /// In es, this message translates to:
+  /// **'Tocaría {amount} de lo reservado para metas y montos libres.'**
+  String simulatorTouchesReserved(String amount);
+
+  /// No description provided for @simulatorLaterTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comprar más adelante'**
+  String get simulatorLaterTitle;
+
+  /// No description provided for @simulatorLaterNotNeeded.
+  ///
+  /// In es, this message translates to:
+  /// **'No hace falta esperar.'**
+  String get simulatorLaterNotNeeded;
+
+  /// No description provided for @simulatorLaterDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde el {date} se puede sin tocar lo reservado.'**
+  String simulatorLaterDate(String date);
+
+  /// No description provided for @simulatorLaterNone.
+  ///
+  /// In es, this message translates to:
+  /// **'En el próximo año no hay una fecha en que alcance sin tocar lo reservado.'**
+  String get simulatorLaterNone;
+
+  /// No description provided for @simulatorAdjustTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustando otros gastos'**
+  String get simulatorAdjustTitle;
+
+  /// No description provided for @simulatorAdjustNotNeeded.
+  ///
+  /// In es, this message translates to:
+  /// **'No hace falta ajustar nada.'**
+  String get simulatorAdjustNotNeeded;
+
+  /// No description provided for @simulatorAdjustCut.
+  ///
+  /// In es, this message translates to:
+  /// **'{months, plural, =1{Gastar {amount} menos este mes:} other{Gastar {amount} menos al mes durante {months} meses:}}'**
+  String simulatorAdjustCut(String amount, int months);
+
+  /// No description provided for @simulatorAdjustCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'{category}: {amount} menos al mes'**
+  String simulatorAdjustCategory(String category, String amount);
+
+  /// No description provided for @simulatorAdjustNotEnough.
+  ///
+  /// In es, this message translates to:
+  /// **'Ni recortando a la mitad lo flexible alcanza.'**
+  String get simulatorAdjustNotEnough;
+
+  /// No description provided for @simulatorHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una simulación con sus datos de hoy; no compra ni reserva nada.'**
+  String get simulatorHelp;
 }
 
 class _AppLocalizationsDelegate

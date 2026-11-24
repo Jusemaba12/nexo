@@ -39,3 +39,13 @@ final class OverAvailableFailure extends Failure {
 final class ReservationNotFoundFailure extends Failure {
   const ReservationNotFoundFailure();
 }
+
+/// Sin servidor no hay proyección ni simulador.
+final class ForecastUnavailableFailure extends Failure {
+  const ForecastUnavailableFailure();
+}
+
+/// La compra tiene datos que no se pueden simular.
+final class InvalidPurchaseFailure extends Failure {
+  const InvalidPurchaseFailure();
+}

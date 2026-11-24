@@ -55,6 +55,26 @@ Prueba: `available_money_test.sql` y la misma tabla de casos en `test/features/p
 
 Ver ADR-017: pagos fijos (hasta el próximo ingreso), lo que queda de los presupuestos, metas (aporte mensual o 10 % para emergencias sin fecha), 5 % libre por miembro y el resto flexible. La suma ≤ ingreso; lo reservado (metas y montos libres) ≤ disponible al aprobar. Prueba: `distributions_test.sql`.
 
-## Lo que falta
+## Proyección (ADR-018)
 
-- Proyecciones a 7, 15, 30 y 90 días y 12 meses, y el simulador de compras (fase 5, paso 3).
+Se proyecta día a día un año desde hoy (hoy incluido):
+
+```
+saldo(día) = saldo(día anterior) + ingresos esperados del día − pagos fijos del día (con 4x1000) − gasto variable diario
+```
+
+- **Saldo de partida:** el de las cuentas que no son tarjeta.
+- **Programado:** cada vencimiento de pago fijo. Un vencimiento pasado sin pagar cuenta hoy.
+- **Esperado:** cada fecha de un ingreso esperado desde hoy. Uno que ya pasó sin llegar no se cuenta.
+- **Estimado (gasto variable diario):** gastos menos devoluciones de los últimos 90 días que no pagaron una obligación, entre los días de historia. Con menos de 30 días de historia se usa la suma de los presupuestos ÷ 30; sin presupuestos, lo gastado en esos días repartido en 30 (como gasto del mes); sin nada, cero.
+- **Riesgo de liquidez** en cada horizonte (7, 15, 30, 90 y 365 días), según el punto más bajo: *no alcanza* si queda negativo, *justo* si queda por debajo de lo reservado, *bien* si no.
+- **Capacidad de ahorro:** promedio de (ingresos − pagos fijos − variable) de los meses completos de la proyección.
+
+## Simulador de compras
+
+- Desde una cuenta: el valor más su 4x1000 el día de la compra. Con tarjeta: cuotas fijas (sistema francés, cuota = valor × i ÷ (1 − (1 + i)^−n), redondeada hacia arriba) desde el mes siguiente. Los gastos asociados salen el día de la compra.
+- **Comprar en la fecha:** la proyección de un año con la compra; cuánto de lo reservado tocaría en su punto más bajo.
+- **Más adelante:** la primera fecha (desde la elegida, dentro del año) en que la compra no toca lo reservado.
+- **Ajustando gastos:** lo que falta se reparte entre los meses hasta el punto más bajo y se recorta de las categorías flexibles (restaurantes, entretenimiento, compras, suscripciones, otros gastos) en proporción a lo gastado en 30 días, sin pasar de la mitad de cada una; si no alcanza, lo dice.
+
+Pruebas: `supabase/functions/_shared/finance/finance_test.ts`, `supabase/functions/finance/handler_test.ts` y `supabase/tests/projection_inputs_test.sql`.

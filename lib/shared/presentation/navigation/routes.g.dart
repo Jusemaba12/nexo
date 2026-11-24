@@ -216,6 +216,20 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           path: '/intelligence',
           hasOverriddenOnExit: false,
           factory: $IntelligenceRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'projection',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ProjectionRoute.$parentNavigatorKey,
+              factory: $ProjectionRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'simulator',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: SimulatorRoute.$parentNavigatorKey,
+              factory: $SimulatorRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -575,6 +589,48 @@ mixin $IntelligenceRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/intelligence');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $ProjectionRoute on GoRouteData {
+  static ProjectionRoute _fromState(GoRouterState state) =>
+      const ProjectionRoute();
+
+  @override
+  String get location => GoRouteData.$location('/intelligence/projection');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $SimulatorRoute on GoRouteData {
+  static SimulatorRoute _fromState(GoRouterState state) =>
+      const SimulatorRoute();
+
+  @override
+  String get location => GoRouteData.$location('/intelligence/simulator');
 
   @override
   void go(BuildContext context) => context.go(location);

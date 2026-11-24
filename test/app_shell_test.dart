@@ -36,7 +36,7 @@ void main() {
     await _pumpApp(tester);
     final Map<String, String> expected = <String, String>{
       'Actividad': 'Todavía no hay movimientos',
-      'Inteligencia': 'NEXO necesita datos para ayudar',
+      'Inteligencia': 'Simulador de compras',
       'Metas': 'Sin metas por ahora',
       'Ajustes': 'Apariencia',
       'Inicio': 'Su resumen financiero',

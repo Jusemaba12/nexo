@@ -15,6 +15,8 @@ import 'package:nexo/features/obligations/presentation/screens/obligations_scree
 import 'package:nexo/features/planning/presentation/screens/available_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/distribution_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/income_form_screen.dart';
+import 'package:nexo/features/planning/presentation/screens/projection_screen.dart';
+import 'package:nexo/features/planning/presentation/screens/simulator_screen.dart';
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_email_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_review_screen.dart';
@@ -109,7 +111,13 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
     ),
     TypedStatefulShellBranch<IntelligenceBranch>(
       routes: <TypedRoute<RouteData>>[
-        TypedGoRoute<IntelligenceRoute>(path: '/intelligence'),
+        TypedGoRoute<IntelligenceRoute>(
+          path: '/intelligence',
+          routes: <TypedRoute<RouteData>>[
+            TypedGoRoute<ProjectionRoute>(path: 'projection'),
+            TypedGoRoute<SimulatorRoute>(path: 'simulator'),
+          ],
+        ),
       ],
     ),
     TypedStatefulShellBranch<GoalsBranch>(
@@ -403,4 +411,26 @@ class DistributionRoute extends GoRouteData with $DistributionRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       DistributionScreen(distributionId: id);
+}
+
+/// Proyección del saldo.
+class ProjectionRoute extends GoRouteData with $ProjectionRoute {
+  const ProjectionRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ProjectionScreen();
+}
+
+/// Simulador de compras.
+class SimulatorRoute extends GoRouteData with $SimulatorRoute {
+  const SimulatorRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SimulatorScreen();
 }
