@@ -93,7 +93,13 @@ class AvailableBreakdown extends StatelessWidget {
         const SizedBox(height: NexoSizes.gap),
         row(l10n.availableBalance, m.balance),
         row(l10n.availableCommitted, -m.committed),
-        if (m.reserved.isPositive) row(l10n.availableReserved, -m.reserved),
+        if (m.reserved.isPositive)
+          row(
+            (m.personalReserved?.isPositive ?? false)
+                ? l10n.availableReservedAll
+                : l10n.availableReserved,
+            -m.reserved,
+          ),
       ],
     );
   }

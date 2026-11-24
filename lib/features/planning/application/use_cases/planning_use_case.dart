@@ -1,9 +1,12 @@
 import 'package:nexo/features/obligations/domain/failures/obligation_failures.dart';
 import 'package:nexo/features/planning/domain/entities/available_money.dart';
+import 'package:nexo/features/planning/domain/entities/distribution.dart';
 import 'package:nexo/features/planning/domain/entities/expected_income.dart';
+import 'package:nexo/features/planning/domain/failures/planning_failures.dart';
 import 'package:nexo/features/planning/domain/repositories/planning_repository.dart';
 import 'package:nexo/features/planning/infrastructure/di/planning_providers.dart';
 import 'package:nexo/features/transactions/domain/failures/finance_failures.dart';
+import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -55,6 +58,35 @@ class PlanningUseCase {
     incomeId: income.id,
     transactionId: transactionId,
   );
+
+  Future<Result<List<Distribution>>> distributions() =>
+      _repository.distributions();
+
+  Future<Result<String>> prepareDistribution(String transactionId) =>
+      _repository.prepareDistribution(transactionId);
+
+  /// Aprueba con las partidas editadas. La suma no puede pasar del ingreso
+  /// (el servidor revisa además el disponible).
+  Future<Result<void>> approveDistribution(Distribution distribution) {
+    if (distribution.assigned.minor > distribution.income.minor) {
+      return Future<Result<void>>.value(const Err<void>(OverIncomeFailure()));
+    }
+    return _repository.approveDistribution(
+      distributionId: distribution.id,
+      amounts: <String, Money>{
+        for (final DistributionLine l in distribution.lines) l.id: l.amount,
+      },
+    );
+  }
+
+  Future<Result<void>> rejectDistribution(Distribution distribution) =>
+      _repository.rejectDistribution(distribution.id);
+
+  Future<Result<List<Reservation>>> reservations() =>
+      _repository.reservations();
+
+  Future<Result<void>> releaseReservation(Reservation reservation) =>
+      _repository.releaseReservation(reservation.id);
 }
 
 @Riverpod(keepAlive: true)

@@ -1795,4 +1795,139 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get incomeTemplateSeverance => 'Cesantías (si las retiran)';
+
+  @override
+  String get distributionTitle => 'Reparto del ingreso';
+
+  @override
+  String distributionSubtitle(String description, String date) {
+    return '$description · $date';
+  }
+
+  @override
+  String get distributionObligations => 'Pagos fijos';
+
+  @override
+  String get distributionVariable => 'Gastos del mes';
+
+  @override
+  String get distributionGoal => 'Meta';
+
+  @override
+  String distributionPersonal(String name) {
+    return 'Libre de $name';
+  }
+
+  @override
+  String get distributionMember => 'un miembro';
+
+  @override
+  String get distributionFlexible => 'Flexible';
+
+  @override
+  String distributionWhyObligations(String amount, String date) {
+    return 'Pagos fijos hasta el $date: $amount con 4x1000';
+  }
+
+  @override
+  String distributionWhyVariable(String amount) {
+    return 'Lo que queda de los presupuestos del mes: $amount';
+  }
+
+  @override
+  String distributionWhyGoalMonthly(String amount) {
+    return 'Su aporte mensual para llegar a tiempo es $amount';
+  }
+
+  @override
+  String get distributionWhyGoalEmergency =>
+      'El 10 % del ingreso para el fondo de emergencias';
+
+  @override
+  String get distributionWhyPersonal =>
+      'El 5 % del ingreso para usar sin dar explicaciones';
+
+  @override
+  String get distributionWhyFlexible =>
+      'Lo que queda, para imprevistos o para más ahorro';
+
+  @override
+  String get distributionInformative => 'ya se cuenta en el disponible';
+
+  @override
+  String get distributionEditMessage =>
+      'Cambien el valor de esta partida. La suma no puede pasar del ingreso.';
+
+  @override
+  String distributionAssigned(String assigned, String income) {
+    return 'Asignado: $assigned de $income';
+  }
+
+  @override
+  String distributionOver(String amount) {
+    return 'Se pasan del ingreso por $amount';
+  }
+
+  @override
+  String get distributionHelp =>
+      'Al aprobar, los aportes a metas se registran y los montos libres quedan reservados: bajan del disponible. No se mueve plata de las cuentas. Basta con que uno de los dos apruebe.';
+
+  @override
+  String distributionWasApproved(String name) {
+    return 'Aprobado por $name.';
+  }
+
+  @override
+  String get distributionWasRejected => 'Rechazado.';
+
+  @override
+  String get distributionApprove => 'Aprobar reparto';
+
+  @override
+  String get distributionReject => 'Rechazar';
+
+  @override
+  String get distributionApproved => 'Reparto aprobado';
+
+  @override
+  String get distributionRejected => 'Reparto rechazado';
+
+  @override
+  String get distributionPrepare => 'Repartir este ingreso';
+
+  @override
+  String get distributionHomeTitle => 'NEXO preparó un reparto';
+
+  @override
+  String distributionHomeMessage(String description, String amount) {
+    return 'Para $description ($amount). Revísenlo y apruébenlo.';
+  }
+
+  @override
+  String get distributionErrorNotDistributable =>
+      'Solo se reparte un ingreso vigente.';
+
+  @override
+  String get distributionErrorNotPending =>
+      'Ese reparto ya se aprobó o se rechazó.';
+
+  @override
+  String get distributionErrorOverIncome =>
+      'Las partidas suman más que el ingreso.';
+
+  @override
+  String get distributionErrorOverAvailable =>
+      'Lo que se reserva pasa del dinero disponible. Bajen las metas o los montos libres.';
+
+  @override
+  String get reservationErrorNotFound => 'Ese monto ya se usó.';
+
+  @override
+  String get reservationsTitle => 'Montos libres reservados';
+
+  @override
+  String get reservationRelease => 'Ya lo usé';
+
+  @override
+  String get availableReservedAll => 'Reservado (metas y montos libres)';
 }

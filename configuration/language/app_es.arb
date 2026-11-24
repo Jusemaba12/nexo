@@ -1017,5 +1017,116 @@
   "incomeTemplateBiweekly": "Quincena",
   "incomeTemplateJuneBonus": "Prima de junio",
   "incomeTemplateDecemberBonus": "Prima de diciembre",
-  "incomeTemplateSeverance": "Cesantías (si las retiran)"
+  "incomeTemplateSeverance": "Cesantías (si las retiran)",
+  "distributionTitle": "Reparto del ingreso",
+  "distributionSubtitle": "{description} · {date}",
+  "@distributionSubtitle": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionObligations": "Pagos fijos",
+  "distributionVariable": "Gastos del mes",
+  "distributionGoal": "Meta",
+  "distributionPersonal": "Libre de {name}",
+  "@distributionPersonal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionMember": "un miembro",
+  "distributionFlexible": "Flexible",
+  "distributionWhyObligations": "Pagos fijos hasta el {date}: {amount} con 4x1000",
+  "@distributionWhyObligations": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionWhyVariable": "Lo que queda de los presupuestos del mes: {amount}",
+  "@distributionWhyVariable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionWhyGoalMonthly": "Su aporte mensual para llegar a tiempo es {amount}",
+  "@distributionWhyGoalMonthly": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionWhyGoalEmergency": "El 10 % del ingreso para el fondo de emergencias",
+  "distributionWhyPersonal": "El 5 % del ingreso para usar sin dar explicaciones",
+  "distributionWhyFlexible": "Lo que queda, para imprevistos o para más ahorro",
+  "distributionInformative": "ya se cuenta en el disponible",
+  "distributionEditMessage": "Cambien el valor de esta partida. La suma no puede pasar del ingreso.",
+  "distributionAssigned": "Asignado: {assigned} de {income}",
+  "@distributionAssigned": {
+    "placeholders": {
+      "assigned": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionOver": "Se pasan del ingreso por {amount}",
+  "@distributionOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionHelp": "Al aprobar, los aportes a metas se registran y los montos libres quedan reservados: bajan del disponible. No se mueve plata de las cuentas. Basta con que uno de los dos apruebe.",
+  "distributionWasApproved": "Aprobado por {name}.",
+  "@distributionWasApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionWasRejected": "Rechazado.",
+  "distributionApprove": "Aprobar reparto",
+  "distributionReject": "Rechazar",
+  "distributionApproved": "Reparto aprobado",
+  "distributionRejected": "Reparto rechazado",
+  "distributionPrepare": "Repartir este ingreso",
+  "distributionHomeTitle": "NEXO preparó un reparto",
+  "distributionHomeMessage": "Para {description} ({amount}). Revísenlo y apruébenlo.",
+  "@distributionHomeMessage": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "distributionErrorNotDistributable": "Solo se reparte un ingreso vigente.",
+  "distributionErrorNotPending": "Ese reparto ya se aprobó o se rechazó.",
+  "distributionErrorOverIncome": "Las partidas suman más que el ingreso.",
+  "distributionErrorOverAvailable": "Lo que se reserva pasa del dinero disponible. Bajen las metas o los montos libres.",
+  "reservationErrorNotFound": "Ese monto ya se usó.",
+  "reservationsTitle": "Montos libres reservados",
+  "reservationRelease": "Ya lo usé",
+  "availableReservedAll": "Reservado (metas y montos libres)"
 }

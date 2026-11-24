@@ -9,3 +9,33 @@ final class IncomeNotFoundFailure extends Failure {
 final class NotReceivableFailure extends Failure {
   const NotReceivableFailure();
 }
+
+/// Solo se reparte un ingreso vigente.
+final class NotDistributableFailure extends Failure {
+  const NotDistributableFailure();
+}
+
+/// La propuesta ya no existe.
+final class DistributionNotFoundFailure extends Failure {
+  const DistributionNotFoundFailure();
+}
+
+/// La propuesta ya se aprobó o rechazó.
+final class DistributionNotPendingFailure extends Failure {
+  const DistributionNotPendingFailure();
+}
+
+/// Las partidas suman más que el ingreso.
+final class OverIncomeFailure extends Failure {
+  const OverIncomeFailure();
+}
+
+/// Lo que se reserva pasa del dinero disponible.
+final class OverAvailableFailure extends Failure {
+  const OverAvailableFailure();
+}
+
+/// La reserva ya no existe o ya se usó.
+final class ReservationNotFoundFailure extends Failure {
+  const ReservationNotFoundFailure();
+}

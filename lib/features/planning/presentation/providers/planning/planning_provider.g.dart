@@ -40,7 +40,7 @@ final class PlanningControllerProvider
 }
 
 String _$planningControllerHash() =>
-    r'1c3431f15b45435c6c177708743511da44851523';
+    r'b9703096e12f519371abfd47eddc909a39af65d8';
 
 /// Dinero disponible e ingresos esperados. Se recalcula cuando cambian las
 /// finanzas, los pagos fijos o las metas.

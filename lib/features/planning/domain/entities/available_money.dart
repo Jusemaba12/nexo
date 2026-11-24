@@ -47,6 +47,8 @@ class AvailableMoney {
     required this.reserved,
     required this.available,
     this.nextIncome,
+    this.goalsReserved,
+    this.personalReserved,
   });
 
   /// Días que se cuentan si no hay ningún ingreso esperado.
@@ -63,7 +65,9 @@ class AvailableMoney {
   final Money committed;
   final List<CommittedItem> committedItems;
 
-  /// Lo ahorrado en metas.
+  /// Lo ahorrado en metas más los montos libres reservados.
   final Money reserved;
+  final Money? goalsReserved;
+  final Money? personalReserved;
   final Money available;
 }

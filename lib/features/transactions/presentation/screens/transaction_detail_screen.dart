@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
+import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/convert_to_transfer_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -17,6 +19,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
@@ -142,6 +145,32 @@ class TransactionDetailScreen extends ConsumerWidget {
         );
       case Err<void>(:final Failure failure):
         _showError(context, messenger: messenger, failure: failure);
+    }
+  }
+
+  Future<void> _distribute(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+  }) async {
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final AppLocalizations l10n = context.l10n;
+    final Result<String> result = await ref
+        .read(planningControllerProvider.notifier)
+        .prepareDistribution(transaction.id);
+    if (!context.mounted) return;
+    switch (result) {
+      case Ok<String>(:final String value):
+        await ref.read(planningControllerProvider.future);
+        if (context.mounted) {
+          await DistributionRoute(id: value).push<void>(context);
+        }
+      case Err<String>(:final Failure failure):
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(planningFailureMessage(l10n, failure: failure)),
+          ),
+        );
     }
   }
 
@@ -337,6 +366,15 @@ class TransactionDetailScreen extends ConsumerWidget {
               ],
             ),
           ),
+          if (t.type == TransactionType.income &&
+              t.status == TransactionStatus.posted) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            NexoPrimaryButton(
+              label: l10n.distributionPrepare,
+              icon: Icons.auto_awesome_rounded,
+              onPressed: () => _distribute(context, ref, transaction: t),
+            ),
+          ],
           if (ConvertToTransferUseCase.canConvert(t) &&
               finance.snapshot.accounts.length > 1) ...<Widget>[
             const SizedBox(height: NexoSizes.blockGap),

@@ -46,12 +46,15 @@ disponible = en cuentas − comprometido − reservado
 
 - **Horizonte:** hasta el día anterior al próximo ingreso esperado; si no hay ninguno o ya pasó, 30 días.
 - **Comprometido:** cada vencimiento de pago fijo hasta el horizonte (también los vencidos sin pagar y cada repetición de los semanales o quincenales), más su **4x1000** (0,4 %, redondeado al centavo). El 4x1000 no aplica si el pago sale de una tarjeta o de una cuenta marcada como exenta; sin cuenta conocida se asume que aplica.
-- **Reservado:** lo ahorrado en metas.
+- **Reservado:** lo ahorrado en metas más los montos libres reservados en un reparto y no usados.
 - La deuda de las tarjetas no se resta aparte: entra por su pago fijo («Cuota de la tarjeta»). Restarla también la contaría dos veces.
 
 Prueba: `available_money_test.sql` y la misma tabla de casos en `test/features/planning/planning_test.dart`.
 
+## Reparto de un ingreso
+
+Ver ADR-017: pagos fijos (hasta el próximo ingreso), lo que queda de los presupuestos, metas (aporte mensual o 10 % para emergencias sin fecha), 5 % libre por miembro y el resto flexible. La suma ≤ ingreso; lo reservado (metas y montos libres) ≤ disponible al aprobar. Prueba: `distributions_test.sql`.
+
 ## Lo que falta
 
-- Reparto de un ingreso en reservas con aprobación (fase 5, paso 2).
 - Proyecciones a 7, 15, 30 y 90 días y 12 meses, y el simulador de compras (fase 5, paso 3).

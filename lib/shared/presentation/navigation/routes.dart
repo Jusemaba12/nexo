@@ -13,6 +13,7 @@ import 'package:nexo/features/intelligence/presentation/screens/intelligence_scr
 import 'package:nexo/features/obligations/presentation/screens/obligation_form_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligations_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/available_screen.dart';
+import 'package:nexo/features/planning/presentation/screens/distribution_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/income_form_screen.dart';
 import 'package:nexo/features/settings/presentation/screens/settings_screen.dart';
 import 'package:nexo/features/sources/presentation/screens/bank_email_screen.dart';
@@ -84,6 +85,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
           routes: <TypedRoute<RouteData>>[
             TypedGoRoute<BudgetsRoute>(path: 'budgets'),
             TypedGoRoute<AvailableRoute>(path: 'available'),
+            TypedGoRoute<DistributionRoute>(path: 'distributions/:id'),
             TypedGoRoute<IncomeNewRoute>(path: 'incomes/new'),
             TypedGoRoute<IncomeEditRoute>(path: 'incomes/:id'),
             TypedGoRoute<ObligationsRoute>(path: 'obligations'),
@@ -388,4 +390,17 @@ class IncomeEditRoute extends GoRouteData with $IncomeEditRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       IncomeFormScreen(incomeId: id);
+}
+
+/// Propuesta de reparto de un ingreso.
+class DistributionRoute extends GoRouteData with $DistributionRoute {
+  const DistributionRoute({required this.id});
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      DistributionScreen(distributionId: id);
 }

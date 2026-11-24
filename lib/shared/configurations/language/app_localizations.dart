@@ -3073,6 +3073,222 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cesantías (si las retiran)'**
   String get incomeTemplateSeverance;
+
+  /// No description provided for @distributionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparto del ingreso'**
+  String get distributionTitle;
+
+  /// No description provided for @distributionSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{description} · {date}'**
+  String distributionSubtitle(String description, String date);
+
+  /// No description provided for @distributionObligations.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos fijos'**
+  String get distributionObligations;
+
+  /// No description provided for @distributionVariable.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastos del mes'**
+  String get distributionVariable;
+
+  /// No description provided for @distributionGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta'**
+  String get distributionGoal;
+
+  /// No description provided for @distributionPersonal.
+  ///
+  /// In es, this message translates to:
+  /// **'Libre de {name}'**
+  String distributionPersonal(String name);
+
+  /// No description provided for @distributionMember.
+  ///
+  /// In es, this message translates to:
+  /// **'un miembro'**
+  String get distributionMember;
+
+  /// No description provided for @distributionFlexible.
+  ///
+  /// In es, this message translates to:
+  /// **'Flexible'**
+  String get distributionFlexible;
+
+  /// No description provided for @distributionWhyObligations.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos fijos hasta el {date}: {amount} con 4x1000'**
+  String distributionWhyObligations(String amount, String date);
+
+  /// No description provided for @distributionWhyVariable.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que queda de los presupuestos del mes: {amount}'**
+  String distributionWhyVariable(String amount);
+
+  /// No description provided for @distributionWhyGoalMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Su aporte mensual para llegar a tiempo es {amount}'**
+  String distributionWhyGoalMonthly(String amount);
+
+  /// No description provided for @distributionWhyGoalEmergency.
+  ///
+  /// In es, this message translates to:
+  /// **'El 10 % del ingreso para el fondo de emergencias'**
+  String get distributionWhyGoalEmergency;
+
+  /// No description provided for @distributionWhyPersonal.
+  ///
+  /// In es, this message translates to:
+  /// **'El 5 % del ingreso para usar sin dar explicaciones'**
+  String get distributionWhyPersonal;
+
+  /// No description provided for @distributionWhyFlexible.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que queda, para imprevistos o para más ahorro'**
+  String get distributionWhyFlexible;
+
+  /// No description provided for @distributionInformative.
+  ///
+  /// In es, this message translates to:
+  /// **'ya se cuenta en el disponible'**
+  String get distributionInformative;
+
+  /// No description provided for @distributionEditMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambien el valor de esta partida. La suma no puede pasar del ingreso.'**
+  String get distributionEditMessage;
+
+  /// No description provided for @distributionAssigned.
+  ///
+  /// In es, this message translates to:
+  /// **'Asignado: {assigned} de {income}'**
+  String distributionAssigned(String assigned, String income);
+
+  /// No description provided for @distributionOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pasan del ingreso por {amount}'**
+  String distributionOver(String amount);
+
+  /// No description provided for @distributionHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Al aprobar, los aportes a metas se registran y los montos libres quedan reservados: bajan del disponible. No se mueve plata de las cuentas. Basta con que uno de los dos apruebe.'**
+  String get distributionHelp;
+
+  /// No description provided for @distributionWasApproved.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobado por {name}.'**
+  String distributionWasApproved(String name);
+
+  /// No description provided for @distributionWasRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazado.'**
+  String get distributionWasRejected;
+
+  /// No description provided for @distributionApprove.
+  ///
+  /// In es, this message translates to:
+  /// **'Aprobar reparto'**
+  String get distributionApprove;
+
+  /// No description provided for @distributionReject.
+  ///
+  /// In es, this message translates to:
+  /// **'Rechazar'**
+  String get distributionReject;
+
+  /// No description provided for @distributionApproved.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparto aprobado'**
+  String get distributionApproved;
+
+  /// No description provided for @distributionRejected.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparto rechazado'**
+  String get distributionRejected;
+
+  /// No description provided for @distributionPrepare.
+  ///
+  /// In es, this message translates to:
+  /// **'Repartir este ingreso'**
+  String get distributionPrepare;
+
+  /// No description provided for @distributionHomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'NEXO preparó un reparto'**
+  String get distributionHomeTitle;
+
+  /// No description provided for @distributionHomeMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Para {description} ({amount}). Revísenlo y apruébenlo.'**
+  String distributionHomeMessage(String description, String amount);
+
+  /// No description provided for @distributionErrorNotDistributable.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se reparte un ingreso vigente.'**
+  String get distributionErrorNotDistributable;
+
+  /// No description provided for @distributionErrorNotPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese reparto ya se aprobó o se rechazó.'**
+  String get distributionErrorNotPending;
+
+  /// No description provided for @distributionErrorOverIncome.
+  ///
+  /// In es, this message translates to:
+  /// **'Las partidas suman más que el ingreso.'**
+  String get distributionErrorOverIncome;
+
+  /// No description provided for @distributionErrorOverAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que se reserva pasa del dinero disponible. Bajen las metas o los montos libres.'**
+  String get distributionErrorOverAvailable;
+
+  /// No description provided for @reservationErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese monto ya se usó.'**
+  String get reservationErrorNotFound;
+
+  /// No description provided for @reservationsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Montos libres reservados'**
+  String get reservationsTitle;
+
+  /// No description provided for @reservationRelease.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo usé'**
+  String get reservationRelease;
+
+  /// No description provided for @availableReservedAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Reservado (metas y montos libres)'**
+  String get availableReservedAll;
 }
 
 class _AppLocalizationsDelegate

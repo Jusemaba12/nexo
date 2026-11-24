@@ -1793,4 +1793,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get incomeTemplateSeverance => 'Severance fund (if withdrawn)';
+
+  @override
+  String get distributionTitle => 'Income split';
+
+  @override
+  String distributionSubtitle(String description, String date) {
+    return '$description · $date';
+  }
+
+  @override
+  String get distributionObligations => 'Fixed payments';
+
+  @override
+  String get distributionVariable => 'This month\'s spending';
+
+  @override
+  String get distributionGoal => 'Goal';
+
+  @override
+  String distributionPersonal(String name) {
+    return '$name\'s free money';
+  }
+
+  @override
+  String get distributionMember => 'a member';
+
+  @override
+  String get distributionFlexible => 'Flexible';
+
+  @override
+  String distributionWhyObligations(String amount, String date) {
+    return 'Fixed payments until $date: $amount with 4x1000';
+  }
+
+  @override
+  String distributionWhyVariable(String amount) {
+    return 'What\'s left of this month\'s budgets: $amount';
+  }
+
+  @override
+  String distributionWhyGoalMonthly(String amount) {
+    return 'Its monthly contribution to get there on time is $amount';
+  }
+
+  @override
+  String get distributionWhyGoalEmergency =>
+      '10% of the income for the emergency fund';
+
+  @override
+  String get distributionWhyPersonal => '5% of the income to spend freely';
+
+  @override
+  String get distributionWhyFlexible =>
+      'What\'s left, for surprises or extra savings';
+
+  @override
+  String get distributionInformative => 'already counted in available';
+
+  @override
+  String get distributionEditMessage =>
+      'Change this item\'s amount. The total can\'t exceed the income.';
+
+  @override
+  String distributionAssigned(String assigned, String income) {
+    return 'Assigned: $assigned of $income';
+  }
+
+  @override
+  String distributionOver(String amount) {
+    return 'Over the income by $amount';
+  }
+
+  @override
+  String get distributionHelp =>
+      'On approval, goal contributions are recorded and free amounts are set aside: they come off what\'s available. No money leaves your accounts. One of you approving is enough.';
+
+  @override
+  String distributionWasApproved(String name) {
+    return 'Approved by $name.';
+  }
+
+  @override
+  String get distributionWasRejected => 'Rejected.';
+
+  @override
+  String get distributionApprove => 'Approve split';
+
+  @override
+  String get distributionReject => 'Reject';
+
+  @override
+  String get distributionApproved => 'Split approved';
+
+  @override
+  String get distributionRejected => 'Split rejected';
+
+  @override
+  String get distributionPrepare => 'Split this income';
+
+  @override
+  String get distributionHomeTitle => 'NEXO prepared a split';
+
+  @override
+  String distributionHomeMessage(String description, String amount) {
+    return 'For $description ($amount). Review and approve it.';
+  }
+
+  @override
+  String get distributionErrorNotDistributable =>
+      'Only an active income can be split.';
+
+  @override
+  String get distributionErrorNotPending =>
+      'That split was already approved or rejected.';
+
+  @override
+  String get distributionErrorOverIncome =>
+      'The items add up to more than the income.';
+
+  @override
+  String get distributionErrorOverAvailable =>
+      'What\'s set aside exceeds the money available. Lower the goals or free amounts.';
+
+  @override
+  String get reservationErrorNotFound => 'That amount was already used.';
+
+  @override
+  String get reservationsTitle => 'Free amounts set aside';
+
+  @override
+  String get reservationRelease => 'Used it';
+
+  @override
+  String get availableReservedAll => 'Set aside (goals and free amounts)';
 }

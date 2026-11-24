@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:nexo/features/planning/domain/entities/available_money.dart';
+import 'package:nexo/features/planning/domain/entities/distribution.dart';
 import 'package:nexo/features/planning/domain/entities/expected_income.dart';
 import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/features/planning/presentation/providers/planning/planning_state.dart';
@@ -85,6 +86,41 @@ class AvailableScreen extends ConsumerWidget {
                 ],
               ),
             ),
+          if (value.reservations.isNotEmpty) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            Text(
+              l10n.reservationsTitle,
+              style: NexoTypography.cardTitle.copyWith(
+                color: colors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: NexoSizes.gap),
+            NexoCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: <Widget>[
+                  for (final Reservation r in value.reservations)
+                    ListTile(
+                      leading: const Icon(Icons.person_outline_rounded),
+                      title: Text(
+                        l10n.distributionPersonal(
+                          (r.memberName ?? '').isEmpty
+                              ? l10n.distributionMember
+                              : r.memberName!,
+                        ),
+                      ),
+                      subtitle: Text(money(r.amount)),
+                      trailing: TextButton(
+                        onPressed: () => ref
+                            .read(planningControllerProvider.notifier)
+                            .releaseReservation(r),
+                        child: Text(l10n.reservationRelease),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: NexoSizes.blockGap),
           Text(
             l10n.incomesTitle,
