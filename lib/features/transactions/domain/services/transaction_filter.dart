@@ -1,5 +1,6 @@
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/shared/domain/money.dart';
 
 /// Qué movimientos mostrar en Actividad.
 enum TransactionKindFilter { all, income, expense }
@@ -89,4 +90,17 @@ List<({DateTime day, List<Transaction> items})> groupByDay(
     }
   }
   return groups;
+}
+
+/// Lo que entró menos lo que salió en [items] (los de un día). Las
+/// transferencias, los préstamos y los anulados no cuentan: no son ingreso
+/// ni gasto.
+Money dayNet(List<Transaction> items) {
+  Money total = Money(minor: 0, currency: Currency.cop);
+  for (final Transaction t in items) {
+    if (!t.isTransfer && !t.isLoan && !t.isReversed) {
+      total = total + t.signedAmount;
+    }
+  }
+  return total;
 }

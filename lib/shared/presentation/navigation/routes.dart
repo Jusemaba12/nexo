@@ -7,7 +7,6 @@ import 'package:nexo/features/auth/presentation/screens/pin_setup_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:nexo/features/budgets/presentation/screens/budgets_screen.dart';
 import 'package:nexo/features/goals/presentation/screens/goal_form_screen.dart';
-import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
@@ -17,6 +16,7 @@ import 'package:nexo/features/loans/presentation/screens/loan_repayment_screen.d
 import 'package:nexo/features/loans/presentation/screens/loans_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligation_form_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligations_screen.dart';
+import 'package:nexo/features/plan/presentation/screens/plan_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/available_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/distribution_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/income_form_screen.dart';
@@ -220,12 +220,13 @@ class IntelligenceRoute extends GoRouteData with $IntelligenceRoute {
       const IntelligenceScreen();
 }
 
+/// Pestaña Plan (presupuestos, pagos fijos, metas y préstamos). Conserva
+/// la ruta de Metas para no cambiar las direcciones de sus pantallas.
 class GoalsRoute extends GoRouteData with $GoalsRoute {
   const GoalsRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const GoalsScreen();
+  Widget build(BuildContext context, GoRouterState state) => const PlanScreen();
 }
 
 class SettingsRoute extends GoRouteData with $SettingsRoute {

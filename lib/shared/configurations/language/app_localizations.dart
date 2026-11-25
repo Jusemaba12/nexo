@@ -113,14 +113,20 @@ abstract class AppLocalizations {
   /// No description provided for @tabActivity.
   ///
   /// In es, this message translates to:
-  /// **'Actividad'**
+  /// **'Movimientos'**
   String get tabActivity;
 
   /// No description provided for @tabIntelligence.
   ///
   /// In es, this message translates to:
-  /// **'Inteligencia'**
+  /// **'Análisis'**
   String get tabIntelligence;
+
+  /// No description provided for @tabPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Plan'**
+  String get tabPlan;
 
   /// No description provided for @tabGoals.
   ///
@@ -1256,18 +1262,6 @@ abstract class AppLocalizations {
   /// **'Todos'**
   String get filterAll;
 
-  /// No description provided for @filterAnyCategory.
-  ///
-  /// In es, this message translates to:
-  /// **'Cualquier categoría'**
-  String get filterAnyCategory;
-
-  /// No description provided for @filterCategoryHelp.
-  ///
-  /// In es, this message translates to:
-  /// **'Elijan Ingresos o Gastos para filtrar por categoría.'**
-  String get filterCategoryHelp;
-
   /// No description provided for @filterExpense.
   ///
   /// In es, this message translates to:
@@ -2174,12 +2168,6 @@ abstract class AppLocalizations {
   /// **'Presupuestos'**
   String get budgetsTitle;
 
-  /// No description provided for @budgetsEmptyHome.
-  ///
-  /// In es, this message translates to:
-  /// **'Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.'**
-  String get budgetsEmptyHome;
-
   /// No description provided for @budgetsEmpty.
   ///
   /// In es, this message translates to:
@@ -2443,24 +2431,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sí, es el pago'**
   String get obligationConfirmSuggestion;
-
-  /// No description provided for @obligationsUpcomingTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Próximos pagos'**
-  String get obligationsUpcomingTitle;
-
-  /// No description provided for @obligationsEmptyHome.
-  ///
-  /// In es, this message translates to:
-  /// **'Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.'**
-  String get obligationsEmptyHome;
-
-  /// No description provided for @obligationsNoneSoon.
-  ///
-  /// In es, this message translates to:
-  /// **'Nada vence en los próximos 30 días.'**
-  String get obligationsNoneSoon;
 
   /// No description provided for @obligationsTitle.
   ///
@@ -4318,18 +4288,6 @@ abstract class AppLocalizations {
   /// **'No hay préstamos con dinero por recuperar.'**
   String get loansNoneOpen;
 
-  /// No description provided for @homeLoansTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Por recuperar'**
-  String get homeLoansTitle;
-
-  /// No description provided for @homeLoansMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{1 préstamo activo} other{{count} préstamos activos}}'**
-  String homeLoansMessage(int count);
-
   /// No description provided for @projectionReceivables.
   ///
   /// In es, this message translates to:
@@ -4399,6 +4357,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{1 pendiente} other{{count} pendientes}}'**
   String homeTodayCount(int count);
+
+  /// No description provided for @quickMoreOptions.
+  ///
+  /// In es, this message translates to:
+  /// **'Más opciones'**
+  String get quickMoreOptions;
+
+  /// No description provided for @quickCategoryAuto.
+  ///
+  /// In es, this message translates to:
+  /// **'Automática'**
+  String get quickCategoryAuto;
+
+  /// No description provided for @quickDescriptionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get quickDescriptionHint;
+
+  /// No description provided for @quickErase.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get quickErase;
+
+  /// No description provided for @activityMonthIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró en {month}'**
+  String activityMonthIn(String month);
+
+  /// No description provided for @activityMonthOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Salió en {month}'**
+  String activityMonthOut(String month);
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get filterCategory;
+
+  /// No description provided for @analysisProjectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos 30 días'**
+  String get analysisProjectionTitle;
+
+  /// No description provided for @analysisAskTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregúntenle a NEXO'**
+  String get analysisAskTitle;
+
+  /// No description provided for @analysisSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Pronto'**
+  String get analysisSoon;
 }
 
 class _AppLocalizationsDelegate

@@ -212,7 +212,7 @@ void main() {
     final InMemoryLockRepository lock = InMemoryLockRepository(pin: testPin);
     await pumpNexoApp(tester, lock: lock);
     await typePin(tester, testPin);
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await scrollTo(tester, 'Cambiar PIN');
     await tester.tap(find.text('Cambiar PIN'));

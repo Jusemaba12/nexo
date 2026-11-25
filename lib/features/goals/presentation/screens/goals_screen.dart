@@ -16,27 +16,32 @@ import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Pestaña Metas: avance de cada meta, aportar o retirar y crear otras.
 class GoalsScreen extends ConsumerWidget {
-  const GoalsScreen({super.key});
+  const GoalsScreen({super.key, this.header});
+
+  /// Encabezado de la pestaña Plan; sin él, el de la pestaña Metas.
+  final Widget? header;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final AsyncValue<List<Goal>> state = ref.watch(goalsControllerProvider);
-    final Widget header = NexoTabHeader(
-      title: l10n.tabGoals,
-      action: NexoHeaderButton(
-        icon: FeatherIcons.plus,
-        tooltip: l10n.goalAdd,
-        onPressed: () => const GoalNewRoute().push<void>(context),
-      ),
-    );
+    final Widget top =
+        header ??
+        NexoTabHeader(
+          title: l10n.tabGoals,
+          action: NexoHeaderButton(
+            icon: FeatherIcons.plus,
+            tooltip: l10n.goalAdd,
+            onPressed: () => const GoalNewRoute().push<void>(context),
+          ),
+        );
     Future<void> refresh() =>
         ref.read(goalsControllerProvider.notifier).refresh();
     return switch (state) {
       AsyncValue<List<Goal>>(:final List<Goal> value?) when value.isEmpty =>
         NexoScaffold(
           onRefresh: refresh,
-          header: header,
+          header: top,
           fill: NexoEmptyState(
             icon: FeatherIcons.target,
             title: l10n.goalsEmptyTitle,
@@ -50,7 +55,7 @@ class GoalsScreen extends ConsumerWidget {
         ),
       AsyncValue<List<Goal>>(:final List<Goal> value?) => NexoScaffold(
         onRefresh: refresh,
-        header: header,
+        header: top,
         children: <Widget>[
           for (final Goal g in value)
             GoalCard(
@@ -60,10 +65,10 @@ class GoalsScreen extends ConsumerWidget {
         ],
       ),
       AsyncError<List<Goal>>() => NexoScaffold(
-        header: header,
+        header: top,
         fill: NexoErrorView(onRetry: refresh),
       ),
-      _ => NexoScaffold(header: header, fill: const NexoLoadingView()),
+      _ => NexoScaffold(header: top, fill: const NexoLoadingView()),
     };
   }
 }

@@ -16,12 +16,17 @@ import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
-/// Pagos fijos del hogar con su próximo vencimiento (§6.5).
+/// Pagos fijos del hogar con su próximo vencimiento (§6.5). Con [header]
+/// (la pestaña Plan) usa ese encabezado en vez de volver atrás y del título
+/// propio.
 class ObligationsScreen extends ConsumerWidget {
-  const ObligationsScreen({super.key});
+  const ObligationsScreen({super.key, this.header});
+
+  final Widget? header;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,83 +35,82 @@ class ObligationsScreen extends ConsumerWidget {
     final AsyncValue<List<Obligation>> state = ref.watch(
       obligationsControllerProvider,
     );
-    final Widget body = switch (state) {
-      AsyncValue<List<Obligation>>(:final List<Obligation> value?) => ListView(
-        padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
-        children: <Widget>[
-          NexoScreenHeader(
-            title: l10n.obligationsTitle,
-            subtitle: l10n.obligationsSubtitle,
+    final Widget? embedded = header;
+    final Widget top =
+        embedded ??
+        NexoAppBar(
+          leading: NexoHeaderButton(
+            icon: FeatherIcons.arrowLeft,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => context.pop(),
           ),
-          const SizedBox(height: NexoSizes.blockGap),
-          if (value.isEmpty)
-            Text(
-              l10n.obligationsEmpty,
-              style: NexoTypography.listRow.copyWith(
-                color: colors.textSecondary,
+          center: const SizedBox.shrink(),
+        );
+    Future<void> refresh() async =>
+        ref.invalidate(obligationsControllerProvider);
+    return switch (state) {
+      AsyncValue<List<Obligation>>(:final List<Obligation> value?) =>
+        NexoScaffold(
+          onRefresh: refresh,
+          header: top,
+          children: <Widget>[
+            if (embedded == null)
+              NexoScreenHeader(
+                title: l10n.obligationsTitle,
+                subtitle: l10n.obligationsSubtitle,
               ),
-            )
-          else ...<Widget>[
-            Text(
-              l10n.obligationsMonthlyTotal(
-                formatMoney(
-                  money: _monthlyTotal(value),
-                  locale: l10n.localeName,
-                  showDecimals: false,
+            if (value.isEmpty)
+              Text(
+                l10n.obligationsEmpty,
+                style: NexoTypography.listRow.copyWith(
+                  color: colors.textSecondary,
                 ),
-              ),
-              style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
-            ),
-            const SizedBox(height: NexoSizes.gap),
-            NexoCard(
-              child: Column(
+              )
+            else
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  for (final Obligation o in value)
-                    ObligationTile(
-                      obligation: o,
-                      onTap: () =>
-                          ObligationEditRoute(id: o.id).push<void>(context),
+                  Text(
+                    l10n.obligationsMonthlyTotal(
+                      formatMoney(
+                        money: _monthlyTotal(value),
+                        locale: l10n.localeName,
+                        showDecimals: false,
+                      ),
                     ),
+                    style: NexoTypography.listRow.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: NexoSizes.gap),
+                  NexoCard(
+                    child: Column(
+                      children: <Widget>[
+                        for (final Obligation o in value)
+                          ObligationTile(
+                            obligation: o,
+                            onTap: () =>
+                                ObligationEditRoute(id: o.id)
+                                    .push<void>(context),
+                          ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
+            NexoPrimaryButton(
+              label: l10n.obligationAdd,
+              icon: FeatherIcons.plus,
+              onPressed: () => const ObligationNewRoute().push<void>(context),
             ),
           ],
-          const SizedBox(height: NexoSizes.blockGap),
-          NexoPrimaryButton(
-            label: l10n.obligationAdd,
-            icon: FeatherIcons.plus,
-            onPressed: () => const ObligationNewRoute().push<void>(context),
-          ),
-        ],
-      ),
-      AsyncError<List<Obligation>>() => Center(
-        child: NexoErrorView(
-          onRetry: () => ref.invalidate(obligationsControllerProvider),
         ),
+      AsyncError<List<Obligation>>() => NexoScaffold(
+        header: top,
+        fill: NexoErrorView(onRetry: refresh),
       ),
-      _ => const NexoLoadingView(),
+      _ => NexoScaffold(header: top, fill: const NexoLoadingView()),
     };
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: NexoSizes.gutter),
-          child: Column(
-            children: <Widget>[
-              const SizedBox(height: NexoSizes.gap),
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              Expanded(child: body),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   /// Lo que suman al mes las obligaciones que se repiten (las semanales por

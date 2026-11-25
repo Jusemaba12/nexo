@@ -22,13 +22,18 @@ import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Presupuestos del mes por categoría (§6.4): cuánto llevan, cuánto queda y
-/// cómo iba el mes pasado. Tocar una categoría cambia su límite.
+/// cómo iba el mes pasado. Tocar una categoría cambia su límite. Con
+/// [header] (la pestaña Plan) usa ese encabezado en vez de volver atrás y
+/// del título propio.
 class BudgetsScreen extends ConsumerWidget {
-  const BudgetsScreen({super.key});
+  const BudgetsScreen({super.key, this.header});
+
+  final Widget? header;
 
   Future<void> _edit(
     BuildContext context,
@@ -89,17 +94,30 @@ class BudgetsScreen extends ConsumerWidget {
     );
     String money(Money m) =>
         formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
-    final Widget body = switch (state) {
-      AsyncValue<BudgetOverview>(:final BudgetOverview value?) => ListView(
-        padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
-        children: <Widget>[
-          NexoScreenHeader(
-            title: l10n.budgetsTitle,
-            subtitle: toBeginningOfSentenceCase(
-              DateFormat('MMMM y', l10n.localeName).format(value.month),
-            ),
+    final Widget? embedded = header;
+    final Widget top =
+        embedded ??
+        NexoAppBar(
+          leading: NexoHeaderButton(
+            icon: FeatherIcons.arrowLeft,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => context.pop(),
           ),
-          const SizedBox(height: NexoSizes.blockGap),
+          center: const SizedBox.shrink(),
+        );
+    Future<void> refresh() async => ref.invalidate(budgetsControllerProvider);
+    return switch (state) {
+      AsyncValue<BudgetOverview>(:final BudgetOverview value?) => NexoScaffold(
+        onRefresh: refresh,
+        header: top,
+        children: <Widget>[
+          if (embedded == null)
+            NexoScreenHeader(
+              title: l10n.budgetsTitle,
+              subtitle: toBeginningOfSentenceCase(
+                DateFormat('MMMM y', l10n.localeName).format(value.month),
+              ),
+            ),
           if (value.lines.isEmpty)
             Text(
               l10n.budgetsEmpty,
@@ -107,79 +125,71 @@ class BudgetsScreen extends ConsumerWidget {
                 color: colors.textSecondary,
               ),
             )
-          else ...<Widget>[
-            Text(
-              l10n.budgetsTotal(
-                money(value.totalSpent),
-                money(value.totalLimit),
-              ),
-              style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
-            ),
-            const SizedBox(height: NexoSizes.gap),
-            NexoCard(
-              child: Column(
-                children: <Widget>[
-                  for (final BudgetLine line in value.lines)
-                    BudgetLineTile(
-                      line: line,
-                      onTap: () => _edit(
-                        context,
-                        ref,
-                        category: line.category,
-                        current: line.limit,
-                      ),
+          else
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  l10n.budgetsTotal(
+                    money(value.totalSpent),
+                    money(value.totalLimit),
+                  ),
+                  style: NexoTypography.listRow.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: NexoSizes.gap),
+                NexoCard(
+                  child: Column(
+                    children: <Widget>[
+                      for (final BudgetLine line in value.lines)
+                        BudgetLineTile(
+                          line: line,
+                          onTap: () => _edit(
+                            context,
+                            ref,
+                            category: line.category,
+                            current: line.limit,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (value.unbudgetedSpent.isPositive) ...<Widget>[
+                  const SizedBox(height: NexoSizes.gap),
+                  Text(
+                    l10n.budgetsUnbudgeted(money(value.unbudgetedSpent)),
+                    style: NexoTypography.label.copyWith(
+                      color: colors.textSecondary,
                     ),
+                  ),
                 ],
+              ],
+            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              NexoPrimaryButton(
+                label: l10n.budgetAdd,
+                icon: FeatherIcons.plus,
+                onPressed: () => _add(context, ref, overview: value),
               ),
-            ),
-          ],
-          if (value.unbudgetedSpent.isPositive) ...<Widget>[
-            const SizedBox(height: NexoSizes.gap),
-            Text(
-              l10n.budgetsUnbudgeted(money(value.unbudgetedSpent)),
-              style: NexoTypography.label.copyWith(color: colors.textSecondary),
-            ),
-          ],
-          const SizedBox(height: NexoSizes.blockGap),
-          NexoPrimaryButton(
-            label: l10n.budgetAdd,
-            icon: FeatherIcons.plus,
-            onPressed: () => _add(context, ref, overview: value),
-          ),
-          const SizedBox(height: NexoSizes.gap),
-          Text(
-            l10n.budgetRemoveHelp,
-            style: NexoTypography.label.copyWith(color: colors.textSecondary),
+              const SizedBox(height: NexoSizes.gap),
+              Text(
+                l10n.budgetRemoveHelp,
+                style: NexoTypography.label.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+            ],
           ),
         ],
       ),
-      AsyncError<BudgetOverview>() => Center(
-        child: NexoErrorView(
-          onRetry: () => ref.invalidate(budgetsControllerProvider),
-        ),
+      AsyncError<BudgetOverview>() => NexoScaffold(
+        header: top,
+        fill: NexoErrorView(onRetry: refresh),
       ),
-      _ => const NexoLoadingView(),
+      _ => NexoScaffold(header: top, fill: const NexoLoadingView()),
     };
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: NexoSizes.gutter),
-          child: Column(
-            children: <Widget>[
-              const SizedBox(height: NexoSizes.gap),
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              Expanded(child: body),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

@@ -172,9 +172,11 @@ void main() {
         ),
       ],
     );
-    await tester.tap(find.bySemanticsLabel('Inteligencia'));
+    await tester.tap(find.bySemanticsLabel('Análisis'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Proyección'));
+    // Análisis muestra la proyección a 30 días; tocarla abre la completa.
+    expect(find.textContaining('Punto más bajo'), findsOneWidget);
+    await tester.tap(find.text('Próximos 30 días'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Punto más bajo'), findsOneWidget);
     expect(find.text('No toca lo reservado.'), findsOneWidget);
@@ -185,6 +187,8 @@ void main() {
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
 
+    // El simulador va después de la proyección en Análisis.
+    await scrollTo(tester, 'Simulador de compras');
     await tester.tap(find.text('Simulador de compras'));
     await tester.pumpAndSettle();
     await tester.enterText(

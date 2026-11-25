@@ -17,6 +17,7 @@ import 'package:nexo/features/settings/infrastructure/repositories/in_memory_app
 import 'package:nexo/features/sources/infrastructure/di/bank_email_providers.dart';
 import 'package:nexo/features/sources/infrastructure/repositories/in_memory_bank_email_repository.dart';
 import 'package:nexo/shared/application/services/clock.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 
 /// PIN que usan los tests de la app.
 const String testPin = '4829';
@@ -139,4 +140,24 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
+}
+
+/// Abre Ajustes desde el menú lateral (NEXO 2.0: ya no está en la barra).
+Future<void> openSettings(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Abrir menú').first);
+  await tester.pumpAndSettle();
+  await tester.tap(
+    find.descendant(
+      of: find.byType(NexoDrawer),
+      matching: find.text('Ajustes'),
+    ),
+  );
+}
+
+/// Abre el formulario completo de movimientos: el «+» de la barra y luego
+/// «Más opciones» en el registro rápido.
+Future<void> openTransactionForm(WidgetTester tester) async {
+  await tester.tap(find.bySemanticsLabel('Registrar un movimiento'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Más opciones'));
 }

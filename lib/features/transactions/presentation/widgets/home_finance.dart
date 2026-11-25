@@ -22,7 +22,6 @@ import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Pide el saldo que muestra el banco y lo confirma para [account]. En una
 /// tarjeta se pide lo que se debe y se guarda en negativo.
@@ -303,83 +302,6 @@ class _Figure extends StatelessWidget {
       ],
     ),
   );
-}
-
-/// Acción principal, como «Schedule a new payment» del Figma: el «+» en un
-/// círculo oscuro, el texto en dos líneas y el recibo 3D que sobresale
-/// arriba a la derecha.
-class HomeAddTransaction extends StatelessWidget {
-  const HomeAddTransaction({super.key});
-
-  /// Medidas del Figma: tarjeta de 105, recibo de 130 que sube 30 y sale 20
-  /// por la derecha. Arriba solo se reserva [_space]: el recibo puede
-  /// invadir el hueco entre bloques, como en el Figma.
-  static const double _height = 105;
-  static const double _receipt = 130;
-  static const double _receiptRise = 30;
-  static const double _receiptOut = 20;
-  static const double _space = 17;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
-    return Padding(
-      padding: const EdgeInsets.only(top: _space),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: <Widget>[
-          NexoCard(
-            elevated: true,
-            onTap: () => const TransactionNewRoute().push(context),
-            padding: const EdgeInsets.fromLTRB(
-              NexoSizes.gutter,
-              0,
-              _receipt - _receiptOut,
-              0,
-            ),
-            child: SizedBox(
-              height: _height,
-              child: Row(
-                children: <Widget>[
-                  const NexoFigmaIconView(
-                    icon: NexoFigmaIcon.plusCircle,
-                    size: NexoSizes.avatar,
-                  ),
-                  const SizedBox(
-                    width: NexoSizes.blockGap - NexoSizes.hairline,
-                  ),
-                  Expanded(
-                    child: Text(
-                      l10n.homeAddTransaction,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: NexoTypography.cardTitle.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const PositionedDirectional(
-            end: -_receiptOut,
-            top: -_receiptRise,
-            child: IgnorePointer(
-              child: ExcludeSemantics(
-                child: Image(
-                  image: AssetImage('assets/figma/illustrations/receipt.png'),
-                  width: _receipt,
-                  height: _receipt,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Lo que entró y salió este mes, frente al mes pasado, y en qué se gastó más.

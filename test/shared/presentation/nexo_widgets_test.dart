@@ -103,7 +103,7 @@ void main() {
         .widgetList<AnimatedOpacity>(find.byType(AnimatedOpacity))
         .map((AnimatedOpacity o) => o.opacity)
         .toList();
-    expect(opacities, <double>[1, 0.5]);
+    expect(opacities, <double>[1, 0.55]);
 
     await tester.tap(find.bySemanticsLabel('Metas'));
     expect(tapped, 1);

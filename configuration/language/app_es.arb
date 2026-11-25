@@ -2,8 +2,9 @@
   "@@locale": "es",
   "appName": "NEXO",
   "tabHome": "Inicio",
-  "tabActivity": "Actividad",
-  "tabIntelligence": "Inteligencia",
+  "tabActivity": "Movimientos",
+  "tabIntelligence": "Análisis",
+  "tabPlan": "Plan",
   "tabGoals": "Metas",
   "tabSettings": "Ajustes",
   "profileAvatar": "Perfil del hogar",
@@ -329,8 +330,6 @@
   "dayToday": "Hoy",
   "dayYesterday": "Ayer",
   "filterAll": "Todos",
-  "filterAnyCategory": "Cualquier categoría",
-  "filterCategoryHelp": "Elijan Ingresos o Gastos para filtrar por categoría.",
   "filterExpense": "Gastos",
   "filterIncome": "Ingresos",
   "financeErrorAccount": "Esa cuenta ya no existe.",
@@ -648,7 +647,6 @@
   "statementErrorTooLarge": "El archivo pesa más de 5 MB.",
   "statementErrorInvalid": "El extracto tiene datos que no se pueden guardar.",
   "budgetsTitle": "Presupuestos",
-  "budgetsEmptyHome": "Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.",
   "budgetsEmpty": "Todavía no tienen presupuestos. Empiecen por las categorías donde más gastan.",
   "budgetSpentOf": "{spent} de {limit}",
   "@budgetSpentOf": {
@@ -796,9 +794,6 @@
     }
   },
   "obligationConfirmSuggestion": "Sí, es el pago",
-  "obligationsUpcomingTitle": "Próximos pagos",
-  "obligationsEmptyHome": "Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.",
-  "obligationsNoneSoon": "Nada vence en los próximos 30 días.",
   "obligationsTitle": "Pagos fijos",
   "obligationsSubtitle": "Arriendo, servicios, cuotas e impuestos con su próximo vencimiento.",
   "obligationsEmpty": "Todavía no tienen pagos fijos.",
@@ -1504,15 +1499,6 @@
   "transactionKindLoanIn": "Abono de préstamo",
   "loansPickTitle": "¿De qué préstamo es?",
   "loansNoneOpen": "No hay préstamos con dinero por recuperar.",
-  "homeLoansTitle": "Por recuperar",
-  "homeLoansMessage": "{count, plural, =1{1 préstamo activo} other{{count} préstamos activos}}",
-  "@homeLoansMessage": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "projectionReceivables": "Por recuperar: {total}. {probable} tiene fecha de devolución; {unconfirmed} está vencido o sin fecha. No se suma al saldo.",
   "@projectionReceivables": {
     "placeholders": {
@@ -1541,5 +1527,17 @@
   "homeTodayEmpty": "Todo al día: nada pendiente por hoy",
   "homeTodayBankHint": "Confirmen o descarten los movimientos",
   "homeTodayCount": "{count, plural, =1{1 pendiente} other{{count} pendientes}}",
-  "@homeTodayCount": {"placeholders": {"count": {"type": "int"}}}
+  "@homeTodayCount": {"placeholders": {"count": {"type": "int"}}},
+  "quickMoreOptions": "Más opciones",
+  "quickCategoryAuto": "Automática",
+  "quickDescriptionHint": "Descripción (opcional)",
+  "quickErase": "Borrar",
+  "activityMonthIn": "Entró en {month}",
+  "@activityMonthIn": {"placeholders": {"month": {"type": "String"}}},
+  "activityMonthOut": "Salió en {month}",
+  "@activityMonthOut": {"placeholders": {"month": {"type": "String"}}},
+  "filterCategory": "Categoría",
+  "analysisProjectionTitle": "Próximos 30 días",
+  "analysisAskTitle": "Pregúntenle a NEXO",
+  "analysisSoon": "Pronto"
 }

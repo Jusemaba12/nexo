@@ -150,11 +150,13 @@ void main() {
     );
   });
 
-  testWidgets('crear una meta y aportar desde la pestaña Metas', (
+  testWidgets('crear una meta y aportar desde Plan → Metas', (
     WidgetTester tester,
   ) async {
     await pumpUnlockedApp(tester, clock: () => DateTime(2026, 11, 23, 10));
-    await tester.tap(find.bySemanticsLabel('Metas'));
+    await tester.tap(find.bySemanticsLabel('Plan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Metas'));
     await tester.pumpAndSettle();
     expect(find.text('Sin metas por ahora'), findsOneWidget);
 

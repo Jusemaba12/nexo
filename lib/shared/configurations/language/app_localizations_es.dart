@@ -16,10 +16,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabHome => 'Inicio';
 
   @override
-  String get tabActivity => 'Actividad';
+  String get tabActivity => 'Movimientos';
 
   @override
-  String get tabIntelligence => 'Inteligencia';
+  String get tabIntelligence => 'Análisis';
+
+  @override
+  String get tabPlan => 'Plan';
 
   @override
   String get tabGoals => 'Metas';
@@ -684,13 +687,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get filterAll => 'Todos';
 
   @override
-  String get filterAnyCategory => 'Cualquier categoría';
-
-  @override
-  String get filterCategoryHelp =>
-      'Elijan Ingresos o Gastos para filtrar por categoría.';
-
-  @override
   String get filterExpense => 'Gastos';
 
   @override
@@ -1257,10 +1253,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get budgetsTitle => 'Presupuestos';
 
   @override
-  String get budgetsEmptyHome =>
-      'Pongan un límite a lo que más gastan y NEXO les dice cuánto les queda.';
-
-  @override
   String get budgetsEmpty =>
       'Todavía no tienen presupuestos. Empiecen por las categorías donde más gastan.';
 
@@ -1436,16 +1428,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get obligationConfirmSuggestion => 'Sí, es el pago';
-
-  @override
-  String get obligationsUpcomingTitle => 'Próximos pagos';
-
-  @override
-  String get obligationsEmptyHome =>
-      'Registren sus pagos fijos (arriendo, servicios, cuotas) y NEXO les avisa cuándo vencen.';
-
-  @override
-  String get obligationsNoneSoon => 'Nada vence en los próximos 30 días.';
 
   @override
   String get obligationsTitle => 'Pagos fijos';
@@ -2542,20 +2524,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loansNoneOpen => 'No hay préstamos con dinero por recuperar.';
 
   @override
-  String get homeLoansTitle => 'Por recuperar';
-
-  @override
-  String homeLoansMessage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count préstamos activos',
-      one: '1 préstamo activo',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String projectionReceivables(
     String total,
     String probable,
@@ -2615,4 +2583,38 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get quickMoreOptions => 'Más opciones';
+
+  @override
+  String get quickCategoryAuto => 'Automática';
+
+  @override
+  String get quickDescriptionHint => 'Descripción (opcional)';
+
+  @override
+  String get quickErase => 'Borrar';
+
+  @override
+  String activityMonthIn(String month) {
+    return 'Entró en $month';
+  }
+
+  @override
+  String activityMonthOut(String month) {
+    return 'Salió en $month';
+  }
+
+  @override
+  String get filterCategory => 'Categoría';
+
+  @override
+  String get analysisProjectionTitle => 'Próximos 30 días';
+
+  @override
+  String get analysisAskTitle => 'Pregúntenle a NEXO';
+
+  @override
+  String get analysisSoon => 'Pronto';
 }

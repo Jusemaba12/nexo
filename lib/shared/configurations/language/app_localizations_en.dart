@@ -16,10 +16,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabHome => 'Home';
 
   @override
-  String get tabActivity => 'Activity';
+  String get tabActivity => 'Transactions';
 
   @override
-  String get tabIntelligence => 'Intelligence';
+  String get tabIntelligence => 'Insights';
+
+  @override
+  String get tabPlan => 'Plan';
 
   @override
   String get tabGoals => 'Goals';
@@ -684,13 +687,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterAll => 'All';
 
   @override
-  String get filterAnyCategory => 'Any category';
-
-  @override
-  String get filterCategoryHelp =>
-      'Choose Income or Expenses to filter by category.';
-
-  @override
   String get filterExpense => 'Expenses';
 
   @override
@@ -1255,10 +1251,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetsTitle => 'Budgets';
 
   @override
-  String get budgetsEmptyHome =>
-      'Set a limit on what you spend most on and NEXO tells you how much is left.';
-
-  @override
   String get budgetsEmpty =>
       'You don\'t have budgets yet. Start with the categories where you spend most.';
 
@@ -1432,16 +1424,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obligationConfirmSuggestion => 'Yes, that\'s it';
-
-  @override
-  String get obligationsUpcomingTitle => 'Upcoming payments';
-
-  @override
-  String get obligationsEmptyHome =>
-      'Add your fixed payments (rent, utilities, instalments) and NEXO tells you when they\'re due.';
-
-  @override
-  String get obligationsNoneSoon => 'Nothing is due in the next 30 days.';
 
   @override
   String get obligationsTitle => 'Fixed payments';
@@ -2535,20 +2517,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loansNoneOpen => 'No loans with money left to recover.';
 
   @override
-  String get homeLoansTitle => 'To recover';
-
-  @override
-  String homeLoansMessage(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count active loans',
-      one: '1 active loan',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String projectionReceivables(
     String total,
     String probable,
@@ -2608,4 +2576,38 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get quickMoreOptions => 'More options';
+
+  @override
+  String get quickCategoryAuto => 'Automatic';
+
+  @override
+  String get quickDescriptionHint => 'Description (optional)';
+
+  @override
+  String get quickErase => 'Delete';
+
+  @override
+  String activityMonthIn(String month) {
+    return 'In for $month';
+  }
+
+  @override
+  String activityMonthOut(String month) {
+    return 'Out for $month';
+  }
+
+  @override
+  String get filterCategory => 'Category';
+
+  @override
+  String get analysisProjectionTitle => 'Next 30 days';
+
+  @override
+  String get analysisAskTitle => 'Ask NEXO';
+
+  @override
+  String get analysisSoon => 'Soon';
 }

@@ -234,7 +234,7 @@ void main() {
     );
   });
 
-  testWidgets('crear un pago fijo con plantilla y verlo en Inicio', (
+  testWidgets('crear un pago fijo con plantilla desde Plan', (
     WidgetTester tester,
   ) async {
     await pumpUnlockedApp(tester, clock: () => DateTime(2026, 11, 23, 10));
@@ -247,8 +247,9 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await scrollTo(tester, 'Próximos pagos');
-    await tester.tap(find.text('Próximos pagos'));
+    await tester.tap(find.bySemanticsLabel('Plan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pagos fijos'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Añadir pago fijo'));
     await tester.pumpAndSettle();

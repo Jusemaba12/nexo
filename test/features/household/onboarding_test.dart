@@ -73,7 +73,7 @@ Future<void> _onboard(WidgetTester tester, _Backend backend) async {
 }
 
 Future<void> _openSettings(WidgetTester tester) async {
-  await tester.tap(find.bySemanticsLabel('Ajustes'));
+  await openSettings(tester);
   await tester.pumpAndSettle();
 }
 

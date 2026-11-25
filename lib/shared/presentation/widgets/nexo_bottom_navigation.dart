@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
+import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
 /// Una pestaña de la barra flotante.
 class NexoNavigationItem {
@@ -9,46 +10,72 @@ class NexoNavigationItem {
   /// Icono del Figma (o Feather), pintado en el color del texto.
   final Widget icon;
 
-  /// Nombre de la pestaña para lectores de pantalla y la pulsación larga.
+  /// Nombre de la pestaña, visible bajo el icono y para lectores de
+  /// pantalla.
   final String label;
 }
 
-/// Barra de navegación flotante del Figma: 80 de alto, radio 20, ancho del
-/// contenido e iconos de 40; la pestaña activa al 100 % y las demás al 50 %
-/// de opacidad, sin más marcas.
+/// Acción principal en el centro de la barra (NEXO 2.0: registrar un
+/// movimiento).
+class NexoNavigationAction {
+  const NexoNavigationAction({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+
+  /// Etiqueta accesible y del mensaje al mantener pulsado.
+  final String label;
+  final VoidCallback onPressed;
+}
+
+/// Barra de navegación flotante (NEXO 2.0): cada pestaña con su icono y su
+/// nombre debajo, la activa al 100 % y las demás al 55 % de opacidad, y la
+/// [action] en lavanda en el centro. [selectedIndex] fuera de rango (por
+/// ejemplo, en Ajustes, que se abre desde el menú) no marca ninguna.
 class NexoBottomNavigation extends StatelessWidget {
   const NexoBottomNavigation({
     super.key,
     required this.items,
     required this.selectedIndex,
     required this.onSelected,
+    this.action,
   });
 
   final List<NexoNavigationItem> items;
   final int selectedIndex;
   final ValueChanged<int> onSelected;
+  final NexoNavigationAction? action;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: context.colors.surfaceElevated,
-    borderRadius: BorderRadius.circular(NexoSizes.radiusNavigation),
-    clipBehavior: Clip.antiAlias,
-    child: SizedBox(
-      height: NexoSizes.navigationHeight,
-      child: Row(
-        children: <Widget>[
-          for (final (int index, NexoNavigationItem item) in items.indexed)
-            Expanded(
-              child: _NavigationButton(
-                item: item,
-                selected: index == selectedIndex,
-                onTap: () => onSelected(index),
-              ),
-            ),
-        ],
+  Widget build(BuildContext context) {
+    final NexoNavigationAction? center = action;
+    final int split = (items.length / 2).ceil();
+    Widget tab(int index) => Expanded(
+      child: _NavigationButton(
+        item: items[index],
+        selected: index == selectedIndex,
+        onTap: () => onSelected(index),
       ),
-    ),
-  );
+    );
+    return Material(
+      color: context.colors.surfaceElevated,
+      borderRadius: BorderRadius.circular(NexoSizes.radiusNavigation),
+      clipBehavior: Clip.antiAlias,
+      child: SizedBox(
+        height: NexoSizes.navigationHeight,
+        child: Row(
+          children: <Widget>[
+            for (int i = 0; i < split; i++) tab(i),
+            if (center != null) _CenterAction(action: center),
+            for (int i = split; i < items.length; i++) tab(i),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _NavigationButton extends StatelessWidget {
@@ -63,26 +90,82 @@ class _NavigationButton extends StatelessWidget {
   final VoidCallback onTap;
 
   static const Duration _duration = Duration(milliseconds: 180);
+  static const double _icon = 30;
 
   @override
   Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
     return Semantics(
       selected: selected,
       button: true,
       label: item.label,
       excludeSemantics: true,
-      child: Tooltip(
-        message: item.label,
-        excludeFromSemantics: true,
-        child: InkWell(
-          onTap: onTap,
-          child: Center(
-            child: AnimatedOpacity(
-              opacity: selected ? 1 : 0.5,
-              duration: _duration,
+      child: InkWell(
+        onTap: onTap,
+        child: AnimatedOpacity(
+          opacity: selected ? 1 : 0.55,
+          duration: _duration,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              SizedBox.square(
+                dimension: _icon,
+                child: FittedBox(child: item.icon),
+              ),
+              const SizedBox(height: NexoSizes.tight),
+              // Los nombres largos («Movimientos») se encogen un poco en
+              // vez de cortarse.
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    item.label,
+                    maxLines: 1,
+                    style: NexoTypography.label.copyWith(
+                      color: colors.textPrimary,
+                      fontSize: 11,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CenterAction extends StatelessWidget {
+  const _CenterAction({required this.action});
+
+  final NexoNavigationAction action;
+
+  static const double _size = 54;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: NexoSizes.tight),
+      child: Semantics(
+        button: true,
+        label: action.label,
+        excludeSemantics: true,
+        child: Tooltip(
+          message: action.label,
+          excludeFromSemantics: true,
+          child: Material(
+            color: colors.avatarBackground,
+            borderRadius: BorderRadius.circular(NexoSizes.radiusList),
+            child: InkWell(
+              onTap: action.onPressed,
+              borderRadius: BorderRadius.circular(NexoSizes.radiusList),
               child: SizedBox.square(
-                dimension: NexoSizes.navigationIcon,
-                child: Center(child: item.icon),
+                dimension: _size,
+                child: Icon(action.icon, size: 26, color: colors.onAvatar),
               ),
             ),
           ),

@@ -40,7 +40,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await pumpUnlockedApp(tester, bankEmails: InMemoryBankEmailRepository());
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await scrollTo(tester, 'Correo de Bancolombia');
     expect(find.text('Sin conectar'), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
     await pumpUnlockedApp(tester, bankEmails: emails);
     await _addAccount(tester);
 
-    await tester.tap(find.bySemanticsLabel('Actividad'));
+    await tester.tap(find.bySemanticsLabel('Movimientos'));
     await tester.pumpAndSettle();
     expect(find.text('2 correos del banco por revisar'), findsOneWidget);
     await tester.tap(find.text('2 correos del banco por revisar'));
@@ -120,11 +120,11 @@ void main() {
     );
     await pumpUnlockedApp(tester, bankEmails: emails);
     await _addAccount(tester);
-    await tester.tap(find.bySemanticsLabel('Actividad'));
+    await tester.tap(find.bySemanticsLabel('Movimientos'));
     await tester.pumpAndSettle();
     expect(find.text('1 correo del banco por revisar'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bancolombia'));
     await tester.pumpAndSettle();
@@ -135,7 +135,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(emails.assigned.keys, <String>['e2']);
 
-    await tester.tap(find.bySemanticsLabel('Actividad'));
+    await tester.tap(find.bySemanticsLabel('Movimientos'));
     await tester.pumpAndSettle();
     expect(find.text('1 correo del banco por revisar'), findsNothing);
   });

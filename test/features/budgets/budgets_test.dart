@@ -120,7 +120,7 @@ void main() {
     expect(overview.unbudgetedSpent, _pesos(70000));
   });
 
-  testWidgets('crear un presupuesto desde Inicio', (WidgetTester tester) async {
+  testWidgets('crear un presupuesto desde Plan', (WidgetTester tester) async {
     await pumpUnlockedApp(tester);
     await tester.tap(find.text('Añadir cuenta'));
     await tester.pumpAndSettle();
@@ -131,8 +131,8 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await scrollTo(tester, 'Presupuestos');
-    await tester.tap(find.text('Presupuestos'));
+    // Plan abre en Presupuestos.
+    await tester.tap(find.bySemanticsLabel('Plan'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Añadir presupuesto'));
     await tester.pumpAndSettle();

@@ -91,7 +91,7 @@ class NexoDrawer extends ConsumerWidget {
         branch: goalsBranch,
         icon: FeatherIcons.target,
         selectedIcon: FeatherIcons.target,
-        label: l10n.tabGoals,
+        label: l10n.tabPlan,
       ),
     ];
     final String? version = ref.watch(appVersionProvider).value;

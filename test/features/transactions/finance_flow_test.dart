@@ -55,7 +55,7 @@ Future<void> _addExpense(
   required String amount,
   required String description,
 }) async {
-  await tester.tap(find.text('Registrar un movimiento'));
+  await openTransactionForm(tester);
   await tester.pumpAndSettle();
   await tester.enterText(find.widgetWithText(TextFormField, 'Valor'), amount);
   await tester.enterText(
@@ -96,7 +96,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.bySemanticsLabel('Actividad'));
+    await tester.tap(find.bySemanticsLabel('Movimientos'));
     await tester.pumpAndSettle();
     expect(find.text('Mercado Éxito'), findsOneWidget);
     expect(find.text('Hoy'), findsOneWidget);
@@ -174,7 +174,7 @@ void main() {
     await _waitForSnackBar(tester);
 
     // La tarjeta se añade desde Ajustes → Cuentas.
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await scrollTo(tester, 'Añadir cuenta');
     await tester.tap(find.text('Añadir cuenta'));
@@ -204,7 +204,7 @@ void main() {
     ]);
 
     // Pagar parte de la tarjeta desde la cuenta del hogar.
-    await tester.tap(find.text('Registrar un movimiento'));
+    await openTransactionForm(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Transferencia'));
     await tester.pumpAndSettle();

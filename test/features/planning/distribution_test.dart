@@ -284,7 +284,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Registrar un movimiento'));
+    await openTransactionForm(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ingreso'));
     await tester.pumpAndSettle();

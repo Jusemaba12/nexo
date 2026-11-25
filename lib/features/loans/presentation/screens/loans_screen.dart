@@ -23,7 +23,10 @@ import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 /// Préstamos: los totales y cada préstamo en su tarjeta, repartidos en
 /// vencidos, activos y finalizados.
 class LoansScreen extends ConsumerWidget {
-  const LoansScreen({super.key});
+  const LoansScreen({super.key, this.header});
+
+  /// Encabezado de la pestaña Plan; sin él, vuelve atrás y lleva título.
+  final Widget? header;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,37 +35,40 @@ class LoansScreen extends ConsumerWidget {
     final LoansOverview? data = state.value;
     Future<void> refresh() =>
         ref.read(loansControllerProvider.notifier).refresh();
-    final Widget header = NexoAppBar(
-      leading: NexoHeaderButton(
-        icon: FeatherIcons.arrowLeft,
-        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-        onPressed: () => context.pop(),
-      ),
-      center: const SizedBox.shrink(),
-      trailing: NexoHeaderButton(
-        icon: FeatherIcons.plus,
-        tooltip: l10n.loansAdd,
-        onPressed: () => const LoanNewRoute().push<void>(context),
-      ),
-    );
-    final Widget title = NexoScreenHeader(
-      title: l10n.loansTitle,
-      subtitle: l10n.loansSubtitle,
-    );
+    final Widget? embedded = header;
+    final Widget top =
+        embedded ??
+        NexoAppBar(
+          leading: NexoHeaderButton(
+            icon: FeatherIcons.arrowLeft,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => context.pop(),
+          ),
+          center: const SizedBox.shrink(),
+          trailing: NexoHeaderButton(
+            icon: FeatherIcons.plus,
+            tooltip: l10n.loansAdd,
+            onPressed: () => const LoanNewRoute().push<void>(context),
+          ),
+        );
+    final List<Widget> title = <Widget>[
+      if (embedded == null)
+        NexoScreenHeader(title: l10n.loansTitle, subtitle: l10n.loansSubtitle),
+    ];
     if (data == null) {
       return NexoScaffold(
         onRefresh: refresh,
-        header: header,
+        header: top,
         fill: state.hasError
             ? NexoErrorView(onRetry: refresh)
             : const NexoLoadingView(),
-        children: <Widget>[title],
+        children: title,
       );
     }
     if (data.loans.isEmpty) {
       return NexoScaffold(
         onRefresh: refresh,
-        header: header,
+        header: top,
         fill: NexoEmptyState(
           icon: FeatherIcons.users,
           title: l10n.loansEmptyTitle,
@@ -73,7 +79,7 @@ class LoansScreen extends ConsumerWidget {
             onPressed: () => const LoanNewRoute().push<void>(context),
           ),
         ),
-        children: <Widget>[title],
+        children: title,
       );
     }
     final LoanSections sections = loanSections(data.loans);
@@ -90,9 +96,9 @@ class LoansScreen extends ConsumerWidget {
     ];
     return NexoScaffold(
       onRefresh: refresh,
-      header: header,
+      header: top,
       children: <Widget>[
-        title,
+        ...title,
         LoansSummaryCard(summary: data.summary),
         ...section(l10n.loansSectionOverdue, sections.overdue),
         ...section(l10n.loansSectionActive, sections.active),

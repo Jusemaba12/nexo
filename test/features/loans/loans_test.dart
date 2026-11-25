@@ -8,7 +8,6 @@ import 'package:nexo/features/loans/domain/entities/loan_draft.dart';
 import 'package:nexo/features/loans/domain/failures/loan_failures.dart';
 import 'package:nexo/features/loans/domain/services/loan_rules.dart';
 import 'package:nexo/features/loans/infrastructure/mappers/loan_mapper.dart';
-import 'package:nexo/features/loans/presentation/widgets/home_loans_card.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_account_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_manual_transaction_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -420,13 +419,11 @@ void main() {
       ),
       findsOneWidget,
     );
-    await scrollTo(tester, 'Por recuperar');
-    expect(
-      find.descendant(
-        of: find.byType(HomeLoansCard),
-        matching: find.text(r'$ 300.000', findRichText: true),
-      ),
-      findsOneWidget,
-    );
+    // Lo que falta por recuperar está en Plan → Préstamos.
+    await tester.tap(find.bySemanticsLabel('Plan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Préstamos'));
+    await tester.pumpAndSettle();
+    expect(find.text(r'$ 300.000', findRichText: true), findsWidgets);
   });
 }

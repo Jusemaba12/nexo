@@ -175,7 +175,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Ajustes'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Nu'));
     await tester.pumpAndSettle();
