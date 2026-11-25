@@ -106,7 +106,7 @@ class GoalCard extends ConsumerWidget {
         Semantics(
           label: l10n.goalProgress((goal.progress * 100).round()),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(NexoSizes.radiusBar),
             child: LinearProgressIndicator(
               value: goal.progress,
               minHeight: 8,

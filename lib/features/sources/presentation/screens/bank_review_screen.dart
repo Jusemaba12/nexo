@@ -216,7 +216,7 @@ class _PendingCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: NexoSizes.tight),
           Text(
             email.canAssign
                 ? l10n.bankReviewNoAccount(when)

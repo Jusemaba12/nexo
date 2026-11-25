@@ -10,15 +10,9 @@ import '../../helpers/app_harness.dart';
 Future<void> _addAccount(WidgetTester tester) async {
   await tester.tap(find.text('Añadir cuenta'));
   await tester.pumpAndSettle();
-  await tester.enterText(
-    find.widgetWithText(TextFormField, 'Nombre'),
-    'Cuenta del hogar',
-  );
-  await tester.enterText(
-    find.widgetWithText(TextFormField, 'Saldo actual'),
-    '1000000',
-  );
-  await tester.tap(find.text('Guardar cuenta'));
+  await enterField(tester, label: 'Nombre', text: 'Cuenta del hogar');
+  await enterField(tester, label: 'Saldo actual', text: '1000000');
+  await tapVisible(tester, find.text('Guardar cuenta', skipOffstage: false));
   await tester.pumpAndSettle();
 }
 
@@ -110,7 +104,10 @@ void main() {
     await _waitForSnackBar(tester);
     expect(find.textContaining('Alimentación ·'), findsOneWidget);
 
-    await tester.tap(find.text('Anular movimiento'));
+    await tapVisible(
+      tester,
+      find.text('Anular movimiento', skipOffstage: false),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Anular'));
     await tester.pumpAndSettle();
@@ -155,27 +152,18 @@ void main() {
     await scrollTo(tester, 'Añadir cuenta');
     await tester.tap(find.text('Añadir cuenta'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Nombre'),
-      'Visa',
-    );
-    await tester.tap(find.byType(DropdownButtonFormField<AccountKind>));
+    await enterField(tester, label: 'Nombre', text: 'Visa');
+    await tapVisible(tester, find.byType(DropdownButtonFormField<AccountKind>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tarjeta de crédito').last);
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Deuda actual'),
-      '300000',
-    );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Cupo'),
-      '1000000',
-    );
+    await enterField(tester, label: 'Deuda actual', text: '300000');
+    await enterField(tester, label: 'Cupo', text: '1000000');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).last, const Offset(0, -400));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Guardar cuenta'));
+    await tapVisible(tester, find.text('Guardar cuenta', skipOffstage: false));
     await tester.pumpAndSettle();
     await _waitForSnackBar(tester);
     expect(find.textContaining(r'Disponible: $ 700.000'), findsOneWidget);
@@ -194,10 +182,7 @@ void main() {
     expect(find.text('Categoría'), findsNothing);
     expect(find.text('Desde'), findsOneWidget);
     expect(find.text('Hacia'), findsOneWidget);
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Valor'),
-      '100000',
-    );
+    await enterField(tester, label: 'Valor', text: '100000');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).last, const Offset(0, -400));

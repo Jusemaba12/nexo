@@ -27,15 +27,9 @@ PendingBankEmail _noAccount() => PendingBankEmail(
 Future<void> _addAccount(WidgetTester tester) async {
   await tester.tap(find.text('Añadir cuenta'));
   await tester.pumpAndSettle();
-  await tester.enterText(
-    find.widgetWithText(TextFormField, 'Nombre'),
-    'Bancolombia',
-  );
-  await tester.enterText(
-    find.widgetWithText(TextFormField, 'Saldo actual'),
-    '1000000',
-  );
-  await tester.tap(find.text('Guardar cuenta'));
+  await enterField(tester, label: 'Nombre', text: 'Bancolombia');
+  await enterField(tester, label: 'Saldo actual', text: '1000000');
+  await tapVisible(tester, find.text('Guardar cuenta', skipOffstage: false));
   await tester.pumpAndSettle();
   await tester.pump(const Duration(seconds: 5));
   await tester.pumpAndSettle();

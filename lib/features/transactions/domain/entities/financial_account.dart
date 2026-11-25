@@ -2,6 +2,26 @@ import 'package:nexo/shared/domain/money.dart';
 
 enum AccountKind { savings, checking, cash, creditCard, other }
 
+/// Para qué usa el hogar la cuenta. Ordena las listas
+/// (`account_order.dart`) y no toca el saldo ni los movimientos. Se guarda
+/// en `financial_accounts.account_category` con [key].
+enum AccountCategory {
+  monthlyBudget('monthly_budget'),
+  savings('savings'),
+  other('other');
+
+  const AccountCategory(this.key);
+
+  final String key;
+
+  /// La de [key]; las desconocidas (de una versión más nueva) son «otra».
+  static AccountCategory fromKey(String? key) => AccountCategory.values
+      .firstWhere((AccountCategory c) => c.key == key, orElse: () => other);
+}
+
+/// Máximo de caracteres del nombre propio de una categoría «otra».
+const int accountCategoryLabelMaxLength = 30;
+
 /// Cuenta del hogar con su saldo conciliado: el último saldo confirmado
 /// ([confirmedBalance], el [confirmedAt]) más los movimientos posteriores.
 ///
@@ -20,6 +40,8 @@ class FinancialAccount {
     this.creditLimit,
     this.matchDigits = const <String>[],
     this.gmfExempt = false,
+    this.category = AccountCategory.other,
+    this.categoryLabel = '',
   });
 
   final String id;
@@ -41,6 +63,12 @@ class FinancialAccount {
 
   /// Exenta del 4x1000 (cada persona puede tener una cuenta exenta).
   final bool gmfExempt;
+
+  final AccountCategory category;
+
+  /// Nombre propio de la categoría «otra» (por ejemplo, «Viajes»); vacío en
+  /// las demás.
+  final String categoryLabel;
 
   bool get isCreditCard => kind == AccountKind.creditCard;
 

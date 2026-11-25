@@ -22,7 +22,17 @@ List<Map<String, dynamic>> _rows(Object? list) => <Map<String, dynamic>>[
 ];
 
 /// `data` de la acción `projection` de la función `finance`.
+Receivables _receivables(Object? value) {
+  if (value is! Map<String, dynamic>) return Receivables.none;
+  return Receivables(
+    pending: _cop(value['pending_cents']),
+    probable: _cop(value['probable_cents']),
+    unconfirmed: _cop(value['unconfirmed_cents']),
+  );
+}
+
 Projection projectionFromJson(Map<String, dynamic> json) => Projection(
+  receivables: _receivables(json['receivables']),
   today: _day(json['today']),
   start: _cop(json['start_cents']),
   reserved: _cop(json['reserved_cents']),

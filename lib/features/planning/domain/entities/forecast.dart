@@ -87,6 +87,7 @@ class Projection {
     required this.events,
     required this.months,
     required this.savingsCapacity,
+    this.receivables = Receivables.none,
   });
 
   final DateTime today;
@@ -100,8 +101,31 @@ class Projection {
   final List<ForecastMonth> months;
   final Money savingsCapacity;
 
+  /// Dinero prestado por recuperar. No entra en el saldo proyectado.
+  final Receivables receivables;
+
   ForecastHorizon horizon(int days) =>
       horizons.firstWhere((ForecastHorizon h) => h.days == days);
+}
+
+/// Lo que falta por recuperar de los préstamos (ADR-019): [probable] tiene
+/// fecha de devolución futura; [unconfirmed] está vencido o sin fecha.
+class Receivables {
+  const Receivables({
+    required this.pending,
+    required this.probable,
+    required this.unconfirmed,
+  });
+
+  static const Receivables none = Receivables(
+    pending: Money.zero(currency: Currency.cop),
+    probable: Money.zero(currency: Currency.cop),
+    unconfirmed: Money.zero(currency: Currency.cop),
+  );
+
+  final Money pending;
+  final Money probable;
+  final Money unconfirmed;
 }
 
 enum PaymentMethod { account, card }

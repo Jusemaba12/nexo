@@ -20,6 +20,12 @@ final class InvalidAccountNameFailure extends Failure {
   const InvalidAccountNameFailure();
 }
 
+/// Categoría de cuenta desconocida o con un nombre propio de más de 30
+/// caracteres.
+final class InvalidAccountCategoryFailure extends Failure {
+  const InvalidAccountCategoryFailure();
+}
+
 /// Transferencia de una cuenta a sí misma.
 final class SameAccountFailure extends Failure {
   const SameAccountFailure();

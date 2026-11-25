@@ -62,3 +62,38 @@ Deno.test('errores: acción, cuerpo y sin hogar', async () => {
   assertEquals(noHousehold.status, 403);
   assertEquals((await handle(new Request('https://x.test', { method: 'OPTIONS' }), load)).status, 200);
 });
+
+const WITH_LOANS = {
+  ...ROW,
+  loans: [
+    { id: 'l1', borrower: 'Carlos', pending_cents: 30_000_000, due_on: '2026-12-10' },
+    { id: 'l2', borrower: 'Laura', pending_cents: 10_000_000, due_on: '2026-11-20' },
+    { id: 'l3', borrower: 'Pedro', pending_cents: 5_000_000, due_on: null },
+  ],
+};
+
+Deno.test('préstamos: lo pendiente va aparte y no cambia la proyección', async () => {
+  const load = () => Promise.resolve(WITH_LOANS);
+  const withLoans = await (await handle(post({ action: 'projection' }), load)).json();
+  const without = await (await handle(post({ action: 'projection' }), () => Promise.resolve(ROW)))
+    .json();
+  assertEquals(withLoans.data.points, without.data.points);
+  assertEquals(withLoans.data.receivables, {
+    pending_cents: 45_000_000,
+    probable_cents: 30_000_000,
+    unconfirmed_cents: 15_000_000,
+    overdue_cents: 10_000_000,
+  });
+  assertEquals(without.data.receivables.pending_cents, 0);
+});
+
+Deno.test('préstamos: la consulta dice de quién, cuándo y su estado', async () => {
+  const response = await handle(post({ action: 'loans' }), () => Promise.resolve(WITH_LOANS));
+  const { data } = await response.json();
+  assertEquals(data.pending_cents, 45_000_000);
+  assertEquals(data.balance_if_probable_returns_cents, 330_000_000);
+  assertEquals(
+    data.loans.map((l: { borrower: string; status: string }) => `${l.borrower}:${l.status}`),
+    ['Carlos:probable', 'Laura:overdue', 'Pedro:no_date'],
+  );
+});

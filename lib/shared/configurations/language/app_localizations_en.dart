@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
-  String get openSettings => 'Open settings';
-
-  @override
   String get profileAvatar => 'Household profile';
 
   @override
@@ -2141,4 +2138,419 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get simulatorHelp =>
       'It\'s a simulation with today\'s data; it doesn\'t buy or set anything aside.';
+
+  @override
+  String get accountCategoryMonthlyBudget => 'Monthly budget';
+
+  @override
+  String get accountCategorySavings => 'Savings';
+
+  @override
+  String get accountCategoryOther => 'Other';
+
+  @override
+  String get accountCategoryLabel => 'Category';
+
+  @override
+  String get accountCategoryHelp =>
+      'Sorts your accounts: monthly budget first, then savings, then the rest.';
+
+  @override
+  String get accountCategoryNameLabel => 'Category name (optional)';
+
+  @override
+  String get accountCategoryNameHint => 'For example, Travel';
+
+  @override
+  String get financeErrorAccountCategory =>
+      'Pick a valid category; the name can have up to 30 characters.';
+
+  @override
+  String get accountEdit => 'Edit account';
+
+  @override
+  String get accountEditTitle => 'Edit account';
+
+  @override
+  String get accountEditSubtitle => 'Change the name, bank or category.';
+
+  @override
+  String get accountEditHelp =>
+      'The balance and transactions stay the same. To fix the balance use “Update balance”.';
+
+  @override
+  String get accountSave => 'Save changes';
+
+  @override
+  String get accountSaved => 'Account updated';
+
+  @override
+  String get homeAccountsTitle => 'Your accounts';
+
+  @override
+  String get drawerOpen => 'Open menu';
+
+  @override
+  String get drawerSections => 'Sections';
+
+  @override
+  String get drawerProfile => 'See your profile';
+
+  @override
+  String get drawerNoName => 'Your profile';
+
+  @override
+  String drawerVersion(String version) {
+    return 'NEXO · version $version';
+  }
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileSubtitle => 'How your household sees you.';
+
+  @override
+  String get profileLocal =>
+      'You are using NEXO without an account, only on this phone.';
+
+  @override
+  String get profilePhotoAdd => 'Choose photo';
+
+  @override
+  String get profilePhotoChange => 'Change photo';
+
+  @override
+  String get profilePhotoRemove => 'Remove photo';
+
+  @override
+  String get profilePhotoSaved => 'Photo updated';
+
+  @override
+  String get profilePhotoRemoved => 'Photo removed';
+
+  @override
+  String get profilePhotoInvalid =>
+      'That image could not be read. Try another photo.';
+
+  @override
+  String get profilePhotoError => 'The photo could not be saved. Try again.';
+
+  @override
+  String get profilePhotoLoadError => 'The photo could not be loaded.';
+
+  @override
+  String get loansTitle => 'Loans';
+
+  @override
+  String get loansSubtitle => 'Money you lent and what is left to recover.';
+
+  @override
+  String get loansAdd => 'Record loan';
+
+  @override
+  String get loansEmptyTitle => 'No loans';
+
+  @override
+  String get loansEmptyMessage =>
+      'When you lend money, record it here: NEXO counts it as money owed to you, not as spending.';
+
+  @override
+  String get loansLent => 'Lent';
+
+  @override
+  String get loansPending => 'To recover';
+
+  @override
+  String get loansRecovered => 'Recovered';
+
+  @override
+  String loansOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overdue',
+      one: '1 overdue',
+      zero: 'None overdue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansSectionOverdue => 'Overdue';
+
+  @override
+  String get loansSectionActive => 'Active';
+
+  @override
+  String get loansSectionFinished => 'Finished';
+
+  @override
+  String get loanStatusActive => 'Active';
+
+  @override
+  String get loanStatusPartial => 'Partly recovered';
+
+  @override
+  String get loanStatusOverdue => 'Overdue';
+
+  @override
+  String get loanStatusRepaid => 'Recovered';
+
+  @override
+  String get loanStatusCancelled => 'Cancelled';
+
+  @override
+  String get loanInitial => 'Initial amount';
+
+  @override
+  String loanLentOn(String date) {
+    return 'Lent: $date';
+  }
+
+  @override
+  String loanDueOn(String date) {
+    return 'Due: $date';
+  }
+
+  @override
+  String get loanNoDue => 'No due date';
+
+  @override
+  String get loanFormTitle => 'New loan';
+
+  @override
+  String get loanFormSubtitle =>
+      'The money leaves the account you pick and is counted as money owed to you.';
+
+  @override
+  String get loanEditTitle => 'Edit loan';
+
+  @override
+  String get loanEditSubtitle =>
+      'The amount and account do not change: to fix them, cancel the loan and record it again.';
+
+  @override
+  String get loanBorrowerLabel => 'Who did you lend to?';
+
+  @override
+  String get loanBorrowerHint => 'Person\'s name';
+
+  @override
+  String get loanAmountLabel => 'Amount lent';
+
+  @override
+  String get loanSourceLabel => 'From account';
+
+  @override
+  String get loanLentOnLabel => 'Loan date';
+
+  @override
+  String get loanDueLabel => 'Expected return date (optional)';
+
+  @override
+  String get loanDueClear => 'Remove date';
+
+  @override
+  String get loanDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get loanDescriptionHint => 'For example, car repair';
+
+  @override
+  String get loanNotesLabel => 'Notes (optional)';
+
+  @override
+  String get loanSave => 'Record loan';
+
+  @override
+  String get loanSaveChanges => 'Save changes';
+
+  @override
+  String get loanCreated => 'Loan recorded';
+
+  @override
+  String get loanUpdated => 'Loan updated';
+
+  @override
+  String loanFromTransaction(String description, String amount, String date) {
+    return 'Using the transaction “$description” ($amount, $date): it stops counting as spending.';
+  }
+
+  @override
+  String get loanRepay => 'Record payment';
+
+  @override
+  String loanRepayTitle(String name) {
+    return 'Payment from $name';
+  }
+
+  @override
+  String loanRepaySubtitle(String amount) {
+    return '$amount left. The money goes to the account you pick and does not count as income.';
+  }
+
+  @override
+  String get loanRepayAmountLabel => 'Amount received';
+
+  @override
+  String get loanRepayAll => 'Paid it all';
+
+  @override
+  String get loanRepayAccountLabel => 'Received in account';
+
+  @override
+  String get loanRepayDateLabel => 'Date';
+
+  @override
+  String get loanRepaySave => 'Save payment';
+
+  @override
+  String get loanRepaid => 'Payment recorded';
+
+  @override
+  String loanRepayFromTransaction(
+    String description,
+    String amount,
+    String date,
+  ) {
+    return 'Using the transaction “$description” ($amount, $date): it stops counting as income.';
+  }
+
+  @override
+  String get loanEdit => 'Edit';
+
+  @override
+  String get loanCancel => 'Cancel loan';
+
+  @override
+  String get loanCancelConfirmTitle => 'Cancel this loan?';
+
+  @override
+  String loanCancelConfirmMessage(String account) {
+    return 'Use it if you recorded it by mistake: the disbursement is reversed and the money returns to $account. It stays in the history.';
+  }
+
+  @override
+  String get loanCancelled => 'Loan cancelled';
+
+  @override
+  String get loanHistory => 'History';
+
+  @override
+  String get loanEventCreated => 'Loan recorded';
+
+  @override
+  String get loanEventDisbursed => 'Disbursement';
+
+  @override
+  String get loanEventRepayment => 'Payment';
+
+  @override
+  String get loanEventRepaymentReversed => 'Payment reversed';
+
+  @override
+  String get loanEventUpdated => 'Details changed';
+
+  @override
+  String get loanEventCancelled => 'Loan cancelled';
+
+  @override
+  String get loanEventReversed => 'Reversed';
+
+  @override
+  String get loanReverseConfirmTitle => 'Reverse this payment?';
+
+  @override
+  String get loanReverseConfirmMessage =>
+      'Its transaction is reversed and the pending amount goes back up. It stays in the history.';
+
+  @override
+  String get loanReverseAction => 'Reverse payment';
+
+  @override
+  String get loanReversed => 'Payment reversed';
+
+  @override
+  String get loanSourceAccount => 'Source account';
+
+  @override
+  String get loanNotes => 'Notes';
+
+  @override
+  String get loanErrorBorrower =>
+      'Write the person\'s name (up to 60 characters).';
+
+  @override
+  String get loanErrorDueDate => 'The return date cannot be before the loan.';
+
+  @override
+  String get loanErrorOverPending =>
+      'The payment cannot be more than what is left.';
+
+  @override
+  String get loanErrorNotActive =>
+      'This loan is already recovered or cancelled.';
+
+  @override
+  String get loanErrorHasRepayments =>
+      'It has payments: reverse them before cancelling.';
+
+  @override
+  String get loanErrorNotFound => 'The loan was not found.';
+
+  @override
+  String get loanErrorText => 'The description or notes are too long.';
+
+  @override
+  String get loanErrorNoAccounts => 'Add an account first.';
+
+  @override
+  String get transactionToLoan => 'It was a loan';
+
+  @override
+  String get transactionToRepayment => 'It is a loan payment';
+
+  @override
+  String transactionLoanLink(String name) {
+    return 'Loan to $name';
+  }
+
+  @override
+  String get transactionKindLoanOut => 'Loan';
+
+  @override
+  String get transactionKindLoanIn => 'Loan payment';
+
+  @override
+  String get loansPickTitle => 'Which loan is it?';
+
+  @override
+  String get loansNoneOpen => 'No loans with money left to recover.';
+
+  @override
+  String get homeLoansTitle => 'To recover';
+
+  @override
+  String homeLoansMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count active loans',
+      one: '1 active loan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectionReceivables(
+    String total,
+    String probable,
+    String unconfirmed,
+  ) {
+    return 'To recover: $total. $probable has a return date; $unconfirmed is overdue or has no date. It is not added to the balance.';
+  }
+
+  @override
+  String get loanErrorPickAccount => 'Pick an account.';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 
 /// Acción principal de una pantalla. Con [loading] se desactiva y muestra
 /// un indicador, para no enviar dos veces.
@@ -72,7 +73,7 @@ class _ButtonContent extends StatelessWidget {
       children: <Widget>[
         if (icon case final IconData icon?) ...<Widget>[
           Icon(icon, size: 22),
-          const SizedBox(width: 8),
+          const SizedBox(width: NexoSizes.small),
         ],
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
       ],

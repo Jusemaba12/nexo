@@ -135,6 +135,8 @@ class InMemoryFinanceRepository implements FinanceRepository {
       creditLimit: account.creditLimit,
       matchDigits: List<String>.unmodifiable(account.matchDigits),
       gmfExempt: account.gmfExempt,
+      category: account.category,
+      categoryLabel: account.categoryLabel,
     );
   }
 
@@ -148,6 +150,8 @@ class InMemoryFinanceRepository implements FinanceRepository {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    required AccountCategory category,
+    required String categoryLabel,
     Money? creditLimit,
   }) async {
     if (creditLimit != null && kind != AccountKind.creditCard) {
@@ -163,8 +167,28 @@ class InMemoryFinanceRepository implements FinanceRepository {
         confirmedAt: _clock(),
         confirmedOrder: ++_ids,
         creditLimit: creditLimit,
+        category: category,
+        categoryLabel: categoryLabel,
       ),
     );
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> updateAccount({
+    required String accountId,
+    required String name,
+    required String institution,
+    required AccountCategory category,
+    required String categoryLabel,
+  }) async {
+    final _Account? account = _account(accountId);
+    if (account == null) return const Err<void>(AccountNotFoundFailure());
+    account
+      ..name = name
+      ..institution = institution
+      ..category = category
+      ..categoryLabel = categoryLabel;
     return ok;
   }
 
@@ -435,6 +459,63 @@ class InMemoryFinanceRepository implements FinanceRepository {
     return ok;
   }
 
+  /// Para el modo local de los préstamos (`InMemoryLoansRepository`):
+  /// registra el desembolso o un abono como lo hace el servidor. No es
+  /// parte del contrato porque en el servidor lo hacen las funciones de
+  /// préstamos.
+  String addLoanMovement({
+    required String accountId,
+    required Money amount,
+    required bool incoming,
+    required DateTime occurredOn,
+    required String description,
+  }) {
+    final String id = _id('tx');
+    _order[id] = _ids;
+    _transactions.add(
+      Transaction(
+        id: id,
+        accountId: accountId,
+        source: TransactionSource.manual,
+        description: description,
+        merchant: '',
+        amount: amount,
+        type: incoming
+            ? TransactionType.loanRepayment
+            : TransactionType.loanDisbursement,
+        direction: incoming
+            ? TransactionDirection.incoming
+            : TransactionDirection.outgoing,
+        occurredOn: occurredOn,
+        status: TransactionStatus.posted,
+        category: null,
+        classification: Classification.user,
+        note: '',
+        createdAt: _clock(),
+      ),
+    );
+    return id;
+  }
+
+  /// Anula un movimiento sin las reglas de [reverse] (modo local de los
+  /// préstamos). Devuelve el movimiento como estaba, o nulo.
+  Transaction? markReversed(String transactionId) {
+    final int index = _transactions.indexWhere(
+      (Transaction t) => t.id == transactionId,
+    );
+    if (index < 0) return null;
+    final Transaction tx = _transactions[index];
+    _transactions[index] = _copy(tx, status: TransactionStatus.reversed);
+    return tx;
+  }
+
+  bool hasAccount(String accountId) => _account(accountId) != null;
+
+  Transaction? transactionById(String transactionId) =>
+      _transactions.where((Transaction t) => t.id == transactionId).firstOrNull;
+
+  String accountName(String accountId) => _account(accountId)?.name ?? '';
+
   Transaction _copy(
     Transaction t, {
     TransactionCategory? category,
@@ -470,11 +551,15 @@ class _Account {
     required this.confirmedAt,
     required this.confirmedOrder,
     this.creditLimit,
+    this.category = AccountCategory.other,
+    this.categoryLabel = '',
   });
 
   final String id;
-  final String name;
-  final String institution;
+  String name;
+  String institution;
+  AccountCategory category;
+  String categoryLabel;
   final AccountKind kind;
   Money confirmed;
   DateTime confirmedAt;

@@ -186,22 +186,20 @@ void main() {
     await pumpUnlockedApp(tester, clock: () => DateTime(2026, 11, 23, 10));
     await tester.tap(find.text('Añadir cuenta'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Nombre'),
-      'Ahorros',
-    );
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Saldo actual'),
-      '1000000',
-    );
-    await tester.tap(find.text('Guardar cuenta'));
+    await enterField(tester, label: 'Nombre', text: 'Ahorros');
+    await enterField(tester, label: 'Saldo actual', text: '1000000');
+    await tapVisible(tester, find.text('Guardar cuenta', skipOffstage: false));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    expect(find.text('Pueden gastar'), findsOneWidget);
-    expect(find.text('en los próximos 30 días'), findsOneWidget);
-    await tester.ensureVisible(find.text('Pueden gastar'));
+    // Las tarjetas de las cuentas van antes: puede estar fuera de la pantalla.
+    expect(find.text('Pueden gastar', skipOffstage: false), findsOneWidget);
+    expect(
+      find.text('en los próximos 30 días', skipOffstage: false),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(find.text('Pueden gastar', skipOffstage: false));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pueden gastar'));
     await tester.pumpAndSettle();
@@ -211,10 +209,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Prima de diciembre'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Valor'),
-      '2000000',
-    );
+    await enterField(tester, label: 'Valor', text: '2000000');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).last, const Offset(0, -800));

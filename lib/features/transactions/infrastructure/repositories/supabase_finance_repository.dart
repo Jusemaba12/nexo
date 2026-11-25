@@ -54,6 +54,8 @@ class SupabaseFinanceRepository implements FinanceRepository {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    required AccountCategory category,
+    required String categoryLabel,
     Money? creditLimit,
   }) => guard<void>(
     tag: _tag,
@@ -65,6 +67,29 @@ class SupabaseFinanceRepository implements FinanceRepository {
         'p_kind': accountKindKey(kind),
         'p_balance_cents': balance.minor,
         'p_credit_limit_cents': creditLimit?.minor,
+        'p_category': category.key,
+        'p_category_label': categoryLabel,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> updateAccount({
+    required String accountId,
+    required String name,
+    required String institution,
+    required AccountCategory category,
+    required String categoryLabel,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'update_account',
+      params: <String, Object?>{
+        'p_account_id': accountId,
+        'p_name': name,
+        'p_institution': institution,
+        'p_category': category.key,
+        'p_category_label': categoryLabel,
       },
     ),
   );

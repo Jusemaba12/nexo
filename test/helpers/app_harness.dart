@@ -113,3 +113,30 @@ Future<void> scrollTo(WidgetTester tester, String text) async {
   );
   await tester.pumpAndSettle();
 }
+
+/// Escribe [text] en el campo [label] de un formulario, desplazándose hasta
+/// él si está fuera de la pantalla.
+Future<void> enterField(
+  WidgetTester tester, {
+  required String label,
+  required String text,
+}) async {
+  // Con un campo enfocado, la lista vuelve a él al desplazarse.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(
+    find.widgetWithText(TextFormField, label, skipOffstage: false),
+  );
+  await tester.pumpAndSettle();
+  await tester.enterText(find.widgetWithText(TextFormField, label), text);
+}
+
+/// Toca [finder] después de desplazarse hasta él. Usar un finder con
+/// `skipOffstage: false` si puede estar fuera de la pantalla.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+}

@@ -30,6 +30,19 @@ export interface ProjectionInputs {
   readonly budgetsCents: number;
   /** Gasto de los últimos 30 días por categoría, de mayor a menor. */
   readonly recentSpend: readonly { category: string; cents: number }[];
+  /**
+   * Préstamos activos: lo que falta por recuperar. No entra en el saldo de
+   * la proyección (puede no volver); se informa aparte (`receivables.ts`).
+   */
+  readonly loans?: readonly LoanReceivable[];
+}
+
+export interface LoanReceivable {
+  readonly id: string;
+  readonly borrower: string;
+  readonly pendingCents: number;
+  /** Fecha en que dijeron que devolvían; null si no la hay. */
+  readonly dueOn: string | null;
 }
 
 /** programado: pago fijo; esperado: ingreso registrado; estimado: gasto

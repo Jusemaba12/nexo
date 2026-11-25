@@ -38,6 +38,22 @@ class FinancialSnapshot {
         expenseByCategory: const <CategorySpend>[],
       );
 
+  /// El mismo resumen con [accounts] en otro orden.
+  FinancialSnapshot withAccounts(List<FinancialAccount> accounts) =>
+      FinancialSnapshot(
+        today: today,
+        monthStart: monthStart,
+        accounts: accounts,
+        total: total,
+        available: available,
+        creditDebt: creditDebt,
+        income: income,
+        expense: expense,
+        previousIncome: previousIncome,
+        previousExpense: previousExpense,
+        expenseByCategory: expenseByCategory,
+      );
+
   /// Hoy en Colombia, según el servidor.
   final DateTime today;
   final DateTime monthStart;

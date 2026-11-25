@@ -6,7 +6,6 @@
   "tabIntelligence": "Inteligencia",
   "tabGoals": "Metas",
   "tabSettings": "Ajustes",
-  "openSettings": "Abrir ajustes",
   "profileAvatar": "Perfil del hogar",
   "homeGreeting": "Hola",
   "homeNoDataSubtitle": "Aún no hay datos para resumir su mes",
@@ -1305,5 +1304,226 @@
     }
   },
   "simulatorAdjustNotEnough": "Ni recortando a la mitad lo flexible alcanza.",
-  "simulatorHelp": "Es una simulación con sus datos de hoy; no compra ni reserva nada."
+  "simulatorHelp": "Es una simulación con sus datos de hoy; no compra ni reserva nada.",
+  "accountCategoryMonthlyBudget": "Presupuesto mensual",
+  "accountCategorySavings": "Ahorros",
+  "accountCategoryOther": "Otras",
+  "accountCategoryLabel": "Categoría",
+  "accountCategoryHelp": "Ordena tus cuentas: primero el presupuesto mensual, luego los ahorros y después las demás.",
+  "accountCategoryNameLabel": "Nombre de la categoría (opcional)",
+  "accountCategoryNameHint": "Por ejemplo, Viajes",
+  "financeErrorAccountCategory": "Elige una categoría válida; el nombre puede tener hasta 30 caracteres.",
+  "accountEdit": "Editar cuenta",
+  "accountEditTitle": "Editar cuenta",
+  "accountEditSubtitle": "Cambia el nombre, el banco o la categoría.",
+  "accountEditHelp": "El saldo y los movimientos no cambian. Para corregir el saldo usa «Actualizar saldo».",
+  "accountSave": "Guardar cambios",
+  "accountSaved": "Cuenta actualizada",
+  "homeAccountsTitle": "Tus cuentas",
+  "drawerOpen": "Abrir menú",
+  "drawerSections": "Secciones",
+  "drawerProfile": "Ver su perfil",
+  "drawerNoName": "Su perfil",
+  "drawerVersion": "NEXO · versión {version}",
+  "@drawerVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileTitle": "Perfil",
+  "profileSubtitle": "Así los ven en el hogar.",
+  "profileLocal": "Están usando NEXO sin cuenta, solo en este teléfono.",
+  "profilePhotoAdd": "Elegir foto",
+  "profilePhotoChange": "Cambiar foto",
+  "profilePhotoRemove": "Quitar foto",
+  "profilePhotoSaved": "Foto actualizada",
+  "profilePhotoRemoved": "Foto quitada",
+  "profilePhotoInvalid": "No se pudo leer esa imagen. Prueben con otra foto.",
+  "profilePhotoError": "No se pudo guardar la foto. Inténtenlo de nuevo.",
+  "profilePhotoLoadError": "No se pudo cargar la foto.",
+  "loansTitle": "Préstamos",
+  "loansSubtitle": "Dinero que prestaron y lo que falta por recuperar.",
+  "loansAdd": "Registrar préstamo",
+  "loansEmptyTitle": "Sin préstamos",
+  "loansEmptyMessage": "Cuando presten dinero, regístrenlo aquí: NEXO lo cuenta como dinero por cobrar, no como gasto.",
+  "loansLent": "Prestado",
+  "loansPending": "Por recuperar",
+  "loansRecovered": "Recuperado",
+  "loansOverdueCount": "{count, plural, =0{Ninguno vencido} =1{1 vencido} other{{count} vencidos}}",
+  "@loansOverdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loansSectionOverdue": "Vencidos",
+  "loansSectionActive": "Activos",
+  "loansSectionFinished": "Finalizados",
+  "loanStatusActive": "Activo",
+  "loanStatusPartial": "Parcialmente recuperado",
+  "loanStatusOverdue": "Vencido",
+  "loanStatusRepaid": "Recuperado",
+  "loanStatusCancelled": "Cancelado",
+  "loanInitial": "Valor inicial",
+  "loanLentOn": "Prestado: {date}",
+  "@loanLentOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanDueOn": "Devolución: {date}",
+  "@loanDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanNoDue": "Sin fecha de devolución",
+  "loanFormTitle": "Nuevo préstamo",
+  "loanFormSubtitle": "El dinero sale de la cuenta que elijan y queda como dinero por cobrar.",
+  "loanEditTitle": "Editar préstamo",
+  "loanEditSubtitle": "El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.",
+  "loanBorrowerLabel": "¿A quién le prestaron?",
+  "loanBorrowerHint": "Nombre de la persona",
+  "loanAmountLabel": "Valor prestado",
+  "loanSourceLabel": "Sale de la cuenta",
+  "loanLentOnLabel": "Fecha del préstamo",
+  "loanDueLabel": "Fecha esperada de devolución (opcional)",
+  "loanDueClear": "Quitar fecha",
+  "loanDescriptionLabel": "Descripción (opcional)",
+  "loanDescriptionHint": "Por ejemplo, arreglo del carro",
+  "loanNotesLabel": "Notas (opcional)",
+  "loanSave": "Registrar préstamo",
+  "loanSaveChanges": "Guardar cambios",
+  "loanCreated": "Préstamo registrado",
+  "loanUpdated": "Préstamo actualizado",
+  "loanFromTransaction": "Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como gasto.",
+  "@loanFromTransaction": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanRepay": "Registrar abono",
+  "loanRepayTitle": "Abono de {name}",
+  "@loanRepayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loanRepaySubtitle": "Falta {amount}. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.",
+  "@loanRepaySubtitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loanRepayAmountLabel": "Valor recibido",
+  "loanRepayAll": "Pagó todo",
+  "loanRepayAccountLabel": "Entró a la cuenta",
+  "loanRepayDateLabel": "Fecha",
+  "loanRepaySave": "Guardar abono",
+  "loanRepaid": "Abono registrado",
+  "loanRepayFromTransaction": "Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como ingreso.",
+  "@loanRepayFromTransaction": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanEdit": "Editar",
+  "loanCancel": "Cancelar préstamo",
+  "loanCancelConfirmTitle": "¿Cancelar este préstamo?",
+  "loanCancelConfirmMessage": "Úsenlo si lo registraron por error: se anula el desembolso y el dinero vuelve al saldo de {account}. Queda en el historial.",
+  "@loanCancelConfirmMessage": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "loanCancelled": "Préstamo cancelado",
+  "loanHistory": "Historial",
+  "loanEventCreated": "Préstamo registrado",
+  "loanEventDisbursed": "Desembolso",
+  "loanEventRepayment": "Abono",
+  "loanEventRepaymentReversed": "Abono anulado",
+  "loanEventUpdated": "Datos cambiados",
+  "loanEventCancelled": "Préstamo cancelado",
+  "loanEventReversed": "Anulado",
+  "loanReverseConfirmTitle": "¿Anular este abono?",
+  "loanReverseConfirmMessage": "Se anula su movimiento y lo pendiente vuelve a subir. Queda en el historial.",
+  "loanReverseAction": "Anular abono",
+  "loanReversed": "Abono anulado",
+  "loanSourceAccount": "Cuenta de origen",
+  "loanNotes": "Notas",
+  "loanErrorBorrower": "Escriban el nombre de la persona (hasta 60 caracteres).",
+  "loanErrorDueDate": "La devolución no puede ser antes del préstamo.",
+  "loanErrorOverPending": "El abono no puede ser mayor a lo que falta.",
+  "loanErrorNotActive": "Este préstamo ya está recuperado o cancelado.",
+  "loanErrorHasRepayments": "Tiene abonos: anúlenlos antes de cancelarlo.",
+  "loanErrorNotFound": "No se encontró el préstamo.",
+  "loanErrorText": "La descripción o las notas son demasiado largas.",
+  "loanErrorNoAccounts": "Primero añadan una cuenta.",
+  "transactionToLoan": "Fue un préstamo",
+  "transactionToRepayment": "Es un abono de un préstamo",
+  "transactionLoanLink": "Préstamo de {name}",
+  "@transactionLoanLink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionKindLoanOut": "Préstamo",
+  "transactionKindLoanIn": "Abono de préstamo",
+  "loansPickTitle": "¿De qué préstamo es?",
+  "loansNoneOpen": "No hay préstamos con dinero por recuperar.",
+  "homeLoansTitle": "Por recuperar",
+  "homeLoansMessage": "{count, plural, =1{1 préstamo activo} other{{count} préstamos activos}}",
+  "@homeLoansMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projectionReceivables": "Por recuperar: {total}. {probable} tiene fecha de devolución; {unconfirmed} está vencido o sin fecha. No se suma al saldo.",
+  "@projectionReceivables": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "probable": {
+        "type": "String"
+      },
+      "unconfirmed": {
+        "type": "String"
+      }
+    }
+  },
+  "loanErrorPickAccount": "Elijan una cuenta."
 }

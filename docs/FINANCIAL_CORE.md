@@ -78,3 +78,13 @@ saldo(día) = saldo(día anterior) + ingresos esperados del día − pagos fijos
 - **Ajustando gastos:** lo que falta se reparte entre los meses hasta el punto más bajo y se recorta de las categorías flexibles (restaurantes, entretenimiento, compras, suscripciones, otros gastos) en proporción a lo gastado en 30 días, sin pasar de la mitad de cada una; si no alcanza, lo dice.
 
 Pruebas: `supabase/functions/_shared/finance/finance_test.ts`, `supabase/functions/finance/handler_test.ts` y `supabase/tests/projection_inputs_test.sql`.
+
+## Préstamos (ADR-019)
+
+- **Prestar:** crea un `loan_disbursement` que baja el saldo de la cuenta de origen. No es gasto: no cuenta en los gastos del mes, las categorías, los presupuestos ni el gasto variable.
+- **Abonar:** crea un `loan_repayment` en la cuenta que elijan. No es ingreso ni prepara un reparto.
+- **Pendiente** = valor prestado − abonos vigentes. Un abono no puede pasarlo (`over_pending`). En cero, el préstamo queda recuperado.
+- **Estado que se muestra:** cancelado, recuperado, vencido (fecha de devolución pasada y falta dinero), parcialmente recuperado (hay abonos) o activo.
+- **En la proyección:** lo pendiente no entra en el saldo ni en el dinero disponible. Se informa aparte: probable (con fecha futura) y sin confirmar (vencido o sin fecha).
+
+Pruebas: `supabase/tests/loans_test.sql`, `supabase/functions/finance/handler_test.ts` y `test/features/loans/loans_test.dart`.

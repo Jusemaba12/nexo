@@ -28,11 +28,6 @@ import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 class HouseholdSettings extends ConsumerWidget {
   const HouseholdSettings({super.key});
 
-  static const EdgeInsets _tilePadding = EdgeInsets.symmetric(
-    horizontal: NexoSizes.cardPadding,
-    vertical: 4,
-  );
-
   /// Por ahora el hogar es de dos personas (§3).
   static const int _memberLimit = 2;
 
@@ -107,7 +102,7 @@ class HouseholdSettings extends ConsumerWidget {
       child: Column(
         children: <Widget>[
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.home_outlined),
             title: Text(household.name),
             subtitle: Text(
@@ -121,7 +116,7 @@ class HouseholdSettings extends ConsumerWidget {
           ),
           for (final HouseholdMember member in household.members)
             ListTile(
-              contentPadding: _tilePadding,
+              contentPadding: NexoSizes.tilePadding,
               leading: const Icon(Icons.person_outline_rounded),
               title: Text(_memberName(l10n, member: member, me: me)),
               subtitle: Text(
@@ -132,7 +127,7 @@ class HouseholdSettings extends ConsumerWidget {
             ),
           if (canInvite)
             ListTile(
-              contentPadding: _tilePadding,
+              contentPadding: NexoSizes.tilePadding,
               leading: const Icon(Icons.person_add_alt_1_outlined),
               title: Text(l10n.householdInvite),
               subtitle: Text(l10n.householdInviteHelp),

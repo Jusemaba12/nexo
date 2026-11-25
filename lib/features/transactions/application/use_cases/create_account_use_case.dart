@@ -11,7 +11,8 @@ part 'create_account_use_case.g.dart';
 
 /// Crea una cuenta del hogar con su saldo de hoy, que es el punto de partida
 /// del saldo conciliado. En las tarjetas el saldo es la deuda en negativo y
-/// el cupo es opcional; en las demás cuentas el cupo se ignora.
+/// el cupo es opcional; en las demás cuentas el cupo se ignora. La
+/// categoría ordena las listas; el nombre propio solo vale en «otra».
 class CreateAccountUseCase {
   const CreateAccountUseCase({required this._repository});
 
@@ -22,12 +23,23 @@ class CreateAccountUseCase {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    AccountCategory category = AccountCategory.other,
+    String categoryLabel = '',
     Money? creditLimit,
   }) {
     if (!isValidAccountName(name) ||
         institution.trim().length > accountNameMaxLength) {
       return Future<Result<void>>.value(
         const Err<void>(InvalidAccountNameFailure()),
+      );
+    }
+    final String? label = normalizedCategoryLabel(
+      category: category,
+      label: categoryLabel,
+    );
+    if (label == null) {
+      return Future<Result<void>>.value(
+        const Err<void>(InvalidAccountCategoryFailure()),
       );
     }
     final Money? limit = kind == AccountKind.creditCard ? creditLimit : null;
@@ -41,6 +53,8 @@ class CreateAccountUseCase {
       institution: institution.trim(),
       kind: kind,
       balance: balance,
+      category: category,
+      categoryLabel: label,
       creditLimit: limit,
     );
   }

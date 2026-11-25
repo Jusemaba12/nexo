@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/domain/services/transaction_filter.dart';
@@ -15,6 +16,7 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
@@ -63,6 +65,7 @@ class ActivityScreen extends ConsumerWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
+            const NexoMenuButton(),
             Expanded(child: NexoScreenHeader(title: l10n.tabActivity)),
             NexoHeaderButton(
               icon: Icons.add_rounded,
@@ -109,6 +112,9 @@ class ActivityScreen extends ConsumerWidget {
     final Future<void> Function() refresh = ref
         .read(financeControllerProvider.notifier)
         .refresh;
+    final Map<String, FinancialAccount> accounts = accountsById(
+      finance.snapshot.accounts,
+    );
     if (finance.transactions.isEmpty) {
       return NexoScaffold(
         onRefresh: refresh,
@@ -245,6 +251,7 @@ class ActivityScreen extends ConsumerWidget {
                     for (final Transaction t in group.items)
                       TransactionTile(
                         transaction: t,
+                        account: accounts[t.accountId],
                         onTap: () =>
                             TransactionDetailRoute(id: t.id).push(context),
                       ),

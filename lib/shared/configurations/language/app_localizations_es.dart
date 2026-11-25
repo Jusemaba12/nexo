@@ -28,9 +28,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabSettings => 'Ajustes';
 
   @override
-  String get openSettings => 'Abrir ajustes';
-
-  @override
   String get profileAvatar => 'Perfil del hogar';
 
   @override
@@ -2143,4 +2140,424 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get simulatorHelp =>
       'Es una simulación con sus datos de hoy; no compra ni reserva nada.';
+
+  @override
+  String get accountCategoryMonthlyBudget => 'Presupuesto mensual';
+
+  @override
+  String get accountCategorySavings => 'Ahorros';
+
+  @override
+  String get accountCategoryOther => 'Otras';
+
+  @override
+  String get accountCategoryLabel => 'Categoría';
+
+  @override
+  String get accountCategoryHelp =>
+      'Ordena tus cuentas: primero el presupuesto mensual, luego los ahorros y después las demás.';
+
+  @override
+  String get accountCategoryNameLabel => 'Nombre de la categoría (opcional)';
+
+  @override
+  String get accountCategoryNameHint => 'Por ejemplo, Viajes';
+
+  @override
+  String get financeErrorAccountCategory =>
+      'Elige una categoría válida; el nombre puede tener hasta 30 caracteres.';
+
+  @override
+  String get accountEdit => 'Editar cuenta';
+
+  @override
+  String get accountEditTitle => 'Editar cuenta';
+
+  @override
+  String get accountEditSubtitle =>
+      'Cambia el nombre, el banco o la categoría.';
+
+  @override
+  String get accountEditHelp =>
+      'El saldo y los movimientos no cambian. Para corregir el saldo usa «Actualizar saldo».';
+
+  @override
+  String get accountSave => 'Guardar cambios';
+
+  @override
+  String get accountSaved => 'Cuenta actualizada';
+
+  @override
+  String get homeAccountsTitle => 'Tus cuentas';
+
+  @override
+  String get drawerOpen => 'Abrir menú';
+
+  @override
+  String get drawerSections => 'Secciones';
+
+  @override
+  String get drawerProfile => 'Ver su perfil';
+
+  @override
+  String get drawerNoName => 'Su perfil';
+
+  @override
+  String drawerVersion(String version) {
+    return 'NEXO · versión $version';
+  }
+
+  @override
+  String get profileTitle => 'Perfil';
+
+  @override
+  String get profileSubtitle => 'Así los ven en el hogar.';
+
+  @override
+  String get profileLocal =>
+      'Están usando NEXO sin cuenta, solo en este teléfono.';
+
+  @override
+  String get profilePhotoAdd => 'Elegir foto';
+
+  @override
+  String get profilePhotoChange => 'Cambiar foto';
+
+  @override
+  String get profilePhotoRemove => 'Quitar foto';
+
+  @override
+  String get profilePhotoSaved => 'Foto actualizada';
+
+  @override
+  String get profilePhotoRemoved => 'Foto quitada';
+
+  @override
+  String get profilePhotoInvalid =>
+      'No se pudo leer esa imagen. Prueben con otra foto.';
+
+  @override
+  String get profilePhotoError =>
+      'No se pudo guardar la foto. Inténtenlo de nuevo.';
+
+  @override
+  String get profilePhotoLoadError => 'No se pudo cargar la foto.';
+
+  @override
+  String get loansTitle => 'Préstamos';
+
+  @override
+  String get loansSubtitle =>
+      'Dinero que prestaron y lo que falta por recuperar.';
+
+  @override
+  String get loansAdd => 'Registrar préstamo';
+
+  @override
+  String get loansEmptyTitle => 'Sin préstamos';
+
+  @override
+  String get loansEmptyMessage =>
+      'Cuando presten dinero, regístrenlo aquí: NEXO lo cuenta como dinero por cobrar, no como gasto.';
+
+  @override
+  String get loansLent => 'Prestado';
+
+  @override
+  String get loansPending => 'Por recuperar';
+
+  @override
+  String get loansRecovered => 'Recuperado';
+
+  @override
+  String loansOverdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vencidos',
+      one: '1 vencido',
+      zero: 'Ninguno vencido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loansSectionOverdue => 'Vencidos';
+
+  @override
+  String get loansSectionActive => 'Activos';
+
+  @override
+  String get loansSectionFinished => 'Finalizados';
+
+  @override
+  String get loanStatusActive => 'Activo';
+
+  @override
+  String get loanStatusPartial => 'Parcialmente recuperado';
+
+  @override
+  String get loanStatusOverdue => 'Vencido';
+
+  @override
+  String get loanStatusRepaid => 'Recuperado';
+
+  @override
+  String get loanStatusCancelled => 'Cancelado';
+
+  @override
+  String get loanInitial => 'Valor inicial';
+
+  @override
+  String loanLentOn(String date) {
+    return 'Prestado: $date';
+  }
+
+  @override
+  String loanDueOn(String date) {
+    return 'Devolución: $date';
+  }
+
+  @override
+  String get loanNoDue => 'Sin fecha de devolución';
+
+  @override
+  String get loanFormTitle => 'Nuevo préstamo';
+
+  @override
+  String get loanFormSubtitle =>
+      'El dinero sale de la cuenta que elijan y queda como dinero por cobrar.';
+
+  @override
+  String get loanEditTitle => 'Editar préstamo';
+
+  @override
+  String get loanEditSubtitle =>
+      'El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.';
+
+  @override
+  String get loanBorrowerLabel => '¿A quién le prestaron?';
+
+  @override
+  String get loanBorrowerHint => 'Nombre de la persona';
+
+  @override
+  String get loanAmountLabel => 'Valor prestado';
+
+  @override
+  String get loanSourceLabel => 'Sale de la cuenta';
+
+  @override
+  String get loanLentOnLabel => 'Fecha del préstamo';
+
+  @override
+  String get loanDueLabel => 'Fecha esperada de devolución (opcional)';
+
+  @override
+  String get loanDueClear => 'Quitar fecha';
+
+  @override
+  String get loanDescriptionLabel => 'Descripción (opcional)';
+
+  @override
+  String get loanDescriptionHint => 'Por ejemplo, arreglo del carro';
+
+  @override
+  String get loanNotesLabel => 'Notas (opcional)';
+
+  @override
+  String get loanSave => 'Registrar préstamo';
+
+  @override
+  String get loanSaveChanges => 'Guardar cambios';
+
+  @override
+  String get loanCreated => 'Préstamo registrado';
+
+  @override
+  String get loanUpdated => 'Préstamo actualizado';
+
+  @override
+  String loanFromTransaction(String description, String amount, String date) {
+    return 'Se usa el movimiento «$description» ($amount, $date): deja de contar como gasto.';
+  }
+
+  @override
+  String get loanRepay => 'Registrar abono';
+
+  @override
+  String loanRepayTitle(String name) {
+    return 'Abono de $name';
+  }
+
+  @override
+  String loanRepaySubtitle(String amount) {
+    return 'Falta $amount. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.';
+  }
+
+  @override
+  String get loanRepayAmountLabel => 'Valor recibido';
+
+  @override
+  String get loanRepayAll => 'Pagó todo';
+
+  @override
+  String get loanRepayAccountLabel => 'Entró a la cuenta';
+
+  @override
+  String get loanRepayDateLabel => 'Fecha';
+
+  @override
+  String get loanRepaySave => 'Guardar abono';
+
+  @override
+  String get loanRepaid => 'Abono registrado';
+
+  @override
+  String loanRepayFromTransaction(
+    String description,
+    String amount,
+    String date,
+  ) {
+    return 'Se usa el movimiento «$description» ($amount, $date): deja de contar como ingreso.';
+  }
+
+  @override
+  String get loanEdit => 'Editar';
+
+  @override
+  String get loanCancel => 'Cancelar préstamo';
+
+  @override
+  String get loanCancelConfirmTitle => '¿Cancelar este préstamo?';
+
+  @override
+  String loanCancelConfirmMessage(String account) {
+    return 'Úsenlo si lo registraron por error: se anula el desembolso y el dinero vuelve al saldo de $account. Queda en el historial.';
+  }
+
+  @override
+  String get loanCancelled => 'Préstamo cancelado';
+
+  @override
+  String get loanHistory => 'Historial';
+
+  @override
+  String get loanEventCreated => 'Préstamo registrado';
+
+  @override
+  String get loanEventDisbursed => 'Desembolso';
+
+  @override
+  String get loanEventRepayment => 'Abono';
+
+  @override
+  String get loanEventRepaymentReversed => 'Abono anulado';
+
+  @override
+  String get loanEventUpdated => 'Datos cambiados';
+
+  @override
+  String get loanEventCancelled => 'Préstamo cancelado';
+
+  @override
+  String get loanEventReversed => 'Anulado';
+
+  @override
+  String get loanReverseConfirmTitle => '¿Anular este abono?';
+
+  @override
+  String get loanReverseConfirmMessage =>
+      'Se anula su movimiento y lo pendiente vuelve a subir. Queda en el historial.';
+
+  @override
+  String get loanReverseAction => 'Anular abono';
+
+  @override
+  String get loanReversed => 'Abono anulado';
+
+  @override
+  String get loanSourceAccount => 'Cuenta de origen';
+
+  @override
+  String get loanNotes => 'Notas';
+
+  @override
+  String get loanErrorBorrower =>
+      'Escriban el nombre de la persona (hasta 60 caracteres).';
+
+  @override
+  String get loanErrorDueDate =>
+      'La devolución no puede ser antes del préstamo.';
+
+  @override
+  String get loanErrorOverPending =>
+      'El abono no puede ser mayor a lo que falta.';
+
+  @override
+  String get loanErrorNotActive =>
+      'Este préstamo ya está recuperado o cancelado.';
+
+  @override
+  String get loanErrorHasRepayments =>
+      'Tiene abonos: anúlenlos antes de cancelarlo.';
+
+  @override
+  String get loanErrorNotFound => 'No se encontró el préstamo.';
+
+  @override
+  String get loanErrorText =>
+      'La descripción o las notas son demasiado largas.';
+
+  @override
+  String get loanErrorNoAccounts => 'Primero añadan una cuenta.';
+
+  @override
+  String get transactionToLoan => 'Fue un préstamo';
+
+  @override
+  String get transactionToRepayment => 'Es un abono de un préstamo';
+
+  @override
+  String transactionLoanLink(String name) {
+    return 'Préstamo de $name';
+  }
+
+  @override
+  String get transactionKindLoanOut => 'Préstamo';
+
+  @override
+  String get transactionKindLoanIn => 'Abono de préstamo';
+
+  @override
+  String get loansPickTitle => '¿De qué préstamo es?';
+
+  @override
+  String get loansNoneOpen => 'No hay préstamos con dinero por recuperar.';
+
+  @override
+  String get homeLoansTitle => 'Por recuperar';
+
+  @override
+  String homeLoansMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count préstamos activos',
+      one: '1 préstamo activo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectionReceivables(
+    String total,
+    String probable,
+    String unconfirmed,
+  ) {
+    return 'Por recuperar: $total. $probable tiene fecha de devolución; $unconfirmed está vencido o sin fecha. No se suma al saldo.';
+  }
+
+  @override
+  String get loanErrorPickAccount => 'Elijan una cuenta.';
 }

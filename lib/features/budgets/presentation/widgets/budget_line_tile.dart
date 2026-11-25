@@ -68,7 +68,7 @@ class BudgetLineTile extends StatelessWidget {
             Semantics(
               label: l10n.budgetPercent((line.ratio * 100).round()),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(NexoSizes.radiusBar),
                 child: LinearProgressIndicator(
                   value: line.ratio.clamp(0, 1).toDouble(),
                   minHeight: 8,

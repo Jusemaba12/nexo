@@ -177,6 +177,41 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               parentNavigatorKey: ObligationEditRoute.$parentNavigatorKey,
               factory: $ObligationEditRoute._fromState,
             ),
+            GoRouteData.$route(
+              path: 'loans',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: LoansRoute.$parentNavigatorKey,
+              factory: $LoansRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'new',
+                  hasOverriddenOnExit: false,
+                  parentNavigatorKey: LoanNewRoute.$parentNavigatorKey,
+                  factory: $LoanNewRoute._fromState,
+                ),
+                GoRouteData.$route(
+                  path: ':id',
+                  hasOverriddenOnExit: false,
+                  parentNavigatorKey: LoanDetailRoute.$parentNavigatorKey,
+                  factory: $LoanDetailRoute._fromState,
+                  routes: [
+                    GoRouteData.$route(
+                      path: 'edit',
+                      hasOverriddenOnExit: false,
+                      parentNavigatorKey: LoanEditRoute.$parentNavigatorKey,
+                      factory: $LoanEditRoute._fromState,
+                    ),
+                    GoRouteData.$route(
+                      path: 'repay',
+                      hasOverriddenOnExit: false,
+                      parentNavigatorKey:
+                          LoanRepaymentRoute.$parentNavigatorKey,
+                      factory: $LoanRepaymentRoute._fromState,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ],
         ),
       ],
@@ -270,10 +305,22 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
               factory: $PinChangeRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'profile',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: ProfileRoute.$parentNavigatorKey,
+              factory: $ProfileRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: 'accounts/new',
               hasOverriddenOnExit: false,
               parentNavigatorKey: AccountNewRoute.$parentNavigatorKey,
               factory: $AccountNewRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'accounts/:id/edit',
+              hasOverriddenOnExit: false,
+              parentNavigatorKey: AccountEditRoute.$parentNavigatorKey,
+              factory: $AccountEditRoute._fromState,
             ),
             GoRouteData.$route(
               path: 'bank-email',
@@ -481,6 +528,134 @@ mixin $ObligationEditRoute on GoRouteData {
   @override
   String get location => GoRouteData.$location(
     '/home/obligations/${Uri.encodeComponent(_self.id)}',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoansRoute on GoRouteData {
+  static LoansRoute _fromState(GoRouterState state) => const LoansRoute();
+
+  @override
+  String get location => GoRouteData.$location('/home/loans');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoanNewRoute on GoRouteData {
+  static LoanNewRoute _fromState(GoRouterState state) =>
+      LoanNewRoute(transactionId: state.uri.queryParameters['transaction-id']);
+
+  LoanNewRoute get _self => this as LoanNewRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/home/loans/new',
+    queryParams: {
+      if (_self.transactionId != null) 'transaction-id': _self.transactionId,
+    },
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoanDetailRoute on GoRouteData {
+  static LoanDetailRoute _fromState(GoRouterState state) =>
+      LoanDetailRoute(id: state.pathParameters['id']!);
+
+  LoanDetailRoute get _self => this as LoanDetailRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/home/loans/${Uri.encodeComponent(_self.id)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoanEditRoute on GoRouteData {
+  static LoanEditRoute _fromState(GoRouterState state) =>
+      LoanEditRoute(id: state.pathParameters['id']!);
+
+  LoanEditRoute get _self => this as LoanEditRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/home/loans/${Uri.encodeComponent(_self.id)}/edit',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $LoanRepaymentRoute on GoRouteData {
+  static LoanRepaymentRoute _fromState(GoRouterState state) =>
+      LoanRepaymentRoute(
+        id: state.pathParameters['id']!,
+        transactionId: state.uri.queryParameters['transaction-id'],
+      );
+
+  LoanRepaymentRoute get _self => this as LoanRepaymentRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/home/loans/${Uri.encodeComponent(_self.id)}/repay',
+    queryParams: {
+      if (_self.transactionId != null) 'transaction-id': _self.transactionId,
+    },
   );
 
   @override
@@ -751,12 +926,57 @@ mixin $PinChangeRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+mixin $ProfileRoute on GoRouteData {
+  static ProfileRoute _fromState(GoRouterState state) => const ProfileRoute();
+
+  @override
+  String get location => GoRouteData.$location('/settings/profile');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 mixin $AccountNewRoute on GoRouteData {
   static AccountNewRoute _fromState(GoRouterState state) =>
       const AccountNewRoute();
 
   @override
   String get location => GoRouteData.$location('/settings/accounts/new');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $AccountEditRoute on GoRouteData {
+  static AccountEditRoute _fromState(GoRouterState state) =>
+      AccountEditRoute(id: state.pathParameters['id']!);
+
+  AccountEditRoute get _self => this as AccountEditRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/settings/accounts/${Uri.encodeComponent(_self.id)}/edit',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

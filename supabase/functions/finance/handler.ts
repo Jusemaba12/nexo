@@ -1,7 +1,7 @@
 // Lógica de la función `finance` sin red, para probarla: valida la
 // petición, pide los datos del hogar a `loadInputs` (en producción,
 // `projection_inputs` con la sesión de quien llama) y responde la
-// proyección o la simulación. Sin IA.
+// proyección, la simulación o el resumen de préstamos. Sin IA.
 
 import type { Frequency } from '../_shared/finance/dates.ts';
 import {
@@ -12,6 +12,7 @@ import {
   type ScheduledItem,
   savingsCapacity,
 } from '../_shared/finance/projection.ts';
+import { type Receivables, receivables } from '../_shared/finance/receivables.ts';
 import { type Purchase, simulatePurchase } from '../_shared/finance/simulation.ts';
 import { json, preflight } from '../_shared/http.ts';
 
@@ -52,6 +53,21 @@ export function inputsFromRow(row: Row): ProjectionInputs {
       category: String(r.category),
       cents: Number(r.cents),
     })),
+    loans: ((row.loans ?? []) as Row[]).map((r) => ({
+      id: String(r.id),
+      borrower: String(r.borrower ?? ''),
+      pendingCents: Number(r.pending_cents ?? 0),
+      dueOn: r.due_on == null ? null : String(r.due_on),
+    })),
+  };
+}
+
+function receivablesBody(r: Receivables): Row {
+  return {
+    pending_cents: r.pendingCents,
+    probable_cents: r.probableCents,
+    unconfirmed_cents: r.unconfirmedCents,
+    overdue_cents: r.overdueCents,
   };
 }
 
@@ -97,6 +113,28 @@ function projectionBody(p: Projection): Row {
   };
 }
 
+/**
+ * Herramienta de consulta de préstamos (para la app y, en la fase 6, para
+ * la IA): cuánto falta por recuperar, de quién, cuándo y qué pasa con la
+ * liquidez si vuelve o no. Solo lee; no cobra ni mueve nada.
+ */
+function loansBody(inputs: ProjectionInputs): Row {
+  const r = receivables(inputs);
+  return {
+    today: inputs.today,
+    ...receivablesBody(r),
+    balance_cents: inputs.balanceCents,
+    balance_if_probable_returns_cents: inputs.balanceCents + r.probableCents,
+    loans: r.lines.map((l) => ({
+      id: l.id,
+      borrower: l.borrower,
+      pending_cents: l.pendingCents,
+      due_on: l.dueOn,
+      status: l.status,
+    })),
+  };
+}
+
 /** Compra pedida por la app; null si algo no es válido. */
 export function readPurchase(body: Row, today: string): Purchase | null {
   const p = (body.purchase ?? {}) as Row;
@@ -139,7 +177,15 @@ export async function handle(request: Request, loadInputs: () => Promise<Row>): 
     return error('no_household', 403);
   }
   if (body.action === 'projection') {
-    return json({ data: projectionBody(project(inputs, 365)) });
+    return json({
+      data: {
+        ...projectionBody(project(inputs, 365)),
+        receivables: receivablesBody(receivables(inputs)),
+      },
+    });
+  }
+  if (body.action === 'loans') {
+    return json({ data: loansBody(inputs) });
   }
   if (body.action === 'simulate') {
     const purchase = readPurchase(body, inputs.today);

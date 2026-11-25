@@ -24,11 +24,6 @@ import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 class AccountSettings extends ConsumerWidget {
   const AccountSettings({super.key});
 
-  static const EdgeInsets _tilePadding = EdgeInsets.symmetric(
-    horizontal: NexoSizes.cardPadding,
-    vertical: 4,
-  );
-
   Future<void> _editName(
     BuildContext context,
     WidgetRef ref, {
@@ -107,7 +102,7 @@ class AccountSettings extends ConsumerWidget {
       child: Column(
         children: <Widget>[
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.badge_outlined),
             title: Text(l10n.welcomeNameLabel),
             subtitle: Text(name.isEmpty ? l10n.householdMemberUnnamed : name),
@@ -118,20 +113,20 @@ class AccountSettings extends ConsumerWidget {
             onTap: () => _editName(context, ref, current: name),
           ),
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.alternate_email_rounded),
             title: Text(l10n.accountEmail),
             subtitle: Text(email),
           ),
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.lock_clock_outlined),
             title: Text(l10n.signOut),
             subtitle: Text(l10n.signOutHelp),
             onTap: () => ref.read(appLockControllerProvider.notifier).lock(),
           ),
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.logout_rounded),
             title: Text(l10n.unlinkDevice),
             subtitle: Text(l10n.unlinkDeviceHelp),

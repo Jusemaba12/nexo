@@ -298,7 +298,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
                 ),
                 for (final String line in lines)
                   Padding(
-                    padding: const EdgeInsets.only(top: 2),
+                    padding: const EdgeInsets.only(top: NexoSizes.hairline),
                     child: Text(
                       line,
                       style: NexoTypography.label.copyWith(

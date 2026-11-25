@@ -134,12 +134,6 @@ abstract class AppLocalizations {
   /// **'Ajustes'**
   String get tabSettings;
 
-  /// No description provided for @openSettings.
-  ///
-  /// In es, this message translates to:
-  /// **'Abrir ajustes'**
-  String get openSettings;
-
   /// No description provided for @profileAvatar.
   ///
   /// In es, this message translates to:
@@ -3617,6 +3611,728 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Es una simulación con sus datos de hoy; no compra ni reserva nada.'**
   String get simulatorHelp;
+
+  /// No description provided for @accountCategoryMonthlyBudget.
+  ///
+  /// In es, this message translates to:
+  /// **'Presupuesto mensual'**
+  String get accountCategoryMonthlyBudget;
+
+  /// No description provided for @accountCategorySavings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorros'**
+  String get accountCategorySavings;
+
+  /// No description provided for @accountCategoryOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Otras'**
+  String get accountCategoryOther;
+
+  /// No description provided for @accountCategoryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Categoría'**
+  String get accountCategoryLabel;
+
+  /// No description provided for @accountCategoryHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Ordena tus cuentas: primero el presupuesto mensual, luego los ahorros y después las demás.'**
+  String get accountCategoryHelp;
+
+  /// No description provided for @accountCategoryNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la categoría (opcional)'**
+  String get accountCategoryNameLabel;
+
+  /// No description provided for @accountCategoryNameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Por ejemplo, Viajes'**
+  String get accountCategoryNameHint;
+
+  /// No description provided for @financeErrorAccountCategory.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige una categoría válida; el nombre puede tener hasta 30 caracteres.'**
+  String get financeErrorAccountCategory;
+
+  /// No description provided for @accountEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar cuenta'**
+  String get accountEdit;
+
+  /// No description provided for @accountEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar cuenta'**
+  String get accountEditTitle;
+
+  /// No description provided for @accountEditSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia el nombre, el banco o la categoría.'**
+  String get accountEditSubtitle;
+
+  /// No description provided for @accountEditHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'El saldo y los movimientos no cambian. Para corregir el saldo usa «Actualizar saldo».'**
+  String get accountEditHelp;
+
+  /// No description provided for @accountSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get accountSave;
+
+  /// No description provided for @accountSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta actualizada'**
+  String get accountSaved;
+
+  /// No description provided for @homeAccountsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus cuentas'**
+  String get homeAccountsTitle;
+
+  /// No description provided for @drawerOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir menú'**
+  String get drawerOpen;
+
+  /// No description provided for @drawerSections.
+  ///
+  /// In es, this message translates to:
+  /// **'Secciones'**
+  String get drawerSections;
+
+  /// No description provided for @drawerProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver su perfil'**
+  String get drawerProfile;
+
+  /// No description provided for @drawerNoName.
+  ///
+  /// In es, this message translates to:
+  /// **'Su perfil'**
+  String get drawerNoName;
+
+  /// No description provided for @drawerVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'NEXO · versión {version}'**
+  String drawerVersion(String version);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Perfil'**
+  String get profileTitle;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Así los ven en el hogar.'**
+  String get profileSubtitle;
+
+  /// No description provided for @profileLocal.
+  ///
+  /// In es, this message translates to:
+  /// **'Están usando NEXO sin cuenta, solo en este teléfono.'**
+  String get profileLocal;
+
+  /// No description provided for @profilePhotoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir foto'**
+  String get profilePhotoAdd;
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar foto'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar foto'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto actualizada'**
+  String get profilePhotoSaved;
+
+  /// No description provided for @profilePhotoRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto quitada'**
+  String get profilePhotoRemoved;
+
+  /// No description provided for @profilePhotoInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer esa imagen. Prueben con otra foto.'**
+  String get profilePhotoInvalid;
+
+  /// No description provided for @profilePhotoError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar la foto. Inténtenlo de nuevo.'**
+  String get profilePhotoError;
+
+  /// No description provided for @profilePhotoLoadError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar la foto.'**
+  String get profilePhotoLoadError;
+
+  /// No description provided for @loansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamos'**
+  String get loansTitle;
+
+  /// No description provided for @loansSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero que prestaron y lo que falta por recuperar.'**
+  String get loansSubtitle;
+
+  /// No description provided for @loansAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar préstamo'**
+  String get loansAdd;
+
+  /// No description provided for @loansEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin préstamos'**
+  String get loansEmptyTitle;
+
+  /// No description provided for @loansEmptyMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando presten dinero, regístrenlo aquí: NEXO lo cuenta como dinero por cobrar, no como gasto.'**
+  String get loansEmptyMessage;
+
+  /// No description provided for @loansLent.
+  ///
+  /// In es, this message translates to:
+  /// **'Prestado'**
+  String get loansLent;
+
+  /// No description provided for @loansPending.
+  ///
+  /// In es, this message translates to:
+  /// **'Por recuperar'**
+  String get loansPending;
+
+  /// No description provided for @loansRecovered.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperado'**
+  String get loansRecovered;
+
+  /// No description provided for @loansOverdueCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Ninguno vencido} =1{1 vencido} other{{count} vencidos}}'**
+  String loansOverdueCount(int count);
+
+  /// No description provided for @loansSectionOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencidos'**
+  String get loansSectionOverdue;
+
+  /// No description provided for @loansSectionActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get loansSectionActive;
+
+  /// No description provided for @loansSectionFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizados'**
+  String get loansSectionFinished;
+
+  /// No description provided for @loanStatusActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get loanStatusActive;
+
+  /// No description provided for @loanStatusPartial.
+  ///
+  /// In es, this message translates to:
+  /// **'Parcialmente recuperado'**
+  String get loanStatusPartial;
+
+  /// No description provided for @loanStatusOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Vencido'**
+  String get loanStatusOverdue;
+
+  /// No description provided for @loanStatusRepaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperado'**
+  String get loanStatusRepaid;
+
+  /// No description provided for @loanStatusCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get loanStatusCancelled;
+
+  /// No description provided for @loanInitial.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor inicial'**
+  String get loanInitial;
+
+  /// No description provided for @loanLentOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Prestado: {date}'**
+  String loanLentOn(String date);
+
+  /// No description provided for @loanDueOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Devolución: {date}'**
+  String loanDueOn(String date);
+
+  /// No description provided for @loanNoDue.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha de devolución'**
+  String get loanNoDue;
+
+  /// No description provided for @loanFormTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo préstamo'**
+  String get loanFormTitle;
+
+  /// No description provided for @loanFormSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El dinero sale de la cuenta que elijan y queda como dinero por cobrar.'**
+  String get loanFormSubtitle;
+
+  /// No description provided for @loanEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar préstamo'**
+  String get loanEditTitle;
+
+  /// No description provided for @loanEditSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.'**
+  String get loanEditSubtitle;
+
+  /// No description provided for @loanBorrowerLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A quién le prestaron?'**
+  String get loanBorrowerLabel;
+
+  /// No description provided for @loanBorrowerHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la persona'**
+  String get loanBorrowerHint;
+
+  /// No description provided for @loanAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor prestado'**
+  String get loanAmountLabel;
+
+  /// No description provided for @loanSourceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale de la cuenta'**
+  String get loanSourceLabel;
+
+  /// No description provided for @loanLentOnLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha del préstamo'**
+  String get loanLentOnLabel;
+
+  /// No description provided for @loanDueLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha esperada de devolución (opcional)'**
+  String get loanDueLabel;
+
+  /// No description provided for @loanDueClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar fecha'**
+  String get loanDueClear;
+
+  /// No description provided for @loanDescriptionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Descripción (opcional)'**
+  String get loanDescriptionLabel;
+
+  /// No description provided for @loanDescriptionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Por ejemplo, arreglo del carro'**
+  String get loanDescriptionHint;
+
+  /// No description provided for @loanNotesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas (opcional)'**
+  String get loanNotesLabel;
+
+  /// No description provided for @loanSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar préstamo'**
+  String get loanSave;
+
+  /// No description provided for @loanSaveChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get loanSaveChanges;
+
+  /// No description provided for @loanCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo registrado'**
+  String get loanCreated;
+
+  /// No description provided for @loanUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo actualizado'**
+  String get loanUpdated;
+
+  /// No description provided for @loanFromTransaction.
+  ///
+  /// In es, this message translates to:
+  /// **'Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como gasto.'**
+  String loanFromTransaction(String description, String amount, String date);
+
+  /// No description provided for @loanRepay.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar abono'**
+  String get loanRepay;
+
+  /// No description provided for @loanRepayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono de {name}'**
+  String loanRepayTitle(String name);
+
+  /// No description provided for @loanRepaySubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta {amount}. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.'**
+  String loanRepaySubtitle(String amount);
+
+  /// No description provided for @loanRepayAmountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor recibido'**
+  String get loanRepayAmountLabel;
+
+  /// No description provided for @loanRepayAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagó todo'**
+  String get loanRepayAll;
+
+  /// No description provided for @loanRepayAccountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Entró a la cuenta'**
+  String get loanRepayAccountLabel;
+
+  /// No description provided for @loanRepayDateLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha'**
+  String get loanRepayDateLabel;
+
+  /// No description provided for @loanRepaySave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar abono'**
+  String get loanRepaySave;
+
+  /// No description provided for @loanRepaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono registrado'**
+  String get loanRepaid;
+
+  /// No description provided for @loanRepayFromTransaction.
+  ///
+  /// In es, this message translates to:
+  /// **'Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como ingreso.'**
+  String loanRepayFromTransaction(
+    String description,
+    String amount,
+    String date,
+  );
+
+  /// No description provided for @loanEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get loanEdit;
+
+  /// No description provided for @loanCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar préstamo'**
+  String get loanCancel;
+
+  /// No description provided for @loanCancelConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar este préstamo?'**
+  String get loanCancelConfirmTitle;
+
+  /// No description provided for @loanCancelConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Úsenlo si lo registraron por error: se anula el desembolso y el dinero vuelve al saldo de {account}. Queda en el historial.'**
+  String loanCancelConfirmMessage(String account);
+
+  /// No description provided for @loanCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo cancelado'**
+  String get loanCancelled;
+
+  /// No description provided for @loanHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get loanHistory;
+
+  /// No description provided for @loanEventCreated.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo registrado'**
+  String get loanEventCreated;
+
+  /// No description provided for @loanEventDisbursed.
+  ///
+  /// In es, this message translates to:
+  /// **'Desembolso'**
+  String get loanEventDisbursed;
+
+  /// No description provided for @loanEventRepayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono'**
+  String get loanEventRepayment;
+
+  /// No description provided for @loanEventRepaymentReversed.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono anulado'**
+  String get loanEventRepaymentReversed;
+
+  /// No description provided for @loanEventUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos cambiados'**
+  String get loanEventUpdated;
+
+  /// No description provided for @loanEventCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo cancelado'**
+  String get loanEventCancelled;
+
+  /// No description provided for @loanEventReversed.
+  ///
+  /// In es, this message translates to:
+  /// **'Anulado'**
+  String get loanEventReversed;
+
+  /// No description provided for @loanReverseConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Anular este abono?'**
+  String get loanReverseConfirmTitle;
+
+  /// No description provided for @loanReverseConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se anula su movimiento y lo pendiente vuelve a subir. Queda en el historial.'**
+  String get loanReverseConfirmMessage;
+
+  /// No description provided for @loanReverseAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Anular abono'**
+  String get loanReverseAction;
+
+  /// No description provided for @loanReversed.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono anulado'**
+  String get loanReversed;
+
+  /// No description provided for @loanSourceAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de origen'**
+  String get loanSourceAccount;
+
+  /// No description provided for @loanNotes.
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get loanNotes;
+
+  /// No description provided for @loanErrorBorrower.
+  ///
+  /// In es, this message translates to:
+  /// **'Escriban el nombre de la persona (hasta 60 caracteres).'**
+  String get loanErrorBorrower;
+
+  /// No description provided for @loanErrorDueDate.
+  ///
+  /// In es, this message translates to:
+  /// **'La devolución no puede ser antes del préstamo.'**
+  String get loanErrorDueDate;
+
+  /// No description provided for @loanErrorOverPending.
+  ///
+  /// In es, this message translates to:
+  /// **'El abono no puede ser mayor a lo que falta.'**
+  String get loanErrorOverPending;
+
+  /// No description provided for @loanErrorNotActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Este préstamo ya está recuperado o cancelado.'**
+  String get loanErrorNotActive;
+
+  /// No description provided for @loanErrorHasRepayments.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiene abonos: anúlenlos antes de cancelarlo.'**
+  String get loanErrorHasRepayments;
+
+  /// No description provided for @loanErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'No se encontró el préstamo.'**
+  String get loanErrorNotFound;
+
+  /// No description provided for @loanErrorText.
+  ///
+  /// In es, this message translates to:
+  /// **'La descripción o las notas son demasiado largas.'**
+  String get loanErrorText;
+
+  /// No description provided for @loanErrorNoAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero añadan una cuenta.'**
+  String get loanErrorNoAccounts;
+
+  /// No description provided for @transactionToLoan.
+  ///
+  /// In es, this message translates to:
+  /// **'Fue un préstamo'**
+  String get transactionToLoan;
+
+  /// No description provided for @transactionToRepayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Es un abono de un préstamo'**
+  String get transactionToRepayment;
+
+  /// No description provided for @transactionLoanLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo de {name}'**
+  String transactionLoanLink(String name);
+
+  /// No description provided for @transactionKindLoanOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Préstamo'**
+  String get transactionKindLoanOut;
+
+  /// No description provided for @transactionKindLoanIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Abono de préstamo'**
+  String get transactionKindLoanIn;
+
+  /// No description provided for @loansPickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De qué préstamo es?'**
+  String get loansPickTitle;
+
+  /// No description provided for @loansNoneOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay préstamos con dinero por recuperar.'**
+  String get loansNoneOpen;
+
+  /// No description provided for @homeLoansTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Por recuperar'**
+  String get homeLoansTitle;
+
+  /// No description provided for @homeLoansMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 préstamo activo} other{{count} préstamos activos}}'**
+  String homeLoansMessage(int count);
+
+  /// No description provided for @projectionReceivables.
+  ///
+  /// In es, this message translates to:
+  /// **'Por recuperar: {total}. {probable} tiene fecha de devolución; {unconfirmed} está vencido o sin fecha. No se suma al saldo.'**
+  String projectionReceivables(
+    String total,
+    String probable,
+    String unconfirmed,
+  );
+
+  /// No description provided for @loanErrorPickAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Elijan una cuenta.'**
+  String get loanErrorPickAccount;
 }
 
 class _AppLocalizationsDelegate

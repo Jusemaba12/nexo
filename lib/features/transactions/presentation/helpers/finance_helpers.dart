@@ -58,6 +58,31 @@ String accountKindLabel(AppLocalizations l10n, AccountKind kind) =>
       AccountKind.other => l10n.accountKindOther,
     };
 
+/// Las cuentas por id, para encontrar la de cada movimiento.
+Map<String, FinancialAccount> accountsById(List<FinancialAccount> accounts) =>
+    <String, FinancialAccount>{
+      for (final FinancialAccount a in accounts) a.id: a,
+    };
+
+/// Nombre de una categoría de cuenta.
+String accountCategoryName(AppLocalizations l10n, AccountCategory category) =>
+    switch (category) {
+      AccountCategory.monthlyBudget => l10n.accountCategoryMonthlyBudget,
+      AccountCategory.savings => l10n.accountCategorySavings,
+      AccountCategory.other => l10n.accountCategoryOther,
+    };
+
+/// La categoría de una cuenta como se muestra: el nombre propio si es
+/// «otra» y lo tiene.
+String accountCategoryLabel(
+  AppLocalizations l10n, {
+  required FinancialAccount account,
+}) =>
+    account.category == AccountCategory.other &&
+        account.categoryLabel.isNotEmpty
+    ? account.categoryLabel
+    : accountCategoryName(l10n, account.category);
+
 IconData accountIcon(AccountKind kind) => switch (kind) {
   AccountKind.creditCard => Icons.credit_card_rounded,
   AccountKind.cash => Icons.payments_outlined,
@@ -97,6 +122,7 @@ String financeFailureMessage(
   InvalidDateFailure() => l10n.financeErrorDate,
   InvalidCategoryFailure() => l10n.financeErrorCategory,
   InvalidAccountNameFailure() => l10n.financeErrorAccountName,
+  InvalidAccountCategoryFailure() => l10n.financeErrorAccountCategory,
   SameAccountFailure() => l10n.financeErrorSameAccount,
   InvalidDigitsFailure() => l10n.financeErrorDigits,
   DigitsInUseFailure() => l10n.financeErrorDigitsInUse,

@@ -26,10 +26,7 @@ class BankEmailSettings extends ConsumerWidget {
     return NexoCard(
       padding: EdgeInsets.zero,
       child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: NexoSizes.cardPadding,
-          vertical: 4,
-        ),
+        contentPadding: NexoSizes.tilePadding,
         leading: const Icon(Icons.mail_outline_rounded),
         title: Text(l10n.bankEmailTitle),
         subtitle: Text(

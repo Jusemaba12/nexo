@@ -223,7 +223,7 @@ class _Figure extends StatelessWidget {
             color: context.colors.textSecondary,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: NexoSizes.tight),
         NexoAmount(
           money: amount,
           size: NexoAmountSize.list,
@@ -302,7 +302,7 @@ class HomeMonthCard extends StatelessWidget {
             label,
             style: NexoTypography.label.copyWith(color: colors.textSecondary),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: NexoSizes.tight),
           NexoAmount(
             money: amount,
             size: NexoAmountSize.list,
@@ -395,9 +395,16 @@ class HomeMonthCard extends StatelessWidget {
 
 /// Los últimos movimientos, con acceso a Actividad.
 class HomeRecentTransactions extends StatelessWidget {
-  const HomeRecentTransactions({super.key, required this.transactions});
+  const HomeRecentTransactions({
+    super.key,
+    required this.transactions,
+    this.accounts = const <FinancialAccount>[],
+  });
 
   final List<Transaction> transactions;
+
+  /// Para mostrar el banco de cada movimiento.
+  final List<FinancialAccount> accounts;
 
   static const int _shown = 5;
 
@@ -405,6 +412,7 @@ class HomeRecentTransactions extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
+    final Map<String, FinancialAccount> byId = accountsById(accounts);
     return NexoCard(
       padding: const EdgeInsets.fromLTRB(
         NexoSizes.cardPadding,
@@ -448,6 +456,7 @@ class HomeRecentTransactions extends StatelessWidget {
           for (final Transaction t in transactions.take(_shown))
             TransactionTile(
               transaction: t,
+              account: byId[t.accountId],
               onTap: () => TransactionDetailRoute(id: t.id).push(context),
             ),
         ],

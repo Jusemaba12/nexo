@@ -169,11 +169,8 @@ void main() {
     await tester.tap(find.text('Añadir cuenta'));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextFormField, 'Nombre'), 'Nu');
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Saldo actual'),
-      '50206',
-    );
-    await tester.tap(find.text('Guardar cuenta'));
+    await enterField(tester, label: 'Saldo actual', text: '50206');
+    await tapVisible(tester, find.text('Guardar cuenta', skipOffstage: false));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();

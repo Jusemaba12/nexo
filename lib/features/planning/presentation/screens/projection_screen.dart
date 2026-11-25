@@ -148,7 +148,7 @@ class _ProjectionScreenState extends ConsumerState<ProjectionScreen> {
                   color: colors.textPrimary,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: NexoSizes.hairline),
               Text(
                 riskMessage(l10n, h.risk),
                 style: NexoTypography.label.copyWith(
@@ -168,6 +168,17 @@ class _ProjectionScreenState extends ConsumerState<ProjectionScreen> {
           ),
           VariableBasis.none => l10n.projectionVariableNone,
         }, style: NexoTypography.label.copyWith(color: colors.textSecondary)),
+        if (p.receivables.pending.isPositive) ...<Widget>[
+          const SizedBox(height: NexoSizes.gap),
+          Text(
+            l10n.projectionReceivables(
+              money(p.receivables.pending),
+              money(p.receivables.probable),
+              money(p.receivables.unconfirmed),
+            ),
+            style: NexoTypography.label.copyWith(color: colors.textSecondary),
+          ),
+        ],
         const SizedBox(height: NexoSizes.blockGap),
         if (_days == 365) ...<Widget>[
           Text(

@@ -5,6 +5,7 @@ import 'package:nexo/features/goals/presentation/providers/goals/goals_provider.
 import 'package:nexo/features/goals/presentation/widgets/goal_card.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
@@ -23,6 +24,7 @@ class GoalsScreen extends ConsumerWidget {
     final AsyncValue<List<Goal>> state = ref.watch(goalsControllerProvider);
     final Widget header = Row(
       children: <Widget>[
+        const NexoMenuButton(),
         Expanded(child: NexoScreenHeader(title: l10n.tabGoals)),
         NexoHeaderButton(
           icon: Icons.add_rounded,

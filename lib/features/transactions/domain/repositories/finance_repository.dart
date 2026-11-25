@@ -21,7 +21,19 @@ abstract interface class FinanceRepository {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    required AccountCategory category,
+    required String categoryLabel,
     Money? creditLimit,
+  });
+
+  /// Cambia nombre, entidad y categoría. No toca el tipo, el saldo ni los
+  /// movimientos.
+  Future<Result<void>> updateAccount({
+    required String accountId,
+    required String name,
+    required String institution,
+    required AccountCategory category,
+    required String categoryLabel,
   });
 
   /// Cupo de una tarjeta; nulo lo quita.

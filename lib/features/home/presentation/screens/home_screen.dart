@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
+import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
 import 'package:nexo/features/budgets/presentation/widgets/home_budgets_card.dart';
 import 'package:nexo/features/goals/presentation/widgets/home_goals_card.dart';
+import 'package:nexo/features/loans/presentation/widgets/home_loans_card.dart';
 import 'package:nexo/features/obligations/presentation/widgets/home_obligations_card.dart';
 import 'package:nexo/features/planning/presentation/widgets/home_available_card.dart';
 import 'package:nexo/features/planning/presentation/widgets/home_distribution_card.dart';
@@ -10,14 +12,15 @@ import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.da
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_avatar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
@@ -48,12 +51,10 @@ class HomeScreen extends ConsumerWidget {
     return NexoScaffold(
       onRefresh: () => ref.read(financeControllerProvider.notifier).refresh(),
       header: NexoAppBar(
-        leading: NexoHeaderButton(
-          icon: Icons.menu_rounded,
-          tooltip: l10n.openSettings,
-          onPressed: () => const SettingsRoute().go(context),
+        leading: const NexoMenuButton(),
+        center: ProfilePhoto(
+          onTap: () => const ProfileRoute().push<void>(context),
         ),
-        center: NexoAvatar(label: l10n.profileAvatar),
       ),
       fill: data == null
           ? (finance.hasError
@@ -74,12 +75,17 @@ class HomeScreen extends ConsumerWidget {
           const HomeDistributionCard(),
           const HomeAddTransaction(),
           HomeBalanceCard(snapshot: data.snapshot),
+          HomeAccounts(accounts: data.snapshot.accounts),
           const HomeAvailableCard(),
           const HomeObligationsCard(),
           HomeMonthCard(snapshot: data.snapshot),
           const HomeBudgetsCard(),
           const HomeGoalsCard(),
-          HomeRecentTransactions(transactions: data.transactions),
+          const HomeLoansCard(),
+          HomeRecentTransactions(
+            transactions: data.transactions,
+            accounts: data.snapshot.accounts,
+          ),
         ],
       ],
     );

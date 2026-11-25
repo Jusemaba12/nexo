@@ -81,6 +81,8 @@ FinancialAccount _accountFromJson(Map<String, dynamic> json) =>
           d! as String,
       ],
       gmfExempt: json['gmf_exempt'] as bool? ?? false,
+      category: AccountCategory.fromKey(json['category'] as String?),
+      categoryLabel: json['category_label'] as String? ?? '',
       creditLimit: json['credit_limit_cents'] == null
           ? null
           : _cop(json['credit_limit_cents']),
@@ -105,6 +107,8 @@ Transaction transactionFromJson(Map<String, dynamic> json) => Transaction(
     'transfer' => TransactionType.transfer,
     'refund' => TransactionType.refund,
     'adjustment' => TransactionType.adjustment,
+    'loan_disbursement' => TransactionType.loanDisbursement,
+    'loan_repayment' => TransactionType.loanRepayment,
     _ => TransactionType.expense,
   },
   direction: json['direction'] == 'in'
@@ -137,7 +141,9 @@ Failure? financeFailureFromMessage(String message) => switch (message) {
   'invalid_date' => const InvalidDateFailure(),
   'invalid_category' => const InvalidCategoryFailure(),
   'invalid_name' => const InvalidAccountNameFailure(),
+  'invalid_account_category' => const InvalidAccountCategoryFailure(),
   'account_not_found' => const AccountNotFoundFailure(),
+  'loan_movement' => const NotReversibleFailure(),
   'transaction_not_found' => const TransactionNotFoundFailure(),
   'not_reversible' => const NotReversibleFailure(),
   'same_account' => const SameAccountFailure(),

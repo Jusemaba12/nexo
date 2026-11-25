@@ -109,7 +109,7 @@ class ObligationTile extends ConsumerWidget {
                           color: colors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: NexoSizes.hairline),
                       Text(
                         <String>[
                           dueLabel(l10n, obligation: obligation, today: today),

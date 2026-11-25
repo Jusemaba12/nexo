@@ -176,7 +176,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
                             color: colors.textPrimary,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: NexoSizes.hairline),
                         Text(
                           switch (status.lastEmailAt) {
                             final DateTime at => l10n.bankEmailLastEmail(

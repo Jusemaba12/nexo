@@ -245,7 +245,7 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
         ),
         for (final String line in preview.unknown)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: NexoSizes.tight),
             child: Text(
               line,
               style: NexoTypography.label.copyWith(color: colors.textSecondary),

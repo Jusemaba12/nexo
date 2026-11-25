@@ -19,11 +19,6 @@ import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 class SecuritySettings extends ConsumerWidget {
   const SecuritySettings({super.key});
 
-  static const EdgeInsets _tilePadding = EdgeInsets.symmetric(
-    horizontal: NexoSizes.cardPadding,
-    vertical: 4,
-  );
-
   Future<void> _toggleBiometrics(
     BuildContext context,
     WidgetRef ref, {
@@ -63,14 +58,14 @@ class SecuritySettings extends ConsumerWidget {
       child: Column(
         children: <Widget>[
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.lock_outline_rounded),
             title: Text(l10n.settingsPinLock),
             subtitle: Text(l10n.settingsPinLockOn(pinLength)),
           ),
           if (kind != null)
             SwitchListTile(
-              contentPadding: _tilePadding,
+              contentPadding: NexoSizes.tilePadding,
               secondary: Icon(biometricIcon(kind)),
               title: Text(
                 l10n.settingsBiometricUnlock(
@@ -86,7 +81,7 @@ class SecuritySettings extends ConsumerWidget {
                   _toggleBiometrics(context, ref, enabled: value),
             ),
           ListTile(
-            contentPadding: _tilePadding,
+            contentPadding: NexoSizes.tilePadding,
             leading: const Icon(Icons.password_rounded),
             title: Text(l10n.settingsChangePin),
             trailing: const Icon(Icons.chevron_right_rounded),

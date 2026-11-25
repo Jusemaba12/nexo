@@ -16,6 +16,7 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
@@ -35,7 +36,12 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(householdControllerProvider).value != null;
     final bool hasAccount = ref.watch(authRepositoryProvider).email != null;
     return NexoScaffold(
-      header: NexoScreenHeader(title: l10n.tabSettings),
+      header: Row(
+        children: <Widget>[
+          const NexoMenuButton(),
+          Expanded(child: NexoScreenHeader(title: l10n.tabSettings)),
+        ],
+      ),
       children: <Widget>[
         if (hasHousehold)
           _Section(
@@ -57,10 +63,7 @@ class SettingsScreen extends ConsumerWidget {
           child: NexoCard(
             padding: EdgeInsets.zero,
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: NexoSizes.cardPadding,
-                vertical: 4,
-              ),
+              contentPadding: NexoSizes.tilePadding,
               leading: Icon(appearanceIcon(appearance)),
               title: Text(l10n.settingsAppearance),
               subtitle: Text(appearanceLabel(l10n, appearance)),

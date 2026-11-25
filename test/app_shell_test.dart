@@ -1,6 +1,9 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
 
 import 'helpers/app_harness.dart';
@@ -48,11 +51,63 @@ void main() {
     }
   });
 
-  testWidgets('el menú de Inicio lleva a Ajustes', (WidgetTester tester) async {
+  testWidgets('el menú lateral navega, marca la sección activa y no abre '
+      'Ajustes por su cuenta', (WidgetTester tester) async {
     await _pumpApp(tester);
-    await tester.tap(find.byTooltip('Abrir ajustes'));
+    final Finder drawer = find.byType(NexoDrawer);
+    Finder item(String label) =>
+        find.descendant(of: drawer, matching: find.text(label));
+    bool selected(String label) =>
+        tester
+            .getSemantics(item(label))
+            .getSemanticsData()
+            .flagsCollection
+            .isSelected ==
+        Tristate.isTrue;
+
+    await tester.tap(find.byTooltip('Abrir menú'));
+    await tester.pumpAndSettle();
+    expect(drawer, findsOneWidget);
+    // Abrir el menú no cambia de pantalla.
+    expect(find.text('Su resumen financiero'), findsOneWidget);
+    expect(find.text('Apariencia'), findsNothing);
+    for (final String label in <String>[
+      'Inicio',
+      'Actividad',
+      'Inteligencia',
+      'Metas',
+      'Ajustes',
+    ]) {
+      expect(item(label), findsOneWidget, reason: label);
+    }
+    expect(selected('Inicio'), isTrue);
+    expect(selected('Metas'), isFalse);
+
+    // Elegir una sección cierra el menú y va a ella.
+    await tester.tap(item('Metas'));
+    await tester.pumpAndSettle();
+    expect(drawer, findsNothing);
+    expect(find.text('Sin metas por ahora'), findsOneWidget);
+
+    // Desde Metas el menú marca Metas.
+    await tester.tap(find.byTooltip('Abrir menú'));
+    await tester.pumpAndSettle();
+    expect(selected('Metas'), isTrue);
+    expect(selected('Inicio'), isFalse);
+    await tester.tap(item('Ajustes'));
     await tester.pumpAndSettle();
     expect(find.text('Apariencia'), findsOneWidget);
+
+    // El encabezado lleva al perfil.
+    await tester.tap(find.byTooltip('Abrir menú'));
+    await tester.pumpAndSettle();
+    await tester.tap(item('Su perfil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Perfil'), findsOneWidget);
+    expect(
+      find.text('Están usando NEXO sin cuenta, solo en este teléfono.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('cambiar a claro desde Ajustes cambia el tema', (

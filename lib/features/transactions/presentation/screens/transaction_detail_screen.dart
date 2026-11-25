@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nexo/features/loans/domain/entities/loan.dart';
+import 'package:nexo/features/loans/presentation/providers/loans/loans_provider.dart';
 import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
 import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
@@ -8,9 +10,11 @@ import 'package:nexo/features/transactions/application/use_cases/convert_to_tran
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
+import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
 import 'package:nexo/features/transactions/presentation/widgets/category_sheet.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
@@ -19,6 +23,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
@@ -226,6 +231,60 @@ class TransactionDetailScreen extends ConsumerWidget {
     }
   }
 
+  /// Elegir a qué préstamo abierto corresponde un ingreso y registrar el
+  /// abono a partir de él.
+  Future<void> _toRepayment(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final List<Loan> open = <Loan>[
+      for (final Loan l
+          in (await ref.read(loansControllerProvider.future))?.loans ??
+              const <Loan>[])
+        if (l.status.isOpen && !(transaction.amount > l.pending)) l,
+    ];
+    if (!context.mounted) return;
+    final Loan? picked = await showNexoBottomSheet<Loan>(
+      context: context,
+      title: l10n.loansPickTitle,
+      child: open.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.all(NexoSizes.cardPadding),
+              child: Text(l10n.loansNoneOpen),
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                for (final Loan loan in open)
+                  Builder(
+                    builder: (BuildContext context) => ListTile(
+                      leading: const Icon(Icons.handshake_outlined),
+                      title: Text(loan.borrower),
+                      subtitle: Text(
+                        <String>[
+                          l10n.loansPending,
+                          formatMoney(
+                            money: loan.pending,
+                            locale: l10n.localeName,
+                            showDecimals: false,
+                          ),
+                        ].join(': '),
+                      ),
+                      onTap: () => Navigator.of(context).pop(loan),
+                    ),
+                  ),
+              ],
+            ),
+    );
+    if (picked == null || !context.mounted) return;
+    await LoanRepaymentRoute(
+      id: picked.id,
+      transactionId: transaction.id,
+    ).push<void>(context);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
@@ -256,6 +315,10 @@ class TransactionDetailScreen extends ConsumerWidget {
                 .firstOrNull;
       final FinancialAccount? otherAccount = accountOf(other?.accountId);
       final bool outgoing = t.direction == TransactionDirection.outgoing;
+      final bool posted = t.status == TransactionStatus.posted;
+      final Loan? loan = t.isLoan
+          ? ref.watch(loansControllerProvider).value?.byTransaction(t.id)
+          : null;
       final FinancialAccount? from = outgoing ? account : otherAccount;
       final FinancialAccount? to = outgoing ? otherAccount : account;
       body = ListView(
@@ -264,6 +327,8 @@ class TransactionDetailScreen extends ConsumerWidget {
           Text(
             t.description.isNotEmpty
                 ? t.description
+                : t.isLoan
+                ? l10n.transactionKindLoanOut
                 : t.isTransfer
                 ? l10n.transactionKindTransfer
                 : l10n.transactionNoDescription,
@@ -276,7 +341,7 @@ class TransactionDetailScreen extends ConsumerWidget {
           NexoAmount(
             money: t.signedAmount,
             signed: true,
-            colorBySign: !t.isReversed && !t.isTransfer,
+            colorBySign: !t.isReversed && !t.isTransfer && !t.isLoan,
             showDecimals: false,
           ),
           if (t.isTransfer) ...<Widget>[
@@ -300,7 +365,15 @@ class TransactionDetailScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             child: Column(
               children: <Widget>[
-                if (!t.isTransfer)
+                if (loan != null)
+                  ListTile(
+                    leading: const Icon(Icons.handshake_outlined),
+                    title: Text(l10n.transactionLoanLink(loan.borrower)),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () =>
+                        LoanDetailRoute(id: loan.id).push<void>(context),
+                  ),
+                if (!t.isTransfer && !t.isLoan)
                   ListTile(
                     leading: Icon(categoryIcon(t.category)),
                     title: Text(l10n.transactionCategoryLabel),
@@ -342,21 +415,21 @@ class TransactionDetailScreen extends ConsumerWidget {
                 if (t.isTransfer) ...<Widget>[
                   if (from != null)
                     ListTile(
-                      leading: const Icon(Icons.logout_rounded),
+                      leading: _AccountMark(account: from),
                       title: Text(l10n.transferFromLabel),
-                      subtitle: Text(from.name),
+                      subtitle: Text(_accountLine(from)),
                     ),
                   if (to != null)
                     ListTile(
-                      leading: const Icon(Icons.login_rounded),
+                      leading: _AccountMark(account: to),
                       title: Text(l10n.transferToLabel),
-                      subtitle: Text(to.name),
+                      subtitle: Text(_accountLine(to)),
                     ),
                 ] else if (account != null)
                   ListTile(
-                    leading: Icon(accountIcon(account.kind)),
+                    leading: _AccountMark(account: account),
                     title: Text(l10n.transactionAccountLabel),
-                    subtitle: Text(account.name),
+                    subtitle: Text(_accountLine(account)),
                   ),
                 ListTile(
                   leading: const Icon(Icons.input_rounded),
@@ -390,6 +463,23 @@ class TransactionDetailScreen extends ConsumerWidget {
                     if (a.id != t.accountId) a,
                 ],
               ),
+            ),
+          ],
+          if (posted && t.type == TransactionType.expense) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            NexoSecondaryButton(
+              label: l10n.transactionToLoan,
+              icon: Icons.handshake_outlined,
+              onPressed: () =>
+                  LoanNewRoute(transactionId: t.id).push<void>(context),
+            ),
+          ],
+          if (posted && t.type == TransactionType.income) ...<Widget>[
+            const SizedBox(height: NexoSizes.blockGap),
+            NexoSecondaryButton(
+              label: l10n.transactionToRepayment,
+              icon: Icons.handshake_outlined,
+              onPressed: () => _toRepayment(context, ref, transaction: t),
             ),
           ],
           if (t.canReverse) ...<Widget>[
@@ -434,4 +524,23 @@ class TransactionDetailScreen extends ConsumerWidget {
         Classification.ai => l10n.classificationAi,
         Classification.unclassified => l10n.categoryNone,
       };
+}
+
+/// «Nombre · Banco» de una cuenta (el banco también en texto, no solo en
+/// color).
+String _accountLine(FinancialAccount account) => account.institution.isEmpty
+    ? account.name
+    : '${account.name} · ${account.institution}';
+
+/// Marca del banco de una cuenta, del tamaño de un icono de fila.
+class _AccountMark extends StatelessWidget {
+  const _AccountMark({required this.account});
+
+  final FinancialAccount account;
+
+  @override
+  Widget build(BuildContext context) => BankMark(
+    identity: accountIdentity(account: account, colors: context.colors),
+    size: NexoSizes.icon,
+  );
 }

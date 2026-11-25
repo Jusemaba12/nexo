@@ -42,7 +42,7 @@ class HomeDistributionCard extends ConsumerWidget {
                     color: colors.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: NexoSizes.hairline),
                 Text(
                   l10n.distributionHomeMessage(
                     d.description,

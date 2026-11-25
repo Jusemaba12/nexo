@@ -1,7 +1,18 @@
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/shared/domain/money.dart';
 
-enum TransactionType { income, expense, transfer, refund, adjustment }
+/// [loanDisbursement] y [loanRepayment] son el dinero que sale para un
+/// préstamo y el que vuelve (ADR-019): mueven el saldo, pero no son gasto
+/// ni ingreso.
+enum TransactionType {
+  income,
+  expense,
+  transfer,
+  refund,
+  adjustment,
+  loanDisbursement,
+  loanRepayment,
+}
 
 /// Si el movimiento suma (`in`) o resta (`out`) al saldo.
 enum TransactionDirection { incoming, outgoing }
@@ -71,6 +82,11 @@ class Transaction {
   /// Movimiento entre cuentas del hogar: no es ingreso ni gasto.
   bool get isTransfer => type == TransactionType.transfer;
 
+  /// Desembolso o abono de un préstamo.
+  bool get isLoan =>
+      type == TransactionType.loanDisbursement ||
+      type == TransactionType.loanRepayment;
+
   /// Con signo: positivo si entra, negativo si sale.
   Money get signedAmount =>
       direction == TransactionDirection.incoming ? amount : -amount;
@@ -78,8 +94,11 @@ class Transaction {
   bool get isReversed => status == TransactionStatus.reversed;
 
   /// Solo los registrados a mano se pueden anular.
+  /// Los de un préstamo se corrigen desde el préstamo, no sueltos.
   bool get canReverse =>
-      source == TransactionSource.manual && status == TransactionStatus.posted;
+      source == TransactionSource.manual &&
+      status == TransactionStatus.posted &&
+      !isLoan;
 
   @override
   bool operator ==(Object other) =>

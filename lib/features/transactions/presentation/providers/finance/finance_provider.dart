@@ -12,6 +12,7 @@ import 'package:nexo/features/transactions/application/use_cases/record_balance_
 import 'package:nexo/features/transactions/application/use_cases/reverse_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/set_account_digits_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/set_credit_limit_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/update_account_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
@@ -72,6 +73,8 @@ class FinanceController extends _$FinanceController {
     required String institution,
     required AccountKind kind,
     required Money balance,
+    required AccountCategory category,
+    required String categoryLabel,
     Money? creditLimit,
   }) async => _reloadIfOk(
     await ref
@@ -81,7 +84,27 @@ class FinanceController extends _$FinanceController {
           institution: institution,
           kind: kind,
           balance: balance,
+          category: category,
+          categoryLabel: categoryLabel,
           creditLimit: creditLimit,
+        ),
+  );
+
+  Future<Result<void>> updateAccount({
+    required String accountId,
+    required String name,
+    required String institution,
+    required AccountCategory category,
+    required String categoryLabel,
+  }) async => _reloadIfOk(
+    await ref
+        .read(updateAccountUseCaseProvider)
+        .call(
+          accountId: accountId,
+          name: name,
+          institution: institution,
+          category: category,
+          categoryLabel: categoryLabel,
         ),
   );
 

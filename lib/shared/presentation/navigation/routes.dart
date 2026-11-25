@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nexo/features/account/presentation/screens/profile_screen.dart';
 import 'package:nexo/features/account/presentation/screens/welcome_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/change_pin_screen.dart';
 import 'package:nexo/features/auth/presentation/screens/pin_setup_screen.dart';
@@ -10,6 +11,10 @@ import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/home/presentation/screens/home_screen.dart';
 import 'package:nexo/features/household/presentation/screens/household_setup_screen.dart';
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
+import 'package:nexo/features/loans/presentation/screens/loan_detail_screen.dart';
+import 'package:nexo/features/loans/presentation/screens/loan_form_screen.dart';
+import 'package:nexo/features/loans/presentation/screens/loan_repayment_screen.dart';
+import 'package:nexo/features/loans/presentation/screens/loans_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligation_form_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligations_screen.dart';
 import 'package:nexo/features/planning/presentation/screens/available_screen.dart';
@@ -93,6 +98,19 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
             TypedGoRoute<ObligationsRoute>(path: 'obligations'),
             TypedGoRoute<ObligationNewRoute>(path: 'obligations/new'),
             TypedGoRoute<ObligationEditRoute>(path: 'obligations/:id'),
+            TypedGoRoute<LoansRoute>(
+              path: 'loans',
+              routes: <TypedRoute<RouteData>>[
+                TypedGoRoute<LoanNewRoute>(path: 'new'),
+                TypedGoRoute<LoanDetailRoute>(
+                  path: ':id',
+                  routes: <TypedRoute<RouteData>>[
+                    TypedGoRoute<LoanEditRoute>(path: 'edit'),
+                    TypedGoRoute<LoanRepaymentRoute>(path: 'repay'),
+                  ],
+                ),
+              ],
+            ),
           ],
         ),
       ],
@@ -137,7 +155,9 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
           path: '/settings',
           routes: <TypedRoute<RouteData>>[
             TypedGoRoute<PinChangeRoute>(path: 'pin/edit'),
+            TypedGoRoute<ProfileRoute>(path: 'profile'),
             TypedGoRoute<AccountNewRoute>(path: 'accounts/new'),
+            TypedGoRoute<AccountEditRoute>(path: 'accounts/:id/edit'),
             TypedGoRoute<BankEmailRoute>(path: 'bank-email'),
             TypedGoRoute<StatementImportRoute>(path: 'accounts/:id/import'),
           ],
@@ -258,6 +278,92 @@ class AccountNewRoute extends GoRouteData with $AccountNewRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const AccountFormScreen();
+}
+
+/// Préstamos del hogar.
+class LoansRoute extends GoRouteData with $LoansRoute {
+  const LoansRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const LoansScreen();
+}
+
+/// Registrar un préstamo; con [transactionId], a partir de ese gasto.
+class LoanNewRoute extends GoRouteData with $LoanNewRoute {
+  const LoanNewRoute({this.transactionId});
+
+  final String? transactionId;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      LoanFormScreen(fromTransactionId: transactionId);
+}
+
+class LoanDetailRoute extends GoRouteData with $LoanDetailRoute {
+  const LoanDetailRoute({required this.id});
+
+  final String id;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      LoanDetailScreen(loanId: id);
+}
+
+class LoanEditRoute extends GoRouteData with $LoanEditRoute {
+  const LoanEditRoute({required this.id});
+
+  final String id;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      LoanFormScreen(loanId: id);
+}
+
+/// Registrar un abono; con [transactionId], a partir de ese ingreso.
+class LoanRepaymentRoute extends GoRouteData with $LoanRepaymentRoute {
+  const LoanRepaymentRoute({required this.id, this.transactionId});
+
+  final String id;
+  final String? transactionId;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      LoanRepaymentScreen(loanId: id, fromTransactionId: transactionId);
+}
+
+/// Perfil: foto, nombre, correo y sesión.
+class ProfileRoute extends GoRouteData with $ProfileRoute {
+  const ProfileRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const ProfileScreen();
+}
+
+/// Editar el nombre, el banco y la categoría de una cuenta.
+class AccountEditRoute extends GoRouteData with $AccountEditRoute {
+  const AccountEditRoute({required this.id});
+
+  final String id;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      AccountFormScreen(accountId: id);
 }
 
 /// Correos del banco por revisar.
