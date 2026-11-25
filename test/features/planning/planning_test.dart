@@ -193,16 +193,12 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    // Las tarjetas de las cuentas van antes: hay que bajar hasta la tarjeta.
-    await scrollTo(tester, 'Pueden gastar');
-    expect(find.text('Pueden gastar', skipOffstage: false), findsOneWidget);
-    expect(
-      find.text('en los próximos 30 días', skipOffstage: false),
-      findsOneWidget,
-    );
-    await tester.ensureVisible(find.text('Pueden gastar', skipOffstage: false));
+    // La cifra protagonista de Inicio: sin ingresos esperados, 30 días.
+    const String spend = 'Pueden gastar en los próximos 30 días';
+    expect(find.text(spend, skipOffstage: false), findsOneWidget);
+    await tester.ensureVisible(find.text(spend, skipOffstage: false));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pueden gastar'));
+    await tester.tap(find.text(spend));
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).last, const Offset(0, -600));
     await tester.pumpAndSettle();

@@ -4345,6 +4345,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Elijan una cuenta.'**
   String get loanErrorPickAccount;
+
+  /// No description provided for @homeSpendUntil.
+  ///
+  /// In es, this message translates to:
+  /// **'Pueden gastar hasta el {date}'**
+  String homeSpendUntil(String date);
+
+  /// No description provided for @homeSpendNext30.
+  ///
+  /// In es, this message translates to:
+  /// **'Pueden gastar en los próximos 30 días'**
+  String get homeSpendNext30;
+
+  /// No description provided for @homeSpendPerDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Unos {amount} por día durante {days, plural, =1{1 día} other{{days} días}}'**
+  String homeSpendPerDay(String amount, int days);
+
+  /// No description provided for @homeSpendBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo {amount}'**
+  String homeSpendBalance(String amount);
+
+  /// No description provided for @homeSpendCommitted.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos y reservas {amount}'**
+  String homeSpendCommitted(String amount);
+
+  /// No description provided for @homeTodayTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hoy'**
+  String get homeTodayTitle;
+
+  /// No description provided for @homeTodayEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo al día: nada pendiente por hoy'**
+  String get homeTodayEmpty;
+
+  /// No description provided for @homeTodayBankHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Confirmen o descarten los movimientos'**
+  String get homeTodayBankHint;
+
+  /// No description provided for @homeTodayCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 pendiente} other{{count} pendientes}}'**
+  String homeTodayCount(int count);
 }
 
 class _AppLocalizationsDelegate

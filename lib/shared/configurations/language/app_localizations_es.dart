@@ -2566,4 +2566,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loanErrorPickAccount => 'Elijan una cuenta.';
+
+  @override
+  String homeSpendUntil(String date) {
+    return 'Pueden gastar hasta el $date';
+  }
+
+  @override
+  String get homeSpendNext30 => 'Pueden gastar en los próximos 30 días';
+
+  @override
+  String homeSpendPerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return 'Unos $amount por día durante $_temp0';
+  }
+
+  @override
+  String homeSpendBalance(String amount) {
+    return 'Saldo $amount';
+  }
+
+  @override
+  String homeSpendCommitted(String amount) {
+    return 'Pagos y reservas $amount';
+  }
+
+  @override
+  String get homeTodayTitle => 'Para hoy';
+
+  @override
+  String get homeTodayEmpty => 'Todo al día: nada pendiente por hoy';
+
+  @override
+  String get homeTodayBankHint => 'Confirmen o descarten los movimientos';
+
+  @override
+  String homeTodayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pendientes',
+      one: '1 pendiente',
+    );
+    return '$_temp0';
+  }
 }

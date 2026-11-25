@@ -1527,5 +1527,19 @@
       }
     }
   },
-  "loanErrorPickAccount": "Elijan una cuenta."
+  "loanErrorPickAccount": "Elijan una cuenta.",
+  "homeSpendUntil": "Pueden gastar hasta el {date}",
+  "@homeSpendUntil": {"placeholders": {"date": {"type": "String"}}},
+  "homeSpendNext30": "Pueden gastar en los próximos 30 días",
+  "homeSpendPerDay": "Unos {amount} por día durante {days, plural, =1{1 día} other{{days} días}}",
+  "@homeSpendPerDay": {"placeholders": {"amount": {"type": "String"}, "days": {"type": "int"}}},
+  "homeSpendBalance": "Saldo {amount}",
+  "@homeSpendBalance": {"placeholders": {"amount": {"type": "String"}}},
+  "homeSpendCommitted": "Pagos y reservas {amount}",
+  "@homeSpendCommitted": {"placeholders": {"amount": {"type": "String"}}},
+  "homeTodayTitle": "Para hoy",
+  "homeTodayEmpty": "Todo al día: nada pendiente por hoy",
+  "homeTodayBankHint": "Confirmen o descarten los movimientos",
+  "homeTodayCount": "{count, plural, =1{1 pendiente} other{{count} pendientes}}",
+  "@homeTodayCount": {"placeholders": {"count": {"type": "int"}}}
 }

@@ -8,7 +8,7 @@ import 'package:nexo/features/planning/domain/entities/distribution.dart';
 import 'package:nexo/features/planning/domain/entities/expected_income.dart';
 import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/features/planning/presentation/providers/planning/planning_state.dart';
-import 'package:nexo/features/planning/presentation/widgets/home_available_card.dart';
+import 'package:nexo/features/planning/presentation/widgets/available_breakdown.dart';
 import 'package:nexo/features/planning/presentation/widgets/income_tile.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';

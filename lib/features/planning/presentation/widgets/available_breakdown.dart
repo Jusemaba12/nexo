@@ -1,39 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:nexo/features/planning/domain/entities/available_money.dart';
-import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 
-/// «¿Cuánto podemos gastar?» (§5): el disponible hasta el próximo ingreso,
-/// con el saldo, lo comprometido y lo reservado por separado.
-class HomeAvailableCard extends ConsumerWidget {
-  const HomeAvailableCard({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AvailableMoney? m = ref
-        .watch(planningControllerProvider)
-        .value
-        ?.available;
-    if (m == null) return const SizedBox.shrink();
-    return NexoCard(
-      elevated: true,
-      onTap: () => const AvailableRoute().push<void>(context),
-      child: AvailableBreakdown(available: m),
-    );
-  }
-}
-
-/// El disponible y de dónde sale. Se usa en Inicio y en el detalle.
+/// El disponible y de dónde sale, en el detalle (Inicio usa
+/// `HomeSpendHero`).
 class AvailableBreakdown extends StatelessWidget {
   const AvailableBreakdown({super.key, required this.available});
 

@@ -38,6 +38,15 @@ abstract final class NexoTypography {
     letterSpacing: 0.9,
   );
 
+  /// Cifra protagonista de Inicio («Pueden gastar»): Poppins SemiBold 42.
+  static const TextStyle amountHero = TextStyle(
+    fontFamily: display,
+    fontWeight: FontWeight.w600,
+    fontSize: 42,
+    height: 48 / 42,
+    letterSpacing: 0.6,
+  );
+
   /// Tamaño de los decimales frente a la cifra.
   static const double decimalsScale = 0.65;
 

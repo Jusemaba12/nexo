@@ -4,9 +4,9 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 
-/// Tamaño de un importe: cifra principal (decimales al 65 %) o fila de
-/// lista.
-enum NexoAmountSize { main, list }
+/// Tamaño de un importe: protagonista de Inicio, cifra principal (los dos
+/// con decimales al 65 %) o fila de lista.
+enum NexoAmountSize { hero, main, list }
 
 /// Importe formateado según el idioma, con dígitos tabulares. Con
 /// [colorBySign], los positivos (ingresos) van en verde; los negativos en el
@@ -46,14 +46,14 @@ class NexoAmount extends StatelessWidget {
     final Color resolved =
         color ??
         (colorBySign && money.isPositive ? colors.success : colors.textPrimary);
-    final TextStyle style =
-        (size == NexoAmountSize.main
-                ? NexoTypography.amount
-                : NexoTypography.listAmount)
-            .copyWith(color: resolved);
-    final double decimalsSize = size == NexoAmountSize.main
-        ? style.fontSize! * NexoTypography.decimalsScale
-        : style.fontSize!;
+    final TextStyle style = switch (size) {
+      NexoAmountSize.hero => NexoTypography.amountHero,
+      NexoAmountSize.main => NexoTypography.amount,
+      NexoAmountSize.list => NexoTypography.listAmount,
+    }.copyWith(color: resolved);
+    final double decimalsSize = size == NexoAmountSize.list
+        ? style.fontSize!
+        : style.fontSize! * NexoTypography.decimalsScale;
     return Semantics(
       label: formatMoney(
         money: money,

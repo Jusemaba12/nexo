@@ -705,5 +705,14 @@
   "homeLoansTitle": "To recover",
   "homeLoansMessage": "{count, plural, =1{1 active loan} other{{count} active loans}}",
   "projectionReceivables": "To recover: {total}. {probable} has a return date; {unconfirmed} is overdue or has no date. It is not added to the balance.",
-  "loanErrorPickAccount": "Pick an account."
+  "loanErrorPickAccount": "Pick an account.",
+  "homeSpendUntil": "You can spend until {date}",
+  "homeSpendNext30": "You can spend in the next 30 days",
+  "homeSpendPerDay": "About {amount} a day for {days, plural, =1{1 day} other{{days} days}}",
+  "homeSpendBalance": "Balance {amount}",
+  "homeSpendCommitted": "Bills and reserves {amount}",
+  "homeTodayTitle": "For today",
+  "homeTodayEmpty": "All caught up: nothing pending today",
+  "homeTodayBankHint": "Confirm or dismiss the transactions",
+  "homeTodayCount": "{count, plural, =1{1 pending} other{{count} pending}}"
 }

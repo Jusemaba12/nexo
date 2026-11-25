@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/sources/domain/entities/email_sync_status.dart';
 import 'package:nexo/features/sources/presentation/providers/bank_email/bank_email_provider.dart';
-import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -56,25 +55,6 @@ class BankReviewBanner extends ConsumerWidget {
         text: context.l10n.bankReviewBanner(pending),
         onTap: () => const BankReviewRoute().push(context),
       ),
-    );
-  }
-}
-
-/// Inicio: hace días que no llegan correos del banco (§6, frescura).
-class BankFreshnessNotice extends ConsumerWidget {
-  const BankFreshnessNotice({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final EmailSyncStatus status = _status(ref);
-    final DateTime now = ref.watch(clockProvider)();
-    if (!status.isStale(now: now)) return const SizedBox.shrink();
-    return _Notice(
-      icon: FeatherIcons.clock,
-      text: context.l10n.bankEmailStale(
-        now.difference(status.lastEmailAt!).inDays,
-      ),
-      onTap: () => const BankEmailRoute().push(context),
     );
   }
 }
