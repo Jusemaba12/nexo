@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
@@ -16,10 +17,9 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 
 /// Ajustes: hogar, cuentas, preferencias, seguridad y cuenta. El resto (§5) se
 /// añade con cada fase, sin opciones que todavía no hagan nada.
@@ -36,12 +36,7 @@ class SettingsScreen extends ConsumerWidget {
         ref.watch(householdControllerProvider).value != null;
     final bool hasAccount = ref.watch(authRepositoryProvider).email != null;
     return NexoScaffold(
-      header: Row(
-        children: <Widget>[
-          const NexoMenuButton(),
-          Expanded(child: NexoScreenHeader(title: l10n.tabSettings)),
-        ],
-      ),
+      header: NexoTabHeader(title: l10n.tabSettings),
       children: <Widget>[
         if (hasHousehold)
           _Section(
@@ -67,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
               leading: Icon(appearanceIcon(appearance)),
               title: Text(l10n.settingsAppearance),
               subtitle: Text(appearanceLabel(l10n, appearance)),
-              trailing: const Icon(Icons.chevron_right_rounded),
+              trailing: const Icon(FeatherIcons.chevronRight),
               onTap: () => showAppearanceSheet(context),
             ),
           ),

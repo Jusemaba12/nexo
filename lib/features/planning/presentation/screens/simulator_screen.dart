@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -125,7 +126,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
             children: <Widget>[
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: FeatherIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -240,10 +241,10 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
               NexoCard(
                 padding: EdgeInsets.zero,
                 child: ListTile(
-                  leading: const Icon(Icons.event_outlined),
+                  leading: const Icon(FeatherIcons.calendar),
                   title: Text(l10n.simulatorDateLabel),
                   subtitle: Text(dayLabel(l10n, day: _date, today: _today)),
-                  trailing: const Icon(Icons.chevron_right_rounded),
+                  trailing: const Icon(FeatherIcons.chevronRight),
                   onTap: _busy ? null : _pickDate,
                 ),
               ),
@@ -257,7 +258,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
               const SizedBox(height: NexoSizes.blockGap),
               NexoPrimaryButton(
                 label: l10n.simulatorRun,
-                icon: Icons.calculate_outlined,
+                icon: FeatherIcons.sliders,
                 loading: _busy,
                 onPressed: _simulate,
               ),
@@ -326,9 +327,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: r.fitsNow
-            ? Icons.check_circle_outline
-            : Icons.warning_amber_rounded,
+        icon: r.fitsNow ? FeatherIcons.checkCircle : FeatherIcons.alertTriangle,
         color: riskColor(colors, risk: r.riskNow),
         title: l10n.simulatorNowTitle,
         lines: <String>[
@@ -343,7 +342,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: Icons.event_available_outlined,
+        icon: FeatherIcons.calendar,
         title: l10n.simulatorLaterTitle,
         lines: <String>[
           if (later == null)
@@ -356,7 +355,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: Icons.content_cut_rounded,
+        icon: FeatherIcons.scissors,
         title: l10n.simulatorAdjustTitle,
         lines: <String>[
           if (r.monthlyCut.isZero)

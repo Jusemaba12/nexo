@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
@@ -37,7 +38,7 @@ class _CategoryList extends StatelessWidget {
             leading: Icon(categoryIcon(category)),
             title: Text(categoryLabel(l10n, category)),
             trailing: category == selected
-                ? Icon(Icons.check_rounded, color: colors.primary)
+                ? Icon(FeatherIcons.check, color: colors.primary)
                 : null,
             selected: category == selected,
             onTap: () => Navigator.of(context).pop(category),

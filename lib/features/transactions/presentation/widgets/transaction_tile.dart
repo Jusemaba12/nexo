@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
@@ -82,9 +83,9 @@ class TransactionTile extends StatelessWidget {
                     ),
                     child: Icon(
                       t.isLoan
-                          ? Icons.handshake_outlined
+                          ? FeatherIcons.users
                           : t.isTransfer
-                          ? Icons.swap_horiz_rounded
+                          ? FeatherIcons.repeat
                           : categoryIcon(t.category),
                       color:
                           !t.isTransfer &&
@@ -126,8 +127,9 @@ class TransactionTile extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      // Figma: el nombre en gris claro y el importe en blanco.
                       style: NexoTypography.listRow.copyWith(
-                        color: colors.textPrimary,
+                        color: colors.textSecondary,
                         decoration: reversed
                             ? TextDecoration.lineThrough
                             : null,

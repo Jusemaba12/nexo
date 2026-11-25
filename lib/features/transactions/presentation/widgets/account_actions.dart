@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -35,28 +36,28 @@ Future<void> showAccountActions(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        option(_AccountOption.edit, Icons.edit_outlined, l10n.accountEdit),
+        option(_AccountOption.edit, FeatherIcons.edit2, l10n.accountEdit),
         option(
           _AccountOption.balance,
-          Icons.sync_rounded,
+          FeatherIcons.refreshCw,
           account.isCreditCard ? l10n.debtUpdate : l10n.balanceUpdate,
         ),
         if (account.isCreditCard)
           option(
             _AccountOption.limit,
-            Icons.tune_rounded,
+            FeatherIcons.sliders,
             l10n.creditLimitEdit,
           ),
-        option(_AccountOption.digits, Icons.pin_outlined, l10n.digitsEdit),
+        option(_AccountOption.digits, FeatherIcons.hash, l10n.digitsEdit),
         if (!account.isCreditCard)
           option(
             _AccountOption.gmf,
-            Icons.percent_rounded,
+            FeatherIcons.percent,
             account.gmfExempt ? l10n.gmfUnmarkExempt : l10n.gmfMarkExempt,
           ),
         option(
           _AccountOption.statement,
-          Icons.upload_file_rounded,
+          FeatherIcons.upload,
           l10n.statementTitle,
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -138,7 +139,7 @@ class LoanDetailScreen extends ConsumerWidget {
     );
     final Widget header = NexoAppBar(
       leading: NexoHeaderButton(
-        icon: Icons.arrow_back_rounded,
+        icon: FeatherIcons.arrowLeft,
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         onPressed: () => context.pop(),
       ),
@@ -209,7 +210,7 @@ class LoanDetailScreen extends ConsumerWidget {
         if (loan.status.isOpen)
           NexoPrimaryButton(
             label: l10n.loanRepay,
-            icon: Icons.south_west_rounded,
+            icon: FeatherIcons.arrowDownLeft,
             onPressed: () =>
                 LoanRepaymentRoute(id: loan.id).push<void>(context),
           ),
@@ -219,13 +220,13 @@ class LoanDetailScreen extends ConsumerWidget {
             children: <Widget>[
               ListTile(
                 contentPadding: NexoSizes.tilePadding,
-                leading: const Icon(Icons.account_balance_outlined),
+                leading: const Icon(FeatherIcons.pocket),
                 title: Text(l10n.loanSourceAccount),
                 subtitle: Text(loan.sourceAccountName),
               ),
               ListTile(
                 contentPadding: NexoSizes.tilePadding,
-                leading: const Icon(Icons.event_outlined),
+                leading: const Icon(FeatherIcons.calendar),
                 title: Text(l10n.loanLentOn(day(loan.lentOn))),
                 subtitle: Text(
                   loan.dueOn == null
@@ -236,22 +237,22 @@ class LoanDetailScreen extends ConsumerWidget {
               if (loan.notes.isNotEmpty)
                 ListTile(
                   contentPadding: NexoSizes.tilePadding,
-                  leading: const Icon(Icons.notes_rounded),
+                  leading: const Icon(FeatherIcons.alignLeft),
                   title: Text(l10n.loanNotes),
                   subtitle: Text(loan.notes),
                 ),
               if (loan.status != LoanStatus.cancelled)
                 ListTile(
                   contentPadding: NexoSizes.tilePadding,
-                  leading: const Icon(Icons.edit_outlined),
+                  leading: const Icon(FeatherIcons.edit2),
                   title: Text(l10n.loanEdit),
-                  trailing: const Icon(Icons.chevron_right_rounded),
+                  trailing: const Icon(FeatherIcons.chevronRight),
                   onTap: () => LoanEditRoute(id: loan.id).push<void>(context),
                 ),
               if (loan.canCancel)
                 ListTile(
                   contentPadding: NexoSizes.tilePadding,
-                  leading: Icon(Icons.block_rounded, color: colors.error),
+                  leading: Icon(FeatherIcons.slash, color: colors.error),
                   title: Text(l10n.loanCancel),
                   onTap: () => _cancel(context, ref, loan: loan),
                 ),

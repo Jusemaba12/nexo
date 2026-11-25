@@ -50,6 +50,12 @@ abstract final class NexoSizes {
   static const double navigationHeight = 80.0;
   static const double radiusNavigation = 20.0;
 
+  /// Caja de los iconos de la barra (40 en el Figma).
+  static const double navigationIcon = 40.0;
+
+  /// Iconos Feather dentro de esa caja y en las filas (24 en el Figma).
+  static const double featherIcon = 24.0;
+
   /// Alto mínimo de los botones.
   static const double buttonHeight = 56.0;
 }

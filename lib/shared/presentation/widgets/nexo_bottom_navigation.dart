@@ -4,22 +4,18 @@ import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 
 /// Una pestaña de la barra flotante.
 class NexoNavigationItem {
-  const NexoNavigationItem({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-  });
+  const NexoNavigationItem({required this.icon, required this.label});
 
-  final IconData icon;
-  final IconData selectedIcon;
+  /// Icono del Figma (o Feather), pintado en el color del texto.
+  final Widget icon;
 
   /// Nombre de la pestaña para lectores de pantalla y la pulsación larga.
   final String label;
 }
 
 /// Barra de navegación flotante del Figma: 80 de alto, radio 20, ancho del
-/// contenido e iconos de 30; las pestañas inactivas al 50 % de opacidad y la
-/// activa con un punto del color principal.
+/// contenido e iconos de 40; la pestaña activa al 100 % y las demás al 50 %
+/// de opacidad, sin más marcas.
 class NexoBottomNavigation extends StatelessWidget {
   const NexoBottomNavigation({
     super.key,
@@ -70,7 +66,6 @@ class _NavigationButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final NexoColors colors = context.colors;
     return Semantics(
       selected: selected,
       button: true,
@@ -81,29 +76,15 @@ class _NavigationButton extends StatelessWidget {
         excludeFromSemantics: true,
         child: InkWell(
           onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              AnimatedOpacity(
-                opacity: selected ? 1 : 0.5,
-                duration: _duration,
-                child: Icon(
-                  selected ? item.selectedIcon : item.icon,
-                  size: NexoSizes.icon,
-                  color: colors.textPrimary,
-                ),
+          child: Center(
+            child: AnimatedOpacity(
+              opacity: selected ? 1 : 0.5,
+              duration: _duration,
+              child: SizedBox.square(
+                dimension: NexoSizes.navigationIcon,
+                child: Center(child: item.icon),
               ),
-              const SizedBox(height: 6),
-              AnimatedContainer(
-                duration: _duration,
-                width: 5,
-                height: 5,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: selected ? colors.primary : Colors.transparent,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

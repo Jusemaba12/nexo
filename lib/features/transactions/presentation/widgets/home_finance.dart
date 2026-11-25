@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -21,6 +22,7 @@ import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Pide el saldo que muestra el banco y lo confirma para [account]. En una
 /// tarjeta se pide lo que se debe y se guarda en negativo.
@@ -105,12 +107,12 @@ class HomeNoAccount extends StatelessWidget {
     return NexoCard(
       elevated: true,
       child: NexoEmptyState(
-        icon: Icons.account_balance_wallet_rounded,
+        icon: FeatherIcons.pocket,
         title: l10n.homeSummaryEmptyTitle,
         message: l10n.homeSummaryEmptyMessage,
         action: NexoPrimaryButton(
           label: l10n.accountAdd,
-          icon: Icons.add_rounded,
+          icon: FeatherIcons.plus,
           onPressed: () => const AccountNewRoute().push(context),
         ),
       ),
@@ -118,16 +120,26 @@ class HomeNoAccount extends StatelessWidget {
   }
 }
 
-/// Saldo del hogar (la tarjeta de saldo del Figma): total conciliado, desde
-/// cuándo y actualizarlo con el del banco. Con tarjetas de crédito el total
-/// es el neto, y debajo se ve lo disponible y lo que se debe.
-class HomeBalanceCard extends ConsumerWidget {
+/// Saldo del hogar, como la tarjeta «Balance» del Figma: la cartera 3D
+/// sobresale arriba a la izquierda y el saldo va a la derecha, con su
+/// etiqueta encima. Con tarjetas de crédito el total es el neto y debajo se
+/// ve lo disponible y lo que se debe. Los últimos movimientos van justo
+/// debajo, en el mismo bloque ([HomeBalanceGroup]).
+class HomeBalanceCard extends StatelessWidget {
   const HomeBalanceCard({super.key, required this.snapshot});
 
   final FinancialSnapshot snapshot;
 
+  /// Lo que la cartera sube por encima de la tarjeta; quien la pone deja
+  /// ese espacio arriba.
+  static const double walletRise = _walletRise;
+
+  /// La cartera del Figma: 100 × 100, 15 por encima de la tarjeta.
+  static const double _wallet = 100;
+  static const double _walletRise = 15;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
     final List<FinancialAccount> accounts = snapshot.accounts;
@@ -140,64 +152,122 @@ class HomeBalanceCard extends ConsumerWidget {
           (DateTime? latest, DateTime at) =>
               latest == null || at.isAfter(latest) ? at : latest,
         );
-    return NexoCard(
-      elevated: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            hasCards ? l10n.homeNetLabel : l10n.homeBalanceLabel,
-            style: NexoTypography.label.copyWith(color: colors.textSecondary),
+    return Stack(
+      clipBehavior: Clip.none,
+      children: <Widget>[
+        NexoCard(
+          elevated: true,
+          padding: const EdgeInsets.fromLTRB(
+            _wallet + NexoSizes.gap,
+            NexoSizes.cardPadding,
+            NexoSizes.cardPadding,
+            NexoSizes.cardPadding,
           ),
-          const SizedBox(height: NexoSizes.gap),
-          NexoAmount(money: snapshot.total, showDecimals: false),
-          if (hasCards) ...<Widget>[
-            const SizedBox(height: NexoSizes.gap * 1.5),
-            Row(
-              children: <Widget>[
-                _Figure(
-                  label: l10n.homeAvailableLabel,
-                  amount: snapshot.available,
-                  color: colors.textPrimary,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: <Widget>[
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  hasCards ? l10n.homeNetLabel : l10n.homeBalanceLabel,
+                  style: NexoTypography.label.copyWith(
+                    color: colors.textSecondary,
+                  ),
                 ),
-                _Figure(
-                  label: l10n.homeCardDebtLabel,
-                  amount: snapshot.creditDebt,
-                  color: snapshot.creditDebt.isPositive
-                      ? colors.error
-                      : colors.textPrimary,
+              ),
+              const SizedBox(height: NexoSizes.small),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: NexoAmount(money: snapshot.total, showDecimals: false),
+              ),
+              if (hasCards) ...<Widget>[
+                const SizedBox(height: NexoSizes.gap),
+                Row(
+                  children: <Widget>[
+                    _Figure(
+                      label: l10n.homeAvailableLabel,
+                      amount: snapshot.available,
+                      color: colors.textPrimary,
+                    ),
+                    _Figure(
+                      label: l10n.homeCardDebtLabel,
+                      amount: snapshot.creditDebt,
+                      color: snapshot.creditDebt.isPositive
+                          ? colors.error
+                          : colors.textPrimary,
+                    ),
+                  ],
                 ),
               ],
-            ),
-          ],
-          const SizedBox(height: NexoSizes.gap),
-          Text(
-            confirmed == null
-                ? l10n.homeBalanceAccounts(accounts.length)
-                : l10n.homeBalanceConfirmed(
-                    dayLabel(
-                      l10n,
-                      day: confirmed.toLocal(),
-                      today: snapshot.today,
-                    ),
-                    accounts.length,
-                  ),
-            style: NexoTypography.label.copyWith(color: colors.textSecondary),
+              const SizedBox(height: NexoSizes.small),
+              Text(
+                confirmed == null
+                    ? l10n.homeBalanceAccounts(accounts.length)
+                    : l10n.homeBalanceConfirmed(
+                        dayLabel(
+                          l10n,
+                          day: confirmed.toLocal(),
+                          today: snapshot.today,
+                        ),
+                        accounts.length,
+                      ),
+                textAlign: TextAlign.end,
+                style: NexoTypography.label.copyWith(
+                  color: colors.textSecondary,
+                ),
+              ),
+            ],
           ),
-          if (accounts.length == 1) ...<Widget>[
-            const SizedBox(height: NexoSizes.gap),
-            TextButton.icon(
-              style: TextButton.styleFrom(padding: EdgeInsets.zero),
-              onPressed: () =>
-                  confirmAccountBalance(context, ref, account: accounts.single),
-              icon: const Icon(Icons.sync_rounded, size: 18),
-              label: Text(l10n.balanceUpdate),
+        ),
+        const PositionedDirectional(
+          start: NexoSizes.gap,
+          top: -_walletRise,
+          child: ExcludeSemantics(
+            child: Image(
+              image: AssetImage('assets/figma/illustrations/wallet.png'),
+              width: _wallet,
+              height: _wallet,
             ),
-          ],
-        ],
-      ),
+          ),
+        ),
+      ],
     );
   }
+}
+
+/// El bloque del Figma: la tarjeta de saldo encima de la lista de los
+/// últimos movimientos, sobre la superficie de lista.
+class HomeBalanceGroup extends StatelessWidget {
+  const HomeBalanceGroup({
+    super.key,
+    required this.snapshot,
+    required this.transactions,
+  });
+
+  final FinancialSnapshot snapshot;
+  final List<Transaction> transactions;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: HomeBalanceCard.walletRise),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: BorderRadius.circular(NexoSizes.radiusList),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          HomeBalanceCard(snapshot: snapshot),
+          HomeRecentTransactions(
+            transactions: transactions,
+            accounts: snapshot.accounts,
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Una cifra con su nombre encima, a la mitad del ancho.
@@ -235,34 +305,74 @@ class _Figure extends StatelessWidget {
   );
 }
 
-/// Acción principal (como «Schedule a new payment» del Figma).
+/// Acción principal, como «Schedule a new payment» del Figma: el «+» en un
+/// círculo oscuro, el texto en dos líneas y el recibo 3D que sobresale
+/// arriba a la derecha.
 class HomeAddTransaction extends StatelessWidget {
   const HomeAddTransaction({super.key});
+
+  /// Medidas del Figma: tarjeta de 105, recibo de 130 que sube 30 y sale 20
+  /// por la derecha. Arriba solo se reserva [_space]: el recibo puede
+  /// invadir el hueco entre bloques, como en el Figma.
+  static const double _height = 105;
+  static const double _receipt = 130;
+  static const double _receiptRise = 30;
+  static const double _receiptOut = 20;
+  static const double _space = 17;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    return NexoCard(
-      elevated: true,
-      onTap: () => const TransactionNewRoute().push(context),
-      child: Row(
+    return Padding(
+      padding: const EdgeInsets.only(top: _space),
+      child: Stack(
+        clipBehavior: Clip.none,
         children: <Widget>[
-          Container(
-            width: NexoSizes.avatar,
-            height: NexoSizes.avatar,
-            decoration: BoxDecoration(
-              color: colors.textPrimary,
-              shape: BoxShape.circle,
+          NexoCard(
+            elevated: true,
+            onTap: () => const TransactionNewRoute().push(context),
+            padding: const EdgeInsets.fromLTRB(
+              NexoSizes.gutter,
+              0,
+              _receipt - _receiptOut,
+              0,
             ),
-            child: Icon(Icons.add_rounded, color: colors.background, size: 30),
+            child: SizedBox(
+              height: _height,
+              child: Row(
+                children: <Widget>[
+                  const NexoFigmaIconView(
+                    icon: NexoFigmaIcon.plusCircle,
+                    size: NexoSizes.avatar,
+                  ),
+                  const SizedBox(
+                    width: NexoSizes.blockGap - NexoSizes.hairline,
+                  ),
+                  Expanded(
+                    child: Text(
+                      l10n.homeAddTransaction,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: NexoTypography.cardTitle.copyWith(
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(width: NexoSizes.blockGap),
-          Expanded(
-            child: Text(
-              l10n.homeAddTransaction,
-              style: NexoTypography.cardTitle.copyWith(
-                color: colors.textPrimary,
+          const PositionedDirectional(
+            end: -_receiptOut,
+            top: -_receiptRise,
+            child: IgnorePointer(
+              child: ExcludeSemantics(
+                child: Image(
+                  image: AssetImage('assets/figma/illustrations/receipt.png'),
+                  width: _receipt,
+                  height: _receipt,
+                ),
               ),
             ),
           ),
@@ -428,8 +538,8 @@ class HomeRecentTransactions extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.homeRecentTitle,
-                  style: NexoTypography.cardTitle.copyWith(
-                    color: colors.textPrimary,
+                  style: NexoTypography.label.copyWith(
+                    color: colors.textSecondary,
                   ),
                 ),
               ),

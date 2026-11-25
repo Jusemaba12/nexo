@@ -1,11 +1,13 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
-/// Puntos del PIN (pantalla 1 del Figma): rellenos los [filled] primeros.
-/// Con [error] se pintan del color de error.
+/// Puntos del PIN (pantalla 1 del Figma): rellenos y separados; los
+/// [filled] primeros en el color del texto y los demás en gris (#7C7C7C en
+/// oscuro). Con [error] se pintan del color de error.
 class NexoPinDots extends StatelessWidget {
   const NexoPinDots({
     super.key,
@@ -22,10 +24,22 @@ class NexoPinDots extends StatelessWidget {
   final String label;
   final bool error;
 
+  /// Figma: puntos de unos 14 con 62 entre centros.
+  static const double _dot = 14;
+  static const double _gap = 48;
+
+  /// Gris de los puntos vacíos entre el fondo y el texto secundario.
+  static const double _emptyMix = 0.55;
+
   @override
   Widget build(BuildContext context) {
     final NexoColors colors = context.colors;
     final Color color = error ? colors.error : colors.textPrimary;
+    final Color empty = Color.lerp(
+      colors.background,
+      colors.textSecondary,
+      _emptyMix,
+    )!;
     return Semantics(
       label: label,
       liveRegion: true,
@@ -36,13 +50,12 @@ class NexoPinDots extends StatelessWidget {
             for (int i = 0; i < length; i++)
               AnimatedContainer(
                 duration: const Duration(milliseconds: 120),
-                margin: const EdgeInsets.symmetric(horizontal: 8),
-                width: 14,
-                height: 14,
+                margin: const EdgeInsets.symmetric(horizontal: _gap / 2),
+                width: _dot,
+                height: _dot,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: i < filled ? color : Colors.transparent,
-                  border: Border.all(color: color, width: 1.5),
+                  color: i < filled || error ? color : empty,
                 ),
               ),
           ],
@@ -71,7 +84,9 @@ class NexoPinPad extends StatelessWidget {
   final VoidCallback onDelete;
   final String deleteLabel;
   final VoidCallback? onBiometrics;
-  final IconData? biometricsIcon;
+
+  /// Icono de la huella o del rostro (Face ID del Figma).
+  final Widget? biometricsIcon;
   final String? biometricsLabel;
   final bool enabled;
 
@@ -84,11 +99,11 @@ class NexoPinPad extends StatelessWidget {
       child: Text(value),
     );
     final Widget biometrics = switch ((onBiometrics, biometricsIcon)) {
-      (final VoidCallback onTap?, final IconData icon?) => _PadKey(
+      (final VoidCallback onTap?, final Widget icon?) => _PadKey(
         label: biometricsLabel ?? '',
         enabled: enabled,
         onTap: onTap,
-        child: Icon(icon, size: NexoSizes.icon),
+        child: icon,
       ),
       _ => const SizedBox.square(dimension: _PadKey.size),
     };
@@ -106,7 +121,7 @@ class NexoPinPad extends StatelessWidget {
             label: deleteLabel,
             enabled: enabled,
             onTap: onDelete,
-            child: const Icon(Icons.backspace_outlined, size: 26),
+            child: const Icon(FeatherIcons.delete, size: NexoSizes.icon),
           ),
           digit('0'),
           biometrics,
@@ -116,7 +131,7 @@ class NexoPinPad extends StatelessWidget {
   }
 
   Widget _row(List<Widget> keys) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
+    padding: EdgeInsets.zero,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: keys,
@@ -162,7 +177,7 @@ class _PadKey extends StatelessWidget {
                 : null,
             child: Center(
               child: DefaultTextStyle.merge(
-                style: NexoTypography.greeting.copyWith(
+                style: NexoTypography.pinDigit.copyWith(
                   color: colors.textPrimary,
                 ),
                 child: IconTheme.merge(

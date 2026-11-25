@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/goals/domain/entities/goal.dart';
@@ -40,7 +41,7 @@ class HomeGoalsCard extends ConsumerWidget {
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+              Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
             ],
           ),
           for (final Goal g in goals.take(_shown))

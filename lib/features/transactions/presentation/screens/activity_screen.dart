@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
@@ -16,14 +17,13 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Actividad: los movimientos del hogar por día, con filtros por tipo y
@@ -63,16 +63,13 @@ class ActivityScreen extends ConsumerWidget {
     final Widget header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            const NexoMenuButton(),
-            Expanded(child: NexoScreenHeader(title: l10n.tabActivity)),
-            NexoHeaderButton(
-              icon: Icons.add_rounded,
-              tooltip: l10n.transactionAdd,
-              onPressed: () => const TransactionNewRoute().push(context),
-            ),
-          ],
+        NexoTabHeader(
+          title: l10n.tabActivity,
+          action: NexoHeaderButton(
+            icon: FeatherIcons.plus,
+            tooltip: l10n.transactionAdd,
+            onPressed: () => const TransactionNewRoute().push(context),
+          ),
         ),
         const BankReviewBanner(),
       ],
@@ -120,12 +117,12 @@ class ActivityScreen extends ConsumerWidget {
         onRefresh: refresh,
         header: header,
         fill: NexoEmptyState(
-          icon: Icons.receipt_long_rounded,
+          icon: FeatherIcons.fileText,
           title: l10n.activityEmptyTitle,
           message: l10n.activityEmptyMessage,
           action: NexoPrimaryButton(
             label: l10n.transactionAdd,
-            icon: Icons.add_rounded,
+            icon: FeatherIcons.plus,
             onPressed: () => const TransactionNewRoute().push(context),
           ),
         ),
@@ -188,7 +185,7 @@ class ActivityScreen extends ConsumerWidget {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: l10n.activitySearchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
+                prefixIcon: const Icon(FeatherIcons.search),
               ),
             ),
             const SizedBox(height: NexoSizes.gap),
@@ -225,7 +222,7 @@ class ActivityScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.only(top: NexoSizes.blockGap),
             child: NexoEmptyState(
-              icon: Icons.search_off_rounded,
+              icon: FeatherIcons.search,
               title: l10n.activityNoResultsTitle,
               message: l10n.activityNoResultsMessage,
             ),

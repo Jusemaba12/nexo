@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
@@ -92,7 +93,7 @@ class LoanDateTile extends StatelessWidget {
     return NexoCard(
       padding: EdgeInsets.zero,
       child: ListTile(
-        leading: const Icon(Icons.event_outlined),
+        leading: const Icon(FeatherIcons.calendar),
         title: Text(label),
         subtitle: Text(
           date == null
@@ -101,11 +102,11 @@ class LoanDateTile extends StatelessWidget {
         ),
         trailing: date != null && onClear != null
             ? IconButton(
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(FeatherIcons.x),
                 tooltip: l10n.loanDueClear,
                 onPressed: onClear,
               )
-            : const Icon(Icons.chevron_right_rounded),
+            : const Icon(FeatherIcons.chevronRight),
         onTap: onTap,
       ),
     );

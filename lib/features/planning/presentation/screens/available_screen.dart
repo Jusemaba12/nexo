@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -101,7 +102,7 @@ class AvailableScreen extends ConsumerWidget {
                 children: <Widget>[
                   for (final Reservation r in value.reservations)
                     ListTile(
-                      leading: const Icon(Icons.person_outline_rounded),
+                      leading: const Icon(FeatherIcons.user),
                       title: Text(
                         l10n.distributionPersonal(
                           (r.memberName ?? '').isEmpty
@@ -150,7 +151,7 @@ class AvailableScreen extends ConsumerWidget {
           const SizedBox(height: NexoSizes.blockGap),
           NexoPrimaryButton(
             label: l10n.incomeAdd,
-            icon: Icons.add_rounded,
+            icon: FeatherIcons.plus,
             onPressed: () => const IncomeNewRoute().push<void>(context),
           ),
           const SizedBox(height: NexoSizes.gap),
@@ -176,7 +177,7 @@ class AvailableScreen extends ConsumerWidget {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: FeatherIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),

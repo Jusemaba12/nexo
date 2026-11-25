@@ -109,12 +109,12 @@ void main() {
     WidgetTester tester,
   ) async {
     await pumpNexoApp(tester);
-    expect(find.text(_locked), findsOneWidget);
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
     expect(find.text(_home), findsNothing);
     expect(find.bySemanticsLabel('0 de 4 dígitos'), findsOneWidget);
 
     await typePin(tester, testPin);
-    expect(find.text(_locked), findsNothing);
+    expect(find.bySemanticsLabel(_locked), findsNothing);
     expect(find.text(_home), findsOneWidget);
   });
 
@@ -129,7 +129,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text(_locked), findsOneWidget);
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
   });
 
   testWidgets('con Face ID activado lo pide al abrir', (
@@ -159,7 +159,7 @@ void main() {
       lock: InMemoryLockRepository(pin: testPin, biometrics: true),
       biometrics: biometrics,
     );
-    expect(find.text(_locked), findsOneWidget);
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
     biometrics.succeeds = true;
     await tester.tap(find.bySemanticsLabel('Usar huella'));
     await tester.pumpAndSettle();
@@ -176,7 +176,7 @@ void main() {
     expect(find.text(_home), findsOneWidget);
 
     await _background(tester, away: const Duration(minutes: 2));
-    expect(find.text(_locked), findsOneWidget);
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
   });
 
   testWidgets('fuera de primer plano tapa la app', (WidgetTester tester) async {

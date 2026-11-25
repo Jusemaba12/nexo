@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -37,7 +38,7 @@ class HomeAccounts extends ConsumerWidget {
             ),
             TextButton.icon(
               onPressed: () => const AccountNewRoute().push<void>(context),
-              icon: const Icon(Icons.add_rounded, size: 18),
+              icon: const Icon(FeatherIcons.plus, size: 18),
               label: Text(l10n.accountAdd),
             ),
           ],

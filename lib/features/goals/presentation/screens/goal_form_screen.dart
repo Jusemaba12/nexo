@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -208,7 +209,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
             children: <Widget>[
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.close_rounded,
+                  icon: FeatherIcons.x,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -293,7 +294,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
               NexoCard(
                 padding: EdgeInsets.zero,
                 child: ListTile(
-                  leading: const Icon(Icons.event_outlined),
+                  leading: const Icon(FeatherIcons.calendar),
                   title: Text(l10n.goalDateLabel),
                   subtitle: Text(
                     date == null
@@ -301,10 +302,10 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                         : dayLabel(l10n, day: date, today: _today),
                   ),
                   trailing: date == null
-                      ? const Icon(Icons.chevron_right_rounded)
+                      ? const Icon(FeatherIcons.chevronRight)
                       : IconButton(
                           tooltip: l10n.goalClearDate,
-                          icon: const Icon(Icons.close_rounded),
+                          icon: const Icon(FeatherIcons.x),
                           onPressed: _busy
                               ? null
                               : () => setState(() => _date = null),
@@ -339,7 +340,7 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
                 const SizedBox(height: NexoSizes.gap * 1.5),
                 NexoSecondaryButton(
                   label: l10n.goalArchive,
-                  icon: Icons.archive_outlined,
+                  icon: FeatherIcons.archive,
                   onPressed: _busy ? null : () => _archive(editing),
                 ),
               ],

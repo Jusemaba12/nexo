@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
@@ -6,6 +7,7 @@ import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_state.dart';
 import 'package:nexo/features/auth/presentation/widgets/pin_entry.dart';
+import 'package:nexo/features/auth/presentation/widgets/pin_hero.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
@@ -28,6 +30,21 @@ class LockScreen extends ConsumerStatefulWidget {
 }
 
 class _LockScreenState extends ConsumerState<LockScreen> {
+  /// Alto que necesitan los puntos, el mensaje, el teclado y el enlace.
+  static const double _keypadSpace = 540;
+  static const double _heroMin = 160;
+  static const double _heroMax = 380;
+
+  bool _precached = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_precached) return;
+    _precached = true;
+    PinHero.precache(context);
+  }
+
   /// Mensaje de la última huella o rostro fallidos.
   String? _biometricError;
   int _attempt = 0;
@@ -79,7 +96,6 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
     final AppLockState? lock = ref.watch(appLockControllerProvider).value;
     final BiometricKind? kind = lock != null && lock.biometricUnlock
         ? lock.biometricKind
@@ -87,6 +103,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final String? method = kind == null
         ? null
         : biometricName(l10n, kind: kind, platform: Theme.of(context).platform);
+    // El encabezado del Figma ocupa lo que dejan los puntos y el teclado.
+    final double heroHeight = (MediaQuery.sizeOf(context).height - _keypadSpace)
+        .clamp(_heroMin, _heroMax);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -98,28 +117,17 @@ class _LockScreenState extends ConsumerState<LockScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Container(
-                  width: 88,
-                  height: 88,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceElevated,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.lock_rounded,
-                    size: 40,
-                    color: colors.textPrimary,
-                  ),
-                ),
+                PinHero(height: heroHeight),
                 const SizedBox(height: NexoSizes.blockGap),
                 PinEntry(
                   key: ValueKey<int>(_attempt),
                   title: l10n.lockTitle,
                   subtitle: l10n.lockSubtitle,
+                  showHeading: false,
                   initialError: _biometricError,
                   onCompleted: _pin,
                   onBiometrics: kind == null ? null : _biometrics,
-                  biometricsIcon: kind == null ? null : biometricIcon(kind),
+                  biometricsIcon: kind == null ? null : biometricPadIcon(kind),
                   biometricsLabel: method == null
                       ? null
                       : l10n.lockUseBiometrics(method),
@@ -191,7 +199,7 @@ class _ForgotPinState extends ConsumerState<_ForgotPin> {
         const SizedBox(height: NexoSizes.blockGap),
         NexoPrimaryButton(
           label: l10n.unlinkDevice,
-          icon: Icons.logout_rounded,
+          icon: FeatherIcons.logOut,
           loading: _busy,
           onPressed: _unlink,
         ),

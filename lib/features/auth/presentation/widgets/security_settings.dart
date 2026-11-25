@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
@@ -59,7 +60,7 @@ class SecuritySettings extends ConsumerWidget {
         children: <Widget>[
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.lock_outline_rounded),
+            leading: const Icon(FeatherIcons.lock),
             title: Text(l10n.settingsPinLock),
             subtitle: Text(l10n.settingsPinLockOn(pinLength)),
           ),
@@ -82,9 +83,9 @@ class SecuritySettings extends ConsumerWidget {
             ),
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.password_rounded),
+            leading: const Icon(FeatherIcons.key),
             title: Text(l10n.settingsChangePin),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const Icon(FeatherIcons.chevronRight),
             onTap: () => const PinChangeRoute().push(context),
           ),
         ],

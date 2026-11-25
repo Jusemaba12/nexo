@@ -26,14 +26,16 @@ abstract final class NexoTypography {
     height: 26 / 25,
   );
 
-  /// Cifra principal: 30/36 con dígitos tabulares. Los decimales se dibujan
-  /// al [decimalsScale] del tamaño.
+  /// Cifra principal, como el «Balance» del Figma: Poppins SemiBold 30/36
+  /// con interletrado 0,9. Es una cifra sola, así que no necesita dígitos
+  /// tabulares (las listas usan [listAmount], en Open Sans). Los decimales se
+  /// dibujan al [decimalsScale] del tamaño.
   static const TextStyle amount = TextStyle(
-    fontFamily: body,
+    fontFamily: display,
     fontWeight: FontWeight.w600,
     fontSize: 30,
     height: 36 / 30,
-    fontFeatures: _tabular,
+    letterSpacing: 0.9,
   );
 
   /// Tamaño de los decimales frente a la cifra.
@@ -81,6 +83,15 @@ abstract final class NexoTypography {
     fontWeight: FontWeight.w500,
     fontSize: 12,
     height: 14 / 12,
+  );
+
+  /// Teclado del PIN (Figma): Poppins SemiBold 32, interletrado 0,96.
+  static const TextStyle pinDigit = TextStyle(
+    fontFamily: display,
+    fontWeight: FontWeight.w600,
+    fontSize: 32,
+    height: 1,
+    letterSpacing: 0.96,
   );
 
   /// Botones: Poppins SemiBold 16.

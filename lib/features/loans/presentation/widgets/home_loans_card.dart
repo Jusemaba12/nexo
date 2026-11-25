@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/loans/domain/entities/loan.dart';
@@ -31,7 +32,7 @@ class HomeLoansCard extends ConsumerWidget {
       onTap: () => const LoansRoute().push<void>(context),
       child: Row(
         children: <Widget>[
-          Icon(Icons.handshake_outlined, color: colors.textPrimary),
+          Icon(FeatherIcons.users, color: colors.textPrimary),
           const SizedBox(width: NexoSizes.gap * 1.5),
           Expanded(
             child: Column(

@@ -2194,9 +2194,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get drawerOpen => 'Abrir menú';
 
   @override
-  String get drawerSections => 'Secciones';
-
-  @override
   String get drawerProfile => 'Ver su perfil';
 
   @override

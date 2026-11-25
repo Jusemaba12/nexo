@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -260,7 +261,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                 for (final Loan loan in open)
                   Builder(
                     builder: (BuildContext context) => ListTile(
-                      leading: const Icon(Icons.handshake_outlined),
+                      leading: const Icon(FeatherIcons.users),
                       title: Text(loan.borrower),
                       subtitle: Text(
                         <String>[
@@ -367,9 +368,9 @@ class TransactionDetailScreen extends ConsumerWidget {
               children: <Widget>[
                 if (loan != null)
                   ListTile(
-                    leading: const Icon(Icons.handshake_outlined),
+                    leading: const Icon(FeatherIcons.users),
                     title: Text(l10n.transactionLoanLink(loan.borrower)),
-                    trailing: const Icon(Icons.chevron_right_rounded),
+                    trailing: const Icon(FeatherIcons.chevronRight),
                     onTap: () =>
                         LoanDetailRoute(id: loan.id).push<void>(context),
                   ),
@@ -387,22 +388,22 @@ class TransactionDetailScreen extends ConsumerWidget {
                     ),
                     trailing: t.isReversed
                         ? null
-                        : const Icon(Icons.chevron_right_rounded),
+                        : const Icon(FeatherIcons.chevronRight),
                     onTap: t.isReversed
                         ? null
                         : () => _changeCategory(context, ref, transaction: t),
                   ),
                 ListTile(
-                  leading: const Icon(Icons.notes_rounded),
+                  leading: const Icon(FeatherIcons.alignLeft),
                   title: Text(l10n.transactionNoteLabel),
                   subtitle: Text(
                     t.note.isEmpty ? l10n.transactionNoNote : t.note,
                   ),
-                  trailing: const Icon(Icons.edit_outlined),
+                  trailing: const Icon(FeatherIcons.edit2),
                   onTap: () => _editNote(context, ref, transaction: t),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.event_outlined),
+                  leading: const Icon(FeatherIcons.calendar),
                   title: Text(l10n.transactionDateLabel),
                   subtitle: Text(
                     dayLabel(
@@ -432,7 +433,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                     subtitle: Text(_accountLine(account)),
                   ),
                 ListTile(
-                  leading: const Icon(Icons.input_rounded),
+                  leading: const Icon(FeatherIcons.logIn),
                   title: Text(l10n.transactionSourceLabel),
                   subtitle: Text(sourceLabel(l10n, t.source)),
                 ),
@@ -444,7 +445,7 @@ class TransactionDetailScreen extends ConsumerWidget {
             const SizedBox(height: NexoSizes.blockGap),
             NexoPrimaryButton(
               label: l10n.distributionPrepare,
-              icon: Icons.auto_awesome_rounded,
+              icon: FeatherIcons.zap,
               onPressed: () => _distribute(context, ref, transaction: t),
             ),
           ],
@@ -453,7 +454,7 @@ class TransactionDetailScreen extends ConsumerWidget {
             const SizedBox(height: NexoSizes.blockGap),
             NexoSecondaryButton(
               label: l10n.convertTransfer,
-              icon: Icons.swap_horiz_rounded,
+              icon: FeatherIcons.repeat,
               onPressed: () => _convert(
                 context,
                 ref,
@@ -469,7 +470,7 @@ class TransactionDetailScreen extends ConsumerWidget {
             const SizedBox(height: NexoSizes.blockGap),
             NexoSecondaryButton(
               label: l10n.transactionToLoan,
-              icon: Icons.handshake_outlined,
+              icon: FeatherIcons.users,
               onPressed: () =>
                   LoanNewRoute(transactionId: t.id).push<void>(context),
             ),
@@ -478,7 +479,7 @@ class TransactionDetailScreen extends ConsumerWidget {
             const SizedBox(height: NexoSizes.blockGap),
             NexoSecondaryButton(
               label: l10n.transactionToRepayment,
-              icon: Icons.handshake_outlined,
+              icon: FeatherIcons.users,
               onPressed: () => _toRepayment(context, ref, transaction: t),
             ),
           ],
@@ -486,7 +487,7 @@ class TransactionDetailScreen extends ConsumerWidget {
             const SizedBox(height: NexoSizes.blockGap),
             NexoSecondaryButton(
               label: l10n.transactionReverse,
-              icon: Icons.undo_rounded,
+              icon: FeatherIcons.rotateCcw,
               onPressed: () => _reverse(context, ref, transaction: t),
             ),
           ],
@@ -502,7 +503,7 @@ class TransactionDetailScreen extends ConsumerWidget {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: FeatherIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),

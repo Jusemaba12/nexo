@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -153,7 +154,7 @@ class ObligationTile extends ConsumerWidget {
                       ref,
                       transactionId: suggestion.transactionId,
                     ),
-                    icon: const Icon(Icons.check_rounded, size: 18),
+                    icon: const Icon(FeatherIcons.check, size: 18),
                     label: Text(l10n.obligationConfirmSuggestion),
                   ),
                   TextButton(
@@ -165,7 +166,7 @@ class ObligationTile extends ConsumerWidget {
             ] else if (showActions && status != ObligationStatus.upcoming)
               TextButton.icon(
                 onPressed: () => _pay(context, ref),
-                icon: const Icon(Icons.check_rounded, size: 18),
+                icon: const Icon(FeatherIcons.check, size: 18),
                 label: Text(l10n.obligationMarkPaid),
               ),
           ],

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/obligations/domain/entities/obligation.dart';
@@ -47,7 +48,7 @@ class HomeObligationsCard extends ConsumerWidget {
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+              Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
             ],
           ),
           if (upcoming.isEmpty) ...<Widget>[

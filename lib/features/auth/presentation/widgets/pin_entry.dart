@@ -22,9 +22,14 @@ class PinEntry extends StatefulWidget {
     this.onBiometrics,
     this.biometricsIcon,
     this.biometricsLabel,
+    this.showHeading = true,
   });
 
   final String title;
+
+  /// Sin título ni subtítulo visibles (la pantalla de bloqueo del Figma solo
+  /// tiene los puntos); el título queda para los lectores de pantalla.
+  final bool showHeading;
   final String? subtitle;
 
   /// Mensaje que trae el paso anterior (p. ej. «Los PIN no coinciden»).
@@ -33,7 +38,7 @@ class PinEntry extends StatefulWidget {
   /// Devuelve el mensaje de error, o nulo si el PIN sirvió.
   final Future<String?> Function(String pin) onCompleted;
   final VoidCallback? onBiometrics;
-  final IconData? biometricsIcon;
+  final Widget? biometricsIcon;
   final String? biometricsLabel;
 
   @override
@@ -77,23 +82,29 @@ class _PinEntryState extends State<PinEntry> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Semantics(
-          header: true,
-          child: Text(
-            widget.title,
-            textAlign: TextAlign.center,
-            style: NexoTypography.cardTitle.copyWith(color: colors.textPrimary),
+        if (!widget.showHeading)
+          Semantics(header: true, label: widget.title, child: const SizedBox())
+        else
+          Semantics(
+            header: true,
+            child: Text(
+              widget.title,
+              textAlign: TextAlign.center,
+              style: NexoTypography.cardTitle.copyWith(
+                color: colors.textPrimary,
+              ),
+            ),
           ),
-        ),
-        if (widget.subtitle case final String subtitle?) ...<Widget>[
+        if (widget.showHeading && widget.subtitle != null) ...<Widget>[
           const SizedBox(height: NexoSizes.gap),
           Text(
-            subtitle,
+            widget.subtitle!,
             textAlign: TextAlign.center,
             style: NexoTypography.text.copyWith(color: colors.textSecondary),
           ),
         ],
-        const SizedBox(height: NexoSizes.blockGap + NexoSizes.gap),
+        if (widget.showHeading)
+          const SizedBox(height: NexoSizes.blockGap + NexoSizes.gap),
         NexoPinDots(
           length: pinLength,
           filled: _pin.length,

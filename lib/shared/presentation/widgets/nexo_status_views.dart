@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -32,7 +33,7 @@ class NexoErrorView extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Icon(Icons.error_outline_rounded, size: 40, color: colors.error),
+        Icon(FeatherIcons.alertCircle, size: 40, color: colors.error),
         const SizedBox(height: NexoSizes.gap),
         Text(
           message ?? context.l10n.genericError,
@@ -43,7 +44,7 @@ class NexoErrorView extends StatelessWidget {
           const SizedBox(height: NexoSizes.blockGap),
           NexoSecondaryButton(
             label: context.l10n.retry,
-            icon: Icons.refresh_rounded,
+            icon: FeatherIcons.refreshCw,
             onPressed: onRetry,
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +12,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/infrastructure/services/app_version.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Estado del `Scaffold` de las pestañas, para abrir el menú lateral desde
 /// cualquier pantalla (cada pantalla tiene su propio `Scaffold`).
@@ -22,7 +24,10 @@ class NexoMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    icon: const Icon(Icons.menu_rounded, size: NexoSizes.icon),
+    icon: const NexoFigmaIconView(
+      icon: NexoFigmaIcon.burger,
+      size: NexoSizes.icon * 0.75,
+    ),
     tooltip: context.l10n.drawerOpen,
     onPressed: () => tabsScaffoldKey.currentState?.openDrawer(),
   );
@@ -63,26 +68,26 @@ class NexoDrawer extends ConsumerWidget {
     final List<_Destination> primary = <_Destination>[
       (
         branch: homeBranch,
-        icon: Icons.home_outlined,
-        selectedIcon: Icons.home_rounded,
+        icon: FeatherIcons.grid,
+        selectedIcon: FeatherIcons.grid,
         label: l10n.tabHome,
       ),
       (
         branch: activityBranch,
-        icon: Icons.receipt_long_outlined,
-        selectedIcon: Icons.receipt_long_rounded,
+        icon: FeatherIcons.creditCard,
+        selectedIcon: FeatherIcons.creditCard,
         label: l10n.tabActivity,
       ),
       (
         branch: intelligenceBranch,
-        icon: Icons.auto_awesome_outlined,
-        selectedIcon: Icons.auto_awesome_rounded,
+        icon: FeatherIcons.pieChart,
+        selectedIcon: FeatherIcons.pieChart,
         label: l10n.tabIntelligence,
       ),
       (
         branch: goalsBranch,
-        icon: Icons.flag_outlined,
-        selectedIcon: Icons.flag_rounded,
+        icon: FeatherIcons.target,
+        selectedIcon: FeatherIcons.target,
         label: l10n.tabGoals,
       ),
     ];
@@ -114,10 +119,7 @@ class NexoDrawer extends ConsumerWidget {
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: IconButton(
-                        icon: const Icon(
-                          Icons.close_rounded,
-                          size: NexoSizes.icon,
-                        ),
+                        icon: const Icon(FeatherIcons.x, size: NexoSizes.icon),
                         tooltip: MaterialLocalizations.of(context)
                             .closeButtonTooltip,
                         onPressed: () => Navigator.of(context).pop(),
@@ -130,7 +132,6 @@ class NexoDrawer extends ConsumerWidget {
                       },
                     ),
                     const SizedBox(height: NexoSizes.blockGap * 1.5),
-                    _SectionLabel(text: l10n.drawerSections),
                     for (final _Destination d in primary)
                       _DrawerItem(
                         icon: d.icon,
@@ -142,8 +143,8 @@ class NexoDrawer extends ConsumerWidget {
                     // Préstamos no es una pestaña: se abre encima, con su
                     // propio botón para volver.
                     _DrawerItem(
-                      icon: Icons.handshake_outlined,
-                      selectedIcon: Icons.handshake_rounded,
+                      icon: FeatherIcons.users,
+                      selectedIcon: FeatherIcons.users,
                       label: l10n.loansTitle,
                       selected: false,
                       onTap: () {
@@ -154,8 +155,8 @@ class NexoDrawer extends ConsumerWidget {
                     const SizedBox(height: NexoSizes.gap),
                     Divider(color: colors.surface, height: NexoSizes.blockGap),
                     _DrawerItem(
-                      icon: Icons.settings_outlined,
-                      selectedIcon: Icons.settings_rounded,
+                      icon: FeatherIcons.settings,
+                      selectedIcon: FeatherIcons.settings,
                       label: l10n.tabSettings,
                       selected: shell.currentIndex == settingsBranch,
                       onTap: () => _go(context, branch: settingsBranch),
@@ -226,7 +227,7 @@ class _DrawerHeader extends ConsumerWidget {
                         ),
                       ),
                       child: Icon(
-                        Icons.edit_outlined,
+                        FeatherIcons.edit2,
                         size: NexoSizes.iconSmall,
                         color: colors.textPrimary,
                       ),
@@ -264,25 +265,8 @@ class _DrawerHeader extends ConsumerWidget {
   }
 }
 
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(
-      left: NexoSizes.gap * 1.2,
-      bottom: NexoSizes.gap * 0.6,
-    ),
-    child: Text(
-      text,
-      style: NexoTypography.label.copyWith(color: context.colors.textSecondary),
-    ),
-  );
-}
-
-/// Opción del menú; la activa va resaltada con el color principal.
+/// Opción del menú como en el Figma: icono Feather de 24 y texto Open Sans
+/// de 16 en gris claro, sin fondo. La activa va en blanco y en negrita.
 class _DrawerItem extends StatelessWidget {
   const _DrawerItem({
     required this.icon,
@@ -298,45 +282,41 @@ class _DrawerItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// Filas del Figma: una cada 50.
+  static const double _rowHeight = 50;
+
   @override
   Widget build(BuildContext context) {
     final NexoColors colors = context.colors;
-    // Superficies neutras como en el Figma: la activa se distingue con el
-    // fondo de lista, el icono en el color principal y el texto en negrita.
-    final Color iconColor = selected ? colors.primary : colors.textPrimary;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: NexoSizes.hairline),
-      child: Semantics(
-        selected: selected,
-        button: true,
-        child: Material(
-          color: selected ? colors.surface : Colors.transparent,
-          borderRadius: BorderRadius.circular(NexoSizes.radiusList),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(NexoSizes.radiusList),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: NexoSizes.gap * 1.2,
-                vertical: NexoSizes.gap,
-              ),
-              child: Row(
-                children: <Widget>[
-                  Icon(selected ? selectedIcon : icon, color: iconColor),
-                  const SizedBox(width: NexoSizes.gap * 1.4),
-                  Expanded(
-                    child: Text(
-                      label,
-                      style: NexoTypography.text.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: selected
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                      ),
+    final Color color = selected ? colors.textPrimary : colors.textSecondary;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(NexoSizes.radiusList),
+        onTap: onTap,
+        child: SizedBox(
+          height: _rowHeight,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: NexoSizes.small),
+            child: Row(
+              children: <Widget>[
+                Icon(
+                  selected ? selectedIcon : icon,
+                  size: NexoSizes.featherIcon,
+                  color: color,
+                ),
+                const SizedBox(width: NexoSizes.blockGap),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: NexoTypography.text.copyWith(
+                      color: color,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

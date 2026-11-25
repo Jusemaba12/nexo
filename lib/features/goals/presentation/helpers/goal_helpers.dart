@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/goals/domain/entities/goal.dart';
 import 'package:nexo/features/goals/domain/failures/goal_failures.dart';
@@ -15,12 +16,12 @@ String goalKindLabel(AppLocalizations l10n, GoalKind kind) => switch (kind) {
 };
 
 IconData goalKindIcon(GoalKind kind) => switch (kind) {
-  GoalKind.emergency => Icons.health_and_safety_outlined,
-  GoalKind.travel => Icons.flight_takeoff_rounded,
-  GoalKind.housing => Icons.home_outlined,
-  GoalKind.vehicle => Icons.directions_car_outlined,
-  GoalKind.purchase => Icons.shopping_bag_outlined,
-  GoalKind.custom => Icons.flag_outlined,
+  GoalKind.emergency => FeatherIcons.shield,
+  GoalKind.travel => FeatherIcons.globe,
+  GoalKind.housing => FeatherIcons.grid,
+  GoalKind.vehicle => FeatherIcons.truck,
+  GoalKind.purchase => FeatherIcons.shoppingBag,
+  GoalKind.custom => FeatherIcons.flag,
 };
 
 String goalFailureMessage(AppLocalizations l10n, {required Failure failure}) =>

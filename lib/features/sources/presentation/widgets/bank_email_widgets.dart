@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/sources/domain/entities/email_sync_status.dart';
@@ -10,6 +11,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 EmailSyncStatus _status(WidgetRef ref) =>
     ref.watch(bankEmailControllerProvider).value?.status ??
@@ -27,12 +29,12 @@ class BankEmailSettings extends ConsumerWidget {
       padding: EdgeInsets.zero,
       child: ListTile(
         contentPadding: NexoSizes.tilePadding,
-        leading: const Icon(Icons.mail_outline_rounded),
+        leading: const Icon(FeatherIcons.mail),
         title: Text(l10n.bankEmailTitle),
         subtitle: Text(
           status.hasKey ? l10n.bankEmailConnected : l10n.bankEmailNotConnected,
         ),
-        trailing: const Icon(Icons.chevron_right_rounded),
+        trailing: const Icon(FeatherIcons.chevronRight),
         onTap: () => const BankEmailRoute().push(context),
       ),
     );
@@ -50,7 +52,7 @@ class BankReviewBanner extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: NexoSizes.gap),
       child: _Notice(
-        icon: Icons.mark_email_unread_outlined,
+        icon: FeatherIcons.inbox,
         text: context.l10n.bankReviewBanner(pending),
         onTap: () => const BankReviewRoute().push(context),
       ),
@@ -68,7 +70,7 @@ class BankFreshnessNotice extends ConsumerWidget {
     final DateTime now = ref.watch(clockProvider)();
     if (!status.isStale(now: now)) return const SizedBox.shrink();
     return _Notice(
-      icon: Icons.schedule_rounded,
+      icon: FeatherIcons.clock,
       text: context.l10n.bankEmailStale(
         now.difference(status.lastEmailAt!).inDays,
       ),
@@ -99,8 +101,31 @@ class _Notice extends StatelessWidget {
               style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+          Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
         ],
+      ),
+    );
+  }
+}
+
+/// Encabezado de Inicio: la bandeja (avión de papel del Figma) lleva a los
+/// correos del banco por revisar; el punto rojo solo sale si hay alguno.
+class BankInboxButton extends ConsumerWidget {
+  const BankInboxButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final int pending = _status(ref).pending;
+    return IconButton(
+      tooltip: pending == 0
+          ? l10n.bankReviewTitle
+          : l10n.bankReviewBanner(pending),
+      onPressed: () => const BankReviewRoute().push<void>(context),
+      icon: NexoFigmaIconView(
+        icon: NexoFigmaIcon.sendMessage,
+        size: NexoSizes.icon,
+        badge: pending > 0,
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -126,7 +127,7 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
           children: <Widget>[
             NexoAppBar(
               leading: NexoHeaderButton(
-                icon: Icons.arrow_back_rounded,
+                icon: FeatherIcons.arrowLeft,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => context.pop(),
               ),
@@ -145,7 +146,7 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
               const SizedBox(height: NexoSizes.blockGap),
               NexoPrimaryButton(
                 label: l10n.statementPick,
-                icon: Icons.upload_file_rounded,
+                icon: FeatherIcons.upload,
                 loading: _busy,
                 onPressed: _pick,
               ),
@@ -196,8 +197,8 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
               children: <Widget>[
                 Icon(
                   preview.balanced
-                      ? Icons.check_circle_outline_rounded
-                      : Icons.error_outline_rounded,
+                      ? FeatherIcons.checkCircle
+                      : FeatherIcons.alertCircle,
                   color: preview.balanced ? colors.success : colors.error,
                 ),
                 const SizedBox(width: NexoSizes.gap),
@@ -260,14 +261,14 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
       const SizedBox(height: NexoSizes.gap * 1.5),
       NexoPrimaryButton(
         label: l10n.statementImport(preview.movements.length),
-        icon: Icons.download_done_rounded,
+        icon: FeatherIcons.download,
         loading: _busy,
         onPressed: preview.balanced ? () => _import(preview) : null,
       ),
       const SizedBox(height: NexoSizes.gap * 1.5),
       NexoSecondaryButton(
         label: l10n.statementPickAnother,
-        icon: Icons.upload_file_rounded,
+        icon: FeatherIcons.upload,
         onPressed: _busy ? null : _pick,
       ),
     ];

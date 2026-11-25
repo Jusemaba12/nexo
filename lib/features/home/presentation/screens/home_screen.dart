@@ -52,6 +52,7 @@ class HomeScreen extends ConsumerWidget {
       onRefresh: () => ref.read(financeControllerProvider.notifier).refresh(),
       header: NexoAppBar(
         leading: const NexoMenuButton(),
+        trailing: const BankInboxButton(),
         center: ProfilePhoto(
           onTap: () => const ProfileRoute().push<void>(context),
         ),
@@ -74,7 +75,10 @@ class HomeScreen extends ConsumerWidget {
           const BankFreshnessNotice(),
           const HomeDistributionCard(),
           const HomeAddTransaction(),
-          HomeBalanceCard(snapshot: data.snapshot),
+          HomeBalanceGroup(
+            snapshot: data.snapshot,
+            transactions: data.transactions,
+          ),
           HomeAccounts(accounts: data.snapshot.accounts),
           const HomeAvailableCard(),
           const HomeObligationsCard(),
@@ -82,10 +86,6 @@ class HomeScreen extends ConsumerWidget {
           const HomeBudgetsCard(),
           const HomeGoalsCard(),
           const HomeLoansCard(),
-          HomeRecentTransactions(
-            transactions: data.transactions,
-            accounts: data.snapshot.accounts,
-          ),
         ],
       ],
     );

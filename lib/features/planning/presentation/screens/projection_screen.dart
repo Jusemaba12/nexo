@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +66,7 @@ class _ProjectionScreenState extends ConsumerState<ProjectionScreen> {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: FeatherIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),

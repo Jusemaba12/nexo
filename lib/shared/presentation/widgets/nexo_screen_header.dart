@@ -29,7 +29,8 @@ class NexoScreenHeader extends StatelessWidget {
           const SizedBox(height: NexoSizes.gap),
           Text(
             subtitle,
-            style: NexoTypography.text.copyWith(color: colors.textSecondary),
+            // Figma: el saludo y su resumen van los dos en blanco.
+            style: NexoTypography.text.copyWith(color: colors.textPrimary),
           ),
         ],
       ],

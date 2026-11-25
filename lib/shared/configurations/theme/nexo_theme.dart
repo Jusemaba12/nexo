@@ -22,7 +22,9 @@ abstract final class NexoTheme {
       primary: c.primary,
       onPrimary: c.onPrimary,
       secondary: c.secondary,
-      onSecondary: c.onPrimary,
+      onSecondary: c.onAvatar,
+      secondaryContainer: c.avatarBackground,
+      onSecondaryContainer: c.onAvatar,
       error: c.error,
       onError: c.onPrimary,
       surface: c.background,
@@ -177,6 +179,42 @@ abstract final class NexoTheme {
         backgroundColor: c.textPrimary,
         contentTextStyle: NexoTypography.listRow.copyWith(color: c.background),
         shape: RoundedRectangleBorder(borderRadius: listRadius),
+      ),
+      // Como en el Figma: sin bordes; lo elegido va en lavanda con texto
+      // oscuro y lo demás sobre la superficie de lista.
+      chipTheme: ChipThemeData(
+        backgroundColor: c.surface,
+        selectedColor: c.avatarBackground,
+        disabledColor: c.surface,
+        side: BorderSide.none,
+        showCheckmark: false,
+        checkmarkColor: c.onAvatar,
+        labelStyle: NexoTypography.listRow.copyWith(color: c.textPrimary),
+        secondaryLabelStyle: NexoTypography.listRow.copyWith(color: c.onAvatar),
+        padding: const EdgeInsets.symmetric(
+          horizontal: NexoSizes.small,
+          vertical: NexoSizes.tight + NexoSizes.hairline,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: listRadius),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (Set<WidgetState> states) => states.contains(WidgetState.selected)
+                ? c.avatarBackground
+                : c.surface,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (Set<WidgetState> states) => states.contains(WidgetState.selected)
+                ? c.onAvatar
+                : c.textSecondary,
+          ),
+          side: const WidgetStatePropertyAll<BorderSide>(BorderSide.none),
+          shape: WidgetStatePropertyAll<OutlinedBorder>(
+            RoundedRectangleBorder(borderRadius: listRadius),
+          ),
+          textStyle: WidgetStatePropertyAll<TextStyle>(NexoTypography.listRow),
+        ),
       ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(

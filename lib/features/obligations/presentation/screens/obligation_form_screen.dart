@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -204,7 +205,7 @@ class _ObligationFormScreenState extends ConsumerState<ObligationFormScreen> {
             children: <Widget>[
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.close_rounded,
+                  icon: FeatherIcons.x,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -279,11 +280,11 @@ class _ObligationFormScreenState extends ConsumerState<ObligationFormScreen> {
                       leading: Icon(categoryIcon(_category)),
                       title: Text(l10n.transactionCategoryLabel),
                       subtitle: Text(categoryLabel(l10n, _category)),
-                      trailing: const Icon(Icons.chevron_right_rounded),
+                      trailing: const Icon(FeatherIcons.chevronRight),
                       onTap: _busy ? null : _pickCategory,
                     ),
                     ListTile(
-                      leading: const Icon(Icons.repeat_rounded),
+                      leading: const Icon(FeatherIcons.refreshCw),
                       title: Text(l10n.obligationFrequencyLabel),
                       trailing: DropdownButton<ObligationFrequency>(
                         value: _frequency,
@@ -303,17 +304,17 @@ class _ObligationFormScreenState extends ConsumerState<ObligationFormScreen> {
                       ),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.event_outlined),
+                      leading: const Icon(FeatherIcons.calendar),
                       title: Text(l10n.obligationDueLabel),
                       subtitle: Text(
                         dayLabel(l10n, day: _firstDue, today: _today),
                       ),
-                      trailing: const Icon(Icons.chevron_right_rounded),
+                      trailing: const Icon(FeatherIcons.chevronRight),
                       onTap: _busy ? null : _pickDate,
                     ),
                     if (accounts.isNotEmpty)
                       ListTile(
-                        leading: const Icon(Icons.account_balance_outlined),
+                        leading: const Icon(FeatherIcons.pocket),
                         title: Text(l10n.obligationAccountLabel),
                         trailing: DropdownButton<String?>(
                           value:
@@ -368,7 +369,7 @@ class _ObligationFormScreenState extends ConsumerState<ObligationFormScreen> {
                 const SizedBox(height: NexoSizes.gap * 1.5),
                 NexoSecondaryButton(
                   label: l10n.obligationArchive,
-                  icon: Icons.archive_outlined,
+                  icon: FeatherIcons.archive,
                   onPressed: _busy ? null : () => _archive(editing),
                 ),
               ],

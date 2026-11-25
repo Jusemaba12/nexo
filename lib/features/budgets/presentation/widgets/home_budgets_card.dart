@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/budgets/domain/entities/budget_overview.dart';
@@ -38,7 +39,7 @@ class HomeBudgetsCard extends ConsumerWidget {
                   ),
                 ),
               ),
-              Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+              Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
             ],
           ),
           if (overview.lines.isEmpty) ...<Widget>[

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -119,7 +120,7 @@ class BankReviewScreen extends ConsumerWidget {
           when value.pending.isEmpty =>
         Center(
           child: NexoEmptyState(
-            icon: Icons.mark_email_read_outlined,
+            icon: FeatherIcons.mail,
             title: l10n.bankReviewEmptyTitle,
             message: l10n.bankReviewEmptyMessage,
           ),
@@ -159,7 +160,7 @@ class BankReviewScreen extends ConsumerWidget {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: FeatherIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -237,13 +238,13 @@ class _PendingCard extends StatelessWidget {
               if (email.canAssign)
                 TextButton.icon(
                   onPressed: onAssign,
-                  icon: const Icon(Icons.account_balance_outlined, size: 18),
+                  icon: const Icon(FeatherIcons.pocket, size: 18),
                   label: Text(l10n.bankReviewAssign),
                 )
               else
                 TextButton.icon(
                   onPressed: () => const TransactionNewRoute().push(context),
-                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  icon: const Icon(FeatherIcons.edit2, size: 18),
                   label: Text(l10n.bankReviewRecordManually),
                 ),
               TextButton(

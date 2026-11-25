@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/loans/domain/entities/loan.dart';
 import 'package:nexo/features/loans/domain/failures/loan_failures.dart';
@@ -36,12 +37,12 @@ String loanEventLabel(AppLocalizations l10n, LoanEventKind kind) =>
     };
 
 IconData loanEventIcon(LoanEventKind kind) => switch (kind) {
-  LoanEventKind.created => Icons.handshake_outlined,
-  LoanEventKind.disbursed => Icons.north_east_rounded,
-  LoanEventKind.repayment => Icons.south_west_rounded,
-  LoanEventKind.repaymentReversed => Icons.undo_rounded,
-  LoanEventKind.updated => Icons.edit_outlined,
-  LoanEventKind.cancelled => Icons.block_rounded,
+  LoanEventKind.created => FeatherIcons.users,
+  LoanEventKind.disbursed => FeatherIcons.arrowUpRight,
+  LoanEventKind.repayment => FeatherIcons.arrowDownLeft,
+  LoanEventKind.repaymentReversed => FeatherIcons.rotateCcw,
+  LoanEventKind.updated => FeatherIcons.edit2,
+  LoanEventKind.cancelled => FeatherIcons.slash,
 };
 
 /// Mensaje para los fallos de préstamos y, si no, los de finanzas.

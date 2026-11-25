@@ -3708,12 +3708,6 @@ abstract class AppLocalizations {
   /// **'Abrir menú'**
   String get drawerOpen;
 
-  /// No description provided for @drawerSections.
-  ///
-  /// In es, this message translates to:
-  /// **'Secciones'**
-  String get drawerSections;
-
   /// No description provided for @drawerProfile.
   ///
   /// In es, this message translates to:

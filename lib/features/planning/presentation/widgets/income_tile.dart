@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -69,7 +70,7 @@ class IncomeTile extends ConsumerWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(Icons.south_west_rounded, color: colors.success),
+                Icon(FeatherIcons.arrowDownLeft, color: colors.success),
                 const SizedBox(width: NexoSizes.gap * 1.5),
                 Expanded(
                   child: Column(
@@ -126,13 +127,13 @@ class IncomeTile extends ConsumerWidget {
                   ref,
                   transactionId: suggestion.transactionId,
                 ),
-                icon: const Icon(Icons.check_rounded, size: 18),
+                icon: const Icon(FeatherIcons.check, size: 18),
                 label: Text(l10n.incomeConfirmSuggestion),
               ),
             ] else if (due)
               TextButton.icon(
                 onPressed: () => _receive(context, ref),
-                icon: const Icon(Icons.check_rounded, size: 18),
+                icon: const Icon(FeatherIcons.check, size: 18),
                 label: Text(l10n.incomeMarkReceived),
               ),
           ],

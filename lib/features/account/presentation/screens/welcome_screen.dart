@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -109,14 +110,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                       ),
                     ),
                     const SizedBox(height: NexoSizes.blockGap),
-                    point(Icons.home_outlined, l10n.welcomeShared),
-                    point(Icons.lock_outline_rounded, l10n.welcomeStorage),
-                    point(Icons.auto_awesome_outlined, l10n.welcomeAi),
-                    point(
-                      Icons.check_circle_outline_rounded,
-                      l10n.welcomeApproval,
-                    ),
-                    point(Icons.delete_outline_rounded, l10n.welcomeRights),
+                    point(FeatherIcons.grid, l10n.welcomeShared),
+                    point(FeatherIcons.lock, l10n.welcomeStorage),
+                    point(FeatherIcons.zap, l10n.welcomeAi),
+                    point(FeatherIcons.checkCircle, l10n.welcomeApproval),
+                    point(FeatherIcons.trash2, l10n.welcomeRights),
                   ],
                 ),
               ),

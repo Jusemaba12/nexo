@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -164,7 +165,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.close_rounded,
+                  icon: FeatherIcons.x,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -174,7 +175,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                 child: accounts.isEmpty
                     ? Center(
                         child: NexoEmptyState(
-                          icon: Icons.account_balance_outlined,
+                          icon: FeatherIcons.pocket,
                           title: l10n.transactionNeedsAccountTitle,
                           message: l10n.transactionNeedsAccountMessage,
                           action: NexoPrimaryButton(
@@ -241,18 +242,18 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
             segments: <ButtonSegment<_Kind>>[
               ButtonSegment<_Kind>(
                 value: _Kind.expense,
-                icon: const Icon(Icons.north_east_rounded),
+                icon: const Icon(FeatherIcons.arrowUpRight),
                 label: Text(l10n.transactionKindExpense),
               ),
               ButtonSegment<_Kind>(
                 value: _Kind.income,
-                icon: const Icon(Icons.south_west_rounded),
+                icon: const Icon(FeatherIcons.arrowDownLeft),
                 label: Text(l10n.transactionKindIncome),
               ),
               if (accounts.length > 1)
                 ButtonSegment<_Kind>(
                   value: _Kind.transfer,
-                  icon: const Icon(Icons.swap_horiz_rounded),
+                  icon: const Icon(FeatherIcons.repeat),
                   label: Text(l10n.transactionKindTransfer),
                 ),
             ],
@@ -315,21 +316,19 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                           ? l10n.categoryAutomatic
                           : categoryLabel(l10n, _category!),
                     ),
-                    trailing: const Icon(Icons.chevron_right_rounded),
+                    trailing: const Icon(FeatherIcons.chevronRight),
                     onTap: _busy ? null : _pickCategory,
                   ),
                 ListTile(
-                  leading: const Icon(Icons.event_outlined),
+                  leading: const Icon(FeatherIcons.calendar),
                   title: Text(l10n.transactionDateLabel),
                   subtitle: Text(dayLabel(l10n, day: _day, today: _today)),
-                  trailing: const Icon(Icons.chevron_right_rounded),
+                  trailing: const Icon(FeatherIcons.chevronRight),
                   onTap: _busy ? null : _pickDay,
                 ),
                 if (accounts.length > 1)
                   _AccountPicker(
-                    icon: _transfer
-                        ? Icons.logout_rounded
-                        : Icons.account_balance_outlined,
+                    icon: _transfer ? FeatherIcons.logOut : FeatherIcons.pocket,
                     label: _transfer
                         ? l10n.transferFromLabel
                         : l10n.transactionAccountLabel,
@@ -341,7 +340,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                   ),
                 if (_transfer && targets.isNotEmpty)
                   _AccountPicker(
-                    icon: Icons.login_rounded,
+                    icon: FeatherIcons.logIn,
                     label: l10n.transferToLabel,
                     accounts: targets,
                     value: toAccountId,

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -33,13 +34,13 @@ class LoansScreen extends ConsumerWidget {
         ref.read(loansControllerProvider.notifier).refresh();
     final Widget header = NexoAppBar(
       leading: NexoHeaderButton(
-        icon: Icons.arrow_back_rounded,
+        icon: FeatherIcons.arrowLeft,
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         onPressed: () => context.pop(),
       ),
       center: const SizedBox.shrink(),
       trailing: NexoHeaderButton(
-        icon: Icons.add_rounded,
+        icon: FeatherIcons.plus,
         tooltip: l10n.loansAdd,
         onPressed: () => const LoanNewRoute().push<void>(context),
       ),
@@ -63,12 +64,12 @@ class LoansScreen extends ConsumerWidget {
         onRefresh: refresh,
         header: header,
         fill: NexoEmptyState(
-          icon: Icons.handshake_outlined,
+          icon: FeatherIcons.users,
           title: l10n.loansEmptyTitle,
           message: l10n.loansEmptyMessage,
           action: NexoPrimaryButton(
             label: l10n.loansAdd,
-            icon: Icons.add_rounded,
+            icon: FeatherIcons.plus,
             onPressed: () => const LoanNewRoute().push<void>(context),
           ),
         ),

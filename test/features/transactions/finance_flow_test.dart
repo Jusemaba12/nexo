@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
 import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
 
 import '../../helpers/app_harness.dart';
@@ -127,7 +128,10 @@ void main() {
     await pumpUnlockedApp(tester);
     await _addAccount(tester);
     await _waitForSnackBar(tester);
-    await scrollTo(tester, 'Actualizar con el saldo del banco');
+    // Desde las acciones de la tarjeta de la cuenta.
+    await scrollTo(tester, 'Cuenta del hogar');
+    await tester.tap(find.widgetWithText(AccountCard, 'Cuenta del hogar'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Actualizar con el saldo del banco'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField).last, '1200000');
@@ -136,6 +140,13 @@ void main() {
     await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
     expect(find.text('Saldo actualizado'), findsOneWidget);
+    // El saldo está arriba en Inicio (lista perezosa): se vuelve arriba.
+    await tester.fling(
+      find.byType(Scrollable).first,
+      const Offset(0, 3000),
+      3000,
+    );
+    await tester.pumpAndSettle();
     expect(_inBalance(r'$ 1.200.000'), findsOneWidget);
   });
 

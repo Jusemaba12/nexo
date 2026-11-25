@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -103,13 +104,13 @@ class HouseholdSettings extends ConsumerWidget {
         children: <Widget>[
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.home_outlined),
+            leading: const Icon(FeatherIcons.grid),
             title: Text(household.name),
             subtitle: Text(
               l10n.householdMembersCount(household.members.length),
             ),
             trailing: Icon(
-              Icons.edit_outlined,
+              FeatherIcons.edit2,
               semanticLabel: l10n.householdRenameTitle,
             ),
             onTap: () => _rename(context, ref, current: household.name),
@@ -117,7 +118,7 @@ class HouseholdSettings extends ConsumerWidget {
           for (final HouseholdMember member in household.members)
             ListTile(
               contentPadding: NexoSizes.tilePadding,
-              leading: const Icon(Icons.person_outline_rounded),
+              leading: const Icon(FeatherIcons.user),
               title: Text(_memberName(l10n, member: member, me: me)),
               subtitle: Text(
                 member.role == HouseholdRole.owner
@@ -128,10 +129,10 @@ class HouseholdSettings extends ConsumerWidget {
           if (canInvite)
             ListTile(
               contentPadding: NexoSizes.tilePadding,
-              leading: const Icon(Icons.person_add_alt_1_outlined),
+              leading: const Icon(FeatherIcons.userPlus),
               title: Text(l10n.householdInvite),
               subtitle: Text(l10n.householdInviteHelp),
-              trailing: const Icon(Icons.chevron_right_rounded),
+              trailing: const Icon(FeatherIcons.chevronRight),
               onTap: () => _invite(context, ref),
             ),
         ],
@@ -197,7 +198,7 @@ class _InvitationSheet extends StatelessWidget {
         const SizedBox(height: NexoSizes.blockGap),
         NexoPrimaryButton(
           label: l10n.householdInviteCopy,
-          icon: Icons.copy_rounded,
+          icon: FeatherIcons.copy,
           onPressed: () async {
             final ScaffoldMessengerState messenger = ScaffoldMessenger.of(
               context,

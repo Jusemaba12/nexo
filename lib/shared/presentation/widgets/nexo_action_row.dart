@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Fila de acción del Figma (pantalla de tarjetas): superficie destacada,
 /// icono de contorno, texto y la flecha en un círculo oscuro a la derecha.
@@ -36,7 +37,11 @@ class NexoActionRow extends StatelessWidget {
           ),
           child: Row(
             children: <Widget>[
-              Icon(icon, color: colors.textPrimary),
+              Icon(
+                icon,
+                size: NexoSizes.featherIcon,
+                color: colors.textPrimary,
+              ),
               const SizedBox(width: NexoSizes.gap * 1.5),
               Expanded(
                 child: Column(
@@ -45,8 +50,7 @@ class NexoActionRow extends StatelessWidget {
                     Text(
                       title,
                       style: NexoTypography.text.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w600,
+                        color: colors.textSecondary,
                       ),
                     ),
                     if (subtitle case final String subtitle?) ...<Widget>[
@@ -62,20 +66,9 @@ class NexoActionRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: NexoSizes.gap),
-              ExcludeSemantics(
-                child: Container(
-                  width: NexoSizes.actionButton,
-                  height: NexoSizes.actionButton,
-                  decoration: BoxDecoration(
-                    color: colors.background,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.arrow_forward_rounded,
-                    size: NexoSizes.iconSmall + NexoSizes.tight,
-                    color: colors.textPrimary,
-                  ),
-                ),
+              const NexoFigmaIconView(
+                icon: NexoFigmaIcon.follow,
+                size: NexoSizes.actionButton - NexoSizes.hairline,
               ),
             ],
           ),

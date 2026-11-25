@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/account/domain/entities/account_profile.dart';
@@ -103,31 +104,31 @@ class AccountSettings extends ConsumerWidget {
         children: <Widget>[
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.badge_outlined),
+            leading: const Icon(FeatherIcons.user),
             title: Text(l10n.welcomeNameLabel),
             subtitle: Text(name.isEmpty ? l10n.householdMemberUnnamed : name),
             trailing: Icon(
-              Icons.edit_outlined,
+              FeatherIcons.edit2,
               semanticLabel: l10n.accountNameEdit,
             ),
             onTap: () => _editName(context, ref, current: name),
           ),
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.alternate_email_rounded),
+            leading: const Icon(FeatherIcons.atSign),
             title: Text(l10n.accountEmail),
             subtitle: Text(email),
           ),
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.lock_clock_outlined),
+            leading: const Icon(FeatherIcons.lock),
             title: Text(l10n.signOut),
             subtitle: Text(l10n.signOutHelp),
             onTap: () => ref.read(appLockControllerProvider.notifier).lock(),
           ),
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.logout_rounded),
+            leading: const Icon(FeatherIcons.logOut),
             title: Text(l10n.unlinkDevice),
             subtitle: Text(l10n.unlinkDeviceHelp),
             onTap: () => _unlink(context, ref),

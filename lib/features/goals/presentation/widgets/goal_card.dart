@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -133,7 +134,7 @@ class GoalCard extends ConsumerWidget {
             children: <Widget>[
               TextButton.icon(
                 onPressed: () => _move(context, ref, withdraw: false),
-                icon: const Icon(Icons.add_rounded, size: 18),
+                icon: const Icon(FeatherIcons.plus, size: 18),
                 label: Text(l10n.goalContribute),
               ),
               if (goal.saved.isPositive)

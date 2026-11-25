@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -140,7 +141,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
           children: <Widget>[
             NexoAppBar(
               leading: NexoHeaderButton(
-                icon: Icons.arrow_back_rounded,
+                icon: FeatherIcons.arrowLeft,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => context.pop(),
               ),
@@ -156,9 +157,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
               child: Row(
                 children: <Widget>[
                   Icon(
-                    status.hasKey
-                        ? Icons.mark_email_read_outlined
-                        : Icons.mail_outline_rounded,
+                    status.hasKey ? FeatherIcons.mail : FeatherIcons.mail,
                     color: status.hasKey
                         ? colors.success
                         : colors.textSecondary,
@@ -225,7 +224,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
               const SizedBox(height: NexoSizes.gap * 1.5),
               NexoPrimaryButton(
                 label: l10n.bankEmailCopy,
-                icon: Icons.copy_rounded,
+                icon: FeatherIcons.copy,
                 onPressed: () => _copy(script),
               ),
             ] else
@@ -233,7 +232,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
                 label: status.hasKey
                     ? l10n.bankEmailGenerateAgain
                     : l10n.bankEmailGenerate,
-                icon: Icons.code_rounded,
+                icon: FeatherIcons.code,
                 loading: _busy,
                 onPressed: () => _generate(replacing: status.hasKey),
               ),
@@ -241,7 +240,7 @@ class _BankEmailScreenState extends ConsumerState<BankEmailScreen> {
               const SizedBox(height: NexoSizes.gap * 1.5),
               NexoSecondaryButton(
                 label: l10n.bankEmailRevoke,
-                icon: Icons.link_off_rounded,
+                icon: FeatherIcons.link2,
                 onPressed: _revoke,
               ),
             ],

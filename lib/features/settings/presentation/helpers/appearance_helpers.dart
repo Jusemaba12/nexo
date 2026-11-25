@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/settings/domain/entities/appearance.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
@@ -17,7 +18,7 @@ String appearanceLabel(AppLocalizations l10n, Appearance appearance) =>
     };
 
 IconData appearanceIcon(Appearance appearance) => switch (appearance) {
-  Appearance.dark => Icons.dark_mode_rounded,
-  Appearance.light => Icons.light_mode_rounded,
-  Appearance.system => Icons.smartphone_rounded,
+  Appearance.dark => FeatherIcons.moon,
+  Appearance.light => FeatherIcons.sun,
+  Appearance.system => FeatherIcons.smartphone,
 };

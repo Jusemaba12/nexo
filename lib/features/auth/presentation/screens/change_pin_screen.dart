@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -111,7 +112,7 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
               ),
               child: NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.close_rounded,
+                  icon: FeatherIcons.x,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => context.pop(),
                 ),

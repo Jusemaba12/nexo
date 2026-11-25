@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/features/obligations/presentation/helpers/obligation_helpers.dart';
 import 'package:nexo/features/planning/domain/entities/distribution.dart';
@@ -35,11 +36,11 @@ String planningFailureMessage(
 };
 
 IconData distributionIcon(DistributionKind kind) => switch (kind) {
-  DistributionKind.obligations => Icons.event_repeat_rounded,
-  DistributionKind.variable => Icons.shopping_basket_outlined,
-  DistributionKind.goal => Icons.flag_outlined,
-  DistributionKind.personal => Icons.person_outline_rounded,
-  DistributionKind.flexible => Icons.savings_outlined,
+  DistributionKind.obligations => FeatherIcons.calendar,
+  DistributionKind.variable => FeatherIcons.shoppingCart,
+  DistributionKind.goal => FeatherIcons.flag,
+  DistributionKind.personal => FeatherIcons.user,
+  DistributionKind.flexible => FeatherIcons.target,
 };
 
 /// Nombre de la partida.

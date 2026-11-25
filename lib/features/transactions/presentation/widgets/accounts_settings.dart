@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -83,9 +84,9 @@ class AccountsSettings extends ConsumerWidget {
             ),
           ListTile(
             contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(Icons.add_rounded),
+            leading: const Icon(FeatherIcons.plus),
             title: Text(l10n.accountAdd),
-            trailing: const Icon(Icons.chevron_right_rounded),
+            trailing: const Icon(FeatherIcons.chevronRight),
             onTap: () => const AccountNewRoute().push(context),
           ),
         ],

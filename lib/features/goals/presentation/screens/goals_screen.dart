@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/goals/domain/entities/goal.dart';
@@ -5,13 +6,12 @@ import 'package:nexo/features/goals/presentation/providers/goals/goals_provider.
 import 'package:nexo/features/goals/presentation/widgets/goal_card.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
+import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Pestaña Metas: avance de cada meta, aportar o retirar y crear otras.
@@ -22,16 +22,13 @@ class GoalsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final AsyncValue<List<Goal>> state = ref.watch(goalsControllerProvider);
-    final Widget header = Row(
-      children: <Widget>[
-        const NexoMenuButton(),
-        Expanded(child: NexoScreenHeader(title: l10n.tabGoals)),
-        NexoHeaderButton(
-          icon: Icons.add_rounded,
-          tooltip: l10n.goalAdd,
-          onPressed: () => const GoalNewRoute().push<void>(context),
-        ),
-      ],
+    final Widget header = NexoTabHeader(
+      title: l10n.tabGoals,
+      action: NexoHeaderButton(
+        icon: FeatherIcons.plus,
+        tooltip: l10n.goalAdd,
+        onPressed: () => const GoalNewRoute().push<void>(context),
+      ),
     );
     Future<void> refresh() =>
         ref.read(goalsControllerProvider.notifier).refresh();
@@ -41,12 +38,12 @@ class GoalsScreen extends ConsumerWidget {
           onRefresh: refresh,
           header: header,
           fill: NexoEmptyState(
-            icon: Icons.flag_rounded,
+            icon: FeatherIcons.target,
             title: l10n.goalsEmptyTitle,
             message: l10n.goalsEmptyMessage,
             action: NexoPrimaryButton(
               label: l10n.goalAdd,
-              icon: Icons.add_rounded,
+              icon: FeatherIcons.plus,
               onPressed: () => const GoalNewRoute().push<void>(context),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
@@ -149,7 +150,7 @@ class _LoanRepaymentScreenState extends ConsumerState<LoanRepaymentScreen> {
             children: <Widget>[
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: Icons.close_rounded,
+                  icon: FeatherIcons.x,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -205,7 +206,7 @@ class _LoanRepaymentScreenState extends ConsumerState<LoanRepaymentScreen> {
                             ),
                           ),
                     icon: const Icon(
-                      Icons.done_all_rounded,
+                      FeatherIcons.checkSquare,
                       size: NexoSizes.iconSmall + NexoSizes.hairline,
                     ),
                     label: Text(l10n.loanRepayAll),

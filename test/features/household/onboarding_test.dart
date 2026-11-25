@@ -211,12 +211,12 @@ void main() {
     await scrollTo(tester, 'Cerrar sesión');
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
-    expect(find.text('NEXO está bloqueado'), findsOneWidget);
+    expect(find.bySemanticsLabel('NEXO está bloqueado'), findsOneWidget);
     // La cuenta sigue en el teléfono.
     expect(backend.auth.isSignedIn, isTrue);
     await typePin(tester, testPin);
     // Vuelve a la misma pantalla.
-    expect(find.text('NEXO está bloqueado'), findsNothing);
+    expect(find.bySemanticsLabel('NEXO está bloqueado'), findsNothing);
     expect(find.text('Desvincular este teléfono'), findsOneWidget);
   });
 

@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,12 +90,12 @@ class _HouseholdSetupScreenState extends ConsumerState<HouseholdSetupScreen> {
                 segments: <ButtonSegment<_Mode>>[
                   ButtonSegment<_Mode>(
                     value: _Mode.create,
-                    icon: const Icon(Icons.add_home_outlined),
+                    icon: const Icon(FeatherIcons.plusSquare),
                     label: Text(l10n.householdSetupCreate),
                   ),
                   ButtonSegment<_Mode>(
                     value: _Mode.join,
-                    icon: const Icon(Icons.vpn_key_outlined),
+                    icon: const Icon(FeatherIcons.key),
                     label: Text(l10n.householdSetupJoin),
                   ),
                 ],

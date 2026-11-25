@@ -38,10 +38,8 @@ void main() {
         decimals.style!.fontSize,
         NexoTypography.amount.fontSize! * NexoTypography.decimalsScale,
       );
-      expect(
-        root.style!.fontFeatures,
-        contains(const FontFeature.tabularFigures()),
-      );
+      // La cifra principal va en Poppins, como el «Balance» del Figma.
+      expect(root.style!.fontFamily, NexoTypography.display);
     });
 
     testWidgets(
@@ -87,15 +85,10 @@ void main() {
           onSelected: (int index) => tapped = index,
           items: const <NexoNavigationItem>[
             NexoNavigationItem(
-              icon: Icons.home_outlined,
-              selectedIcon: Icons.home_rounded,
+              icon: Icon(Icons.home_outlined),
               label: 'Inicio',
             ),
-            NexoNavigationItem(
-              icon: Icons.flag_outlined,
-              selectedIcon: Icons.flag_rounded,
-              label: 'Metas',
-            ),
+            NexoNavigationItem(icon: Icon(Icons.flag_outlined), label: 'Metas'),
           ],
         ),
       ),
@@ -104,7 +97,7 @@ void main() {
       tester.getSize(find.byType(NexoBottomNavigation)).height,
       NexoSizes.navigationHeight,
     );
-    expect(find.byIcon(Icons.home_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.home_outlined), findsOneWidget);
     expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
     final List<double> opacities = tester
         .widgetList<AnimatedOpacity>(find.byType(AnimatedOpacity))

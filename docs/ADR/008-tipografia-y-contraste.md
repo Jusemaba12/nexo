@@ -33,3 +33,10 @@ La especificación (§4.3) fija Poppins para títulos y cifras, Open Sans para e
 
 - `test/shared/configurations/theme/contrast_test.dart` comprueba todas las combinaciones. Cambiar un token que rompa el contraste hace fallar los tests.
 - En oscuro, el azul y el violeta son algo más claros que en la paleta original de la especificación.
+
+## Revisión del 25 de noviembre de 2026: rediseño con el Figma
+
+Por decisión del usuario, el Figma de la comunidad («Fintech – Mobile App UI Design») pasa a ser la guía completa de diseño, iconos y colores. Cambia:
+
+1. **Importe principal** (`NexoTypography.amount`): Poppins SemiBold 30/36, como el saldo del Figma, sin dígitos tabulares. Es una sola cifra grande y no se alinea en columnas, así que el ancho variable de los dígitos no molesta. `listAmount` sigue en Open Sans con dígitos tabulares porque las listas sí alinean cifras. Los dígitos del PIN usan `NexoTypography.pinDigit` (Poppins SemiBold 32).
+2. **Paleta**: el Figma es monocromo con un único acento lavanda (`#BDC0FF`). En oscuro, `primary` es `#FAFAFA` (botones blancos con texto `#202020`) y `secondary` el lavanda; en claro, `primary` es `#202020` y `secondary` `#4B4FBF` (el lavanda no llega a 4,5:1 sobre blanco). El azul y el violeta anteriores desaparecen. `contrast_test.dart` sigue comprobando todas las combinaciones.

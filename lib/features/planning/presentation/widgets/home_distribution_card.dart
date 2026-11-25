@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/planning/domain/entities/distribution.dart';
@@ -30,7 +31,7 @@ class HomeDistributionCard extends ConsumerWidget {
       onTap: () => DistributionRoute(id: d.id).push<void>(context),
       child: Row(
         children: <Widget>[
-          Icon(Icons.auto_awesome_rounded, color: colors.primary),
+          Icon(FeatherIcons.zap, color: colors.primary),
           const SizedBox(width: NexoSizes.gap * 1.5),
           Expanded(
             child: Column(
@@ -59,7 +60,7 @@ class HomeDistributionCard extends ConsumerWidget {
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+          Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
         ],
       ),
     );

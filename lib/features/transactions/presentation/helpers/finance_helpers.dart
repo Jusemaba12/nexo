@@ -1,3 +1,4 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:nexo/features/household/domain/failures/household_failures.dart';
@@ -30,23 +31,23 @@ String categoryLabel(AppLocalizations l10n, TransactionCategory category) =>
     };
 
 IconData categoryIcon(TransactionCategory? category) => switch (category) {
-  TransactionCategory.housing => Icons.home_work_outlined,
-  TransactionCategory.food => Icons.shopping_basket_outlined,
-  TransactionCategory.transport => Icons.directions_car_outlined,
-  TransactionCategory.utilities => Icons.bolt_outlined,
-  TransactionCategory.health => Icons.medical_services_outlined,
-  TransactionCategory.education => Icons.school_outlined,
-  TransactionCategory.entertainment => Icons.movie_outlined,
-  TransactionCategory.shopping => Icons.shopping_bag_outlined,
-  TransactionCategory.restaurants => Icons.restaurant_outlined,
-  TransactionCategory.subscriptions => Icons.subscriptions_outlined,
-  TransactionCategory.debt => Icons.credit_card_outlined,
-  TransactionCategory.savings => Icons.savings_outlined,
-  TransactionCategory.investments => Icons.trending_up_rounded,
-  TransactionCategory.otherExpense => Icons.more_horiz_rounded,
-  TransactionCategory.salary => Icons.work_outline_rounded,
-  TransactionCategory.otherIncome => Icons.add_card_outlined,
-  null => Icons.help_outline_rounded,
+  TransactionCategory.housing => FeatherIcons.home,
+  TransactionCategory.food => FeatherIcons.shoppingCart,
+  TransactionCategory.transport => FeatherIcons.truck,
+  TransactionCategory.utilities => FeatherIcons.zap,
+  TransactionCategory.health => FeatherIcons.heart,
+  TransactionCategory.education => FeatherIcons.bookOpen,
+  TransactionCategory.entertainment => FeatherIcons.film,
+  TransactionCategory.shopping => FeatherIcons.shoppingBag,
+  TransactionCategory.restaurants => FeatherIcons.coffee,
+  TransactionCategory.subscriptions => FeatherIcons.tv,
+  TransactionCategory.debt => FeatherIcons.creditCard,
+  TransactionCategory.savings => FeatherIcons.target,
+  TransactionCategory.investments => FeatherIcons.trendingUp,
+  TransactionCategory.otherExpense => FeatherIcons.moreHorizontal,
+  TransactionCategory.salary => FeatherIcons.briefcase,
+  TransactionCategory.otherIncome => FeatherIcons.creditCard,
+  null => FeatherIcons.helpCircle,
 };
 
 String accountKindLabel(AppLocalizations l10n, AccountKind kind) =>
@@ -84,9 +85,9 @@ String accountCategoryLabel(
     : accountCategoryName(l10n, account.category);
 
 IconData accountIcon(AccountKind kind) => switch (kind) {
-  AccountKind.creditCard => Icons.credit_card_rounded,
-  AccountKind.cash => Icons.payments_outlined,
-  _ => Icons.account_balance_outlined,
+  AccountKind.creditCard => FeatherIcons.creditCard,
+  AccountKind.cash => FeatherIcons.dollarSign,
+  _ => FeatherIcons.pocket,
 };
 
 String sourceLabel(AppLocalizations l10n, TransactionSource source) =>
