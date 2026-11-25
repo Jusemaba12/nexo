@@ -193,7 +193,8 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    // Las tarjetas de las cuentas van antes: puede estar fuera de la pantalla.
+    // Las tarjetas de las cuentas van antes: hay que bajar hasta la tarjeta.
+    await scrollTo(tester, 'Pueden gastar');
     expect(find.text('Pueden gastar', skipOffstage: false), findsOneWidget);
     expect(
       find.text('en los próximos 30 días', skipOffstage: false),

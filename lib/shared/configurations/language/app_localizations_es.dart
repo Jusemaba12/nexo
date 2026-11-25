@@ -2151,6 +2151,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountCategoryOther => 'Otras';
 
   @override
+  String get accountCardBalance => 'Saldo disponible';
+
+  @override
+  String get accountCardAvailable => 'Disponible';
+
+  @override
+  String get accountCardUse => 'Uso';
+
+  @override
   String get accountCategoryLabel => 'Categoría';
 
   @override

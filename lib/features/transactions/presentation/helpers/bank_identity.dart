@@ -87,3 +87,13 @@ String _initials(String text) {
   if (words.length == 1) return first.toUpperCase();
   return (first + String.fromCharCode(words[1].runes.first)).toUpperCase();
 }
+
+/// Chip dorado de las tarjetas de cuenta (`account_card.dart`), igual en
+/// todos los bancos.
+const Color cardChipColor = Color(0xFFF7C653);
+
+/// Líneas de contacto del chip.
+const Color cardChipLineColor = Color(0xFFE2A93B);
+
+/// Brillo de las tarjetas de cuenta: aclara el degradado y dibuja las ondas.
+const Color cardHighlightColor = Color(0xFFFFFFFF);

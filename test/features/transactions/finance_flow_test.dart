@@ -130,7 +130,10 @@ void main() {
     await _waitForSnackBar(tester);
     // Desde las acciones de la tarjeta de la cuenta.
     await scrollTo(tester, 'Cuenta del hogar');
-    await tester.tap(find.widgetWithText(AccountCard, 'Cuenta del hogar'));
+    await tapVisible(
+      tester,
+      find.widgetWithText(AccountCard, 'Cuenta del hogar'),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Actualizar con el saldo del banco'));
     await tester.pumpAndSettle();

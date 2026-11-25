@@ -2149,6 +2149,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCategoryOther => 'Other';
 
   @override
+  String get accountCardBalance => 'Available balance';
+
+  @override
+  String get accountCardAvailable => 'Available';
+
+  @override
+  String get accountCardUse => 'Use';
+
+  @override
   String get accountCategoryLabel => 'Category';
 
   @override

@@ -3630,6 +3630,24 @@ abstract class AppLocalizations {
   /// **'Otras'**
   String get accountCategoryOther;
 
+  /// No description provided for @accountCardBalance.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo disponible'**
+  String get accountCardBalance;
+
+  /// No description provided for @accountCardAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible'**
+  String get accountCardAvailable;
+
+  /// No description provided for @accountCardUse.
+  ///
+  /// In es, this message translates to:
+  /// **'Uso'**
+  String get accountCardUse;
+
   /// No description provided for @accountCategoryLabel.
   ///
   /// In es, this message translates to:
