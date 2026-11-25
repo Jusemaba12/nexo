@@ -21,7 +21,8 @@ import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 
 /// Pantalla del PIN (pantalla 1 del Figma). La pinta `AppLockGate` encima
-/// de la app; al abrirse pide la huella o el rostro si están activados.
+/// de la app. Muestra el teclado y, si están activados, el botón de la
+/// huella o el rostro: no los pide solos al abrirse.
 class LockScreen extends ConsumerStatefulWidget {
   const LockScreen({super.key});
 
@@ -48,15 +49,6 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   /// Mensaje de la última huella o rostro fallidos.
   String? _biometricError;
   int _attempt = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final AppLockState? lock = ref.read(appLockControllerProvider).value;
-      if (lock != null && lock.biometricUnlock) _biometrics();
-    });
-  }
 
   Future<void> _biometrics() async {
     final AppLocalizations l10n = context.l10n;

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
 import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
+import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -65,6 +66,8 @@ class NexoDrawer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
+    final bool canLock =
+        ref.watch(appLockControllerProvider).value?.settings.enabled ?? false;
     final List<_Destination> primary = <_Destination>[
       (
         branch: homeBranch,
@@ -161,6 +164,19 @@ class NexoDrawer extends ConsumerWidget {
                       selected: shell.currentIndex == settingsBranch,
                       onTap: () => _go(context, branch: settingsBranch),
                     ),
+                    // Cerrar sesión vuelve a pedir el PIN; solo tiene
+                    // sentido si el bloqueo está activado.
+                    if (canLock)
+                      _DrawerItem(
+                        icon: FeatherIcons.logOut,
+                        selectedIcon: FeatherIcons.logOut,
+                        label: l10n.signOut,
+                        selected: false,
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          ref.read(appLockControllerProvider.notifier).lock();
+                        },
+                      ),
                     const Spacer(),
                     Text(
                       version == null

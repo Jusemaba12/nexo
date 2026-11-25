@@ -132,7 +132,7 @@ void main() {
     expect(find.bySemanticsLabel(_locked), findsOneWidget);
   });
 
-  testWidgets('con Face ID activado lo pide al abrir', (
+  testWidgets('con Face ID activado no lo pide solo: espera al botón', (
     WidgetTester tester,
   ) async {
     final InMemoryBiometricAuthenticator biometrics =
@@ -142,8 +142,27 @@ void main() {
       lock: InMemoryLockRepository(pin: testPin, biometrics: true),
       biometrics: biometrics,
     );
+    expect(biometrics.requests, 0);
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Usar ')));
+    await tester.pumpAndSettle();
     expect(biometrics.requests, 1);
     expect(find.text(_home), findsOneWidget);
+  });
+
+  testWidgets('«Cerrar sesión» del menú vuelve a pedir el PIN', (
+    WidgetTester tester,
+  ) async {
+    await pumpNexoApp(tester, lock: InMemoryLockRepository(pin: testPin));
+    await typePin(tester, testPin);
+    expect(find.bySemanticsLabel(_locked), findsNothing);
+    await tester.tap(find.byTooltip('Abrir menú'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Cerrar sesión'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cerrar sesión'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(_locked), findsOneWidget);
   });
 
   testWidgets('si se cancela la biometría queda el PIN y el botón', (
