@@ -72,27 +72,42 @@ class _AskNexo extends StatelessWidget {
       child: NexoCard(
         padding: const EdgeInsets.symmetric(
           horizontal: NexoSizes.cardPadding,
-          vertical: NexoSizes.gap * 1.4,
+          vertical: NexoSizes.cardPadding * 0.8,
         ),
         child: Row(
           children: <Widget>[
-            Icon(FeatherIcons.messageCircle, color: colors.avatarBackground),
-            const SizedBox(width: NexoSizes.gap * 1.2),
+            // Mismo patrón que las filas de acción: icono en su caja.
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: colors.surfaceElevated,
+                borderRadius: BorderRadius.circular(NexoSizes.radiusAvatar),
+              ),
+              child: Icon(
+                FeatherIcons.messageCircle,
+                size: NexoSizes.iconSmall + 4,
+                color: colors.secondary,
+              ),
+            ),
+            const SizedBox(width: NexoSizes.gap),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
                     l10n.analysisAskTitle,
-                    style: NexoTypography.listRow.copyWith(
+                    style: NexoTypography.text.copyWith(
                       color: colors.textPrimary,
                       fontWeight: FontWeight.w600,
+                      fontSize: 15,
                     ),
                   ),
                   Text(
                     l10n.intelligenceChatSoon,
-                    style: NexoTypography.label.copyWith(
+                    style: NexoTypography.listRow.copyWith(
                       color: colors.textSecondary,
+                      fontSize: 13,
                     ),
                   ),
                 ],

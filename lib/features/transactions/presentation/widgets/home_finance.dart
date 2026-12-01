@@ -22,6 +22,7 @@ import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_header.dart';
 
 /// Pide el saldo que muestra el banco y lo confirma para [account]. En una
 /// tarjeta se pide lo que se debe y se guarda en negativo.
@@ -119,23 +120,14 @@ class HomeNoAccount extends StatelessWidget {
   }
 }
 
-/// Saldo del hogar, como la tarjeta «Balance» del Figma: la cartera 3D
-/// sobresale arriba a la izquierda y el saldo va a la derecha, con su
-/// etiqueta encima. Con tarjetas de crédito el total es el neto y debajo se
-/// ve lo disponible y lo que se debe. Los últimos movimientos van justo
-/// debajo, en el mismo bloque ([HomeBalanceGroup]).
+/// Total de las cuentas, bajo el título «Cuentas» de Inicio: el saldo del
+/// hogar o, con tarjetas de crédito, el neto con lo disponible y lo que se
+/// debe, y cuándo se confirmó por última vez. Sin tarjeta propia: es el
+/// encabezado del carrusel de cuentas.
 class HomeBalanceCard extends StatelessWidget {
   const HomeBalanceCard({super.key, required this.snapshot});
 
   final FinancialSnapshot snapshot;
-
-  /// Lo que la cartera sube por encima de la tarjeta; quien la pone deja
-  /// ese espacio arriba.
-  static const double walletRise = _walletRise;
-
-  /// La cartera del Figma: 100 × 100, 15 por encima de la tarjeta.
-  static const double _wallet = 100;
-  static const double _walletRise = 15;
 
   @override
   Widget build(BuildContext context) {
@@ -151,122 +143,58 @@ class HomeBalanceCard extends StatelessWidget {
           (DateTime? latest, DateTime at) =>
               latest == null || at.isAfter(latest) ? at : latest,
         );
-    return Stack(
-      clipBehavior: Clip.none,
+    final TextStyle small = NexoTypography.label.copyWith(
+      color: colors.textSecondary,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        NexoCard(
-          elevated: true,
-          padding: const EdgeInsets.fromLTRB(
-            _wallet + NexoSizes.gap,
-            NexoSizes.cardPadding,
-            NexoSizes.cardPadding,
-            NexoSizes.cardPadding,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+        Text(
+          hasCards ? l10n.homeNetLabel : l10n.homeBalanceLabel,
+          style: small,
+        ),
+        const SizedBox(height: NexoSizes.tight),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: NexoAmount(money: snapshot.total, showDecimals: false),
+        ),
+        if (hasCards) ...<Widget>[
+          const SizedBox(height: NexoSizes.small),
+          Row(
             children: <Widget>[
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(
-                  hasCards ? l10n.homeNetLabel : l10n.homeBalanceLabel,
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
+              _Figure(
+                label: l10n.homeAvailableLabel,
+                amount: snapshot.available,
+                color: colors.textPrimary,
               ),
-              const SizedBox(height: NexoSizes.small),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: NexoAmount(money: snapshot.total, showDecimals: false),
-              ),
-              if (hasCards) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap),
-                Row(
-                  children: <Widget>[
-                    _Figure(
-                      label: l10n.homeAvailableLabel,
-                      amount: snapshot.available,
-                      color: colors.textPrimary,
-                    ),
-                    _Figure(
-                      label: l10n.homeCardDebtLabel,
-                      amount: snapshot.creditDebt,
-                      color: snapshot.creditDebt.isPositive
-                          ? colors.error
-                          : colors.textPrimary,
-                    ),
-                  ],
-                ),
-              ],
-              const SizedBox(height: NexoSizes.small),
-              Text(
-                confirmed == null
-                    ? l10n.homeBalanceAccounts(accounts.length)
-                    : l10n.homeBalanceConfirmed(
-                        dayLabel(
-                          l10n,
-                          day: confirmed.toLocal(),
-                          today: snapshot.today,
-                        ),
-                        accounts.length,
-                      ),
-                textAlign: TextAlign.end,
-                style: NexoTypography.label.copyWith(
-                  color: colors.textSecondary,
-                ),
+              _Figure(
+                label: l10n.homeCardDebtLabel,
+                amount: snapshot.creditDebt,
+                color: snapshot.creditDebt.isPositive
+                    ? colors.error
+                    : colors.textPrimary,
               ),
             ],
           ),
-        ),
-        const PositionedDirectional(
-          start: NexoSizes.gap,
-          top: -_walletRise,
-          child: ExcludeSemantics(
-            child: Image(
-              image: AssetImage('assets/figma/illustrations/wallet.png'),
-              width: _wallet,
-              height: _wallet,
-            ),
-          ),
+        ],
+        const SizedBox(height: NexoSizes.tight),
+        Text(
+          confirmed == null
+              ? l10n.homeBalanceAccounts(accounts.length)
+              : l10n.homeBalanceConfirmed(
+                  dayLabel(
+                    l10n,
+                    day: confirmed.toLocal(),
+                    today: snapshot.today,
+                  ),
+                  accounts.length,
+                ),
+          style: small,
         ),
       ],
     );
   }
-}
-
-/// El bloque del Figma: la tarjeta de saldo encima de la lista de los
-/// últimos movimientos, sobre la superficie de lista.
-class HomeBalanceGroup extends StatelessWidget {
-  const HomeBalanceGroup({
-    super.key,
-    required this.snapshot,
-    required this.transactions,
-  });
-
-  final FinancialSnapshot snapshot;
-  final List<Transaction> transactions;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: HomeBalanceCard.walletRise),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(NexoSizes.radiusList),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          HomeBalanceCard(snapshot: snapshot),
-          HomeRecentTransactions(
-            transactions: transactions,
-            accounts: snapshot.accounts,
-          ),
-        ],
-      ),
-    ),
-  );
 }
 
 /// Una cifra con su nombre encima, a la mitad del ancho.
@@ -425,7 +353,8 @@ class HomeMonthCard extends StatelessWidget {
   }
 }
 
-/// Los últimos movimientos, con acceso a Actividad.
+/// Inicio → «Últimos movimientos»: los cinco más recientes en una tarjeta,
+/// con acceso a Movimientos.
 class HomeRecentTransactions extends StatelessWidget {
   const HomeRecentTransactions({
     super.key,
@@ -445,54 +374,49 @@ class HomeRecentTransactions extends StatelessWidget {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
     final Map<String, FinancialAccount> byId = accountsById(accounts);
-    return NexoCard(
-      padding: const EdgeInsets.fromLTRB(
-        NexoSizes.cardPadding,
-        NexoSizes.cardPadding,
-        NexoSizes.cardPadding,
-        NexoSizes.gap,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.homeRecentTitle,
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-              ),
-              if (transactions.isNotEmpty)
-                TextButton(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        NexoSectionHeader(
+          title: l10n.homeRecentTitle,
+          trailing: transactions.isEmpty
+              ? null
+              : TextButton(
                   onPressed: () => const ActivityRoute().go(context),
                   child: Text(l10n.homeRecentAll),
                 ),
-            ],
+        ),
+        const SizedBox(height: NexoSizes.small),
+        NexoCard(
+          padding: const EdgeInsets.symmetric(
+            horizontal: NexoSizes.cardPadding,
+            vertical: NexoSizes.tight,
           ),
-          if (transactions.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(
-                top: NexoSizes.gap,
-                bottom: NexoSizes.gap,
-              ),
-              child: Text(
-                l10n.homeRecentEmpty,
-                style: NexoTypography.listRow.copyWith(
-                  color: colors.textSecondary,
+          child: transactions.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: NexoSizes.cardPadding,
+                  ),
+                  child: Text(
+                    l10n.homeRecentEmpty,
+                    style: NexoTypography.listRow.copyWith(
+                      color: colors.textSecondary,
+                    ),
+                  ),
+                )
+              : Column(
+                  children: <Widget>[
+                    for (final Transaction t in transactions.take(_shown))
+                      TransactionTile(
+                        transaction: t,
+                        account: byId[t.accountId],
+                        onTap: () =>
+                            TransactionDetailRoute(id: t.id).push(context),
+                      ),
+                  ],
                 ),
-              ),
-            ),
-          for (final Transaction t in transactions.take(_shown))
-            TransactionTile(
-              transaction: t,
-              account: byId[t.accountId],
-              onTap: () => TransactionDetailRoute(id: t.id).push(context),
-            ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

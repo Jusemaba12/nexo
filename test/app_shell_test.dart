@@ -3,7 +3,6 @@ import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
 
 import 'helpers/app_harness.dart';
@@ -109,66 +108,41 @@ void main() {
     }
     await openSettings(tester);
     await tester.pumpAndSettle();
+    await scrollTo(tester, 'Apariencia');
     expect(find.text('Apariencia'), findsOneWidget);
   });
 
-  testWidgets('el menú lateral navega, marca la sección activa y no abre '
-      'Ajustes por su cuenta', (WidgetTester tester) async {
+  testWidgets('la foto de Inicio abre Ajustes con el perfil arriba y la '
+      'flecha vuelve a Inicio', (WidgetTester tester) async {
     await _pumpApp(tester);
-    final Finder drawer = find.byType(NexoDrawer);
-    Finder item(String label) =>
-        find.descendant(of: drawer, matching: find.text(label));
-    bool selected(String label) =>
-        tester
-            .getSemantics(item(label))
-            .getSemanticsData()
-            .flagsCollection
-            .isSelected ==
-        Tristate.isTrue;
+    await openSettings(tester);
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustes'), findsOneWidget);
+    // Ajustes no está en la barra: ninguna pestaña queda marcada.
+    expect(
+      tester
+          .getSemantics(find.bySemanticsLabel('Inicio'))
+          .getSemanticsData()
+          .flagsCollection
+          .isSelected,
+      isNot(Tristate.isTrue),
+    );
 
-    await tester.tap(find.byTooltip('Abrir menú'));
-    await tester.pumpAndSettle();
-    expect(drawer, findsOneWidget);
-    // Abrir el menú no cambia de pantalla.
-    expect(find.text('Su resumen financiero'), findsOneWidget);
-    expect(find.text('Apariencia'), findsNothing);
-    for (final String label in <String>[
-      'Inicio',
-      'Movimientos',
-      'Análisis',
-      'Plan',
-      'Ajustes',
-    ]) {
-      expect(item(label), findsOneWidget, reason: label);
-    }
-    expect(selected('Inicio'), isTrue);
-    expect(selected('Plan'), isFalse);
-
-    // Elegir una sección cierra el menú y va a ella.
-    await tester.tap(item('Plan'));
-    await tester.pumpAndSettle();
-    expect(drawer, findsNothing);
-    expect(find.text('Presupuestos'), findsOneWidget);
-
-    // Desde Plan el menú marca Plan.
-    await tester.tap(find.byTooltip('Abrir menú'));
-    await tester.pumpAndSettle();
-    expect(selected('Plan'), isTrue);
-    expect(selected('Inicio'), isFalse);
-    await tester.tap(item('Ajustes'));
-    await tester.pumpAndSettle();
-    expect(find.text('Apariencia'), findsOneWidget);
-
-    // El encabezado lleva al perfil.
-    await tester.tap(find.byTooltip('Abrir menú'));
-    await tester.pumpAndSettle();
-    await tester.tap(item('Su perfil'));
+    // El perfil está arriba de Ajustes.
+    await tester.tap(find.bySemanticsLabel('Ver su perfil'));
     await tester.pumpAndSettle();
     expect(find.text('Perfil'), findsOneWidget);
     expect(
       find.text('Están usando NEXO sin cuenta, solo en este teléfono.'),
       findsOneWidget,
     );
+    await tester.tap(find.byTooltip('Atrás'));
+    await tester.pumpAndSettle();
+
+    // La flecha de Ajustes vuelve a Inicio.
+    await tester.tap(find.byTooltip('Atrás'));
+    await tester.pumpAndSettle();
+    expect(find.text('Su resumen financiero'), findsOneWidget);
   });
 
   testWidgets('cambiar a claro desde Ajustes cambia el tema', (
@@ -177,6 +151,7 @@ void main() {
     await _pumpApp(tester);
     await openSettings(tester);
     await tester.pumpAndSettle();
+    await scrollTo(tester, 'Apariencia');
     await tester.ensureVisible(find.text('Apariencia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Apariencia'));
@@ -192,6 +167,7 @@ void main() {
     await _pumpApp(tester);
     await openSettings(tester);
     await tester.pumpAndSettle();
+    await scrollTo(tester, 'Apariencia');
     await tester.ensureVisible(find.text('Apariencia'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Apariencia'));

@@ -32,7 +32,7 @@ class LockScreen extends ConsumerStatefulWidget {
 
 class _LockScreenState extends ConsumerState<LockScreen> {
   /// Alto que necesitan los puntos, el mensaje, el teclado y el enlace.
-  static const double _keypadSpace = 540;
+  static const double _keypadSpace = 600;
   static const double _heroMin = 160;
   static const double _heroMax = 380;
 

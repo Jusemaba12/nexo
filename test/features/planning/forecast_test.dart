@@ -180,7 +180,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Punto más bajo'), findsOneWidget);
     expect(find.text('No toca lo reservado.'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Arriendo'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Arriendo'), findsOneWidget);
+    // Los horizontes están arriba: se vuelve a subir.
+    await tester.scrollUntilVisible(
+      find.text('12 meses'),
+      -200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('12 meses'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Capacidad de ahorro'), findsOneWidget);

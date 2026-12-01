@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
-import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 
 import '../../helpers/app_harness.dart';
 
@@ -17,10 +17,10 @@ Future<void> _addAccount(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// [text] dentro de la tarjeta de saldo de Inicio (la de disponible también
-/// muestra cifras).
+/// [text] dentro de «Cuentas» de Inicio: el total (con varias cuentas o
+/// tarjetas) o las tarjetas de cada cuenta.
 Finder _inBalance(String text) => find.descendant(
-  of: find.byType(HomeBalanceCard),
+  of: find.byType(HomeAccounts),
   matching: find.text(text, findRichText: true),
 );
 
@@ -28,13 +28,14 @@ Finder _inBalance(String text) => find.descendant(
 /// una lista perezosa), comprueba [texts] en ella y vuelve arriba.
 Future<void> _expectBalance(WidgetTester tester, List<String> texts) async {
   await tester.scrollUntilVisible(
-    find.byType(HomeBalanceCard),
+    find.byType(HomeAccounts),
     200,
     scrollable: find.byType(Scrollable).first,
   );
   await tester.pumpAndSettle();
   for (final String text in texts) {
-    expect(_inBalance(text), findsOneWidget);
+    // La misma cifra puede salir en el total y en la tarjeta de la cuenta.
+    expect(_inBalance(text), findsWidgets, reason: text);
   }
   await tester.fling(
     find.byType(Scrollable).first,
@@ -63,7 +64,18 @@ Future<void> _addExpense(
     description,
   );
   FocusManager.instance.primaryFocus?.unfocus();
-  await tester.ensureVisible(find.text('Guardar gasto'));
+  await tester.pumpAndSettle();
+  // El botón queda al final del formulario (lista perezosa).
+  await tester.scrollUntilVisible(
+    find.text('Guardar gasto'),
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(ListView).last,
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
   await tester.pumpAndSettle();
   await tester.tap(find.text('Guardar gasto'));
   await tester.pumpAndSettle();

@@ -10,7 +10,6 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 EmailSyncStatus _status(WidgetRef ref) =>
     ref.watch(bankEmailControllerProvider).value?.status ??
@@ -83,29 +82,6 @@ class _Notice extends StatelessWidget {
           ),
           Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
         ],
-      ),
-    );
-  }
-}
-
-/// Encabezado de Inicio: la bandeja (avión de papel del Figma) lleva a los
-/// correos del banco por revisar; el punto rojo solo sale si hay alguno.
-class BankInboxButton extends ConsumerWidget {
-  const BankInboxButton({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final AppLocalizations l10n = context.l10n;
-    final int pending = _status(ref).pending;
-    return IconButton(
-      tooltip: pending == 0
-          ? l10n.bankReviewTitle
-          : l10n.bankReviewBanner(pending),
-      onPressed: () => const BankReviewRoute().push<void>(context),
-      icon: NexoFigmaIconView(
-        icon: NexoFigmaIcon.sendMessage,
-        size: NexoSizes.icon,
-        badge: pending > 0,
       ),
     );
   }

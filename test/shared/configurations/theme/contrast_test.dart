@@ -58,6 +58,6 @@ void main() {
     expect(NexoTheme.light().extension<NexoColors>(), NexoColors.light);
     expect(NexoTheme.dark().brightness, Brightness.dark);
     expect(NexoTheme.dark().colorScheme.primary, NexoColors.dark.primary);
-    expect(NexoTheme.dark().scaffoldBackgroundColor, const Color(0xFF202020));
+    expect(NexoTheme.dark().scaffoldBackgroundColor, const Color(0xFF0E0E10));
   });
 }

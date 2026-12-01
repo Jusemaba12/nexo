@@ -10,6 +10,7 @@ import 'package:nexo/features/settings/domain/entities/appearance.dart';
 import 'package:nexo/features/settings/presentation/helpers/appearance_helpers.dart';
 import 'package:nexo/features/settings/presentation/providers/appearance/appearance_provider.dart';
 import 'package:nexo/features/settings/presentation/widgets/appearance_sheet.dart';
+import 'package:nexo/features/settings/presentation/widgets/settings_profile.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/presentation/widgets/accounts_settings.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
@@ -18,26 +19,37 @@ import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
+import 'package:nexo/shared/presentation/navigation/routes.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 
-/// Ajustes: hogar, cuentas, preferencias, seguridad y cuenta. El resto (§5) se
-/// añade con cada fase, sin opciones que todavía no hagan nada.
+/// Ajustes (se abre desde la foto de Inicio): el perfil arriba; hogar,
+/// cuentas, fuentes, preferencias, seguridad y cuenta; al final, cerrar
+/// sesión y la versión.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
     final Appearance appearance = ref.watch(appearanceControllerProvider);
     ref.watch(sessionChangesProvider);
     final bool hasHousehold =
         ref.watch(householdControllerProvider).value != null;
     final bool hasAccount = ref.watch(authRepositoryProvider).email != null;
     return NexoScaffold(
-      header: NexoTabHeader(title: l10n.tabSettings),
+      header: NexoTabHeader(
+        title: l10n.tabSettings,
+        // Ajustes se abre desde la foto de Inicio: la flecha vuelve allí.
+        leading: NexoHeaderButton(
+          icon: FeatherIcons.arrowLeft,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => const HomeRoute().go(context),
+        ),
+      ),
       children: <Widget>[
+        const SettingsProfileHeader(),
         if (hasHousehold)
           _Section(
             label: l10n.settingsHousehold,
@@ -70,10 +82,7 @@ class SettingsScreen extends ConsumerWidget {
         _Section(label: l10n.settingsSecurity, child: const SecuritySettings()),
         if (hasAccount)
           _Section(label: l10n.settingsAccount, child: const AccountSettings()),
-        Text(
-          l10n.settingsUpcoming,
-          style: NexoTypography.listRow.copyWith(color: colors.textSecondary),
-        ),
+        const SettingsFooter(),
       ],
     );
   }

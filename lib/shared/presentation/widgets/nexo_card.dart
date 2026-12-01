@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 
-/// Tarjeta sin borde: la profundidad sale del contraste con el fondo.
-/// [elevated] usa la superficie destacada (saldo, acción principal); si no,
-/// la de lista.
+/// Tarjeta del sistema de diseño (ADR-020): la única superficie sobre el
+/// fondo, sin borde ni sombra y con radio de tarjeta. [elevated] se conserva
+/// por compatibilidad y ya no cambia el aspecto: toda la app usa una sola
+/// capa para que la jerarquía la marquen el tamaño y el texto.
 class NexoCard extends StatelessWidget {
   const NexoCard({
     super.key,
@@ -22,11 +23,9 @@ class NexoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NexoColors colors = context.colors;
-    final BorderRadius radius = BorderRadius.circular(
-      elevated ? NexoSizes.radiusCard : NexoSizes.radiusList,
-    );
+    final BorderRadius radius = BorderRadius.circular(NexoSizes.radiusCard);
     return Material(
-      color: elevated ? colors.surfaceElevated : colors.surface,
+      color: colors.surface,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(

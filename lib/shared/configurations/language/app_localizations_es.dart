@@ -67,10 +67,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsAppearance => 'Apariencia';
 
   @override
-  String get settingsUpcoming =>
-      'Las cuentas del banco y las notificaciones aparecerán aquí a medida que se activen.';
-
-  @override
   String get appearanceDark => 'Oscuro';
 
   @override
@@ -2179,19 +2175,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountSaved => 'Cuenta actualizada';
 
   @override
-  String get homeAccountsTitle => 'Tus cuentas';
+  String get homeAccountsTitle => 'Cuentas';
 
   @override
-  String get drawerOpen => 'Abrir menú';
+  String get profileOpen => 'Ver su perfil';
 
   @override
-  String get drawerProfile => 'Ver su perfil';
+  String get profileNoName => 'Su perfil';
 
   @override
-  String get drawerNoName => 'Su perfil';
-
-  @override
-  String drawerVersion(String version) {
+  String appVersionLabel(String version) {
     return 'NEXO · versión $version';
   }
 

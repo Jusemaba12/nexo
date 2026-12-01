@@ -5,10 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/app.dart';
 import 'package:nexo/features/account/infrastructure/di/account_providers.dart';
 import 'package:nexo/features/account/infrastructure/repositories/in_memory_account_repository.dart';
+import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
 import 'package:nexo/features/auth/infrastructure/repositories/in_memory_auth_repository.dart';
 import 'package:nexo/features/auth/infrastructure/repositories/in_memory_lock_repository.dart';
 import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_authenticator.dart';
+import 'package:nexo/features/home/presentation/widgets/home_header.dart';
 import 'package:nexo/features/household/application/use_cases/invite_member_use_case.dart';
 import 'package:nexo/features/household/infrastructure/di/household_providers.dart';
 import 'package:nexo/features/household/infrastructure/repositories/in_memory_household_repository.dart';
@@ -17,7 +19,6 @@ import 'package:nexo/features/settings/infrastructure/repositories/in_memory_app
 import 'package:nexo/features/sources/infrastructure/di/bank_email_providers.dart';
 import 'package:nexo/features/sources/infrastructure/repositories/in_memory_bank_email_repository.dart';
 import 'package:nexo/shared/application/services/clock.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 
 /// PIN que usan los tests de la app.
 const String testPin = '4829';
@@ -142,14 +143,15 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
 }
 
-/// Abre Ajustes desde el menú lateral (NEXO 2.0: ya no está en la barra).
+/// Abre Ajustes con la foto del encabezado de Inicio (no hay menú
+/// lateral): primero vuelve a Inicio.
 Future<void> openSettings(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('Abrir menú').first);
+  await tester.tap(find.bySemanticsLabel('Inicio'));
   await tester.pumpAndSettle();
   await tester.tap(
     find.descendant(
-      of: find.byType(NexoDrawer),
-      matching: find.text('Ajustes'),
+      of: find.byType(HomeHeader),
+      matching: find.byType(ProfilePhoto),
     ),
   );
 }

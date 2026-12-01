@@ -13,7 +13,6 @@ import 'package:nexo/features/account/infrastructure/repositories/in_memory_avat
 import 'package:nexo/features/account/infrastructure/services/file_avatar_image_picker.dart';
 import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
 import 'package:nexo/shared/domain/result.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 
 import '../../helpers/app_harness.dart';
 
@@ -142,8 +141,10 @@ void main() {
     final Finder homePhoto = find.byType(ProfilePhoto).first;
     expect(_photos(homePhoto), findsNothing);
 
-    // Tocar la foto de Inicio abre el perfil.
+    // La foto de Inicio abre Ajustes, con el perfil arriba.
     await tester.tap(homePhoto);
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Ver su perfil'));
     await tester.pumpAndSettle();
     expect(find.text('Perfil'), findsOneWidget);
     expect(find.text('Quitar foto'), findsNothing);
@@ -175,21 +176,11 @@ void main() {
 
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
+    // Ajustes muestra la foto nueva arriba.
     expect(_photos(find.byType(ProfilePhoto).first), findsOneWidget);
-    await tester.tap(find.byTooltip('Abrir menú'));
-    await tester.pumpAndSettle();
-    expect(
-      _photos(
-        find.descendant(
-          of: find.byType(NexoDrawer),
-          matching: find.byType(ProfilePhoto),
-        ),
-      ),
-      findsOneWidget,
-    );
 
     // Quitarla desde el perfil deja el avatar por defecto en todas partes.
-    await tester.tap(find.text('Su perfil'));
+    await tester.tap(find.bySemanticsLabel('Ver su perfil'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Quitar foto'));
     await tester.pumpAndSettle();

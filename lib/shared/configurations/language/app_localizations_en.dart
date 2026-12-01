@@ -68,10 +68,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsUpcoming =>
-      'Bank accounts and notifications will appear here as they\'re turned on.';
-
-  @override
   String get appearanceDark => 'Dark';
 
   @override
@@ -2176,19 +2172,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSaved => 'Account updated';
 
   @override
-  String get homeAccountsTitle => 'Your accounts';
+  String get homeAccountsTitle => 'Accounts';
 
   @override
-  String get drawerOpen => 'Open menu';
+  String get profileOpen => 'See your profile';
 
   @override
-  String get drawerProfile => 'See your profile';
+  String get profileNoName => 'Your profile';
 
   @override
-  String get drawerNoName => 'Your profile';
-
-  @override
-  String drawerVersion(String version) {
+  String appVersionLabel(String version) {
     return 'NEXO · version $version';
   }
 

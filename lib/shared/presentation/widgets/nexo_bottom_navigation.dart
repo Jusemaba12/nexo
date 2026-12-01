@@ -52,6 +52,9 @@ class NexoBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NexoNavigationAction? center = action;
+    final BorderRadius radius = BorderRadius.circular(
+      NexoSizes.radiusNavigation,
+    );
     final int split = (items.length / 2).ceil();
     Widget tab(int index) => Expanded(
       child: _NavigationButton(
@@ -60,18 +63,40 @@ class NexoBottomNavigation extends StatelessWidget {
         onTap: () => onSelected(index),
       ),
     );
-    return Material(
-      color: context.colors.surfaceElevated,
-      borderRadius: BorderRadius.circular(NexoSizes.radiusNavigation),
-      clipBehavior: Clip.antiAlias,
-      child: SizedBox(
-        height: NexoSizes.navigationHeight,
-        child: Row(
-          children: <Widget>[
-            for (int i = 0; i < split; i++) tab(i),
-            if (center != null) _CenterAction(action: center),
-            for (int i = split; i < items.length; i++) tab(i),
-          ],
+    final NexoColors colors = context.colors;
+    // La barra flota sobre el contenido: la superficie de tarjeta con una
+    // sombra muy suave, la única de la app, para que se separe al pasar el
+    // contenido por debajo.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            // Casi negro en los dos temas: en oscuro el color sobre la
+            // acción principal, en claro el del texto, muy transparente.
+            color: Theme.of(context).brightness == Brightness.dark
+                ? colors.onPrimary.withValues(alpha: 0.6)
+                : colors.textPrimary.withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: colors.surface,
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox(
+          height: NexoSizes.navigationHeight,
+          child: Row(
+            children: <Widget>[
+              for (int i = 0; i < split; i++) tab(i),
+              if (center != null) _CenterAction(action: center),
+              for (int i = split; i < items.length; i++) tab(i),
+            ],
+          ),
         ),
       ),
     );
@@ -90,7 +115,7 @@ class _NavigationButton extends StatelessWidget {
   final VoidCallback onTap;
 
   static const Duration _duration = Duration(milliseconds: 180);
-  static const double _icon = 30;
+  static const double _icon = 24;
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +168,7 @@ class _CenterAction extends StatelessWidget {
 
   final NexoNavigationAction action;
 
-  static const double _size = 54;
+  static const double _size = 50;
 
   @override
   Widget build(BuildContext context) {

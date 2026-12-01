@@ -11,19 +11,21 @@ abstract final class NexoTypography {
   static const String display = 'Poppins';
   static const String body = 'Open Sans';
 
-  /// Tracking de 0,03 em del texto corrido.
-  static const double _tracking = 0.03;
+  /// Sin interletrado extra en el texto corrido (ADR-020): con Open Sans
+  /// el tracking abierto se veía disperso.
+  static const double _tracking = 0;
 
   static const List<FontFeature> _tabular = <FontFeature>[
     FontFeature.tabularFigures(),
   ];
 
-  /// Saludo y títulos de pantalla: Poppins SemiBold 25/26.
+  /// Títulos de pantalla: Poppins SemiBold 28/34, un poco apretado.
   static const TextStyle greeting = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w600,
-    fontSize: 25,
-    height: 26 / 25,
+    fontSize: 28,
+    height: 34 / 28,
+    letterSpacing: -0.4,
   );
 
   /// Cifra principal, como el «Balance» del Figma: Poppins SemiBold 30/36
@@ -33,29 +35,29 @@ abstract final class NexoTypography {
   static const TextStyle amount = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w600,
-    fontSize: 30,
-    height: 36 / 30,
-    letterSpacing: 0.9,
+    fontSize: 28,
+    height: 34 / 28,
+    letterSpacing: -0.2,
   );
 
   /// Cifra protagonista de Inicio («Pueden gastar»): Poppins SemiBold 42.
   static const TextStyle amountHero = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w600,
-    fontSize: 42,
-    height: 48 / 42,
-    letterSpacing: 0.6,
+    fontSize: 40,
+    height: 46 / 40,
+    letterSpacing: -0.6,
   );
 
   /// Tamaño de los decimales frente a la cifra.
   static const double decimalsScale = 0.65;
 
-  /// Títulos de tarjeta: Poppins SemiBold 18/22.
+  /// Títulos de sección y de tarjeta: Poppins SemiBold 17/22.
   static const TextStyle cardTitle = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w600,
-    fontSize: 18,
-    height: 22 / 18,
+    fontSize: 17,
+    height: 22 / 17,
   );
 
   /// Texto: Open Sans Regular 16/22.
@@ -86,12 +88,13 @@ abstract final class NexoTypography {
     fontFeatures: _tabular,
   );
 
-  /// Etiquetas: Poppins Medium 12/14.
+  /// Etiquetas y textos secundarios: Open Sans SemiBold 12/16. Poppins se
+  /// reserva para títulos, cifras y botones (ADR-020).
   static const TextStyle label = TextStyle(
-    fontFamily: display,
-    fontWeight: FontWeight.w500,
+    fontFamily: body,
+    fontWeight: FontWeight.w600,
     fontSize: 12,
-    height: 14 / 12,
+    height: 16 / 12,
   );
 
   /// Teclado del PIN (Figma): Poppins SemiBold 32, interletrado 0,96.
@@ -103,11 +106,11 @@ abstract final class NexoTypography {
     letterSpacing: 0.96,
   );
 
-  /// Botones: Poppins SemiBold 16.
+  /// Botones: Poppins SemiBold 15.
   static const TextStyle button = TextStyle(
     fontFamily: display,
     fontWeight: FontWeight.w600,
-    fontSize: 16,
-    height: 22 / 16,
+    fontSize: 15,
+    height: 20 / 15,
   );
 }

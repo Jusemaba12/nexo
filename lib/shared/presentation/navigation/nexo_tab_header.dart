@@ -1,35 +1,70 @@
 import 'package:flutter/material.dart';
+import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
-/// Encabezado de una pestaña como en el Figma: arriba una fila con el botón
-/// del menú y, si hay, la acción de la pantalla; debajo, el título y el
-/// subtítulo alineados con el contenido.
+/// Encabezado de una pestaña (ADR-020): el título grande a la izquierda con
+/// la acción de la pantalla a su altura, a la derecha, y debajo el
+/// subtítulo si lo hay. Sin fila aparte ni menú lateral: la navegación
+/// está en la barra inferior.
 class NexoTabHeader extends StatelessWidget {
   const NexoTabHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.action,
+    this.leading,
   });
 
   final String title;
   final String? subtitle;
   final Widget? action;
 
+  /// Antes del título (por ejemplo, volver a Inicio desde Ajustes).
+  final Widget? leading;
+
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: <Widget>[
-      SizedBox(
-        height: NexoSizes.avatar,
-        child: Row(
-          children: <Widget>[const NexoMenuButton(), const Spacer(), ?action],
-        ),
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    final String? sub = subtitle;
+    final Widget? lead = leading;
+    final Widget? act = action;
+    return Padding(
+      padding: const EdgeInsets.only(top: NexoSizes.small),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              if (lead != null) ...<Widget>[
+                lead,
+                const SizedBox(width: NexoSizes.tight),
+              ],
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: NexoTypography.greeting.copyWith(
+                      color: colors.textPrimary,
+                    ),
+                  ),
+                ),
+              ),
+              ?act,
+            ],
+          ),
+          if (sub != null) ...<Widget>[
+            const SizedBox(height: NexoSizes.tight),
+            Text(
+              sub,
+              style: NexoTypography.listRow.copyWith(
+                color: colors.textSecondary,
+              ),
+            ),
+          ],
+        ],
       ),
-      const SizedBox(height: NexoSizes.gap),
-      NexoScreenHeader(title: title, subtitle: subtitle),
-    ],
-  );
+    );
+  }
 }

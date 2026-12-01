@@ -3,9 +3,9 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
-/// Tema de NEXO: superficies neutras sin bordes (la profundidad sale del
-/// contraste entre capas), tarjetas muy redondeadas y acentos de NEXO.
-/// Oscuro por defecto; claro disponible desde Ajustes.
+/// Tema de NEXO (ADR-020): fondo y una sola superficie para tarjetas, sin
+/// bordes ni sombras; los controles (campos, píldoras, segmentos) van sobre
+/// la superficie de control. Oscuro por defecto; claro desde Ajustes.
 abstract final class NexoTheme {
   static ThemeData dark() =>
       _build(brightness: Brightness.dark, c: NexoColors.dark);
@@ -49,7 +49,9 @@ abstract final class NexoTheme {
         .copyWith(
           headlineSmall: NexoTypography.greeting,
           titleLarge: NexoTypography.cardTitle,
-          titleMedium: NexoTypography.cardTitle.copyWith(fontSize: 16),
+          // Valor de los desplegables y títulos medianos: texto normal, como
+          // el de los demás campos.
+          titleMedium: NexoTypography.text,
           bodyLarge: NexoTypography.text,
           bodyMedium: NexoTypography.listRow,
           bodySmall: NexoTypography.listRow.copyWith(fontSize: 12),
@@ -110,28 +112,32 @@ abstract final class NexoTheme {
           textStyle: NexoTypography.button,
         ),
       ),
+      // Los botones de texto («Ver todos», «Más opciones») son enlaces: en
+      // el acento y más pequeños que los títulos a los que acompañan.
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: c.primary,
-          minimumSize: const Size(48, 48),
+          foregroundColor: c.secondary,
+          minimumSize: const Size(48, 44),
+          padding: const EdgeInsets.symmetric(horizontal: NexoSizes.small),
           shape: RoundedRectangleBorder(borderRadius: listRadius),
-          textStyle: NexoTypography.button,
+          textStyle: NexoTypography.button.copyWith(fontSize: 14),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: c.surface,
+        fillColor: c.surfaceElevated,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: NexoSizes.cardPadding,
           vertical: 18,
         ),
         border: inputBorder(),
         enabledBorder: inputBorder(),
-        focusedBorder: inputBorder(color: c.primary),
+        // El foco va en el acento, más suave que el blanco o negro puro.
+        focusedBorder: inputBorder(color: c.secondary),
         errorBorder: inputBorder(color: c.error),
         focusedErrorBorder: inputBorder(color: c.error),
         labelStyle: NexoTypography.text.copyWith(color: c.textSecondary),
-        floatingLabelStyle: NexoTypography.label.copyWith(color: c.primary),
+        floatingLabelStyle: NexoTypography.label.copyWith(color: c.secondary),
         hintStyle: NexoTypography.text.copyWith(color: c.textSecondary),
         errorStyle: NexoTypography.label.copyWith(color: c.error),
       ),
@@ -160,7 +166,7 @@ abstract final class NexoTheme {
         backgroundColor: c.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
-        dragHandleColor: c.textSecondary,
+        dragHandleColor: c.surfaceElevated,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(NexoSizes.radiusCard),
@@ -180,12 +186,12 @@ abstract final class NexoTheme {
         contentTextStyle: NexoTypography.listRow.copyWith(color: c.background),
         shape: RoundedRectangleBorder(borderRadius: listRadius),
       ),
-      // Como en el Figma: sin bordes; lo elegido va en lavanda con texto
-      // oscuro y lo demás sobre la superficie de lista.
+      // Sin bordes: lo elegido va en lavanda con texto oscuro y lo demás
+      // sobre la superficie de control.
       chipTheme: ChipThemeData(
-        backgroundColor: c.surface,
+        backgroundColor: c.surfaceElevated,
         selectedColor: c.avatarBackground,
-        disabledColor: c.surface,
+        disabledColor: c.surfaceElevated,
         side: BorderSide.none,
         showCheckmark: false,
         checkmarkColor: c.onAvatar,
@@ -202,7 +208,7 @@ abstract final class NexoTheme {
           backgroundColor: WidgetStateProperty.resolveWith(
             (Set<WidgetState> states) => states.contains(WidgetState.selected)
                 ? c.avatarBackground
-                : c.surface,
+                : c.surfaceElevated,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (Set<WidgetState> states) => states.contains(WidgetState.selected)

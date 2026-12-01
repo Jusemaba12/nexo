@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
-import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 
-/// Encabezado de Inicio (NEXO 2.0): la foto abre el perfil, al lado el
-/// saludo y el resumen del mes, y a la derecha la bandeja del banco y el
-/// menú.
+/// Encabezado de Inicio: la foto abre Ajustes (con el perfil arriba) y al
+/// lado van el saludo y el resumen del mes. Los correos del banco por
+/// revisar están en «Para hoy».
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, required this.title, this.subtitle});
 
@@ -26,7 +24,7 @@ class HomeHeader extends StatelessWidget {
       children: <Widget>[
         ProfilePhoto(
           size: _photo,
-          onTap: () => const ProfileRoute().push<void>(context),
+          onTap: () => const SettingsRoute().go(context),
         ),
         const SizedBox(width: NexoSizes.gap * 1.2),
         Expanded(
@@ -53,8 +51,6 @@ class HomeHeader extends StatelessWidget {
             ],
           ),
         ),
-        const BankInboxButton(),
-        const NexoMenuButton(),
       ],
     );
   }

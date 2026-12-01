@@ -1,11 +1,13 @@
+import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
-/// Fila de acción del Figma (pantalla de tarjetas): superficie destacada,
-/// icono de contorno, texto y la flecha en un círculo oscuro a la derecha.
+/// Fila de acción (ADR-020): tarjeta con el icono en una caja, el título,
+/// una línea de ayuda y un chevrón. Es el mismo patrón que las filas de
+/// «Para hoy» y de Ajustes, para que toda acción que lleva a otra pantalla
+/// se vea igual.
 class NexoActionRow extends StatelessWidget {
   const NexoActionRow({
     super.key,
@@ -20,12 +22,14 @@ class NexoActionRow extends StatelessWidget {
   final String? subtitle;
   final VoidCallback onTap;
 
+  static const double _tile = 40;
+
   @override
   Widget build(BuildContext context) {
     final NexoColors colors = context.colors;
-    final BorderRadius radius = BorderRadius.circular(NexoSizes.radiusList);
+    final BorderRadius radius = BorderRadius.circular(NexoSizes.radiusCard);
     return Material(
-      color: colors.surfaceElevated,
+      color: colors.surface,
       borderRadius: radius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -37,12 +41,20 @@ class NexoActionRow extends StatelessWidget {
           ),
           child: Row(
             children: <Widget>[
-              Icon(
-                icon,
-                size: NexoSizes.featherIcon,
-                color: colors.textPrimary,
+              Container(
+                width: _tile,
+                height: _tile,
+                decoration: BoxDecoration(
+                  color: colors.surfaceElevated,
+                  borderRadius: BorderRadius.circular(NexoSizes.radiusAvatar),
+                ),
+                child: Icon(
+                  icon,
+                  size: NexoSizes.iconSmall + 4,
+                  color: colors.textPrimary,
+                ),
               ),
-              const SizedBox(width: NexoSizes.gap * 1.5),
+              const SizedBox(width: NexoSizes.gap),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,25 +62,29 @@ class NexoActionRow extends StatelessWidget {
                     Text(
                       title,
                       style: NexoTypography.text.copyWith(
-                        color: colors.textSecondary,
+                        color: colors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
                       ),
                     ),
                     if (subtitle case final String subtitle?) ...<Widget>[
                       const SizedBox(height: NexoSizes.hairline),
                       Text(
                         subtitle,
-                        style: NexoTypography.label.copyWith(
+                        style: NexoTypography.listRow.copyWith(
                           color: colors.textSecondary,
+                          fontSize: 13,
                         ),
                       ),
                     ],
                   ],
                 ),
               ),
-              const SizedBox(width: NexoSizes.gap),
-              const NexoFigmaIconView(
-                icon: NexoFigmaIcon.follow,
-                size: NexoSizes.actionButton - NexoSizes.hairline,
+              const SizedBox(width: NexoSizes.small),
+              Icon(
+                FeatherIcons.chevronRight,
+                size: NexoSizes.iconSmall + 2,
+                color: colors.textSecondary,
               ),
             ],
           ),

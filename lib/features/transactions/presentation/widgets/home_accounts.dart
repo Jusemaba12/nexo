@@ -2,51 +2,54 @@ import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/presentation/widgets/account_actions.dart';
 import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
-import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_header.dart';
 
-/// Inicio → cada cuenta en su tarjeta, en un carrusel que se desliza de
-/// lado, en el orden de su categoría (presupuesto mensual, ahorros, lo
-/// demás). Tocar una abre sus acciones.
+/// Inicio → «Cuentas»: el total del hogar (o el neto con tarjetas) y cada
+/// cuenta en su tarjeta, en un carrusel que se desliza de lado, en el orden
+/// de su categoría (presupuesto mensual, ahorros, lo demás). Tocar una
+/// abre sus acciones.
 class HomeAccounts extends ConsumerWidget {
-  const HomeAccounts({super.key, required this.accounts});
+  const HomeAccounts({super.key, required this.snapshot});
 
-  /// Ya ordenadas (`sortAccounts`).
-  final List<FinancialAccount> accounts;
+  /// Sus cuentas ya vienen ordenadas (`sortAccounts`).
+  final FinancialSnapshot snapshot;
+
+  static bool _showsTotal(List<FinancialAccount> accounts) =>
+      accounts.length > 1 ||
+      accounts.any((FinancialAccount a) => a.isCreditCard);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: Text(
-                l10n.homeAccountsTitle,
-                style: NexoTypography.cardTitle.copyWith(
-                  color: colors.textPrimary,
-                ),
-              ),
-            ),
-            TextButton.icon(
-              onPressed: () => const AccountNewRoute().push<void>(context),
-              icon: const Icon(FeatherIcons.plus, size: 18),
-              label: Text(l10n.accountAdd),
-            ),
-          ],
+        NexoSectionHeader(
+          title: l10n.homeAccountsTitle,
+          trailing: TextButton.icon(
+            onPressed: () => const AccountNewRoute().push<void>(context),
+            icon: const Icon(FeatherIcons.plus, size: 18),
+            label: Text(l10n.accountAdd),
+          ),
         ),
-        const SizedBox(height: NexoSizes.gap),
+        // Con una sola cuenta y sin tarjetas el total repetiría la cifra de
+        // la tarjeta: solo se muestra cuando suma algo.
+        if (_showsTotal(snapshot.accounts)) ...<Widget>[
+          HomeBalanceCard(snapshot: snapshot),
+          const SizedBox(height: NexoSizes.gap),
+        ] else
+          const SizedBox(height: NexoSizes.small),
         _AccountCarousel(
-          accounts: accounts,
+          accounts: snapshot.accounts,
           onTap: (FinancialAccount account) =>
               showAccountActions(context, ref, account: account),
         ),

@@ -150,14 +150,15 @@ void main() {
     expect(find.text(_home), findsOneWidget);
   });
 
-  testWidgets('«Cerrar sesión» del menú vuelve a pedir el PIN', (
+  testWidgets('«Cerrar sesión» de Ajustes vuelve a pedir el PIN', (
     WidgetTester tester,
   ) async {
     await pumpNexoApp(tester, lock: InMemoryLockRepository(pin: testPin));
     await typePin(tester, testPin);
     expect(find.bySemanticsLabel(_locked), findsNothing);
-    await tester.tap(find.byTooltip('Abrir menú'));
+    await openSettings(tester);
     await tester.pumpAndSettle();
+    await scrollTo(tester, 'Cerrar sesión');
     await tester.ensureVisible(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cerrar sesión'));

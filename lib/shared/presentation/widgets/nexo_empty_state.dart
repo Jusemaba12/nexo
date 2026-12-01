@@ -29,9 +29,9 @@ class NexoEmptyState extends StatelessWidget {
           width: 72,
           height: 72,
           decoration: BoxDecoration(
-            // `surface` se distingue tanto del fondo como de una tarjeta
-            // destacada.
-            color: colors.surface,
+            // La superficie de control se distingue del fondo y de la
+            // tarjeta, así que la caja se ve en los dos sitios.
+            color: colors.surfaceElevated,
             borderRadius: BorderRadius.circular(NexoSizes.radiusCard),
           ),
           child: Icon(icon, size: 34, color: colors.textPrimary),

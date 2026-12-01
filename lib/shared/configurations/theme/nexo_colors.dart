@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Colores de NEXO, sacados del Figma («Fintech – Mobile App UI Design»):
-/// grises neutros, texto blanco o gris claro, la acción principal en el
-/// color del texto y el lavanda como único acento. Verde, ámbar y rojo solo
+/// Colores de NEXO (ADR-020): neutros casi negros (oscuro) o blancos sobre
+/// gris claro (claro), la acción principal en el color del texto y el
+/// lavanda como único acento. Verde, ámbar y rojo solo
 /// marcan datos (ingresos, avisos, riesgos), ajustados a WCAG AA (4,5:1).
 /// Ver docs/ADR/008-tipografia-y-contraste.md; lo comprueba
 /// `test/shared/configurations/theme/contrast_test.dart`.
@@ -59,45 +59,41 @@ class NexoColors extends ThemeExtension<NexoColors> {
   /// Errores y riesgo de liquidez.
   final Color error;
 
+  // Sistema de diseño de NEXO (ADR-020): un fondo y una sola superficie
+  // para las tarjetas, sin sombras; [surfaceElevated] solo para controles
+  // dentro de una tarjeta (campos, píldoras, iconos en caja). Monocromo con
+  // el lavanda como único acento.
   static const NexoColors dark = NexoColors(
-    background: Color(0xFF202020),
-    surface: Color(0xFF2C2C2C),
-    surfaceElevated: Color(0xFF3D3D3D),
-    textPrimary: Color(0xFFFAFAFA),
-    textSecondary: Color(0xFFCACACA),
-    avatarBackground: Color(0xFFBDC0FF),
-    onAvatar: Color(0xFF202020),
-    // Figma: la acción principal es blanca sobre gris (el «+» de Inicio).
-    primary: Color(0xFFFAFAFA),
-    onPrimary: Color(0xFF202020),
-    // Figma: el único acento es el lavanda del avatar.
-    secondary: Color(0xFFBDC0FF),
+    background: Color(0xFF0E0E10),
+    surface: Color(0xFF17171A),
+    surfaceElevated: Color(0xFF232328),
+    textPrimary: Color(0xFFF5F5F7),
+    textSecondary: Color(0xFFA1A1AA),
+    avatarBackground: Color(0xFFB9BCFF),
+    onAvatar: Color(0xFF111114),
+    primary: Color(0xFFF5F5F7),
+    onPrimary: Color(0xFF0E0E10),
+    secondary: Color(0xFFB9BCFF),
     success: Color(0xFF34D399),
     warning: Color(0xFFFBBF24),
-    // Especificación: #F87171 (3,93:1).
-    error: Color(0xFFFB8A8A),
+    error: Color(0xFFF87171),
   );
 
   static const NexoColors light = NexoColors(
-    background: Color(0xFFFAFAFA),
-    surface: Color(0xFFF2F2F2),
-    surfaceElevated: Color(0xFFEAEAEA),
-    textPrimary: Color(0xFF202020),
-    // Figma: #727272 (4,00:1 sobre surfaceElevated).
-    textSecondary: Color(0xFF636363),
-    avatarBackground: Color(0xFFBDC0FF),
-    onAvatar: Color(0xFF202020),
-    // Figma (claro): la acción principal es negra sobre gris.
-    primary: Color(0xFF202020),
-    onPrimary: Color(0xFFFAFAFA),
-    // Lavanda del Figma oscurecido para llegar a AA sobre las superficies
-    // claras (el #BDC0FF puro se usa como fondo, con texto oscuro encima).
+    background: Color(0xFFF4F4F6),
+    surface: Color(0xFFFFFFFF),
+    surfaceElevated: Color(0xFFEBEBEF),
+    textPrimary: Color(0xFF111114),
+    textSecondary: Color(0xFF5E5E68),
+    avatarBackground: Color(0xFFB9BCFF),
+    onAvatar: Color(0xFF111114),
+    primary: Color(0xFF111114),
+    onPrimary: Color(0xFFFFFFFF),
+    // Lavanda oscurecido para llegar a AA como texto sobre las superficies
+    // claras (el claro se usa de fondo, con texto oscuro encima).
     secondary: Color(0xFF4B4FBF),
-    // Especificación: #059669 (3,13:1).
     success: Color(0xFF047857),
-    // Especificación: #D97706 (2,65:1).
     warning: Color(0xFFA14A07),
-    // Especificación: #DC2626 (4,01:1).
     error: Color(0xFFC81E1E),
   );
 

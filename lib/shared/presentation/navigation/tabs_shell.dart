@@ -6,15 +6,14 @@ import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/nexo_drawer.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
-/// Las pestañas con la barra flotante y el menú lateral (`NexoDrawer`).
-/// La barra (NEXO 2.0) muestra Inicio, Movimientos, Plan y Análisis con el
-/// «+» de registrar en el centro; Ajustes sigue siendo una rama, pero se
-/// abre desde el menú. `extendBody` deja que el contenido pase por debajo de
-/// la barra; cada `NexoScaffold` reserva su alto con `MediaQuery.padding`.
+/// Las pestañas con la barra flotante: Inicio, Movimientos, Plan y Análisis
+/// con el «+» de registrar en el centro. Ajustes sigue siendo una rama, pero
+/// se abre desde la foto de Inicio (no hay menú lateral). `extendBody` deja
+/// que el contenido pase por debajo de la barra; cada `NexoScaffold` reserva
+/// su alto con `MediaQuery.padding`.
 class TabsShell extends StatelessWidget {
   const TabsShell({super.key, required this.shell});
 
@@ -30,8 +29,6 @@ class TabsShell extends StatelessWidget {
     Widget feather(IconData icon) =>
         Icon(icon, size: NexoSizes.featherIcon, color: colors.textPrimary);
     return Scaffold(
-      key: tabsScaffoldKey,
-      drawer: NexoDrawer(shell: shell),
       extendBody: true,
       backgroundColor: Colors.transparent,
       body: shell,

@@ -316,7 +316,7 @@ void main() {
     );
   });
 
-  testWidgets('registrar un préstamo desde el menú, abonar a otra cuenta y '
+  testWidgets('registrar un préstamo desde Plan, abonar a otra cuenta y '
       'verlo en Inicio', (WidgetTester tester) async {
     await pumpUnlockedApp(tester);
     Future<void> addAccount(String name) async {
@@ -344,7 +344,8 @@ void main() {
       3000,
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Abrir menú'));
+    // Los préstamos están en Plan.
+    await tester.tap(find.bySemanticsLabel('Plan'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Préstamos'));
     await tester.pumpAndSettle();
@@ -392,10 +393,11 @@ void main() {
     expect(find.text('Parcialmente recuperado'), findsOneWidget);
     expect(find.text('Abono', skipOffstage: false), findsOneWidget);
 
-    // Inicio muestra lo que falta y el saldo de cada cuenta.
+    // Inicio muestra el saldo de cada cuenta: del detalle se vuelve a Plan
+    // y de ahí a Inicio.
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Atrás'));
+    await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
     // Cada cuenta con su saldo: «Gastos» prestó y «Ahorros» recibió.
     Finder card(String name) => find.widgetWithText(AccountCard, name);

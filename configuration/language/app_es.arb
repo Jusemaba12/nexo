@@ -18,7 +18,6 @@
   "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.",
   "settingsPreferences": "Preferencias",
   "settingsAppearance": "Apariencia",
-  "settingsUpcoming": "Las cuentas del banco y las notificaciones aparecerán aquí a medida que se activen.",
   "appearanceDark": "Oscuro",
   "appearanceLight": "Claro",
   "appearanceSystem": "Como el teléfono",
@@ -1317,12 +1316,11 @@
   "accountEditHelp": "El saldo y los movimientos no cambian. Para corregir el saldo usa «Actualizar saldo».",
   "accountSave": "Guardar cambios",
   "accountSaved": "Cuenta actualizada",
-  "homeAccountsTitle": "Tus cuentas",
-  "drawerOpen": "Abrir menú",
-  "drawerProfile": "Ver su perfil",
-  "drawerNoName": "Su perfil",
-  "drawerVersion": "NEXO · versión {version}",
-  "@drawerVersion": {
+  "homeAccountsTitle": "Cuentas",
+  "profileOpen": "Ver su perfil",
+  "profileNoName": "Su perfil",
+  "appVersionLabel": "NEXO · versión {version}",
+  "@appVersionLabel": {
     "placeholders": {
       "version": {
         "type": "String"

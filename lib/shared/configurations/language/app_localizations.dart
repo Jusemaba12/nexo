@@ -206,12 +206,6 @@ abstract class AppLocalizations {
   /// **'Apariencia'**
   String get settingsAppearance;
 
-  /// No description provided for @settingsUpcoming.
-  ///
-  /// In es, this message translates to:
-  /// **'Las cuentas del banco y las notificaciones aparecerán aquí a medida que se activen.'**
-  String get settingsUpcoming;
-
   /// No description provided for @appearanceDark.
   ///
   /// In es, this message translates to:
@@ -3687,32 +3681,26 @@ abstract class AppLocalizations {
   /// No description provided for @homeAccountsTitle.
   ///
   /// In es, this message translates to:
-  /// **'Tus cuentas'**
+  /// **'Cuentas'**
   String get homeAccountsTitle;
 
-  /// No description provided for @drawerOpen.
-  ///
-  /// In es, this message translates to:
-  /// **'Abrir menú'**
-  String get drawerOpen;
-
-  /// No description provided for @drawerProfile.
+  /// No description provided for @profileOpen.
   ///
   /// In es, this message translates to:
   /// **'Ver su perfil'**
-  String get drawerProfile;
+  String get profileOpen;
 
-  /// No description provided for @drawerNoName.
+  /// No description provided for @profileNoName.
   ///
   /// In es, this message translates to:
   /// **'Su perfil'**
-  String get drawerNoName;
+  String get profileNoName;
 
-  /// No description provided for @drawerVersion.
+  /// No description provided for @appVersionLabel.
   ///
   /// In es, this message translates to:
   /// **'NEXO · versión {version}'**
-  String drawerVersion(String version);
+  String appVersionLabel(String version);
 
   /// No description provided for @profileTitle.
   ///

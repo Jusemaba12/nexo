@@ -17,7 +17,7 @@ import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Inicio (NEXO 2.0): arriba, cuánto pueden gastar; luego «Para hoy» con lo
-/// que pide una acción, las cuentas y el saldo con los últimos movimientos.
+/// que pide una acción, las cuentas con su total y los últimos movimientos.
 /// Presupuestos, pagos fijos, metas y préstamos están en Plan; cómo va el
 /// mes, en Análisis. Se registra con
 /// el «+» de la barra. El
@@ -61,10 +61,10 @@ class HomeScreen extends ConsumerWidget {
         if (data != null && data.snapshot.hasAccounts) ...<Widget>[
           const HomeSpendHero(),
           const HomeTodayCard(),
-          HomeAccounts(accounts: data.snapshot.accounts),
-          HomeBalanceGroup(
-            snapshot: data.snapshot,
+          HomeAccounts(snapshot: data.snapshot),
+          HomeRecentTransactions(
             transactions: data.transactions,
+            accounts: data.snapshot.accounts,
           ),
         ],
       ],
