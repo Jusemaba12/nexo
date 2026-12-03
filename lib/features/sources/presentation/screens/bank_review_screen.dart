@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/sources/domain/entities/pending_bank_email.dart';
 import 'package:nexo/features/sources/presentation/helpers/bank_email_helpers.dart';
 import 'package:nexo/features/sources/presentation/providers/bank_email/bank_email_provider.dart';
@@ -10,6 +10,7 @@ import 'package:nexo/features/sources/presentation/providers/bank_email/bank_ema
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
+import 'package:nexo/features/transactions/presentation/widgets/quick_transaction_sheet.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -18,7 +19,6 @@ import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
@@ -118,12 +118,15 @@ class BankReviewScreen extends ConsumerWidget {
     final Widget body = switch (state) {
       AsyncValue<BankEmailState>(:final BankEmailState value?)
           when value.pending.isEmpty =>
-        Center(
-          child: NexoEmptyState(
-            icon: FeatherIcons.mail,
-            title: l10n.bankReviewEmptyTitle,
-            message: l10n.bankReviewEmptyMessage,
-          ),
+        ListView(
+          padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
+          children: <Widget>[
+            NexoEmptyState(
+              icon: LucideIcons.mail,
+              title: l10n.bankReviewEmptyTitle,
+              message: l10n.bankReviewEmptyMessage,
+            ),
+          ],
         ),
       AsyncValue<BankEmailState>(:final BankEmailState value?) => ListView(
         padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
@@ -160,7 +163,7 @@ class BankReviewScreen extends ConsumerWidget {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
+                  icon: LucideIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -238,13 +241,13 @@ class _PendingCard extends StatelessWidget {
               if (email.canAssign)
                 TextButton.icon(
                   onPressed: onAssign,
-                  icon: const Icon(FeatherIcons.pocket, size: 18),
+                  icon: const Icon(LucideIcons.wallet, size: 18),
                   label: Text(l10n.bankReviewAssign),
                 )
               else
                 TextButton.icon(
-                  onPressed: () => const TransactionNewRoute().push(context),
-                  icon: const Icon(FeatherIcons.edit2, size: 18),
+                  onPressed: () => showQuickTransactionSheet(context),
+                  icon: const Icon(LucideIcons.pencil, size: 18),
                   label: Text(l10n.bankReviewRecordManually),
                 ),
               TextButton(

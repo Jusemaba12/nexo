@@ -5,6 +5,7 @@ import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/auth/presentation/widgets/pin_entry.dart';
+import 'package:nexo/features/auth/presentation/widgets/pin_screen_layout.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
@@ -13,6 +14,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_brand_mark.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 
 enum _Step { fresh, confirm, biometrics }
@@ -120,32 +122,29 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(NexoSizes.gutter),
-            child: switch (_step) {
-              _Step.fresh || _Step.confirm => PinEntry(
-                key: ValueKey<_Step>(_step),
-                title: l10n.pinSetupTitle,
-                subtitle: _step == _Step.fresh
-                    ? l10n.pinSetupSubtitle(pinLength)
-                    : l10n.pinStepConfirm,
-                initialError: _carriedError,
-                onCompleted: _onCompleted,
-              ),
-              _Step.biometrics => _BiometricOffer(
-                kind: _biometricKind!,
-                busy: _busy,
-                error: _carriedError,
-                onAccept: _useBiometrics,
-                onSkip: _skipBiometrics,
-              ),
-            },
+    return PinScreenLayout(
+      child: switch (_step) {
+        _Step.fresh || _Step.confirm => PinEntry(
+          key: ValueKey<_Step>(_step),
+          leading: const NexoBrandMark(),
+          fill: true,
+          title: l10n.pinSetupTitle,
+          subtitle: _step == _Step.fresh
+              ? l10n.pinSetupSubtitle(pinLength)
+              : l10n.pinStepConfirm,
+          initialError: _carriedError,
+          onCompleted: _onCompleted,
+        ),
+        _Step.biometrics => Center(
+          child: _BiometricOffer(
+            kind: _biometricKind!,
+            busy: _busy,
+            error: _carriedError,
+            onAccept: _useBiometrics,
+            onSkip: _skipBiometrics,
           ),
         ),
-      ),
+      },
     );
   }
 }
@@ -186,7 +185,7 @@ class _BiometricOffer extends StatelessWidget {
               color: colors.surfaceElevated,
               shape: BoxShape.circle,
             ),
-            child: Icon(biometricIcon(kind), size: 44, color: colors.primary),
+            child: Icon(biometricIcon(kind), size: 44, color: colors.secondary),
           ),
         ),
         const SizedBox(height: NexoSizes.blockGap),
@@ -195,7 +194,12 @@ class _BiometricOffer extends StatelessWidget {
           child: Text(
             l10n.biometricOfferTitle(method),
             textAlign: TextAlign.center,
-            style: NexoTypography.cardTitle.copyWith(color: colors.textPrimary),
+            style: NexoTypography.cardTitle.copyWith(
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.6,
+              color: colors.textPrimary,
+            ),
           ),
         ),
         const SizedBox(height: NexoSizes.gap),

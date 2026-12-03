@@ -152,12 +152,6 @@ abstract class AppLocalizations {
   /// **'Hola'**
   String get homeGreeting;
 
-  /// No description provided for @homeNoDataSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Aún no hay datos para resumir su mes'**
-  String get homeNoDataSubtitle;
-
   /// No description provided for @homeSummaryEmptyTitle.
   ///
   /// In es, this message translates to:
@@ -193,12 +187,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.'**
   String get goalsEmptyMessage;
-
-  /// No description provided for @settingsPreferences.
-  ///
-  /// In es, this message translates to:
-  /// **'Preferencias'**
-  String get settingsPreferences;
 
   /// No description provided for @settingsAppearance.
   ///
@@ -272,23 +260,11 @@ abstract class AppLocalizations {
   /// **'La IA está saturada. Inténtenlo en unos minutos.'**
   String get aiErrorBusy;
 
-  /// No description provided for @settingsSecurity.
-  ///
-  /// In es, this message translates to:
-  /// **'Seguridad'**
-  String get settingsSecurity;
-
   /// No description provided for @settingsPinLock.
   ///
   /// In es, this message translates to:
   /// **'Bloqueo con PIN'**
   String get settingsPinLock;
-
-  /// No description provided for @settingsPinLockOn.
-  ///
-  /// In es, this message translates to:
-  /// **'PIN de {length} dígitos. NEXO lo pide al abrirse y tras un minuto fuera.'**
-  String settingsPinLockOn(int length);
 
   /// No description provided for @settingsBiometricUnlock.
   ///
@@ -335,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @lockTitle.
   ///
   /// In es, this message translates to:
-  /// **'NEXO está bloqueado'**
+  /// **'Hola de nuevo'**
   String get lockTitle;
 
   /// No description provided for @lockSubtitle.
@@ -872,12 +848,6 @@ abstract class AppLocalizations {
   /// **'Nombre guardado'**
   String get accountNameSaved;
 
-  /// No description provided for @signOutHelp.
-  ///
-  /// In es, this message translates to:
-  /// **'Vuelve a pedir el PIN'**
-  String get signOutHelp;
-
   /// No description provided for @unlinkDevice.
   ///
   /// In es, this message translates to:
@@ -980,12 +950,6 @@ abstract class AppLocalizations {
   /// **'Cuenta guardada'**
   String get accountCreated;
 
-  /// No description provided for @accountFormSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.'**
-  String get accountFormSubtitle;
-
   /// No description provided for @accountFormTitle.
   ///
   /// In es, this message translates to:
@@ -995,13 +959,13 @@ abstract class AppLocalizations {
   /// No description provided for @accountInstitutionHint.
   ///
   /// In es, this message translates to:
-  /// **'Bancolombia, Nequi…'**
+  /// **'Opcional'**
   String get accountInstitutionHint;
 
   /// No description provided for @accountInstitutionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Banco (opcional)'**
+  /// **'Banco'**
   String get accountInstitutionLabel;
 
   /// No description provided for @accountKindCash.
@@ -1025,7 +989,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountKindLabel.
   ///
   /// In es, this message translates to:
-  /// **'Tipo de cuenta'**
+  /// **'Tipo'**
   String get accountKindLabel;
 
   /// No description provided for @accountKindOther.
@@ -1322,24 +1286,6 @@ abstract class AppLocalizations {
   /// **'Registrar un movimiento'**
   String get homeAddTransaction;
 
-  /// No description provided for @homeBalanceAccounts.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{1 cuenta} other{{count} cuentas}}'**
-  String homeBalanceAccounts(int count);
-
-  /// No description provided for @homeBalanceConfirmed.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{Confirmado: {date} · 1 cuenta} other{Confirmado: {date} · {count} cuentas}}'**
-  String homeBalanceConfirmed(String date, int count);
-
-  /// No description provided for @homeBalanceLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Saldo del hogar'**
-  String get homeBalanceLabel;
-
   /// No description provided for @homeMonthExpense.
   ///
   /// In es, this message translates to:
@@ -1351,42 +1297,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Entró'**
   String get homeMonthIncome;
-
-  /// No description provided for @homeMonthLessThanLast.
-  ///
-  /// In es, this message translates to:
-  /// **'Gastaron {percent} % menos que el mes pasado'**
-  String homeMonthLessThanLast(int percent);
-
-  /// No description provided for @homeMonthMoreThanLast.
-  ///
-  /// In es, this message translates to:
-  /// **'Gastaron {percent} % más que el mes pasado'**
-  String homeMonthMoreThanLast(int percent);
-
-  /// No description provided for @homeMonthSameAsLast.
-  ///
-  /// In es, this message translates to:
-  /// **'Gastaron lo mismo que el mes pasado'**
-  String get homeMonthSameAsLast;
-
-  /// No description provided for @homeMonthSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Este mes entraron {income} y salieron {expense}'**
-  String homeMonthSubtitle(String income, String expense);
-
-  /// No description provided for @homeMonthTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Así va {month}'**
-  String homeMonthTitle(String month);
-
-  /// No description provided for @homeQuietMonth.
-  ///
-  /// In es, this message translates to:
-  /// **'Este mes todavía no hay movimientos'**
-  String get homeQuietMonth;
 
   /// No description provided for @homeRecentAll.
   ///
@@ -1405,12 +1315,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Últimos movimientos'**
   String get homeRecentTitle;
-
-  /// No description provided for @settingsAccounts.
-  ///
-  /// In es, this message translates to:
-  /// **'Cuentas'**
-  String get settingsAccounts;
 
   /// No description provided for @sourceEmail.
   ///
@@ -1441,12 +1345,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Extracto importado'**
   String get sourceStatement;
-
-  /// No description provided for @transactionAccountLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Cuenta'**
-  String get transactionAccountLabel;
 
   /// No description provided for @transactionAdd.
   ///
@@ -1502,12 +1400,6 @@ abstract class AppLocalizations {
   /// **'Gasto registrado'**
   String get transactionExpenseSaved;
 
-  /// No description provided for @transactionFormTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Nuevo movimiento'**
-  String get transactionFormTitle;
-
   /// No description provided for @transactionIncomeSaved.
   ///
   /// In es, this message translates to:
@@ -1543,12 +1435,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sin descripción'**
   String get transactionNoDescription;
-
-  /// No description provided for @transactionNoNote.
-  ///
-  /// In es, this message translates to:
-  /// **'Sin nota'**
-  String get transactionNoNote;
 
   /// No description provided for @transactionNoteLabel.
   ///
@@ -1700,24 +1586,6 @@ abstract class AppLocalizations {
   /// **'Elijan dos cuentas distintas.'**
   String get financeErrorSameAccount;
 
-  /// No description provided for @homeAvailableLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Disponible'**
-  String get homeAvailableLabel;
-
-  /// No description provided for @homeCardDebtLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Deuda de tarjetas'**
-  String get homeCardDebtLabel;
-
-  /// No description provided for @homeNetLabel.
-  ///
-  /// In es, this message translates to:
-  /// **'Neto del hogar'**
-  String get homeNetLabel;
-
   /// No description provided for @transactionKindTransfer.
   ///
   /// In es, this message translates to:
@@ -1837,12 +1705,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ahora es una transferencia entre sus cuentas'**
   String get convertTransferDone;
-
-  /// No description provided for @settingsSources.
-  ///
-  /// In es, this message translates to:
-  /// **'Fuentes de datos'**
-  String get settingsSources;
 
   /// No description provided for @bankEmailTitle.
   ///
@@ -2192,18 +2054,6 @@ abstract class AppLocalizations {
   /// **'Se pasaron por {amount}'**
   String budgetOver(String amount);
 
-  /// No description provided for @budgetPrevious.
-  ///
-  /// In es, this message translates to:
-  /// **'El mes pasado: {amount}'**
-  String budgetPrevious(String amount);
-
-  /// No description provided for @budgetsTotal.
-  ///
-  /// In es, this message translates to:
-  /// **'Llevan {spent} de {limit} presupuestados'**
-  String budgetsTotal(String spent, String limit);
-
   /// No description provided for @budgetsUnbudgeted.
   ///
   /// In es, this message translates to:
@@ -2444,12 +2294,6 @@ abstract class AppLocalizations {
   /// **'Todavía no tienen pagos fijos.'**
   String get obligationsEmpty;
 
-  /// No description provided for @obligationsMonthlyTotal.
-  ///
-  /// In es, this message translates to:
-  /// **'Suman unos {amount} al mes'**
-  String obligationsMonthlyTotal(String amount);
-
   /// No description provided for @obligationAdd.
   ///
   /// In es, this message translates to:
@@ -2495,13 +2339,13 @@ abstract class AppLocalizations {
   /// No description provided for @obligationDueLabel.
   ///
   /// In es, this message translates to:
-  /// **'Próximo vencimiento'**
+  /// **'Vence'**
   String get obligationDueLabel;
 
   /// No description provided for @obligationAccountLabel.
   ///
   /// In es, this message translates to:
-  /// **'Se paga desde'**
+  /// **'Se paga de'**
   String get obligationAccountLabel;
 
   /// No description provided for @obligationAnyAccount.
@@ -2885,7 +2729,7 @@ abstract class AppLocalizations {
   /// No description provided for @availableHelp.
   ///
   /// In es, this message translates to:
-  /// **'El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.'**
+  /// **'El disponible es lo que hay en las cuentas de Presupuesto mensual (en todas si no marcaron ninguna; sin tarjetas), menos sus pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas que no alcanzan a cubrir las demás cuentas. La deuda de las tarjetas cuenta a través de su pago fijo.'**
   String get availableHelp;
 
   /// No description provided for @incomesTitle.
@@ -2921,7 +2765,7 @@ abstract class AppLocalizations {
   /// No description provided for @incomeDateLabel.
   ///
   /// In es, this message translates to:
-  /// **'Próxima fecha'**
+  /// **'Llega el'**
   String get incomeDateLabel;
 
   /// No description provided for @incomeAccountLabel.
@@ -3236,18 +3080,6 @@ abstract class AppLocalizations {
   /// **'Reservado (metas y montos libres)'**
   String get availableReservedAll;
 
-  /// No description provided for @intelligenceSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'NEXO prepara; ustedes deciden.'**
-  String get intelligenceSubtitle;
-
-  /// No description provided for @intelligenceChatSoon.
-  ///
-  /// In es, this message translates to:
-  /// **'El chat financiero llega más adelante.'**
-  String get intelligenceChatSoon;
-
   /// No description provided for @forecastUnavailable.
   ///
   /// In es, this message translates to:
@@ -3395,12 +3227,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Simulador de compras'**
   String get simulatorTitle;
-
-  /// No description provided for @simulatorEntry.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.'**
-  String get simulatorEntry;
 
   /// No description provided for @simulatorSubtitle.
   ///
@@ -3593,24 +3419,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Otras'**
   String get accountCategoryOther;
-
-  /// No description provided for @accountCardBalance.
-  ///
-  /// In es, this message translates to:
-  /// **'Saldo disponible'**
-  String get accountCardBalance;
-
-  /// No description provided for @accountCardAvailable.
-  ///
-  /// In es, this message translates to:
-  /// **'Disponible'**
-  String get accountCardAvailable;
-
-  /// No description provided for @accountCardUse.
-  ///
-  /// In es, this message translates to:
-  /// **'Uso'**
-  String get accountCardUse;
 
   /// No description provided for @accountCategoryLabel.
   ///
@@ -3921,13 +3729,13 @@ abstract class AppLocalizations {
   /// No description provided for @loanBorrowerLabel.
   ///
   /// In es, this message translates to:
-  /// **'¿A quién le prestaron?'**
+  /// **'Persona'**
   String get loanBorrowerLabel;
 
   /// No description provided for @loanBorrowerHint.
   ///
   /// In es, this message translates to:
-  /// **'Nombre de la persona'**
+  /// **'¿A quién le prestaron?'**
   String get loanBorrowerHint;
 
   /// No description provided for @loanAmountLabel.
@@ -3939,19 +3747,19 @@ abstract class AppLocalizations {
   /// No description provided for @loanSourceLabel.
   ///
   /// In es, this message translates to:
-  /// **'Sale de la cuenta'**
+  /// **'Sale de'**
   String get loanSourceLabel;
 
   /// No description provided for @loanLentOnLabel.
   ///
   /// In es, this message translates to:
-  /// **'Fecha del préstamo'**
+  /// **'Prestado el'**
   String get loanLentOnLabel;
 
   /// No description provided for @loanDueLabel.
   ///
   /// In es, this message translates to:
-  /// **'Fecha esperada de devolución (opcional)'**
+  /// **'Devolución'**
   String get loanDueLabel;
 
   /// No description provided for @loanDueClear.
@@ -3963,7 +3771,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanDescriptionLabel.
   ///
   /// In es, this message translates to:
-  /// **'Descripción (opcional)'**
+  /// **'Descripción'**
   String get loanDescriptionLabel;
 
   /// No description provided for @loanDescriptionHint.
@@ -3975,7 +3783,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanNotesLabel.
   ///
   /// In es, this message translates to:
-  /// **'Notas (opcional)'**
+  /// **'Notas'**
   String get loanNotesLabel;
 
   /// No description provided for @loanSave.
@@ -4041,7 +3849,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanRepayAccountLabel.
   ///
   /// In es, this message translates to:
-  /// **'Entró a la cuenta'**
+  /// **'Entró a'**
   String get loanRepayAccountLabel;
 
   /// No description provided for @loanRepayDateLabel.
@@ -4310,18 +4118,6 @@ abstract class AppLocalizations {
   /// **'Unos {amount} por día durante {days, plural, =1{1 día} other{{days} días}}'**
   String homeSpendPerDay(String amount, int days);
 
-  /// No description provided for @homeSpendBalance.
-  ///
-  /// In es, this message translates to:
-  /// **'Saldo {amount}'**
-  String homeSpendBalance(String amount);
-
-  /// No description provided for @homeSpendCommitted.
-  ///
-  /// In es, this message translates to:
-  /// **'Pagos y reservas {amount}'**
-  String homeSpendCommitted(String amount);
-
   /// No description provided for @homeTodayTitle.
   ///
   /// In es, this message translates to:
@@ -4346,23 +4142,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 pendiente} other{{count} pendientes}}'**
   String homeTodayCount(int count);
 
-  /// No description provided for @quickMoreOptions.
-  ///
-  /// In es, this message translates to:
-  /// **'Más opciones'**
-  String get quickMoreOptions;
-
   /// No description provided for @quickCategoryAuto.
   ///
   /// In es, this message translates to:
   /// **'Automática'**
   String get quickCategoryAuto;
-
-  /// No description provided for @quickDescriptionHint.
-  ///
-  /// In es, this message translates to:
-  /// **'Descripción (opcional)'**
-  String get quickDescriptionHint;
 
   /// No description provided for @quickErase.
   ///
@@ -4405,6 +4189,420 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pronto'**
   String get analysisSoon;
+
+  /// No description provided for @amountHidden.
+  ///
+  /// In es, this message translates to:
+  /// **'Cifra oculta'**
+  String get amountHidden;
+
+  /// No description provided for @homeHideAmounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar cifras'**
+  String get homeHideAmounts;
+
+  /// No description provided for @homeShowAmounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar cifras'**
+  String get homeShowAmounts;
+
+  /// No description provided for @homeAvatarsLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes y perfil'**
+  String get homeAvatarsLabel;
+
+  /// No description provided for @homePaceGood.
+  ///
+  /// In es, this message translates to:
+  /// **'Van a buen ritmo'**
+  String get homePaceGood;
+
+  /// No description provided for @homePaceAhead.
+  ///
+  /// In es, this message translates to:
+  /// **'Van más rápido que el mes'**
+  String get homePaceAhead;
+
+  /// No description provided for @homePaceOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pasaron del presupuesto'**
+  String get homePaceOver;
+
+  /// No description provided for @homeBudgetSpent.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado {spent} de {limit}'**
+  String homeBudgetSpent(String spent, String limit);
+
+  /// No description provided for @homeCardsLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible {available} · Deuda de tarjetas {debt}'**
+  String homeCardsLine(String available, String debt);
+
+  /// No description provided for @accountDigitsShort.
+  ///
+  /// In es, this message translates to:
+  /// **'•• {digits}'**
+  String accountDigitsShort(String digits);
+
+  /// No description provided for @quickCurrencyCop.
+  ///
+  /// In es, this message translates to:
+  /// **'Pesos colombianos'**
+  String get quickCurrencyCop;
+
+  /// No description provided for @quickChooseAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir cuenta'**
+  String get quickChooseAccount;
+
+  /// No description provided for @quickOptional.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional'**
+  String get quickOptional;
+
+  /// No description provided for @quickAddNote.
+  ///
+  /// In es, this message translates to:
+  /// **'+ Nota'**
+  String get quickAddNote;
+
+  /// No description provided for @quickNoteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nota'**
+  String get quickNoteTitle;
+
+  /// No description provided for @quickTransferNeedsAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadan otra cuenta'**
+  String get quickTransferNeedsAccount;
+
+  /// No description provided for @filterAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get filterAccount;
+
+  /// No description provided for @filterAllCategories.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las categorías'**
+  String get filterAllCategories;
+
+  /// No description provided for @filterAllAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las cuentas'**
+  String get filterAllAccounts;
+
+  /// No description provided for @activityChooseMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir mes'**
+  String get activityChooseMonth;
+
+  /// No description provided for @bankReviewOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar'**
+  String get bankReviewOpen;
+
+  /// No description provided for @detailDistributeHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Reparte el ingreso entre pagos, metas y gastos'**
+  String get detailDistributeHelp;
+
+  /// No description provided for @detailTransferHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Movieron plata entre sus propias cuentas'**
+  String get detailTransferHelp;
+
+  /// No description provided for @detailLoanHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se registra como dinero por recuperar'**
+  String get detailLoanHelp;
+
+  /// No description provided for @detailRepaymentHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Les devolvieron parte de un préstamo'**
+  String get detailRepaymentHelp;
+
+  /// No description provided for @detailAddNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get detailAddNote;
+
+  /// No description provided for @planTabPayments.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos'**
+  String get planTabPayments;
+
+  /// No description provided for @planMonthLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{month} · {days, plural, =0{último día} =1{queda 1 día} other{quedan {days} días}}'**
+  String planMonthLeft(String month, int days);
+
+  /// No description provided for @planBudgetSpent.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastado del presupuesto'**
+  String get planBudgetSpent;
+
+  /// No description provided for @planOf.
+  ///
+  /// In es, this message translates to:
+  /// **'de {amount}'**
+  String planOf(String amount);
+
+  /// No description provided for @planBudgetCanSpend.
+  ///
+  /// In es, this message translates to:
+  /// **'Pueden gastar {amount} más este mes'**
+  String planBudgetCanSpend(String amount);
+
+  /// No description provided for @planPaymentsMonthly.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagos fijos al mes'**
+  String get planPaymentsMonthly;
+
+  /// No description provided for @planNextPayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo: {name} · {when}'**
+  String planNextPayment(String name, String when);
+
+  /// No description provided for @planGoalsSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahorrado en metas'**
+  String get planGoalsSaved;
+
+  /// No description provided for @analysisLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedó'**
+  String get analysisLeft;
+
+  /// No description provided for @analysisComparison.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaron {amount} que en {month}.'**
+  String analysisComparison(String amount, String month);
+
+  /// No description provided for @analysisLess.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} % menos'**
+  String analysisLess(int percent);
+
+  /// No description provided for @analysisMore.
+  ///
+  /// In es, this message translates to:
+  /// **'{percent} % más'**
+  String analysisMore(int percent);
+
+  /// No description provided for @analysisSame.
+  ///
+  /// In es, this message translates to:
+  /// **'Gastaron lo mismo que en {month}.'**
+  String analysisSame(String month);
+
+  /// No description provided for @analysisWhereTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En qué se fue'**
+  String get analysisWhereTitle;
+
+  /// No description provided for @analysisNoSpending.
+  ///
+  /// In es, this message translates to:
+  /// **'Este mes no tiene gastos registrados.'**
+  String get analysisNoSpending;
+
+  /// No description provided for @analysisCategoryShare.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} · {percent} %'**
+  String analysisCategoryShare(String amount, int percent);
+
+  /// No description provided for @analysisLowestOn.
+  ///
+  /// In es, this message translates to:
+  /// **'El {date} quedarían en {amount}'**
+  String analysisLowestOn(String date, String amount);
+
+  /// No description provided for @analysisSimulatorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Nos alcanza?'**
+  String get analysisSimulatorTitle;
+
+  /// No description provided for @analysisSimulatorEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Simular una compra'**
+  String get analysisSimulatorEntry;
+
+  /// No description provided for @analysisAskSoon.
+  ///
+  /// In es, this message translates to:
+  /// **'Llega más adelante'**
+  String get analysisAskSoon;
+
+  /// No description provided for @settingsMoney.
+  ///
+  /// In es, this message translates to:
+  /// **'Dinero'**
+  String get settingsMoney;
+
+  /// No description provided for @settingsApp.
+  ///
+  /// In es, this message translates to:
+  /// **'App'**
+  String get settingsApp;
+
+  /// No description provided for @profileCardHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre, foto y correo'**
+  String get profileCardHelp;
+
+  /// No description provided for @settingsPinActive.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get settingsPinActive;
+
+  /// No description provided for @bankEmailRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo del banco'**
+  String get bankEmailRow;
+
+  /// No description provided for @accountMoreDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Más detalles (cupo)'**
+  String get accountMoreDetails;
+
+  /// No description provided for @formMoreDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Más detalles'**
+  String get formMoreDetails;
+
+  /// No description provided for @loanMoreDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'Más detalles (descripción y notas)'**
+  String get loanMoreDetails;
+
+  /// No description provided for @formTemplates.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas'**
+  String get formTemplates;
+
+  /// Etiqueta de la cuenta de la que sale el dinero de un gasto
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta de origen'**
+  String get transactionSourceAccountLabel;
+
+  /// Etiqueta de la cuenta a la que llega un ingreso
+  ///
+  /// In es, this message translates to:
+  /// **'Entró a'**
+  String get transactionIncomeAccountLabel;
+
+  /// Botón para editar un movimiento
+  ///
+  /// In es, this message translates to:
+  /// **'Editar movimiento'**
+  String get transactionEdit;
+
+  /// Título de la hoja de edición
+  ///
+  /// In es, this message translates to:
+  /// **'Editar movimiento'**
+  String get transactionEditTitle;
+
+  /// Botón para guardar la edición
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get transactionEditSave;
+
+  /// Aviso al editar
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento actualizado'**
+  String get transactionEdited;
+
+  /// Aviso al editar un movimiento importado
+  ///
+  /// In es, this message translates to:
+  /// **'Llegó del banco: el valor y la fecha no cambian, solo la cuenta.'**
+  String get transactionBankLocked;
+
+  /// Error
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se pueden editar ingresos y gastos vigentes.'**
+  String get financeErrorNotEditable;
+
+  /// Error
+  ///
+  /// In es, this message translates to:
+  /// **'Este movimiento llegó del banco: solo se puede cambiar su cuenta.'**
+  String get financeErrorImportedLocked;
+
+  /// Error
+  ///
+  /// In es, this message translates to:
+  /// **'Este movimiento está ligado a un pago fijo, un ingreso esperado o un reparto: su valor no se puede cambiar.'**
+  String get financeErrorLinkedMovement;
+
+  /// Saldo de las cuentas de presupuesto mensual
+  ///
+  /// In es, this message translates to:
+  /// **'En el presupuesto mensual'**
+  String get availableBalanceBudget;
+
+  /// Nota del disponible
+  ///
+  /// In es, this message translates to:
+  /// **'Solo cuentan las cuentas de Presupuesto mensual. Lo ahorrado en metas se cubre primero con las demás cuentas.'**
+  String get availableScopeNote;
+
+  /// Título del gasto por cuenta
+  ///
+  /// In es, this message translates to:
+  /// **'De dónde salió'**
+  String get analysisByAccountTitle;
+
+  /// Categoría de la cuenta y su parte del gasto
+  ///
+  /// In es, this message translates to:
+  /// **'{category} · {percent} %'**
+  String analysisAccountShare(String category, int percent);
 }
 
 class _AppLocalizationsDelegate

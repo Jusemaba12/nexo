@@ -9,14 +9,12 @@
   "tabSettings": "Ajustes",
   "profileAvatar": "Perfil del hogar",
   "homeGreeting": "Hola",
-  "homeNoDataSubtitle": "Aún no hay datos para resumir su mes",
   "homeSummaryEmptyTitle": "Su resumen financiero",
   "homeSummaryEmptyMessage": "Añadan la cuenta del hogar con lo que tiene hoy. Desde ahí NEXO sabrá cuánto tienen, cuánto entra y cuánto sale.",
   "activityEmptyTitle": "Todavía no hay movimientos",
   "activityEmptyMessage": "Registren aquí sus ingresos y gastos. Más adelante llegarán solos desde los correos del banco.",
   "goalsEmptyTitle": "Sin metas por ahora",
   "goalsEmptyMessage": "Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.",
-  "settingsPreferences": "Preferencias",
   "settingsAppearance": "Apariencia",
   "appearanceDark": "Oscuro",
   "appearanceLight": "Claro",
@@ -29,9 +27,7 @@
   "aiErrorDailyLimit": "Hoy ya usaron NEXO Intelligence el máximo de veces. Mañana vuelve a estar disponible.",
   "aiErrorRateLimited": "Demasiadas consultas seguidas. Esperen un momento.",
   "aiErrorBusy": "La IA está saturada. Inténtenlo en unos minutos.",
-  "settingsSecurity": "Seguridad",
   "settingsPinLock": "Bloqueo con PIN",
-  "settingsPinLockOn": "PIN de {length} dígitos. NEXO lo pide al abrirse y tras un minuto fuera.",
   "settingsBiometricUnlock": "Desbloquear con {method}",
   "@settingsBiometricUnlock": {
     "placeholders": {
@@ -46,7 +42,7 @@
   "biometricFace": "rostro",
   "biometricFingerprint": "huella",
   "biometricOther": "huella o rostro",
-  "lockTitle": "NEXO está bloqueado",
+  "lockTitle": "Hola de nuevo",
   "lockSubtitle": "Escriban su PIN para entrar",
   "lockUseBiometrics": "Usar {method}",
   "@lockUseBiometrics": {
@@ -225,19 +221,11 @@
   "householdInviteCopy": "Copiar código",
   "householdInviteCopied": "Código copiado",
   "accountEmail": "Correo",
-  "@settingsPinLockOn": {
-    "placeholders": {
-      "length": {
-        "type": "int"
-      }
-    }
-  },
   "save": "Guardar",
   "householdRenameTitle": "Cambiar el nombre del hogar",
   "householdRenamed": "Nombre del hogar cambiado",
   "accountNameEdit": "Cambiar su nombre",
   "accountNameSaved": "Nombre guardado",
-  "signOutHelp": "Vuelve a pedir el PIN",
   "unlinkDevice": "Desvincular este teléfono",
   "unlinkDeviceHelp": "Cierra la cuenta aquí y borra el PIN",
   "unlinkConfirmTitle": "¿Desvincular este teléfono?",
@@ -276,14 +264,13 @@
   "accountBalanceLabel": "Saldo actual",
   "accountCreate": "Guardar cuenta",
   "accountCreated": "Cuenta guardada",
-  "accountFormSubtitle": "Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.",
   "accountFormTitle": "Nueva cuenta",
-  "accountInstitutionHint": "Bancolombia, Nequi…",
-  "accountInstitutionLabel": "Banco (opcional)",
+  "accountInstitutionHint": "Opcional",
+  "accountInstitutionLabel": "Banco",
   "accountKindCash": "Efectivo",
   "accountKindChecking": "Cuenta corriente",
   "accountKindCreditCard": "Tarjeta de crédito",
-  "accountKindLabel": "Tipo de cuenta",
+  "accountKindLabel": "Tipo",
   "accountKindOther": "Otra",
   "accountKindSavings": "Cuenta de ahorros",
   "accountNameHint": "Cuenta del hogar",
@@ -340,75 +327,16 @@
   "financeErrorNotReversible": "Solo se pueden anular los movimientos registrados a mano.",
   "financeErrorTransaction": "Ese movimiento ya no existe.",
   "homeAddTransaction": "Registrar un movimiento",
-  "homeBalanceAccounts": "{count, plural, =1{1 cuenta} other{{count} cuentas}}",
-  "@homeBalanceAccounts": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "homeBalanceConfirmed": "{count, plural, =1{Confirmado: {date} · 1 cuenta} other{Confirmado: {date} · {count} cuentas}}",
-  "@homeBalanceConfirmed": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "homeBalanceLabel": "Saldo del hogar",
   "homeMonthExpense": "Salió",
   "homeMonthIncome": "Entró",
-  "homeMonthLessThanLast": "Gastaron {percent} % menos que el mes pasado",
-  "@homeMonthLessThanLast": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "homeMonthMoreThanLast": "Gastaron {percent} % más que el mes pasado",
-  "@homeMonthMoreThanLast": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "homeMonthSameAsLast": "Gastaron lo mismo que el mes pasado",
-  "homeMonthSubtitle": "Este mes entraron {income} y salieron {expense}",
-  "@homeMonthSubtitle": {
-    "placeholders": {
-      "income": {
-        "type": "String"
-      },
-      "expense": {
-        "type": "String"
-      }
-    }
-  },
-  "homeMonthTitle": "Así va {month}",
-  "@homeMonthTitle": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      }
-    }
-  },
-  "homeQuietMonth": "Este mes todavía no hay movimientos",
   "homeRecentAll": "Ver todos",
   "homeRecentEmpty": "Cuando registren ingresos o gastos, aparecerán aquí.",
   "homeRecentTitle": "Últimos movimientos",
-  "settingsAccounts": "Cuentas",
   "sourceEmail": "Correo del banco",
   "sourceManual": "Registrado a mano",
   "sourceNotification": "Notificación del banco",
   "sourceOpenFinance": "Conexión con el banco",
   "sourceStatement": "Extracto importado",
-  "transactionAccountLabel": "Cuenta",
   "transactionAdd": "Registrar movimiento",
   "transactionAmountLabel": "Valor",
   "transactionCategoryLabel": "Categoría",
@@ -418,14 +346,12 @@
   "transactionDescriptionIncomeHint": "Nómina, venta, transferencia…",
   "transactionDescriptionLabel": "Descripción",
   "transactionExpenseSaved": "Gasto registrado",
-  "transactionFormTitle": "Nuevo movimiento",
   "transactionIncomeSaved": "Ingreso registrado",
   "transactionKindExpense": "Gasto",
   "transactionKindIncome": "Ingreso",
   "transactionNeedsAccountMessage": "Para registrar movimientos, primero añadan la cuenta con su saldo de hoy.",
   "transactionNeedsAccountTitle": "Falta la cuenta",
   "transactionNoDescription": "Sin descripción",
-  "transactionNoNote": "Sin nota",
   "transactionNoteLabel": "Nota (opcional)",
   "transactionReverse": "Anular movimiento",
   "transactionReverseAction": "Anular",
@@ -472,9 +398,6 @@
     }
   },
   "financeErrorSameAccount": "Elijan dos cuentas distintas.",
-  "homeAvailableLabel": "Disponible",
-  "homeCardDebtLabel": "Deuda de tarjetas",
-  "homeNetLabel": "Neto del hogar",
   "transactionKindTransfer": "Transferencia",
   "transferDescriptionHint": "Ej.: Pago tarjeta Davivienda",
   "transferFromLabel": "Desde",
@@ -509,7 +432,6 @@
   "convertTransferMessageIn": "Elijan la cuenta de donde salió la plata. Dejará de contar como ingreso y quedará como transferencia.",
   "convertTransferMessageOut": "Elijan la cuenta a la que llegó la plata. Dejará de contar como gasto y quedará como transferencia.",
   "convertTransferDone": "Ahora es una transferencia entre sus cuentas",
-  "settingsSources": "Fuentes de datos",
   "bankEmailTitle": "Correo de Bancolombia",
   "bankEmailSubtitle": "Un script en su Gmail envía a NEXO las alertas de movimientos del banco. Solo lee esos correos.",
   "bankEmailConnected": "Script instalado",
@@ -682,25 +604,6 @@
       }
     }
   },
-  "budgetPrevious": "El mes pasado: {amount}",
-  "@budgetPrevious": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "budgetsTotal": "Llevan {spent} de {limit} presupuestados",
-  "@budgetsTotal": {
-    "placeholders": {
-      "spent": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
   "budgetsUnbudgeted": "En categorías sin presupuesto: {amount}",
   "@budgetsUnbudgeted": {
     "placeholders": {
@@ -796,14 +699,6 @@
   "obligationsTitle": "Pagos fijos",
   "obligationsSubtitle": "Arriendo, servicios, cuotas e impuestos con su próximo vencimiento.",
   "obligationsEmpty": "Todavía no tienen pagos fijos.",
-  "obligationsMonthlyTotal": "Suman unos {amount} al mes",
-  "@obligationsMonthlyTotal": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "obligationAdd": "Añadir pago fijo",
   "obligationNewTitle": "Nuevo pago fijo",
   "obligationEditTitle": "Editar pago fijo",
@@ -811,8 +706,8 @@
   "obligationNameLabel": "Nombre",
   "obligationAmountLabel": "Valor",
   "obligationFrequencyLabel": "Se repite",
-  "obligationDueLabel": "Próximo vencimiento",
-  "obligationAccountLabel": "Se paga desde",
+  "obligationDueLabel": "Vence",
+  "obligationAccountLabel": "Se paga de",
   "obligationAnyAccount": "Cualquier cuenta",
   "obligationMatchHelp": "Cuando llegue un movimiento parecido cerca del vencimiento, NEXO les preguntará si es el pago. Nada se marca como pagado sin que lo confirmen.",
   "obligationSave": "Guardar",
@@ -966,13 +861,13 @@
       }
     }
   },
-  "availableHelp": "El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.",
+  "availableHelp": "El disponible es lo que hay en las cuentas de Presupuesto mensual (en todas si no marcaron ninguna; sin tarjetas), menos sus pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas que no alcanzan a cubrir las demás cuentas. La deuda de las tarjetas cuenta a través de su pago fijo.",
   "incomesTitle": "Ingresos esperados",
   "incomesEmpty": "Añadan sus ingresos (sueldo, quincena, prima) para saber hasta cuándo tiene que alcanzar la plata. Sin ingresos se cuentan 30 días.",
   "incomeAdd": "Añadir ingreso esperado",
   "incomeNewTitle": "Nuevo ingreso esperado",
   "incomeEditTitle": "Editar ingreso esperado",
-  "incomeDateLabel": "Próxima fecha",
+  "incomeDateLabel": "Llega el",
   "incomeAccountLabel": "Llega a",
   "incomeHelp": "Cuando llegue un movimiento parecido cerca de la fecha, NEXO les preguntará si es este ingreso.",
   "incomeSaved": "Ingreso esperado guardado",
@@ -1120,8 +1015,6 @@
   "reservationsTitle": "Montos libres reservados",
   "reservationRelease": "Ya lo usé",
   "availableReservedAll": "Reservado (metas y montos libres)",
-  "intelligenceSubtitle": "NEXO prepara; ustedes deciden.",
-  "intelligenceChatSoon": "El chat financiero llega más adelante.",
   "forecastUnavailable": "La proyección y el simulador necesitan conexión con el servidor.",
   "projectionTitle": "Proyección",
   "projectionEntry": "Cómo quedaría la plata en los próximos días y meses.",
@@ -1214,7 +1107,6 @@
   "certaintyEstimated": "Estimado",
   "certaintyPurchase": "Compra",
   "simulatorTitle": "Simulador de compras",
-  "simulatorEntry": "¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.",
   "simulatorSubtitle": "NEXO mira el año completo, no solo el saldo de hoy.",
   "simulatorNameLabel": "¿Qué quieren comprar?",
   "simulatorDefaultName": "Compra",
@@ -1302,9 +1194,6 @@
   "accountCategoryMonthlyBudget": "Presupuesto mensual",
   "accountCategorySavings": "Ahorros",
   "accountCategoryOther": "Otras",
-  "accountCardBalance": "Saldo disponible",
-  "accountCardAvailable": "Disponible",
-  "accountCardUse": "Uso",
   "accountCategoryLabel": "Categoría",
   "accountCategoryHelp": "Ordena tus cuentas: primero el presupuesto mensual, luego los ahorros y después las demás.",
   "accountCategoryNameLabel": "Nombre de la categoría (opcional)",
@@ -1384,16 +1273,16 @@
   "loanFormSubtitle": "El dinero sale de la cuenta que elijan y queda como dinero por cobrar.",
   "loanEditTitle": "Editar préstamo",
   "loanEditSubtitle": "El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.",
-  "loanBorrowerLabel": "¿A quién le prestaron?",
-  "loanBorrowerHint": "Nombre de la persona",
+  "loanBorrowerLabel": "Persona",
+  "loanBorrowerHint": "¿A quién le prestaron?",
   "loanAmountLabel": "Valor prestado",
-  "loanSourceLabel": "Sale de la cuenta",
-  "loanLentOnLabel": "Fecha del préstamo",
-  "loanDueLabel": "Fecha esperada de devolución (opcional)",
+  "loanSourceLabel": "Sale de",
+  "loanLentOnLabel": "Prestado el",
+  "loanDueLabel": "Devolución",
   "loanDueClear": "Quitar fecha",
-  "loanDescriptionLabel": "Descripción (opcional)",
+  "loanDescriptionLabel": "Descripción",
   "loanDescriptionHint": "Por ejemplo, arreglo del carro",
-  "loanNotesLabel": "Notas (opcional)",
+  "loanNotesLabel": "Notas",
   "loanSave": "Registrar préstamo",
   "loanSaveChanges": "Guardar cambios",
   "loanCreated": "Préstamo registrado",
@@ -1431,7 +1320,7 @@
   },
   "loanRepayAmountLabel": "Valor recibido",
   "loanRepayAll": "Pagó todo",
-  "loanRepayAccountLabel": "Entró a la cuenta",
+  "loanRepayAccountLabel": "Entró a",
   "loanRepayDateLabel": "Fecha",
   "loanRepaySave": "Guardar abono",
   "loanRepaid": "Abono registrado",
@@ -1513,29 +1402,287 @@
   },
   "loanErrorPickAccount": "Elijan una cuenta.",
   "homeSpendUntil": "Pueden gastar hasta el {date}",
-  "@homeSpendUntil": {"placeholders": {"date": {"type": "String"}}},
+  "@homeSpendUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "homeSpendNext30": "Pueden gastar en los próximos 30 días",
   "homeSpendPerDay": "Unos {amount} por día durante {days, plural, =1{1 día} other{{days} días}}",
-  "@homeSpendPerDay": {"placeholders": {"amount": {"type": "String"}, "days": {"type": "int"}}},
-  "homeSpendBalance": "Saldo {amount}",
-  "@homeSpendBalance": {"placeholders": {"amount": {"type": "String"}}},
-  "homeSpendCommitted": "Pagos y reservas {amount}",
-  "@homeSpendCommitted": {"placeholders": {"amount": {"type": "String"}}},
+  "@homeSpendPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "homeTodayTitle": "Para hoy",
   "homeTodayEmpty": "Todo al día: nada pendiente por hoy",
   "homeTodayBankHint": "Confirmen o descarten los movimientos",
   "homeTodayCount": "{count, plural, =1{1 pendiente} other{{count} pendientes}}",
-  "@homeTodayCount": {"placeholders": {"count": {"type": "int"}}},
-  "quickMoreOptions": "Más opciones",
+  "@homeTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "quickCategoryAuto": "Automática",
-  "quickDescriptionHint": "Descripción (opcional)",
   "quickErase": "Borrar",
   "activityMonthIn": "Entró en {month}",
-  "@activityMonthIn": {"placeholders": {"month": {"type": "String"}}},
+  "@activityMonthIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "activityMonthOut": "Salió en {month}",
-  "@activityMonthOut": {"placeholders": {"month": {"type": "String"}}},
+  "@activityMonthOut": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
   "filterCategory": "Categoría",
   "analysisProjectionTitle": "Próximos 30 días",
   "analysisAskTitle": "Pregúntenle a NEXO",
-  "analysisSoon": "Pronto"
+  "analysisSoon": "Pronto",
+  "amountHidden": "Cifra oculta",
+  "homeHideAmounts": "Ocultar cifras",
+  "homeShowAmounts": "Mostrar cifras",
+  "homeAvatarsLabel": "Ajustes y perfil",
+  "homePaceGood": "Van a buen ritmo",
+  "homePaceAhead": "Van más rápido que el mes",
+  "homePaceOver": "Se pasaron del presupuesto",
+  "homeBudgetSpent": "Gastado {spent} de {limit}",
+  "@homeBudgetSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCardsLine": "Disponible {available} · Deuda de tarjetas {debt}",
+  "@homeCardsLine": {
+    "placeholders": {
+      "available": {
+        "type": "String"
+      },
+      "debt": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDigitsShort": "•• {digits}",
+  "@accountDigitsShort": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "quickCurrencyCop": "Pesos colombianos",
+  "quickChooseAccount": "Elegir cuenta",
+  "quickOptional": "Opcional",
+  "quickAddNote": "+ Nota",
+  "quickNoteTitle": "Nota",
+  "quickTransferNeedsAccount": "Añadan otra cuenta",
+  "filterAccount": "Cuenta",
+  "filterAllCategories": "Todas las categorías",
+  "filterAllAccounts": "Todas las cuentas",
+  "activityChooseMonth": "Elegir mes",
+  "bankReviewOpen": "Revisar",
+  "detailDistributeHelp": "Reparte el ingreso entre pagos, metas y gastos",
+  "detailTransferHelp": "Movieron plata entre sus propias cuentas",
+  "detailLoanHelp": "Se registra como dinero por recuperar",
+  "detailRepaymentHelp": "Les devolvieron parte de un préstamo",
+  "detailAddNote": "Añadir",
+  "planTabPayments": "Pagos",
+  "planMonthLeft": "{month} · {days, plural, =0{último día} =1{queda 1 día} other{quedan {days} días}}",
+  "@planMonthLeft": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "planBudgetSpent": "Gastado del presupuesto",
+  "planOf": "de {amount}",
+  "@planOf": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planBudgetCanSpend": "Pueden gastar {amount} más este mes",
+  "@planBudgetCanSpend": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planPaymentsMonthly": "Pagos fijos al mes",
+  "planNextPayment": "Próximo: {name} · {when}",
+  "@planNextPayment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "planGoalsSaved": "Ahorrado en metas",
+  "analysisLeft": "Quedó",
+  "analysisComparison": "Gastaron {amount} que en {month}.",
+  "@analysisComparison": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisLess": "{percent} % menos",
+  "@analysisLess": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisMore": "{percent} % más",
+  "@analysisMore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisSame": "Gastaron lo mismo que en {month}.",
+  "@analysisSame": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisWhereTitle": "En qué se fue",
+  "analysisNoSpending": "Este mes no tiene gastos registrados.",
+  "analysisCategoryShare": "{amount} · {percent} %",
+  "@analysisCategoryShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "analysisLowestOn": "El {date} quedarían en {amount}",
+  "@analysisLowestOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "analysisSimulatorTitle": "¿Nos alcanza?",
+  "analysisSimulatorEntry": "Simular una compra",
+  "analysisAskSoon": "Llega más adelante",
+  "settingsMoney": "Dinero",
+  "settingsApp": "App",
+  "profileCardHelp": "Nombre, foto y correo",
+  "settingsPinActive": "Activo",
+  "bankEmailRow": "Correo del banco",
+  "accountMoreDetails": "Más detalles (cupo)",
+  "formMoreDetails": "Más detalles",
+  "loanMoreDetails": "Más detalles (descripción y notas)",
+  "formTemplates": "Plantillas",
+  "transactionSourceAccountLabel": "Cuenta de origen",
+  "@transactionSourceAccountLabel": {
+    "description": "Etiqueta de la cuenta de la que sale el dinero de un gasto"
+  },
+  "transactionIncomeAccountLabel": "Entró a",
+  "@transactionIncomeAccountLabel": {
+    "description": "Etiqueta de la cuenta a la que llega un ingreso"
+  },
+  "transactionEdit": "Editar movimiento",
+  "@transactionEdit": {
+    "description": "Botón para editar un movimiento"
+  },
+  "transactionEditTitle": "Editar movimiento",
+  "@transactionEditTitle": {
+    "description": "Título de la hoja de edición"
+  },
+  "transactionEditSave": "Guardar cambios",
+  "@transactionEditSave": {
+    "description": "Botón para guardar la edición"
+  },
+  "transactionEdited": "Movimiento actualizado",
+  "@transactionEdited": {
+    "description": "Aviso al editar"
+  },
+  "transactionBankLocked": "Llegó del banco: el valor y la fecha no cambian, solo la cuenta.",
+  "@transactionBankLocked": {
+    "description": "Aviso al editar un movimiento importado"
+  },
+  "financeErrorNotEditable": "Solo se pueden editar ingresos y gastos vigentes.",
+  "@financeErrorNotEditable": {
+    "description": "Error"
+  },
+  "financeErrorImportedLocked": "Este movimiento llegó del banco: solo se puede cambiar su cuenta.",
+  "@financeErrorImportedLocked": {
+    "description": "Error"
+  },
+  "financeErrorLinkedMovement": "Este movimiento está ligado a un pago fijo, un ingreso esperado o un reparto: su valor no se puede cambiar.",
+  "@financeErrorLinkedMovement": {
+    "description": "Error"
+  },
+  "availableBalanceBudget": "En el presupuesto mensual",
+  "@availableBalanceBudget": {
+    "description": "Saldo de las cuentas de presupuesto mensual"
+  },
+  "availableScopeNote": "Solo cuentan las cuentas de Presupuesto mensual. Lo ahorrado en metas se cubre primero con las demás cuentas.",
+  "@availableScopeNote": {
+    "description": "Nota del disponible"
+  },
+  "analysisByAccountTitle": "De dónde salió",
+  "@analysisByAccountTitle": {
+    "description": "Título del gasto por cuenta"
+  },
+  "analysisAccountShare": "{category} · {percent} %",
+  "@analysisAccountShare": {
+    "description": "Categoría de la cuenta y su parte del gasto",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

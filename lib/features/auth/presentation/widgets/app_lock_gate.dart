@@ -124,7 +124,7 @@ class _LockError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Center(
+    body: SafeArea(
       child: Padding(
         padding: const EdgeInsets.all(NexoSizes.gutter),
         child: NexoErrorView(

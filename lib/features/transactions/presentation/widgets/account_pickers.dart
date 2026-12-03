@@ -10,7 +10,9 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 
 /// Bancos del catálogo para elegir con un toque; el que coincide con lo
 /// escrito queda marcado. Una entidad que no está se escribe a mano y usa
@@ -79,11 +81,8 @@ class AccountCategoryPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Text(
-          l10n.accountCategoryLabel,
-          style: NexoTypography.label.copyWith(color: colors.textSecondary),
-        ),
-        const SizedBox(height: NexoSizes.gap * 0.8),
+        NexoSectionLabel(text: l10n.accountCategoryLabel),
+        const SizedBox(height: NexoSizes.small),
         Wrap(
           spacing: NexoSizes.gap * 0.8,
           runSpacing: NexoSizes.gap * 0.8,
@@ -99,18 +98,23 @@ class AccountCategoryPicker extends StatelessWidget {
         const SizedBox(height: NexoSizes.gap * 0.8),
         Text(
           l10n.accountCategoryHelp,
-          style: NexoTypography.label.copyWith(color: colors.textSecondary),
+          style: NexoTypography.helper.copyWith(color: colors.textSecondary),
         ),
         if (category == AccountCategory.other) ...<Widget>[
           const SizedBox(height: NexoSizes.gap * 1.5),
-          NexoInput(
-            label: l10n.accountCategoryNameLabel,
-            hint: l10n.accountCategoryNameHint,
-            controller: labelController,
-            enabled: enabled,
-            textInputAction: TextInputAction.next,
-            inputFormatters: <TextInputFormatter>[
-              LengthLimitingTextInputFormatter(accountCategoryLabelMaxLength),
+          NexoGroupedList(
+            children: <Widget>[
+              NexoFormTextField(
+                label: l10n.accountCategoryNameLabel,
+                hint: l10n.accountCategoryNameHint,
+                controller: labelController,
+                enabled: enabled,
+                inputFormatters: <TextInputFormatter>[
+                  LengthLimitingTextInputFormatter(
+                    accountCategoryLabelMaxLength,
+                  ),
+                ],
+              ),
             ],
           ),
         ],

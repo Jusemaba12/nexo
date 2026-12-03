@@ -227,6 +227,27 @@ class SupabaseFinanceRepository implements FinanceRepository {
   );
 
   @override
+  Future<Result<void>> editTransaction({
+    required String transactionId,
+    required String accountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'edit_transaction',
+      params: <String, Object?>{
+        'p_transaction_id': transactionId,
+        'p_account_id': accountId,
+        'p_amount_cents': amount.minor,
+        'p_occurred_on': dateKey(occurredOn),
+        'p_description': description,
+      },
+    ),
+  );
+
+  @override
   Future<Result<void>> reverse(String transactionId) => guard<void>(
     tag: _tag,
     run: () => _rpc(

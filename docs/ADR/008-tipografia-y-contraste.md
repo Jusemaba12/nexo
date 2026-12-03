@@ -40,3 +40,11 @@ Por decisión del usuario, el Figma de la comunidad («Fintech – Mobile App UI
 
 1. **Importe principal** (`NexoTypography.amount`): Poppins SemiBold 30/36, como el saldo del Figma, sin dígitos tabulares. Es una sola cifra grande y no se alinea en columnas, así que el ancho variable de los dígitos no molesta. `listAmount` sigue en Open Sans con dígitos tabulares porque las listas sí alinean cifras. Los dígitos del PIN usan `NexoTypography.pinDigit` (Poppins SemiBold 32).
 2. **Paleta**: el Figma es monocromo con un único acento lavanda (`#BDC0FF`). En oscuro, `primary` es `#FAFAFA` (botones blancos con texto `#202020`) y `secondary` el lavanda; en claro, `primary` es `#202020` y `secondary` `#4B4FBF` (el lavanda no llega a 4,5:1 sobre blanco). El azul y el violeta anteriores desaparecen. `contrast_test.dart` sigue comprobando todas las combinaciones.
+
+## Revisión del 1 de diciembre de 2026: NEXO 3
+
+[ADR-021](021-sistema-de-diseno-nexo-3.md) sustituye la tipografía y la paleta:
+
+1. **Tipografía.** Inter en toda la app, con cifras tabulares también en las cifras grandes. Poppins y Open Sans se retiran. El problema de los dígitos de ancho variable de Poppins desaparece.
+2. **Paleta.** La tabla de tokens vigente está en ADR-021.
+3. **Contraste.** `contrast_test.dart` sigue comprobando todas las combinaciones de texto (4,5:1). Ahora incluye además las franjas de error y de aviso, el segmento elegido, el coral de la pareja y las barras de «En qué se fue» (3:1, al ser gráficos).

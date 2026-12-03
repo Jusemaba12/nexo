@@ -1,13 +1,11 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
 import 'package:nexo/features/auth/domain/failures/lock_failures.dart';
 import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
-import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/presentation/helpers/failure_message.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Nombre de la biometría como la llama cada sistema: Face ID y Touch ID en
 /// iOS; rostro y huella en Android.
@@ -27,20 +25,15 @@ String biometricName(
 }
 
 IconData biometricIcon(BiometricKind kind) => switch (kind) {
-  BiometricKind.face => FeatherIcons.smile,
-  BiometricKind.fingerprint || BiometricKind.other => FeatherIcons.unlock,
+  BiometricKind.face => LucideIcons.scanFace,
+  BiometricKind.fingerprint => LucideIcons.fingerprint,
+  BiometricKind.other => LucideIcons.lockOpen,
 };
 
-/// Tecla de la biometría en el teclado del PIN: el Face ID del Figma o, con
-/// huella, el candado abierto de Feather.
-Widget biometricPadIcon(BiometricKind kind) => switch (kind) {
-  BiometricKind.face => const NexoFigmaIconView(
-    icon: NexoFigmaIcon.faceId,
-    size: NexoSizes.icon + NexoSizes.tight,
-  ),
-  BiometricKind.fingerprint ||
-  BiometricKind.other => const Icon(FeatherIcons.unlock, size: NexoSizes.icon),
-};
+/// Tecla de la biometría en el teclado del PIN, con el mismo icono que en
+/// Ajustes.
+Widget biometricPadIcon(BiometricKind kind) =>
+    Icon(biometricIcon(kind), size: 30);
 
 /// Mensaje para los fallos del bloqueo. [now] sirve para decir cuánto falta
 /// cuando hay que esperar.

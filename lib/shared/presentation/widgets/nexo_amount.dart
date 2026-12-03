@@ -3,14 +3,16 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
+import 'package:nexo/shared/presentation/widgets/hidden_amounts.dart';
 
 /// Tamaño de un importe: protagonista de Inicio, cifra principal (los dos
-/// con decimales al 65 %) o fila de lista.
-enum NexoAmountSize { hero, main, list }
+/// con decimales al 65 %), tarjeta compacta (17) o fila de lista.
+enum NexoAmountSize { hero, main, tile, list }
 
 /// Importe formateado según el idioma, con dígitos tabulares. Con
 /// [colorBySign], los positivos (ingresos) van en verde; los negativos en el
-/// color del texto, porque un gasto no es un error.
+/// color del texto, porque un gasto no es un error. Dentro de
+/// [HiddenAmounts] con las cifras ocultas, muestra la máscara.
 class NexoAmount extends StatelessWidget {
   const NexoAmount({
     super.key,
@@ -49,9 +51,28 @@ class NexoAmount extends StatelessWidget {
     final TextStyle style = switch (size) {
       NexoAmountSize.hero => NexoTypography.amountHero,
       NexoAmountSize.main => NexoTypography.amount,
+      NexoAmountSize.tile => NexoTypography.listAmount.copyWith(
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      ),
       NexoAmountSize.list => NexoTypography.listAmount,
     }.copyWith(color: resolved);
-    final double decimalsSize = size == NexoAmountSize.list
+    if (HiddenAmounts.of(context)) {
+      return Semantics(
+        label: hiddenAmountLabel(context),
+        excludeSemantics: true,
+        child: Text(
+          '${parts.symbol} ${HiddenAmounts.mask}',
+          maxLines: 1,
+          softWrap: false,
+          // Sin color de signo: el rojo o el verde también dirían algo.
+          style: style.copyWith(color: colors.textPrimary),
+        ),
+      );
+    }
+    final double decimalsSize =
+        size == NexoAmountSize.list || size == NexoAmountSize.tile
         ? style.fontSize!
         : style.fontSize! * NexoTypography.decimalsScale;
     return Semantics(

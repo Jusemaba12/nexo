@@ -1,13 +1,13 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
 import 'package:nexo/features/auth/domain/failures/lock_failures.dart';
 import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_state.dart';
 import 'package:nexo/features/auth/presentation/widgets/pin_entry.dart';
-import 'package:nexo/features/auth/presentation/widgets/pin_hero.dart';
+import 'package:nexo/features/auth/presentation/widgets/pin_screen_layout.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
@@ -18,11 +18,13 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/result_snack_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_brand_mark.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 
-/// Pantalla del PIN (pantalla 1 del Figma). La pinta `AppLockGate` encima
-/// de la app. Muestra el teclado y, si están activados, el botón de la
-/// huella o el rostro: no los pide solos al abrirse.
+/// Pantalla de bloqueo (NEXO 3): la marca, «Hola de nuevo», los puntos y
+/// el teclado de círculos abajo, con la huella o el rostro si están
+/// activados (no los pide solos al abrirse) y «¿Olvidaron el PIN?». La
+/// pinta `AppLockGate` encima de la app.
 class LockScreen extends ConsumerStatefulWidget {
   const LockScreen({super.key});
 
@@ -31,21 +33,6 @@ class LockScreen extends ConsumerStatefulWidget {
 }
 
 class _LockScreenState extends ConsumerState<LockScreen> {
-  /// Alto que necesitan los puntos, el mensaje, el teclado y el enlace.
-  static const double _keypadSpace = 600;
-  static const double _heroMin = 160;
-  static const double _heroMax = 380;
-
-  bool _precached = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_precached) return;
-    _precached = true;
-    PinHero.precache(context);
-  }
-
   /// Mensaje de la última huella o rostro fallidos.
   String? _biometricError;
   int _attempt = 0;
@@ -95,48 +82,29 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final String? method = kind == null
         ? null
         : biometricName(l10n, kind: kind, platform: Theme.of(context).platform);
-    // El encabezado del Figma ocupa lo que dejan los puntos y el teclado.
-    final double heroHeight = (MediaQuery.sizeOf(context).height - _keypadSpace)
-        .clamp(_heroMin, _heroMax);
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: NexoSizes.gutter,
-              vertical: NexoSizes.blockGap,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                PinHero(height: heroHeight),
-                const SizedBox(height: NexoSizes.blockGap),
-                PinEntry(
-                  key: ValueKey<int>(_attempt),
-                  title: l10n.lockTitle,
-                  subtitle: l10n.lockSubtitle,
-                  showHeading: false,
-                  initialError: _biometricError,
-                  onCompleted: _pin,
-                  onBiometrics: kind == null ? null : _biometrics,
-                  biometricsIcon: kind == null ? null : biometricPadIcon(kind),
-                  biometricsLabel: method == null
-                      ? null
-                      : l10n.lockUseBiometrics(method),
-                ),
-                const SizedBox(height: NexoSizes.gap),
-                TextButton(
-                  onPressed: () => showNexoBottomSheet<void>(
-                    context: context,
-                    title: l10n.lockForgotPinTitle,
-                    child: const _ForgotPin(),
-                  ),
-                  child: Text(l10n.lockForgotPin),
-                ),
-              ],
-            ),
-          ),
+    return PinScreenLayout(
+      footer: TextButton(
+        style: TextButton.styleFrom(
+          foregroundColor: context.colors.textSecondary,
         ),
+        onPressed: () => showNexoBottomSheet<void>(
+          context: context,
+          title: l10n.lockForgotPinTitle,
+          child: const _ForgotPin(),
+        ),
+        child: Text(l10n.lockForgotPin),
+      ),
+      child: PinEntry(
+        key: ValueKey<int>(_attempt),
+        leading: const NexoBrandMark(),
+        fill: true,
+        title: l10n.lockTitle,
+        subtitle: l10n.lockSubtitle,
+        initialError: _biometricError,
+        onCompleted: _pin,
+        onBiometrics: kind == null ? null : _biometrics,
+        biometricsIcon: kind == null ? null : biometricPadIcon(kind),
+        biometricsLabel: method == null ? null : l10n.lockUseBiometrics(method),
       ),
     );
   }
@@ -191,7 +159,7 @@ class _ForgotPinState extends ConsumerState<_ForgotPin> {
         const SizedBox(height: NexoSizes.blockGap),
         NexoPrimaryButton(
           label: l10n.unlinkDevice,
-          icon: FeatherIcons.logOut,
+          icon: LucideIcons.logOut,
           loading: _busy,
           onPressed: _unlink,
         ),

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
-import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_pin_pad.dart';
@@ -23,9 +22,17 @@ class PinEntry extends StatefulWidget {
     this.biometricsIcon,
     this.biometricsLabel,
     this.showHeading = true,
+    this.leading,
+    this.fill = false,
   });
 
   final String title;
+
+  /// Encima del título, como la marca de NEXO.
+  final Widget? leading;
+
+  /// Ocupa todo el alto que le dan: el teclado baja al final.
+  final bool fill;
 
   /// Sin título ni subtítulo visibles (la pantalla de bloqueo del Figma solo
   /// tiene los puntos); el título queda para los lectores de pantalla.
@@ -79,9 +86,16 @@ class _PinEntryState extends State<PinEntry> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
+    final Widget? leading = widget.leading;
+    final String? subtitle = widget.subtitle;
+    final bool compact = NexoPinPad.isCompact(context);
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: widget.fill ? MainAxisSize.max : MainAxisSize.min,
       children: <Widget>[
+        if (leading != null) ...<Widget>[
+          leading,
+          SizedBox(height: compact ? 12 : 26),
+        ],
         if (!widget.showHeading)
           Semantics(header: true, label: widget.title, child: const SizedBox())
         else
@@ -91,20 +105,25 @@ class _PinEntryState extends State<PinEntry> {
               widget.title,
               textAlign: TextAlign.center,
               style: NexoTypography.cardTitle.copyWith(
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.6,
                 color: colors.textPrimary,
               ),
             ),
           ),
-        if (widget.showHeading && widget.subtitle != null) ...<Widget>[
-          const SizedBox(height: NexoSizes.gap),
+        if (widget.showHeading && subtitle != null) ...<Widget>[
+          const SizedBox(height: 6),
           Text(
-            widget.subtitle!,
+            subtitle,
             textAlign: TextAlign.center,
-            style: NexoTypography.text.copyWith(color: colors.textSecondary),
+            style: NexoTypography.listRow.copyWith(
+              fontSize: 14,
+              color: colors.textSecondary,
+            ),
           ),
         ],
-        if (widget.showHeading)
-          const SizedBox(height: NexoSizes.blockGap + NexoSizes.gap),
+        if (widget.showHeading) SizedBox(height: compact ? 20 : 36),
         NexoPinDots(
           length: pinLength,
           filled: _pin.length,
@@ -113,7 +132,7 @@ class _PinEntryState extends State<PinEntry> {
         ),
         // Alto fijo para que el teclado no salte al aparecer el mensaje.
         SizedBox(
-          height: 64,
+          height: compact ? 44 : 56,
           child: Center(
             child: _error == null
                 ? null
@@ -129,6 +148,8 @@ class _PinEntryState extends State<PinEntry> {
                   ),
           ),
         ),
+        // Con [fill], el teclado baja hasta el final de la pantalla.
+        if (widget.fill) const Spacer(),
         NexoPinPad(
           enabled: !_busy,
           onDigit: _add,

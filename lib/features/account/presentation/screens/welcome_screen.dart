@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/account/domain/services/display_name.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
 import 'package:nexo/features/auth/application/use_cases/sign_out_use_case.dart';
@@ -11,10 +11,11 @@ import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/result_snack_bar.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_brand_mark.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 
 /// Aviso de privacidad (Ley 1581 de 2012) que cada cuenta acepta una vez,
 /// junto con el nombre que verá el resto del hogar.
@@ -57,16 +58,22 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
     Widget point(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.only(bottom: NexoSizes.gap * 1.5),
+      padding: const EdgeInsets.symmetric(
+        horizontal: NexoSizes.cardPadding,
+        vertical: NexoSizes.gap,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(icon, size: 22, color: colors.primary),
-          const SizedBox(width: NexoSizes.gap * 1.2),
+          NexoIconBox(icon: icon, color: colors.secondary),
+          const SizedBox(width: NexoSizes.gap),
           Expanded(
             child: Text(
               text,
-              style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
+              style: NexoTypography.helper.copyWith(
+                fontSize: 14,
+                color: colors.textPrimary,
+              ),
             ),
           ),
         ],
@@ -79,44 +86,42 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           child: ListView(
             padding: const EdgeInsets.all(NexoSizes.gutter),
             children: <Widget>[
-              NexoScreenHeader(
+              const SizedBox(height: NexoSizes.blockGap),
+              NexoEntryHeader(
                 title: l10n.welcomeTitle,
                 subtitle: l10n.welcomeIntro,
               ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoInput(
-                label: l10n.welcomeNameLabel,
-                hint: l10n.welcomeNameHint,
-                controller: _name,
-                enabled: !_busy,
-                textInputAction: TextInputAction.done,
-                autofillHints: const <String>[AutofillHints.givenName],
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(displayNameMaxLength),
+              const SizedBox(height: 36),
+              NexoGroupedList(
+                children: <Widget>[
+                  NexoFormTextField(
+                    label: l10n.welcomeNameLabel,
+                    hint: l10n.welcomeNameHint,
+                    controller: _name,
+                    enabled: !_busy,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const <String>[AutofillHints.givenName],
+                    inputFormatters: <TextInputFormatter>[
+                      LengthLimitingTextInputFormatter(displayNameMaxLength),
+                    ],
+                    validator: (String? value) =>
+                        (value?.trim().isEmpty ?? true)
+                        ? l10n.welcomeNameRequired
+                        : null,
+                  ),
                 ],
-                validator: (String? value) => (value?.trim().isEmpty ?? true)
-                    ? l10n.welcomeNameRequired
-                    : null,
               ),
               const SizedBox(height: NexoSizes.blockGap),
-              NexoCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      l10n.welcomeDataTitle,
-                      style: NexoTypography.cardTitle.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: NexoSizes.blockGap),
-                    point(FeatherIcons.grid, l10n.welcomeShared),
-                    point(FeatherIcons.lock, l10n.welcomeStorage),
-                    point(FeatherIcons.zap, l10n.welcomeAi),
-                    point(FeatherIcons.checkCircle, l10n.welcomeApproval),
-                    point(FeatherIcons.trash2, l10n.welcomeRights),
-                  ],
-                ),
+              NexoSectionLabel(text: l10n.welcomeDataTitle),
+              const SizedBox(height: NexoSizes.small),
+              NexoGroupedList(
+                children: <Widget>[
+                  point(LucideIcons.layoutGrid, l10n.welcomeShared),
+                  point(LucideIcons.lock, l10n.welcomeStorage),
+                  point(LucideIcons.zap, l10n.welcomeAi),
+                  point(LucideIcons.circleCheck, l10n.welcomeApproval),
+                  point(LucideIcons.trash2, l10n.welcomeRights),
+                ],
               ),
               const SizedBox(height: NexoSizes.blockGap),
               NexoPrimaryButton(

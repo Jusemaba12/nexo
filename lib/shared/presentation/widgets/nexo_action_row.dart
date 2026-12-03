@@ -1,10 +1,10 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
-/// Fila de acción (ADR-020): tarjeta con el icono en una caja, el título,
+/// Fila de acción (ADR-021): tarjeta con el icono en una caja, el título,
 /// una línea de ayuda y un chevrón. Es el mismo patrón que las filas de
 /// «Para hoy» y de Ajustes, para que toda acción que lleva a otra pantalla
 /// se vea igual.
@@ -82,7 +82,7 @@ class NexoActionRow extends StatelessWidget {
               ),
               const SizedBox(width: NexoSizes.small),
               Icon(
-                FeatherIcons.chevronRight,
+                LucideIcons.chevronRight,
                 size: NexoSizes.iconSmall + 2,
                 color: colors.textSecondary,
               ),

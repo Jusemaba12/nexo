@@ -74,19 +74,21 @@ void main() {
       await tester.pump();
     }
     expect(inSheet(r'$ 45.000'), findsOneWidget);
-    // La fila de categorías se desliza de lado.
-    await tester.ensureVisible(inSheet('Restaurantes y domicilios'));
+    // La categoría se elige en su selector.
+    await tapVisible(tester, inSheet('Categoría'));
     await tester.pumpAndSettle();
-    await tester.tap(inSheet('Restaurantes y domicilios'));
-    await tester.pump();
+    await tapVisible(tester, find.text('Restaurantes y domicilios').last);
+    await tester.pumpAndSettle();
+    expect(inSheet('Restaurantes y domicilios'), findsOneWidget);
     await tester.ensureVisible(inSheet('Guardar gasto'));
     await tester.pumpAndSettle();
     await tester.tap(inSheet('Guardar gasto'));
     await tester.pumpAndSettle();
     expect(sheet, findsNothing);
     expect(find.text('Gasto registrado'), findsOneWidget);
+    // Aparece en los últimos movimientos de Inicio.
     expect(
-      find.text(r'Este mes entraron $ 0 y salieron $ 45.000'),
+      find.text(r'−$ 45.000', findRichText: true, skipOffstage: false),
       findsOneWidget,
     );
   });
@@ -95,7 +97,7 @@ void main() {
     await _pumpApp(tester);
     final Map<String, String> expected = <String, String>{
       'Movimientos': 'Todavía no hay movimientos',
-      'Análisis': 'Simulador de compras',
+      'Análisis': '¿Nos alcanza?',
       'Plan':
           'Todavía no tienen presupuestos. Empiecen por las categorías '
           'donde más gastan.',
@@ -190,7 +192,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Plan'));
     await tester.pumpAndSettle();
     final Map<String, String> sections = <String, String>{
-      'Pagos fijos': 'Añadir pago fijo',
+      'Pagos': 'Añadir pago fijo',
       'Metas': 'Sin metas por ahora',
       'Préstamos': 'Registrar préstamo',
       'Presupuestos': 'Añadir presupuesto',

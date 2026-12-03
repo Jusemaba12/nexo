@@ -49,6 +49,7 @@ class AvailableMoney {
     this.nextIncome,
     this.goalsReserved,
     this.personalReserved,
+    this.budgetScoped = false,
   });
 
   /// Días que se cuentan si no hay ningún ingreso esperado.
@@ -60,7 +61,8 @@ class AvailableMoney {
   final DateTime horizonEnd;
   final NextIncome? nextIncome;
 
-  /// Saldo de las cuentas que no son tarjeta.
+  /// Saldo de las cuentas del presupuesto mensual que no son tarjeta (de
+  /// todas si el hogar no separa el presupuesto, [budgetScoped]).
   final Money balance;
   final Money committed;
   final List<CommittedItem> committedItems;
@@ -70,4 +72,9 @@ class AvailableMoney {
   final Money? goalsReserved;
   final Money? personalReserved;
   final Money available;
+
+  /// El hogar separa el presupuesto mensual (ADR-022): [balance] y los
+  /// pagos fijos son solo de esas cuentas, y lo reservado en metas se cubre
+  /// primero con las demás.
+  final bool budgetScoped;
 }

@@ -57,7 +57,7 @@ void main() {
     expect(find.text('Entró en noviembre'), findsOneWidget);
     expect(find.text('Salió en noviembre'), findsOneWidget);
     // Hoy: entraron 100.000 y salieron 45.000.
-    expect(find.text('Hoy'), findsOneWidget);
+    expect(find.text('HOY'), findsOneWidget);
     expect(find.text(r'+$ 55.000'), findsOneWidget);
 
     // Sin tipo elegido no hay filtro de categoría.

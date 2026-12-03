@@ -42,9 +42,9 @@ void main() {
     await pumpUnlockedApp(tester, bankEmails: InMemoryBankEmailRepository());
     await openSettings(tester);
     await tester.pumpAndSettle();
-    await scrollTo(tester, 'Correo de Bancolombia');
+    await scrollTo(tester, 'Correo del banco');
     expect(find.text('Sin conectar'), findsOneWidget);
-    await tester.tap(find.text('Correo de Bancolombia'));
+    await tester.tap(find.text('Correo del banco'));
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Generar script'));

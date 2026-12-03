@@ -1,5 +1,5 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
@@ -35,7 +35,7 @@ class NexoAvatar extends StatelessWidget {
               style: NexoTypography.cardTitle.copyWith(color: colors.onAvatar),
             ),
             _ => Icon(
-              FeatherIcons.users,
+              LucideIcons.users,
               size: NexoSizes.icon,
               color: colors.onAvatar,
             ),

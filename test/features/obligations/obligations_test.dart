@@ -249,11 +249,12 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Plan'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pagos fijos'));
+    await tester.tap(find.text('Pagos'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Añadir pago fijo'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Internet'));
+    // Las plantillas van en una fila que se desliza.
+    await tapVisible(tester, find.text('Internet', skipOffstage: false));
     await tester.pumpAndSettle();
     await enterField(tester, label: 'Valor', text: '95000');
     FocusManager.instance.primaryFocus?.unfocus();

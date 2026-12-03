@@ -1,6 +1,6 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/obligations/domain/entities/obligation.dart';
 import 'package:nexo/features/obligations/presentation/providers/obligations/obligations_provider.dart';
 import 'package:nexo/features/planning/domain/entities/distribution.dart';
@@ -16,17 +16,22 @@ import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/hidden_amounts.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_header.dart';
 
-/// Inicio, «Para hoy» (NEXO 2.0): todo lo que pide una acción, junto. Los
-/// pagos fijos vencidos o que vencen hoy o mañana, los correos del banco
-/// por revisar (o el aviso de que no llegan) y el reparto pendiente. Sin
-/// nada pendiente, lo dice en una línea.
+/// Inicio, «Para hoy» (NEXO 3): todo lo que pide una acción, en una lista
+/// agrupada. Los pagos fijos vencidos o que vencen hoy o mañana (icono en
+/// rojo o ámbar), los correos del banco por revisar (o el aviso de que no
+/// llegan) y el reparto pendiente. Sin nada pendiente, lo dice en una fila.
 class HomeTodayCard extends ConsumerWidget {
   const HomeTodayCard({super.key});
 
   /// Días antes del vencimiento en que un pago fijo entra en «Para hoy».
   static const int _dueSoonDays = 1;
+
+  /// Opacidad del fondo tintado de los iconos de aviso.
+  static const double _tint = 0.14;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,14 +47,20 @@ class HomeTodayCard extends ConsumerWidget {
         .watch(planningControllerProvider)
         .value
         ?.pendingDistribution;
-    String money(Money value) =>
-        formatMoney(money: value, locale: l10n.localeName, showDecimals: false);
+    String money(Money value) => shownMoney(
+      context,
+      formatted: formatMoney(
+        money: value,
+        locale: l10n.localeName,
+        showDecimals: false,
+      ),
+    );
 
     final List<_TodayItem> items = <_TodayItem>[
       for (final Obligation o in obligations)
         if (o.daysUntilDue(today: now) <= _dueSoonDays)
           _TodayItem(
-            icon: FeatherIcons.calendar,
+            icon: LucideIcons.calendar,
             iconColor: o.daysUntilDue(today: now) < 0
                 ? colors.error
                 : colors.warning,
@@ -61,7 +72,7 @@ class HomeTodayCard extends ConsumerWidget {
           ),
       if (status.pending > 0)
         _TodayItem(
-          icon: FeatherIcons.mail,
+          icon: LucideIcons.mail,
           iconColor: colors.textPrimary,
           title: l10n.bankReviewBanner(status.pending),
           subtitle: l10n.homeTodayBankHint,
@@ -69,7 +80,7 @@ class HomeTodayCard extends ConsumerWidget {
         ),
       if (status.isStale(now: now))
         _TodayItem(
-          icon: FeatherIcons.clock,
+          icon: LucideIcons.clock,
           iconColor: colors.warning,
           title: l10n.bankEmailStale(
             now.difference(status.lastEmailAt!).inDays,
@@ -78,7 +89,7 @@ class HomeTodayCard extends ConsumerWidget {
         ),
       if (distribution case final Distribution d)
         _TodayItem(
-          icon: FeatherIcons.zap,
+          icon: LucideIcons.zap,
           iconColor: colors.textPrimary,
           title: l10n.distributionHomeTitle,
           subtitle: l10n.distributionHomeMessage(
@@ -89,62 +100,40 @@ class HomeTodayCard extends ConsumerWidget {
         ),
     ];
 
-    return NexoCard(
-      padding: const EdgeInsets.fromLTRB(
-        NexoSizes.cardPadding,
-        NexoSizes.cardPadding * 0.8,
-        NexoSizes.cardPadding * 0.6,
-        NexoSizes.cardPadding * 0.6,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.homeTodayTitle,
-                  style: NexoTypography.cardTitle.copyWith(
-                    color: colors.textPrimary,
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        NexoSectionHeader(
+          title: l10n.homeTodayTitle,
+          trailing: items.isEmpty
+              ? null
+              : _CountPill(label: l10n.homeTodayCount(items.length)),
+        ),
+        const SizedBox(height: NexoSizes.small),
+        NexoGroupedList(
+          children: <Widget>[
+            if (items.isEmpty)
+              NexoListRow(
+                title: l10n.homeTodayEmpty,
+                icon: LucideIcons.circleCheck,
+                iconColor: colors.success,
+                iconBackground: colors.success.withValues(alpha: _tint),
+              )
+            else
+              for (final _TodayItem item in items)
+                NexoListRow(
+                  title: item.title,
+                  subtitle: item.subtitle,
+                  icon: item.icon,
+                  iconColor: item.iconColor,
+                  iconBackground: item.iconColor == colors.textPrimary
+                      ? null
+                      : item.iconColor.withValues(alpha: _tint),
+                  onTap: item.onTap,
                 ),
-              ),
-              if (items.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    end: NexoSizes.gap * 0.4,
-                  ),
-                  child: _CountPill(label: l10n.homeTodayCount(items.length)),
-                ),
-            ],
-          ),
-          const SizedBox(height: NexoSizes.tight),
-          if (items.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    FeatherIcons.checkCircle,
-                    size: NexoSizes.iconSmall + 2,
-                    color: colors.success,
-                  ),
-                  const SizedBox(width: NexoSizes.gap),
-                  Expanded(
-                    child: Text(
-                      l10n.homeTodayEmpty,
-                      style: NexoTypography.listRow.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          else
-            for (final _TodayItem item in items) _TodayRow(item: item),
-        ],
-      ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -170,76 +159,6 @@ class _TodayItem {
   final String title;
   final String? subtitle;
   final VoidCallback onTap;
-}
-
-class _TodayRow extends StatelessWidget {
-  const _TodayRow({required this.item});
-
-  final _TodayItem item;
-
-  static const double _tile = 40;
-
-  @override
-  Widget build(BuildContext context) {
-    final NexoColors colors = context.colors;
-    final String? subtitle = item.subtitle;
-    return InkWell(
-      onTap: item.onTap,
-      borderRadius: BorderRadius.circular(NexoSizes.radiusList),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 58),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: _tile,
-              height: _tile,
-              decoration: BoxDecoration(
-                color: colors.surfaceElevated,
-                borderRadius: BorderRadius.circular(NexoSizes.radiusAvatar),
-              ),
-              child: Icon(
-                item.icon,
-                size: NexoSizes.iconSmall + 2,
-                color: item.iconColor,
-              ),
-            ),
-            const SizedBox(width: NexoSizes.gap * 1.2),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      item.title,
-                      style: NexoTypography.listRow.copyWith(
-                        color: colors.textPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: NexoTypography.label.copyWith(
-                          color: colors.textSecondary,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
-            Icon(
-              FeatherIcons.chevronRight,
-              size: NexoSizes.iconSmall + 2,
-              color: colors.textSecondary,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 /// Número de pendientes, en píldora lavanda.

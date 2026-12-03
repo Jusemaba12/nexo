@@ -1,9 +1,9 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/planning/application/use_cases/forecast_use_case.dart';
 import 'package:nexo/features/planning/domain/entities/forecast.dart';
 import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
@@ -126,7 +126,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
             children: <Widget>[
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
+                  icon: LucideIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
@@ -241,10 +241,10 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
               NexoCard(
                 padding: EdgeInsets.zero,
                 child: ListTile(
-                  leading: const Icon(FeatherIcons.calendar),
+                  leading: const Icon(LucideIcons.calendar),
                   title: Text(l10n.simulatorDateLabel),
                   subtitle: Text(dayLabel(l10n, day: _date, today: _today)),
-                  trailing: const Icon(FeatherIcons.chevronRight),
+                  trailing: const Icon(LucideIcons.chevronRight),
                   onTap: _busy ? null : _pickDate,
                 ),
               ),
@@ -258,7 +258,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
               const SizedBox(height: NexoSizes.blockGap),
               NexoPrimaryButton(
                 label: l10n.simulatorRun,
-                icon: FeatherIcons.sliders,
+                icon: LucideIcons.slidersVertical,
                 loading: _busy,
                 onPressed: _simulate,
               ),
@@ -327,7 +327,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: r.fitsNow ? FeatherIcons.checkCircle : FeatherIcons.alertTriangle,
+        icon: r.fitsNow ? LucideIcons.circleCheck : LucideIcons.triangleAlert,
         color: riskColor(colors, risk: r.riskNow),
         title: l10n.simulatorNowTitle,
         lines: <String>[
@@ -342,7 +342,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: FeatherIcons.calendar,
+        icon: LucideIcons.calendar,
         title: l10n.simulatorLaterTitle,
         lines: <String>[
           if (later == null)
@@ -355,7 +355,7 @@ class _SimulatorScreenState extends ConsumerState<SimulatorScreen> {
       ),
       const SizedBox(height: NexoSizes.gap),
       scenario(
-        icon: FeatherIcons.scissors,
+        icon: LucideIcons.scissors,
         title: l10n.simulatorAdjustTitle,
         lines: <String>[
           if (r.monthlyCut.isZero)

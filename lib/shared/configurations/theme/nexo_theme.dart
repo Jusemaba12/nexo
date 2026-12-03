@@ -3,7 +3,7 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 
-/// Tema de NEXO (ADR-020): fondo y una sola superficie para tarjetas, sin
+/// Tema de NEXO (ADR-021): fondo y una sola superficie para tarjetas, sin
 /// bordes ni sombras; los controles (campos, píldoras, segmentos) van sobre
 /// la superficie de control. Oscuro por defecto; claro desde Ajustes.
 abstract final class NexoTheme {
@@ -36,14 +36,14 @@ abstract final class NexoTheme {
       surfaceContainerHigh: c.surfaceElevated,
       surfaceContainerHighest: c.surfaceElevated,
       outline: c.textSecondary,
-      outlineVariant: c.surfaceElevated,
+      outlineVariant: c.divider,
       surfaceTint: Colors.transparent,
     );
     final ThemeData base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      fontFamily: NexoTypography.body,
+      fontFamily: NexoTypography.family,
     );
     final TextTheme text = base.textTheme
         .copyWith(
@@ -54,7 +54,7 @@ abstract final class NexoTheme {
           titleMedium: NexoTypography.text,
           bodyLarge: NexoTypography.text,
           bodyMedium: NexoTypography.listRow,
-          bodySmall: NexoTypography.listRow.copyWith(fontSize: 12),
+          bodySmall: NexoTypography.helper,
           labelLarge: NexoTypography.button,
           labelMedium: NexoTypography.label,
           labelSmall: NexoTypography.label.copyWith(fontSize: 11),
@@ -85,11 +85,7 @@ abstract final class NexoTheme {
         titleTextStyle: NexoTypography.cardTitle.copyWith(color: c.textPrimary),
       ),
       iconTheme: IconThemeData(color: c.textPrimary),
-      dividerTheme: DividerThemeData(
-        color: c.surfaceElevated,
-        thickness: 1,
-        space: 1,
-      ),
+      dividerTheme: DividerThemeData(color: c.divider, thickness: 1, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: c.primary,
@@ -139,13 +135,14 @@ abstract final class NexoTheme {
         labelStyle: NexoTypography.text.copyWith(color: c.textSecondary),
         floatingLabelStyle: NexoTypography.label.copyWith(color: c.secondary),
         hintStyle: NexoTypography.text.copyWith(color: c.textSecondary),
-        errorStyle: NexoTypography.label.copyWith(color: c.error),
+        errorStyle: NexoTypography.helper.copyWith(color: c.error),
+        helperStyle: NexoTypography.helper.copyWith(color: c.textSecondary),
       ),
       listTileTheme: ListTileThemeData(
         iconColor: c.textPrimary,
         textColor: c.textPrimary,
         titleTextStyle: NexoTypography.text.copyWith(color: c.textPrimary),
-        subtitleTextStyle: NexoTypography.listRow.copyWith(
+        subtitleTextStyle: NexoTypography.helper.copyWith(
           color: c.textSecondary,
         ),
         shape: RoundedRectangleBorder(borderRadius: listRadius),
@@ -183,7 +180,15 @@ abstract final class NexoTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: c.textPrimary,
-        contentTextStyle: NexoTypography.listRow.copyWith(color: c.background),
+        contentTextStyle: NexoTypography.listRow.copyWith(
+          color: c.background,
+          fontWeight: FontWeight.w600,
+        ),
+        // El aviso va en el color del texto (invertido), así que su acción
+        // usa el acento del tema contrario para llegar a AA.
+        actionTextColor: brightness == Brightness.dark
+            ? NexoColors.light.secondary
+            : NexoColors.dark.secondary,
         shape: RoundedRectangleBorder(borderRadius: listRadius),
       ),
       // Sin bordes: lo elegido va en lavanda con texto oscuro y lo demás
@@ -227,7 +232,7 @@ abstract final class NexoTheme {
           color: c.textPrimary,
           borderRadius: BorderRadius.circular(8),
         ),
-        textStyle: NexoTypography.label.copyWith(color: c.background),
+        textStyle: NexoTypography.helper.copyWith(color: c.background),
       ),
     );
   }

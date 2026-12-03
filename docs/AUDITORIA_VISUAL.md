@@ -45,3 +45,49 @@ Limitaciones que siguen:
 - SF Pro Rounded aparece en algunos textos del Figma, pero no se puede incluir en la app (licencia de Apple): se usa Poppins.
 - Las ilustraciones y los iconos propios son del autor del archivo de la comunidad. Los archivos de la comunidad de Figma se publican, salvo que el autor diga otra cosa, con licencia CC BY 4.0, que pide atribución: falta añadir el crédito en la app (por ejemplo, en «Acerca de») antes de repartirla fuera de la pareja.
 - Las pantallas que no están en el Figma (formularios, presupuestos, préstamos…) heredan los colores, iconos y componentes, pero no tienen un diseño de referencia propio.
+
+## Rediseño NEXO 3 (1 dic 2026)
+
+El usuario aprobó una propuesta de diseño propia («NEXO · Propuesta de diseño», artifact privado). Sustituye al Figma de la comunidad como guía, y se aplicó en 12 fases sin tocar la lógica ni el servidor. El sistema vigente está en [ADR-021](ADR/021-sistema-de-diseno-nexo-3.md).
+
+| Área | Cambio |
+|---|---|
+| Tokens | Monocromo más oscuro (`#0B0B0D` / `#141417`) y lavanda como único acento. Se añaden el coral de la pareja, el separador y el segmento elegido. |
+| Tipografía | Inter en toda la app, con cifras tabulares. |
+| Iconos | Lucide con trazo 2 (el paquete no tiene 1,75: ver ADR-021). Se retiran Feather y los SVG del Figma. |
+| Listas | Una tarjeta por grupo con separadores interiores, en vez de una tarjeta por fila. |
+| Inicio | Avatares del hogar, ojo para ocultar cifras, cifra del mes con ritmo de gasto, «Para hoy», carrusel de cuentas y últimos movimientos. |
+| Registro | Una sola hoja con teclado propio para gasto, ingreso y transferencia. |
+| Movimientos | Selector de mes, búsqueda, filtros en píldora, entradas y salidas del mes, y días en mayúsculas. |
+| Plan | Control segmentado con Presupuestos, Pagos, Metas y Préstamos. Cada sección tiene resumen, lista agrupada y «Añadir…». |
+| Análisis | Mes elegido con Entró, Salió y Quedó, comparación con el mes anterior, «En qué se fue», próximos 30 días y herramientas. |
+| Ajustes | Tarjeta de perfil con avatares y los grupos Hogar, Dinero, App y Cuenta. «Cerrar sesión» y la versión van al final. |
+| Formularios | Cifra primero, lista agrupada, «Más detalles» y botón fijo. |
+| Estados | Vacío en tarjeta, esqueleto de carga y error en línea. |
+| Bloqueo y entrada | Marca de dos círculos, «Hola de nuevo», teclado de círculos y encabezado común en la entrada. |
+
+### Revisión final (fase 12)
+
+**Modo claro.** Se recorrieron en el simulador Bloqueo, Inicio, Movimientos, Plan, Análisis, Ajustes y los formularios, con datos y sin ellos.
+
+**Contraste.** Dos combinaciones no llegaban al mínimo:
+
+- El marcador «$ 0» (2,5 en oscuro y 2,1 en claro). Ahora usa el gris secundario entero.
+- La tercera barra de «En qué se fue» en claro (2,3). Las opacidades pasan a 1, 0,83 y 0,66.
+
+Ambas quedan en `contrast_test.dart`.
+
+**Texto grande y lectores de pantalla.** `test/accessibility/large_text_test.dart` encontró y corrigió:
+
+- El título de pestaña y el mes se desbordaban.
+- Las filas de «En qué se fue» se desbordaban.
+- El teclado del PIN quedaba fuera de la pantalla al 200 %.
+- Las píldoras no tenían nombre para los lectores de pantalla.
+- Toda la pantalla aparecía como un botón sin nombre (el toque que oculta el teclado).
+
+**Coherencia.** La categoría de la cuenta usa la etiqueta de sección en mayúsculas y un campo en lista agrupada.
+
+### Lo que queda
+
+- **Recursos de terceros.** Ya no hay ninguno del Figma de la comunidad (ilustraciones 3D, SVG y Poppins), así que la atribución CC BY de la revisión anterior ya no hace falta.
+- **Pantallas no rediseñadas por dentro.** El simulador de compras, la proyección completa y la revisión de correos del banco heredan los componentes, pero no tienen un diseño propio en la propuesta.

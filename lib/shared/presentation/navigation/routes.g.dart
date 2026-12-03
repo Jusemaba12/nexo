@@ -224,12 +224,6 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
           factory: $ActivityRoute._fromState,
           routes: [
             GoRouteData.$route(
-              path: 'new',
-              hasOverriddenOnExit: false,
-              parentNavigatorKey: TransactionNewRoute.$parentNavigatorKey,
-              factory: $TransactionNewRoute._fromState,
-            ),
-            GoRouteData.$route(
               path: 'review',
               hasOverriddenOnExit: false,
               parentNavigatorKey: BankReviewRoute.$parentNavigatorKey,
@@ -677,27 +671,6 @@ mixin $ActivityRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/activity');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $TransactionNewRoute on GoRouteData {
-  static TransactionNewRoute _fromState(GoRouterState state) =>
-      const TransactionNewRoute();
-
-  @override
-  String get location => GoRouteData.$location('/activity/new');
 
   @override
   void go(BuildContext context) => context.go(location);

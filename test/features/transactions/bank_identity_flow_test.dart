@@ -3,8 +3,7 @@ import 'package:nexo/features/transactions/domain/entities/financial_account.dar
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/services/bank_catalog.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
-import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
-import 'package:nexo/features/transactions/presentation/widgets/transaction_tile.dart';
+import 'package:nexo/features/transactions/presentation/widgets/transaction_row.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/domain/money.dart';
 
@@ -38,56 +37,43 @@ Transaction _tx({String description = 'Netflix Colombia'}) => Transaction(
   createdAt: DateTime(2026, 11, 24),
 );
 
-BankMark _mark(WidgetTester tester) =>
-    tester.widget<BankMark>(find.byType(BankMark));
-
 void main() {
-  testWidgets('el movimiento lleva la marca y el nombre de su cuenta', (
+  testWidgets('el movimiento dice en texto la categoría y su cuenta', (
     WidgetTester tester,
   ) async {
     await pumpNexo(
       tester,
-      child: TransactionTile(
+      child: TransactionRow(
         transaction: _tx(),
         account: _account(name: 'Gastos', bank: 'Nu'),
       ),
     );
-    expect(_mark(tester).identity.color, bankIdentityOf(Bank.nu).color);
-    // El banco también en texto: la cuenta no se reconoce solo por color.
+    // La cuenta no se reconoce solo por color: va su nombre.
+    expect(find.text('Netflix Colombia'), findsOneWidget);
     expect(find.text('Sin categoría · Gastos'), findsOneWidget);
   });
 
-  testWidgets('el color sale de la cuenta, no de la descripción', (
+  testWidgets('sin cuenta conocida no inventa una', (
     WidgetTester tester,
   ) async {
-    await pumpNexo(
-      tester,
-      child: TransactionTile(
-        transaction: _tx(description: 'Transferencia a Bancolombia'),
-        account: _account(name: 'Gastos', bank: 'Nu'),
-      ),
-    );
-    expect(_mark(tester).identity.color, bankIdentityOf(Bank.nu).color);
+    await pumpNexo(child: TransactionRow(transaction: _tx()), tester);
+    expect(find.text('Sin categoría'), findsOneWidget);
   });
 
-  testWidgets('una entidad desconocida usa la identidad genérica', (
-    WidgetTester tester,
-  ) async {
-    await pumpNexo(
-      tester,
-      child: TransactionTile(
-        transaction: _tx(),
-        account: _account(name: 'Gastos', bank: 'Cooperativa Unida'),
-      ),
+  test('el color sale de la entidad de la cuenta, no de su nombre', () {
+    final BankIdentity identity = accountIdentity(
+      account: _account(name: 'Transferencia a Bancolombia', bank: 'Nu'),
+      colors: NexoColors.dark,
     );
-    expect(_mark(tester).identity.color, NexoColors.dark.avatarBackground);
-    expect(_mark(tester).identity.mark, 'CU');
+    expect(identity.color, bankIdentityOf(Bank.nu).color);
   });
 
-  testWidgets('sin cuenta conocida no inventa un banco', (
-    WidgetTester tester,
-  ) async {
-    await pumpNexo(child: TransactionTile(transaction: _tx()), tester);
-    expect(find.byType(BankMark), findsNothing);
+  test('una entidad desconocida usa la identidad genérica', () {
+    final BankIdentity identity = accountIdentity(
+      account: _account(name: 'Gastos', bank: 'Cooperativa Unida'),
+      colors: NexoColors.dark,
+    );
+    expect(identity.color, NexoColors.dark.avatarBackground);
+    expect(identity.mark, 'CU');
   });
 }

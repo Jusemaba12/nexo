@@ -1,6 +1,6 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
 import 'package:nexo/features/auth/presentation/widgets/account_settings.dart';
 import 'package:nexo/features/auth/presentation/widgets/security_settings.dart';
@@ -14,19 +14,18 @@ import 'package:nexo/features/settings/presentation/widgets/settings_profile.dar
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/presentation/widgets/accounts_settings.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
-import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
-import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 
-/// Ajustes (se abre desde la foto de Inicio): el perfil arriba; hogar,
-/// cuentas, fuentes, preferencias, seguridad y cuenta; al final, cerrar
-/// sesión y la versión.
+/// Ajustes (NEXO 3; se abre desde los avatares de Inicio): el perfil
+/// arriba; los grupos Hogar, Dinero, App y, con cuenta, Cuenta, en listas
+/// agrupadas; al final, «Cerrar sesión» y la versión.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -43,7 +42,7 @@ class SettingsScreen extends ConsumerWidget {
         title: l10n.tabSettings,
         // Ajustes se abre desde la foto de Inicio: la flecha vuelve allí.
         leading: NexoHeaderButton(
-          icon: FeatherIcons.arrowLeft,
+          icon: LucideIcons.arrowLeft,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => const HomeRoute().go(context),
         ),
@@ -53,59 +52,52 @@ class SettingsScreen extends ConsumerWidget {
         if (hasHousehold)
           _Section(
             label: l10n.settingsHousehold,
-            child: const HouseholdSettings(),
+            children: const <Widget>[HouseholdSettings()],
           ),
         if (hasHousehold)
           _Section(
-            label: l10n.settingsAccounts,
-            child: const AccountsSettings(),
-          ),
-        if (hasHousehold)
-          _Section(
-            label: l10n.settingsSources,
-            child: const BankEmailSettings(),
+            label: l10n.settingsMoney,
+            children: const <Widget>[AccountsSettings(), BankEmailSettings()],
           ),
         _Section(
-          label: l10n.settingsPreferences,
-          child: NexoCard(
-            padding: EdgeInsets.zero,
-            child: ListTile(
-              contentPadding: NexoSizes.tilePadding,
-              leading: Icon(appearanceIcon(appearance)),
-              title: Text(l10n.settingsAppearance),
-              subtitle: Text(appearanceLabel(l10n, appearance)),
-              trailing: const Icon(FeatherIcons.chevronRight),
-              onTap: () => showAppearanceSheet(context),
+          label: l10n.settingsApp,
+          children: <Widget>[
+            SecuritySettings(
+              leading: <Widget>[
+                NexoListRow(
+                  title: l10n.settingsAppearance,
+                  value: appearanceLabel(l10n, appearance),
+                  onTap: () => showAppearanceSheet(context),
+                ),
+              ],
             ),
-          ),
+          ],
         ),
-        _Section(label: l10n.settingsSecurity, child: const SecuritySettings()),
         if (hasAccount)
-          _Section(label: l10n.settingsAccount, child: const AccountSettings()),
+          _Section(
+            label: l10n.settingsAccount,
+            children: const <Widget>[AccountSettings()],
+          ),
         const SettingsFooter(),
       ],
     );
   }
 }
 
+/// Un grupo de Ajustes: la etiqueta en mayúsculas y sus tarjetas.
 class _Section extends StatelessWidget {
-  const _Section({required this.label, required this.child});
+  const _Section({required this.label, required this.children});
 
   final String label;
-  final Widget child;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: NexoSizes.small,
     children: <Widget>[
-      Text(
-        label,
-        style: NexoTypography.label.copyWith(
-          color: context.colors.textSecondary,
-        ),
-      ),
-      const SizedBox(height: NexoSizes.gap),
-      child,
+      NexoSectionLabel(text: label),
+      ...children,
     ],
   );
 }

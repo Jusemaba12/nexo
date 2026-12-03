@@ -8,6 +8,7 @@ import 'package:nexo/features/loans/domain/entities/loan_draft.dart';
 import 'package:nexo/features/loans/domain/failures/loan_failures.dart';
 import 'package:nexo/features/loans/domain/services/loan_rules.dart';
 import 'package:nexo/features/loans/infrastructure/mappers/loan_mapper.dart';
+import 'package:nexo/features/loans/presentation/widgets/loan_form_fields.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_account_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_manual_transaction_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -18,7 +19,7 @@ import 'package:nexo/features/transactions/domain/failures/finance_failures.dart
 import 'package:nexo/features/transactions/infrastructure/di/finance_providers.dart';
 import 'package:nexo/features/transactions/infrastructure/mappers/finance_mapper.dart';
 import 'package:nexo/features/transactions/infrastructure/repositories/in_memory_finance_repository.dart';
-import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/money.dart';
@@ -350,10 +351,11 @@ void main() {
     await tester.tap(find.text('Préstamos'));
     await tester.pumpAndSettle();
     expect(find.text('Sin préstamos'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Registrar préstamo'));
+    // «Registrar préstamo» es la última fila de la lista.
+    await tester.tap(find.text('Registrar préstamo'));
     await tester.pumpAndSettle();
 
-    await enterField(tester, label: '¿A quién le prestaron?', text: 'Carlos');
+    await enterField(tester, label: 'Persona', text: 'Carlos');
     await enterField(tester, label: 'Valor prestado', text: '500000');
     await tapVisible(
       tester,
@@ -370,7 +372,8 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     expect(find.text('Carlos'), findsOneWidget);
-    expect(find.text('Activo'), findsOneWidget);
+    // El estado va con la fecha debajo del nombre.
+    expect(find.textContaining('Activo ·'), findsOneWidget);
 
     // Abono de $200.000 a «Ahorros» (no a la cuenta de origen).
     await tester.tap(find.text('Carlos'));
@@ -378,10 +381,7 @@ void main() {
     await tester.tap(find.text('Registrar abono'));
     await tester.pumpAndSettle();
     await enterField(tester, label: 'Valor recibido', text: '200000');
-    await tapVisible(
-      tester,
-      find.byType(DropdownButtonFormField<String>, skipOffstage: false),
-    );
+    await tapVisible(tester, find.byType(LoanAccountField));
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Ahorros').last);
     await tester.pumpAndSettle();
@@ -400,7 +400,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
     // Cada cuenta con su saldo: «Gastos» prestó y «Ahorros» recibió.
-    Finder card(String name) => find.widgetWithText(AccountCard, name);
+    Finder card(String name) => find.widgetWithText(AccountTile, name);
     await tester.scrollUntilVisible(
       card('Ahorros'),
       200,

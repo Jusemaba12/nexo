@@ -1,24 +1,27 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:nexo/features/budgets/presentation/screens/budgets_screen.dart';
 import 'package:nexo/features/goals/presentation/screens/goals_screen.dart';
 import 'package:nexo/features/loans/presentation/screens/loans_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligations_screen.dart';
+import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
+import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
+import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
-import 'package:nexo/shared/presentation/navigation/routes.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_choice_pill.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_segmented.dart';
 
 /// Secciones de la pestaña Plan.
 enum PlanSection { budgets, obligations, goals, loans }
 
-/// Pestaña Plan (NEXO 2.0): presupuestos, pagos fijos, metas y préstamos
-/// en una sola pestaña, con píldoras para cambiar de sección. Cada sección
-/// es su pantalla de siempre con el encabezado de Plan; la sección elegida
-/// se conserva al ir y volver de otras pestañas.
+/// Pestaña Plan (NEXO 3): presupuestos, pagos fijos, metas y préstamos en
+/// una sola pestaña, con un control segmentado para cambiar de sección.
+/// Todas siguen el mismo esqueleto: un resumen, la lista agrupada y
+/// «Añadir…» como última fila. La sección elegida se conserva al ir y
+/// volver de otras pestañas.
 class PlanScreen extends StatefulWidget {
   const PlanScreen({super.key});
 
@@ -44,55 +47,56 @@ class _PlanScreenState extends State<PlanScreen> {
   }
 }
 
-/// Título «Plan», la acción de añadir de la sección y las píldoras.
-class _PlanHeader extends StatelessWidget {
+/// Título «Plan» con el mes y los días que le quedan, y el segmentado.
+class _PlanHeader extends ConsumerWidget {
   const _PlanHeader({required this.section, required this.onSelected});
 
   final PlanSection section;
   final ValueChanged<PlanSection> onSelected;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final Widget? action = switch (section) {
-      // Presupuestos lleva su botón de añadir al final de la lista.
-      PlanSection.budgets => null,
-      PlanSection.obligations => NexoHeaderButton(
-        icon: FeatherIcons.plus,
-        tooltip: l10n.obligationAdd,
-        onPressed: () => const ObligationNewRoute().push<void>(context),
-      ),
-      PlanSection.goals => NexoHeaderButton(
-        icon: FeatherIcons.plus,
-        tooltip: l10n.goalAdd,
-        onPressed: () => const GoalNewRoute().push<void>(context),
-      ),
-      PlanSection.loans => NexoHeaderButton(
-        icon: FeatherIcons.plus,
-        tooltip: l10n.loansAdd,
-        onPressed: () => const LoanNewRoute().push<void>(context),
-      ),
-    };
+    final NexoColors colors = context.colors;
+    final DateTime today = ref.watch(clockProvider)();
+    final int left =
+        DateUtils.getDaysInMonth(today.year, today.month) - today.day;
+    final String month = toBeginningOfSentenceCase(
+      DateFormat('MMMM', l10n.localeName).format(today),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        NexoTabHeader(title: l10n.tabPlan, action: action),
-        const SizedBox(height: NexoSizes.gap * 1.5),
-        NexoChoiceRow(
-          children: <Widget>[
-            for (final (PlanSection value, String label)
-                in <(PlanSection, String)>[
-                  (PlanSection.budgets, l10n.budgetsTitle),
-                  (PlanSection.obligations, l10n.obligationsTitle),
-                  (PlanSection.goals, l10n.tabGoals),
-                  (PlanSection.loans, l10n.loansTitle),
-                ])
-              NexoChoicePill(
-                label: label,
-                selected: section == value,
-                onTap: () => onSelected(value),
-              ),
+        NexoTabHeader(
+          title: l10n.tabPlan,
+          action: Text(
+            l10n.planMonthLeft(month, left),
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
+          ),
+        ),
+        const SizedBox(height: NexoSizes.gap + 6),
+        NexoSegmented<PlanSection>(
+          dense: true,
+          segments: <NexoSegment<PlanSection>>[
+            NexoSegment<PlanSection>(
+              value: PlanSection.budgets,
+              label: l10n.budgetsTitle,
+            ),
+            NexoSegment<PlanSection>(
+              value: PlanSection.obligations,
+              label: l10n.planTabPayments,
+            ),
+            NexoSegment<PlanSection>(
+              value: PlanSection.goals,
+              label: l10n.tabGoals,
+            ),
+            NexoSegment<PlanSection>(
+              value: PlanSection.loans,
+              label: l10n.loansTitle,
+            ),
           ],
+          selected: section,
+          onChanged: onSelected,
         ),
       ],
     );

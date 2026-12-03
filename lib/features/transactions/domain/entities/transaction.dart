@@ -93,6 +93,16 @@ class Transaction {
 
   bool get isReversed => status == TransactionStatus.reversed;
 
+  /// Un ingreso o gasto vigente se puede editar (ADR-022): de cuenta
+  /// siempre; valor, fecha y descripción solo si se registró a mano (lo del
+  /// banco se conserva).
+  bool get canEdit =>
+      status == TransactionStatus.posted &&
+      (type == TransactionType.income || type == TransactionType.expense);
+
+  /// Valor, fecha y descripción editables: solo los registrados a mano.
+  bool get canEditDetails => canEdit && source == TransactionSource.manual;
+
   /// Solo los registrados a mano se pueden anular.
   /// Los de un préstamo se corrigen desde el préstamo, no sueltos.
   bool get canReverse =>
@@ -104,11 +114,25 @@ class Transaction {
   bool operator ==(Object other) =>
       other is Transaction &&
       other.id == id &&
+      other.accountId == accountId &&
+      other.amount == amount &&
+      other.occurredOn == occurredOn &&
+      other.description == description &&
       other.status == status &&
       other.category == category &&
       other.classification == classification &&
       other.note == note;
 
   @override
-  int get hashCode => Object.hash(id, status, category, classification, note);
+  int get hashCode => Object.hash(
+    id,
+    accountId,
+    amount,
+    occurredOn,
+    description,
+    status,
+    category,
+    classification,
+    note,
+  );
 }

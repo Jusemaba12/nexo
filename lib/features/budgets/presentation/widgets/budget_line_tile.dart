@@ -8,19 +8,22 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_summary_card.dart';
 
-/// Una categoría con su barra: verde, amarilla desde el 80 % y roja si se
-/// pasaron. [compact] es la versión de Inicio.
-class BudgetLineTile extends StatelessWidget {
-  const BudgetLineTile({
-    super.key,
-    required this.line,
-    this.compact = false,
-    this.onTap,
-  });
+/// Color de la barra de un presupuesto: el acento, ámbar desde el 80 % y
+/// rojo si se pasaron.
+Color budgetColor(NexoColors colors, {required BudgetLine line}) => line.isOver
+    ? colors.error
+    : (line.isNear ? colors.warning : colors.avatarBackground);
+
+/// Una categoría en la lista de presupuestos (NEXO 3): el icono en caja, lo
+/// que queda (ámbar cerca del límite, rojo si se pasaron), lo gastado de
+/// lo presupuestado y la barra debajo. Tocarla cambia el límite.
+class BudgetLineTile extends StatelessWidget implements NexoIconLeading {
+  const BudgetLineTile({super.key, required this.line, this.onTap});
 
   final BudgetLine line;
-  final bool compact;
   final VoidCallback? onTap;
 
   @override
@@ -29,73 +32,67 @@ class BudgetLineTile extends StatelessWidget {
     final NexoColors colors = context.colors;
     String money(Money m) =>
         formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
-    final Color bar = line.isOver
+    final Color status = line.isOver
         ? colors.error
-        : (line.isNear ? colors.warning : colors.success);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(NexoSizes.radiusList),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Icon(
-                  categoryIcon(line.category),
-                  size: 20,
-                  color: colors.textSecondary,
-                ),
-                const SizedBox(width: NexoSizes.gap),
-                Expanded(
-                  child: Text(
-                    categoryLabel(l10n, line.category),
-                    style: NexoTypography.listRow.copyWith(
-                      color: colors.textPrimary,
+        : (line.isNear ? colors.warning : colors.textSecondary);
+    return Semantics(
+      label: l10n.budgetPercent((line.ratio * 100).round()),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: NexoSizes.cardPadding,
+            vertical: NexoSizes.gap,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: NexoSizes.small,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  NexoIconBox(icon: categoryIcon(line.category)),
+                  const SizedBox(width: NexoSizes.gap),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          categoryLabel(l10n, line.category),
+                          style: NexoTypography.listRow.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                        Text(
+                          line.isOver
+                              ? l10n.budgetOver(money(-line.remaining))
+                              : l10n.budgetLeft(money(line.remaining)),
+                          style: NexoTypography.helper.copyWith(color: status),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                Text(
-                  l10n.budgetSpentOf(money(line.spent), money(line.limit)),
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
+                  const SizedBox(width: NexoSizes.small),
+                  Text(
+                    l10n.budgetSpentOf(money(line.spent), money(line.limit)),
+                    style: NexoTypography.helper.copyWith(
+                      color: colors.textSecondary,
+                    ),
                   ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  start: NexoIconBox.size + NexoSizes.gap,
                 ),
-              ],
-            ),
-            const SizedBox(height: NexoSizes.gap / 2),
-            Semantics(
-              label: l10n.budgetPercent((line.ratio * 100).round()),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(NexoSizes.radiusBar),
-                child: LinearProgressIndicator(
-                  value: line.ratio.clamp(0, 1).toDouble(),
-                  minHeight: 8,
-                  color: bar,
-                  backgroundColor: colors.surfaceElevated,
+                child: NexoProgressBar(
+                  value: line.ratio,
+                  color: budgetColor(colors, line: line),
+                  height: 4,
                 ),
               ),
-            ),
-            if (!compact) ...<Widget>[
-              const SizedBox(height: NexoSizes.gap / 2),
-              Text(
-                line.isOver
-                    ? l10n.budgetOver(money(-line.remaining))
-                    : l10n.budgetLeft(money(line.remaining)),
-                style: NexoTypography.label.copyWith(
-                  color: line.isOver ? colors.error : colors.textSecondary,
-                ),
-              ),
-              if (line.previousSpent.isPositive)
-                Text(
-                  l10n.budgetPrevious(money(line.previousSpent)),
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
             ],
-          ],
+          ),
         ),
       ),
     );

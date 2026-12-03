@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
-import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 
 import '../../helpers/app_harness.dart';
@@ -56,29 +54,7 @@ Future<void> _addExpense(
   required String amount,
   required String description,
 }) async {
-  await openTransactionForm(tester);
-  await tester.pumpAndSettle();
-  await tester.enterText(find.widgetWithText(TextFormField, 'Valor'), amount);
-  await tester.enterText(
-    find.widgetWithText(TextFormField, 'Descripción'),
-    description,
-  );
-  FocusManager.instance.primaryFocus?.unfocus();
-  await tester.pumpAndSettle();
-  // El botón queda al final del formulario (lista perezosa).
-  await tester.scrollUntilVisible(
-    find.text('Guardar gasto'),
-    200,
-    scrollable: find
-        .descendant(
-          of: find.byType(ListView).last,
-          matching: find.byType(Scrollable),
-        )
-        .first,
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Guardar gasto'));
-  await tester.pumpAndSettle();
+  await registerMovement(tester, amount: amount, description: description);
 }
 
 void main() {
@@ -103,15 +79,13 @@ void main() {
     expect(find.text('Gasto registrado'), findsOneWidget);
     await _waitForSnackBar(tester);
     await _expectBalance(tester, <String>[r'$ 850.000']);
-    expect(
-      find.text(r'Este mes entraron $ 0 y salieron $ 150.000'),
-      findsOneWidget,
-    );
+    // El gasto sale en los últimos movimientos de Inicio.
+    expect(find.text('Mercado Éxito', skipOffstage: false), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Movimientos'));
     await tester.pumpAndSettle();
     expect(find.text('Mercado Éxito'), findsOneWidget);
-    expect(find.text('Hoy'), findsOneWidget);
+    expect(find.text('HOY'), findsOneWidget);
 
     // Buscar sin tildes.
     await tester.enterText(find.byType(TextField).first, 'exito');
@@ -126,16 +100,18 @@ void main() {
     // Detalle: categoría y anular.
     await tester.tap(find.text('Mercado Éxito'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Categoría'));
+    // La categoría es la píldora bajo el valor.
+    await tester.tap(find.byIcon(LucideIcons.chevronDown));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Alimentación'));
+    await tester.tap(find.text('Alimentación').last);
     await tester.pumpAndSettle();
     expect(
       find.text('Categoría cambiada. NEXO la usará para este comercio.'),
       findsOneWidget,
     );
     await _waitForSnackBar(tester);
-    expect(find.textContaining('Alimentación ·'), findsOneWidget);
+    expect(find.text('Alimentación'), findsOneWidget);
+    expect(find.text('La eligieron ustedes'), findsOneWidget);
 
     await tapVisible(
       tester,
@@ -164,7 +140,7 @@ void main() {
     await scrollTo(tester, 'Cuenta del hogar');
     await tapVisible(
       tester,
-      find.widgetWithText(AccountCard, 'Cuenta del hogar'),
+      find.widgetWithText(AccountTile, 'Cuenta del hogar'),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Actualizar con el saldo del banco'));
@@ -192,11 +168,17 @@ void main() {
     await tester.tap(find.text('Añadir cuenta'));
     await tester.pumpAndSettle();
     await enterField(tester, label: 'Nombre', text: 'Visa');
-    await tapVisible(tester, find.byType(DropdownButtonFormField<AccountKind>));
+    await tapVisible(tester, find.text('Cuenta de ahorros'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tarjeta de crédito').last);
     await tester.pumpAndSettle();
     await enterField(tester, label: 'Deuda actual', text: '300000');
+    // El cupo es opcional: está en «Más detalles».
+    await tapVisible(
+      tester,
+      find.text('Más detalles (cupo)', skipOffstage: false),
+    );
+    await tester.pumpAndSettle();
     await enterField(tester, label: 'Cupo', text: '1000000');
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
@@ -209,32 +191,39 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
-    await _expectBalance(tester, <String>[
-      'Neto del hogar',
-      r'$ 700.000',
-      r'$ 300.000',
-    ]);
+    // El total junto a «Cuentas» es el neto; la tarjeta muestra la deuda.
+    await _expectBalance(tester, <String>[r'$ 700.000', r'$ 300.000']);
+    expect(
+      find.text(
+        r'Disponible $ 1.000.000 · Deuda de tarjetas $ 300.000',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
 
     // Pagar parte de la tarjeta desde la cuenta del hogar.
-    await openTransactionForm(tester);
+    // En la hoja, la transferencia pide desde y hacia, sin categoría.
+    await tester.tap(find.bySemanticsLabel('Registrar un movimiento'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Transferencia'));
     await tester.pumpAndSettle();
     expect(find.text('Categoría'), findsNothing);
     expect(find.text('Desde'), findsOneWidget);
     expect(find.text('Hacia'), findsOneWidget);
-    await enterField(tester, label: 'Valor', text: '100000');
-    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Guardar transferencia'));
-    await tester.pumpAndSettle();
+    await registerMovement(tester, kind: 'Transferencia', amount: '100000');
     expect(find.text('Transferencia guardada'), findsOneWidget);
     await _waitForSnackBar(tester);
 
     // El neto no cambia; baja la deuda y no hay gasto del mes.
     await _expectBalance(tester, <String>[r'$ 700.000', r'$ 200.000']);
-    expect(find.text('Este mes todavía no hay movimientos'), findsOneWidget);
+    expect(
+      find.text(
+        r'Disponible $ 900.000 · Deuda de tarjetas $ 200.000',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
   });
 }

@@ -15,6 +15,7 @@ import 'package:nexo/features/household/application/use_cases/invite_member_use_
 import 'package:nexo/features/household/infrastructure/di/household_providers.dart';
 import 'package:nexo/features/household/infrastructure/repositories/in_memory_household_repository.dart';
 import 'package:nexo/features/settings/infrastructure/di/settings_providers.dart';
+import 'package:nexo/features/settings/infrastructure/repositories/in_memory_amount_privacy_repository.dart';
 import 'package:nexo/features/settings/infrastructure/repositories/in_memory_appearance_repository.dart';
 import 'package:nexo/features/sources/infrastructure/di/bank_email_providers.dart';
 import 'package:nexo/features/sources/infrastructure/repositories/in_memory_bank_email_repository.dart';
@@ -49,6 +50,9 @@ Future<void> pumpNexoApp(
       overrides: <Override>[
         appearanceRepositoryProvider.overrideWithValue(
           InMemoryAppearanceRepository(),
+        ),
+        amountPrivacyRepositoryProvider.overrideWithValue(
+          InMemoryAmountPrivacyRepository(),
         ),
         lockRepositoryProvider.overrideWithValue(
           lock ?? InMemoryLockRepository(pin: testPin),
@@ -113,6 +117,9 @@ Future<void> scrollTo(WidgetTester tester, String text) async {
     200,
     scrollable: find.byType(Scrollable).first,
   );
+  // La lista construye un poco más allá del borde: lo encontrado puede
+  // quedar justo fuera de la pantalla, así que se trae del todo.
+  await tester.ensureVisible(find.text(text).first);
   await tester.pumpAndSettle();
 }
 
@@ -156,10 +163,47 @@ Future<void> openSettings(WidgetTester tester) async {
   );
 }
 
-/// Abre el formulario completo de movimientos: el «+» de la barra y luego
-/// «Más opciones» en el registro rápido.
-Future<void> openTransactionForm(WidgetTester tester) async {
+/// Registra un movimiento con la hoja del «+»: elige [kind] (Gasto,
+/// Ingreso o Transferencia), escribe [amount] con el teclado propio y, si
+/// se dan, la descripción y la categoría. Termina con la hoja cerrada.
+Future<void> registerMovement(
+  WidgetTester tester, {
+  required String amount,
+  String kind = 'Gasto',
+  String? description,
+  String? category,
+}) async {
   await tester.tap(find.bySemanticsLabel('Registrar un movimiento'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Más opciones'));
+  final Finder sheet = find.byType(BottomSheet).first;
+  Finder inSheet(String text) =>
+      find.descendant(of: sheet, matching: find.text(text)).first;
+  if (kind != 'Gasto') {
+    await tester.tap(inSheet(kind));
+    await tester.pumpAndSettle();
+  }
+  for (final String digit in amount.split('')) {
+    await tapVisible(tester, inSheet(digit));
+    await tester.pump();
+  }
+  if (category != null) {
+    await tapVisible(tester, inSheet('Categoría'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text(category).last);
+    await tester.pumpAndSettle();
+  }
+  if (description != null) {
+    await tapVisible(tester, inSheet('Descripción'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField).last, description);
+    await tester.tap(find.text('Guardar').last);
+    await tester.pumpAndSettle();
+  }
+  final String save = switch (kind) {
+    'Ingreso' => 'Guardar ingreso',
+    'Transferencia' => 'Guardar transferencia',
+    _ => 'Guardar gasto',
+  };
+  await tapVisible(tester, inSheet(save));
+  await tester.pumpAndSettle();
 }

@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/planning/domain/entities/forecast.dart';
 import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
 import 'package:nexo/features/planning/presentation/providers/projection/projection_provider.dart';
@@ -14,17 +14,20 @@ import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_action_row.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
+import 'package:nexo/shared/presentation/widgets/hidden_amounts.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
-/// Análisis (NEXO 2.0): la proyección a 30 días a la vista, con su gráfica,
-/// el punto más bajo y el riesgo. Tocarla abre la proyección completa. Si
-/// aún no hay proyección, queda la entrada de siempre.
+/// Análisis → «Próximos 30 días» (NEXO 3): el día del saldo más bajo con la
+/// cifra en el color del riesgo y una gráfica pequeña con lo reservado
+/// punteado. Si toca lo reservado o no alcanza, lo dice también en texto.
+/// Tocarla abre la proyección completa. Si aún no hay proyección, queda la
+/// fila de entrada.
 class ProjectionSummaryCard extends ConsumerWidget {
   const ProjectionSummaryCard({super.key});
 
   static const int _days = 30;
+  static const double _chartHeight = 76;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,67 +38,78 @@ class ProjectionSummaryCard extends ConsumerWidget {
         .where((ForecastHorizon h) => h.days == _days)
         .firstOrNull;
     if (p == null || h == null) {
-      return NexoActionRow(
-        icon: FeatherIcons.activity,
-        title: l10n.projectionTitle,
-        subtitle: l10n.projectionEntry,
-        onTap: () => const ProjectionRoute().push<void>(context),
+      return NexoGroupedList(
+        children: <Widget>[
+          NexoListRow(
+            icon: LucideIcons.activity,
+            title: l10n.projectionTitle,
+            subtitle: l10n.projectionEntry,
+            onTap: () => const ProjectionRoute().push<void>(context),
+          ),
+        ],
       );
     }
     final DateFormat day = DateFormat('d MMM', l10n.localeName);
     String money(Money m) =>
         formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
+    final Color risk = riskColor(colors, risk: h.risk);
+    final TextStyle small = NexoTypography.helper.copyWith(
+      color: colors.textSecondary,
+    );
+    // La frase se parte donde va la cifra para darle el color del riesgo.
+    const String mark = '\u0000';
+    final List<String> parts = l10n
+        .analysisLowestOn(day.format(h.lowestDate), mark)
+        .split(mark);
     return NexoCard(
-      elevated: true,
       onTap: () => const ProjectionRoute().push<void>(context),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 6,
         children: <Widget>[
           Row(
             children: <Widget>[
               Expanded(
                 child: Text(
                   l10n.analysisProjectionTitle,
-                  style: NexoTypography.cardTitle.copyWith(
+                  style: NexoTypography.listRow.copyWith(
+                    fontWeight: FontWeight.w600,
                     color: colors.textPrimary,
                   ),
                 ),
               ),
-              Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
+              Icon(
+                LucideIcons.chevronRight,
+                size: NexoSizes.iconSmall,
+                color: colors.textSecondary,
+              ),
             ],
           ),
-          const SizedBox(height: NexoSizes.gap),
-          Text(
-            l10n.projectionEnd(day.format(h.endDate)),
-            style: NexoTypography.label.copyWith(color: colors.textSecondary),
+          Text.rich(
+            TextSpan(
+              style: small,
+              children: <InlineSpan>[
+                TextSpan(text: parts.first),
+                TextSpan(
+                  text: shownMoney(context, formatted: money(h.lowest)),
+                  style: TextStyle(fontWeight: FontWeight.w600, color: risk),
+                ),
+                TextSpan(text: parts.last),
+              ],
+            ),
           ),
-          const SizedBox(height: NexoSizes.tight),
-          NexoAmount(
-            money: h.end,
-            showDecimals: false,
-            color: h.end.isNegative ? colors.error : null,
-          ),
-          const SizedBox(height: NexoSizes.gap),
           ProjectionChart(
             points: p.points.take(_days).toList(),
             reserved: p.reserved,
+            height: _chartHeight,
+            lowestColor: risk,
             semanticLabel: l10n.projectionChartLabel(
-              money(h.lowest),
+              shownMoney(context, formatted: money(h.lowest)),
               day.format(h.lowestDate),
             ),
           ),
-          const SizedBox(height: NexoSizes.gap),
-          Text(
-            l10n.projectionLowest(money(h.lowest), day.format(h.lowestDate)),
-            style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
-          ),
-          const SizedBox(height: NexoSizes.hairline),
-          Text(
-            riskMessage(l10n, h.risk),
-            style: NexoTypography.label.copyWith(
-              color: riskColor(colors, risk: h.risk),
-            ),
-          ),
+          if (h.risk != LiquidityRisk.ok)
+            Text(riskMessage(l10n, h.risk), style: small.copyWith(color: risk)),
         ],
       ),
     );

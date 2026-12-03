@@ -1,12 +1,13 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/auth/domain/failures/lock_failures.dart';
 import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/auth/presentation/widgets/pin_entry.dart';
+import 'package:nexo/features/auth/presentation/widgets/pin_screen_layout.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -99,42 +100,30 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
       _Step.fresh => l10n.pinStepNew(pinLength),
       _Step.confirm => l10n.pinStepConfirm,
     };
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                NexoSizes.gutter,
-                NexoSizes.gap,
-                NexoSizes.gutter,
-                0,
-              ),
-              child: NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-            ),
-            Expanded(
-              child: Center(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(NexoSizes.gutter),
-                  child: PinEntry(
-                    key: ValueKey<_Step>(_step),
-                    title: l10n.pinChangeTitle,
-                    subtitle: instruction,
-                    initialError: _carriedError,
-                    onCompleted: _onCompleted,
-                  ),
-                ),
-              ),
-            ),
-          ],
+    return PinScreenLayout(
+      top: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          NexoSizes.gutter,
+          NexoSizes.gap,
+          NexoSizes.gutter,
+          0,
         ),
+        child: NexoAppBar(
+          leading: NexoHeaderButton(
+            icon: LucideIcons.x,
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            onPressed: () => context.pop(),
+          ),
+          center: const SizedBox.shrink(),
+        ),
+      ),
+      child: PinEntry(
+        key: ValueKey<_Step>(_step),
+        fill: true,
+        title: l10n.pinChangeTitle,
+        subtitle: instruction,
+        initialError: _carriedError,
+        onCompleted: _onCompleted,
       ),
     );
   }

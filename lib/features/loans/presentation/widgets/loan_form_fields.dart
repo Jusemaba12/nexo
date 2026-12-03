@@ -1,5 +1,5 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
@@ -8,9 +8,10 @@ import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
 
-/// Elegir una cuenta del hogar, con la marca de su banco.
+/// Fila de formulario (NEXO 3) para elegir una cuenta del hogar, con la
+/// marca de su banco; tocarla abre la lista de cuentas.
 class LoanAccountField extends StatelessWidget {
   const LoanAccountField({
     super.key,
@@ -27,47 +28,50 @@ class LoanAccountField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final bool enabled;
 
+  static const double _mark = 22;
+
+  Future<void> _pick(BuildContext context) async {
+    final ({String value})? picked = await showNexoPicker<String>(
+      context,
+      title: label,
+      selected: value ?? '',
+      options: <NexoPickerOption<String>>[
+        for (final FinancialAccount a in accounts)
+          (
+            value: a.id,
+            label: a.name,
+            subtitle: a.institution.isEmpty ? null : a.institution,
+            icon: accountIcon(a.kind),
+          ),
+      ],
+    );
+    if (picked != null) onChanged(picked.value);
+  }
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
-    return DropdownButtonFormField<String>(
-      initialValue: value,
-      isExpanded: true,
-      decoration: InputDecoration(labelText: label),
-      items: <DropdownMenuItem<String>>[
-        for (final FinancialAccount a in accounts)
-          DropdownMenuItem<String>(
-            value: a.id,
-            child: Row(
-              children: <Widget>[
-                BankMark(
-                  identity: accountIdentity(account: a, colors: context.colors),
-                  size: NexoSizes.blockGap + NexoSizes.tight,
-                ),
-                const SizedBox(width: NexoSizes.gap),
-                Expanded(
-                  child: Text(
-                    a.institution.isEmpty
-                        ? a.name
-                        : '${a.name} · ${a.institution}',
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+    final NexoColors colors = context.colors;
+    final FinancialAccount? account = accounts
+        .where((FinancialAccount a) => a.id == value)
+        .firstOrNull;
+    return NexoFormValueRow(
+      label: label,
+      leading: account == null
+          ? null
+          : BankMark(
+              identity: accountIdentity(account: account, colors: colors),
+              size: _mark,
             ),
-          ),
-      ],
-      validator: (String? v) => v == null ? l10n.loanErrorPickAccount : null,
-      onChanged: enabled
-          ? (String? id) {
-              if (id != null) onChanged(id);
-            }
-          : null,
+      value: account?.name ?? l10n.loanErrorPickAccount,
+      placeholder: account == null,
+      onTap: enabled ? () => _pick(context) : null,
     );
   }
 }
 
-/// Fila para elegir una fecha (con «Quitar» si es opcional).
+/// Fila de formulario (NEXO 3) para elegir una fecha, con una x para
+/// quitarla si es opcional ([onClear]).
 class LoanDateTile extends StatelessWidget {
   const LoanDateTile({
     super.key,
@@ -89,26 +93,26 @@ class LoanDateTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
+    final NexoColors colors = context.colors;
     final DateTime? date = value;
-    return NexoCard(
-      padding: EdgeInsets.zero,
-      child: ListTile(
-        leading: const Icon(FeatherIcons.calendar),
-        title: Text(label),
-        subtitle: Text(
-          date == null
-              ? (emptyText ?? '')
-              : dayLabel(l10n, day: date, today: today),
-        ),
-        trailing: date != null && onClear != null
-            ? IconButton(
-                icon: const Icon(FeatherIcons.x),
-                tooltip: l10n.loanDueClear,
-                onPressed: onClear,
-              )
-            : const Icon(FeatherIcons.chevronRight),
-        onTap: onTap,
-      ),
+    return NexoFormValueRow(
+      label: label,
+      value: date == null
+          ? (emptyText ?? '')
+          : dayLabel(l10n, day: date, today: today),
+      placeholder: date == null,
+      onTap: onTap,
+      trailing: date != null && onClear != null
+          ? IconButton(
+              icon: Icon(
+                LucideIcons.x,
+                size: NexoSizes.iconSmall,
+                color: colors.textSecondary,
+              ),
+              tooltip: l10n.loanDueClear,
+              onPressed: onClear,
+            )
+          : null,
     );
   }
 }

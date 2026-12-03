@@ -44,6 +44,7 @@ AvailableMoney availableFromJson(Map<String, dynamic> json) {
         ? null
         : _cop(json['personal_reserved_cents']),
     available: _cop(json['available_cents']),
+    budgetScoped: json['budget_scoped'] as bool? ?? false,
   );
 }
 

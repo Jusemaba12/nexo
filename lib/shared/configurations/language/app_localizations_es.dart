@@ -37,9 +37,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeGreeting => 'Hola';
 
   @override
-  String get homeNoDataSubtitle => 'Aún no hay datos para resumir su mes';
-
-  @override
   String get homeSummaryEmptyTitle => 'Su resumen financiero';
 
   @override
@@ -59,9 +56,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get goalsEmptyMessage =>
       'Fondo de emergencias, viajes, vivienda, vehículo… Creen una meta y NEXO les dice cuánto aportar cada mes para llegar a tiempo.';
-
-  @override
-  String get settingsPreferences => 'Preferencias';
 
   @override
   String get settingsAppearance => 'Apariencia';
@@ -103,15 +97,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aiErrorBusy => 'La IA está saturada. Inténtenlo en unos minutos.';
 
   @override
-  String get settingsSecurity => 'Seguridad';
-
-  @override
   String get settingsPinLock => 'Bloqueo con PIN';
-
-  @override
-  String settingsPinLockOn(int length) {
-    return 'PIN de $length dígitos. NEXO lo pide al abrirse y tras un minuto fuera.';
-  }
 
   @override
   String settingsBiometricUnlock(String method) {
@@ -137,7 +123,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get biometricOther => 'huella o rostro';
 
   @override
-  String get lockTitle => 'NEXO está bloqueado';
+  String get lockTitle => 'Hola de nuevo';
 
   @override
   String get lockSubtitle => 'Escriban su PIN para entrar';
@@ -477,9 +463,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountNameSaved => 'Nombre guardado';
 
   @override
-  String get signOutHelp => 'Vuelve a pedir el PIN';
-
-  @override
   String get unlinkDevice => 'Desvincular este teléfono';
 
   @override
@@ -540,17 +523,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountCreated => 'Cuenta guardada';
 
   @override
-  String get accountFormSubtitle =>
-      'Escriban cuánto tienen hoy en esta cuenta, como lo muestra el banco.';
-
-  @override
   String get accountFormTitle => 'Nueva cuenta';
 
   @override
-  String get accountInstitutionHint => 'Bancolombia, Nequi…';
+  String get accountInstitutionHint => 'Opcional';
 
   @override
-  String get accountInstitutionLabel => 'Banco (opcional)';
+  String get accountInstitutionLabel => 'Banco';
 
   @override
   String get accountKindCash => 'Efectivo';
@@ -562,7 +541,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountKindCreditCard => 'Tarjeta de crédito';
 
   @override
-  String get accountKindLabel => 'Tipo de cuenta';
+  String get accountKindLabel => 'Tipo';
 
   @override
   String get accountKindOther => 'Otra';
@@ -719,61 +698,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeAddTransaction => 'Registrar un movimiento';
 
   @override
-  String homeBalanceAccounts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count cuentas',
-      one: '1 cuenta',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String homeBalanceConfirmed(String date, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confirmado: $date · $count cuentas',
-      one: 'Confirmado: $date · 1 cuenta',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get homeBalanceLabel => 'Saldo del hogar';
-
-  @override
   String get homeMonthExpense => 'Salió';
 
   @override
   String get homeMonthIncome => 'Entró';
-
-  @override
-  String homeMonthLessThanLast(int percent) {
-    return 'Gastaron $percent % menos que el mes pasado';
-  }
-
-  @override
-  String homeMonthMoreThanLast(int percent) {
-    return 'Gastaron $percent % más que el mes pasado';
-  }
-
-  @override
-  String get homeMonthSameAsLast => 'Gastaron lo mismo que el mes pasado';
-
-  @override
-  String homeMonthSubtitle(String income, String expense) {
-    return 'Este mes entraron $income y salieron $expense';
-  }
-
-  @override
-  String homeMonthTitle(String month) {
-    return 'Así va $month';
-  }
-
-  @override
-  String get homeQuietMonth => 'Este mes todavía no hay movimientos';
 
   @override
   String get homeRecentAll => 'Ver todos';
@@ -784,9 +712,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeRecentTitle => 'Últimos movimientos';
-
-  @override
-  String get settingsAccounts => 'Cuentas';
 
   @override
   String get sourceEmail => 'Correo del banco';
@@ -802,9 +727,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sourceStatement => 'Extracto importado';
-
-  @override
-  String get transactionAccountLabel => 'Cuenta';
 
   @override
   String get transactionAdd => 'Registrar movimiento';
@@ -836,9 +758,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get transactionExpenseSaved => 'Gasto registrado';
 
   @override
-  String get transactionFormTitle => 'Nuevo movimiento';
-
-  @override
   String get transactionIncomeSaved => 'Ingreso registrado';
 
   @override
@@ -856,9 +775,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transactionNoDescription => 'Sin descripción';
-
-  @override
-  String get transactionNoNote => 'Sin nota';
 
   @override
   String get transactionNoteLabel => 'Nota (opcional)';
@@ -947,15 +863,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get financeErrorSameAccount => 'Elijan dos cuentas distintas.';
 
   @override
-  String get homeAvailableLabel => 'Disponible';
-
-  @override
-  String get homeCardDebtLabel => 'Deuda de tarjetas';
-
-  @override
-  String get homeNetLabel => 'Neto del hogar';
-
-  @override
   String get transactionKindTransfer => 'Transferencia';
 
   @override
@@ -1024,9 +931,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get convertTransferDone =>
       'Ahora es una transferencia entre sus cuentas';
-
-  @override
-  String get settingsSources => 'Fuentes de datos';
 
   @override
   String get bankEmailTitle => 'Correo de Bancolombia';
@@ -1273,16 +1177,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String budgetPrevious(String amount) {
-    return 'El mes pasado: $amount';
-  }
-
-  @override
-  String budgetsTotal(String spent, String limit) {
-    return 'Llevan $spent de $limit presupuestados';
-  }
-
-  @override
   String budgetsUnbudgeted(String amount) {
     return 'En categorías sin presupuesto: $amount';
   }
@@ -1436,11 +1330,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get obligationsEmpty => 'Todavía no tienen pagos fijos.';
 
   @override
-  String obligationsMonthlyTotal(String amount) {
-    return 'Suman unos $amount al mes';
-  }
-
-  @override
   String get obligationAdd => 'Añadir pago fijo';
 
   @override
@@ -1462,10 +1351,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get obligationFrequencyLabel => 'Se repite';
 
   @override
-  String get obligationDueLabel => 'Próximo vencimiento';
+  String get obligationDueLabel => 'Vence';
 
   @override
-  String get obligationAccountLabel => 'Se paga desde';
+  String get obligationAccountLabel => 'Se paga de';
 
   @override
   String get obligationAnyAccount => 'Cualquier cuenta';
@@ -1689,7 +1578,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get availableHelp =>
-      'El disponible es lo que hay en las cuentas (sin tarjetas), menos los pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas. La deuda de las tarjetas cuenta a través de su pago fijo.';
+      'El disponible es lo que hay en las cuentas de Presupuesto mensual (en todas si no marcaron ninguna; sin tarjetas), menos sus pagos fijos que vencen antes del próximo ingreso esperado, menos lo reservado en metas que no alcanzan a cubrir las demás cuentas. La deuda de las tarjetas cuenta a través de su pago fijo.';
 
   @override
   String get incomesTitle => 'Ingresos esperados';
@@ -1708,7 +1597,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get incomeEditTitle => 'Editar ingreso esperado';
 
   @override
-  String get incomeDateLabel => 'Próxima fecha';
+  String get incomeDateLabel => 'Llega el';
 
   @override
   String get incomeAccountLabel => 'Llega a';
@@ -1900,12 +1789,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get availableReservedAll => 'Reservado (metas y montos libres)';
 
   @override
-  String get intelligenceSubtitle => 'NEXO prepara; ustedes deciden.';
-
-  @override
-  String get intelligenceChatSoon => 'El chat financiero llega más adelante.';
-
-  @override
   String get forecastUnavailable =>
       'La proyección y el simulador necesitan conexión con el servidor.';
 
@@ -2002,10 +1885,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get simulatorTitle => 'Simulador de compras';
-
-  @override
-  String get simulatorEntry =>
-      '¿Podemos comprar algo? Ahora, más adelante o ajustando gastos.';
 
   @override
   String get simulatorSubtitle =>
@@ -2127,15 +2006,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accountCategoryOther => 'Otras';
-
-  @override
-  String get accountCardBalance => 'Saldo disponible';
-
-  @override
-  String get accountCardAvailable => 'Disponible';
-
-  @override
-  String get accountCardUse => 'Uso';
 
   @override
   String get accountCategoryLabel => 'Categoría';
@@ -2317,34 +2187,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.';
 
   @override
-  String get loanBorrowerLabel => '¿A quién le prestaron?';
+  String get loanBorrowerLabel => 'Persona';
 
   @override
-  String get loanBorrowerHint => 'Nombre de la persona';
+  String get loanBorrowerHint => '¿A quién le prestaron?';
 
   @override
   String get loanAmountLabel => 'Valor prestado';
 
   @override
-  String get loanSourceLabel => 'Sale de la cuenta';
+  String get loanSourceLabel => 'Sale de';
 
   @override
-  String get loanLentOnLabel => 'Fecha del préstamo';
+  String get loanLentOnLabel => 'Prestado el';
 
   @override
-  String get loanDueLabel => 'Fecha esperada de devolución (opcional)';
+  String get loanDueLabel => 'Devolución';
 
   @override
   String get loanDueClear => 'Quitar fecha';
 
   @override
-  String get loanDescriptionLabel => 'Descripción (opcional)';
+  String get loanDescriptionLabel => 'Descripción';
 
   @override
   String get loanDescriptionHint => 'Por ejemplo, arreglo del carro';
 
   @override
-  String get loanNotesLabel => 'Notas (opcional)';
+  String get loanNotesLabel => 'Notas';
 
   @override
   String get loanSave => 'Registrar préstamo';
@@ -2383,7 +2253,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loanRepayAll => 'Pagó todo';
 
   @override
-  String get loanRepayAccountLabel => 'Entró a la cuenta';
+  String get loanRepayAccountLabel => 'Entró a';
 
   @override
   String get loanRepayDateLabel => 'Fecha';
@@ -2548,16 +2418,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String homeSpendBalance(String amount) {
-    return 'Saldo $amount';
-  }
-
-  @override
-  String homeSpendCommitted(String amount) {
-    return 'Pagos y reservas $amount';
-  }
-
-  @override
   String get homeTodayTitle => 'Para hoy';
 
   @override
@@ -2578,13 +2438,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get quickMoreOptions => 'Más opciones';
-
-  @override
   String get quickCategoryAuto => 'Automática';
-
-  @override
-  String get quickDescriptionHint => 'Descripción (opcional)';
 
   @override
   String get quickErase => 'Borrar';
@@ -2610,4 +2464,252 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get analysisSoon => 'Pronto';
+
+  @override
+  String get amountHidden => 'Cifra oculta';
+
+  @override
+  String get homeHideAmounts => 'Ocultar cifras';
+
+  @override
+  String get homeShowAmounts => 'Mostrar cifras';
+
+  @override
+  String get homeAvatarsLabel => 'Ajustes y perfil';
+
+  @override
+  String get homePaceGood => 'Van a buen ritmo';
+
+  @override
+  String get homePaceAhead => 'Van más rápido que el mes';
+
+  @override
+  String get homePaceOver => 'Se pasaron del presupuesto';
+
+  @override
+  String homeBudgetSpent(String spent, String limit) {
+    return 'Gastado $spent de $limit';
+  }
+
+  @override
+  String homeCardsLine(String available, String debt) {
+    return 'Disponible $available · Deuda de tarjetas $debt';
+  }
+
+  @override
+  String accountDigitsShort(String digits) {
+    return '•• $digits';
+  }
+
+  @override
+  String get quickCurrencyCop => 'Pesos colombianos';
+
+  @override
+  String get quickChooseAccount => 'Elegir cuenta';
+
+  @override
+  String get quickOptional => 'Opcional';
+
+  @override
+  String get quickAddNote => '+ Nota';
+
+  @override
+  String get quickNoteTitle => 'Nota';
+
+  @override
+  String get quickTransferNeedsAccount => 'Añadan otra cuenta';
+
+  @override
+  String get filterAccount => 'Cuenta';
+
+  @override
+  String get filterAllCategories => 'Todas las categorías';
+
+  @override
+  String get filterAllAccounts => 'Todas las cuentas';
+
+  @override
+  String get activityChooseMonth => 'Elegir mes';
+
+  @override
+  String get bankReviewOpen => 'Revisar';
+
+  @override
+  String get detailDistributeHelp =>
+      'Reparte el ingreso entre pagos, metas y gastos';
+
+  @override
+  String get detailTransferHelp => 'Movieron plata entre sus propias cuentas';
+
+  @override
+  String get detailLoanHelp => 'Se registra como dinero por recuperar';
+
+  @override
+  String get detailRepaymentHelp => 'Les devolvieron parte de un préstamo';
+
+  @override
+  String get detailAddNote => 'Añadir';
+
+  @override
+  String get planTabPayments => 'Pagos';
+
+  @override
+  String planMonthLeft(String month, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'quedan $days días',
+      one: 'queda 1 día',
+      zero: 'último día',
+    );
+    return '$month · $_temp0';
+  }
+
+  @override
+  String get planBudgetSpent => 'Gastado del presupuesto';
+
+  @override
+  String planOf(String amount) {
+    return 'de $amount';
+  }
+
+  @override
+  String planBudgetCanSpend(String amount) {
+    return 'Pueden gastar $amount más este mes';
+  }
+
+  @override
+  String get planPaymentsMonthly => 'Pagos fijos al mes';
+
+  @override
+  String planNextPayment(String name, String when) {
+    return 'Próximo: $name · $when';
+  }
+
+  @override
+  String get planGoalsSaved => 'Ahorrado en metas';
+
+  @override
+  String get analysisLeft => 'Quedó';
+
+  @override
+  String analysisComparison(String amount, String month) {
+    return 'Gastaron $amount que en $month.';
+  }
+
+  @override
+  String analysisLess(int percent) {
+    return '$percent % menos';
+  }
+
+  @override
+  String analysisMore(int percent) {
+    return '$percent % más';
+  }
+
+  @override
+  String analysisSame(String month) {
+    return 'Gastaron lo mismo que en $month.';
+  }
+
+  @override
+  String get analysisWhereTitle => 'En qué se fue';
+
+  @override
+  String get analysisNoSpending => 'Este mes no tiene gastos registrados.';
+
+  @override
+  String analysisCategoryShare(String amount, int percent) {
+    return '$amount · $percent %';
+  }
+
+  @override
+  String analysisLowestOn(String date, String amount) {
+    return 'El $date quedarían en $amount';
+  }
+
+  @override
+  String get analysisSimulatorTitle => '¿Nos alcanza?';
+
+  @override
+  String get analysisSimulatorEntry => 'Simular una compra';
+
+  @override
+  String get analysisAskSoon => 'Llega más adelante';
+
+  @override
+  String get settingsMoney => 'Dinero';
+
+  @override
+  String get settingsApp => 'App';
+
+  @override
+  String get profileCardHelp => 'Nombre, foto y correo';
+
+  @override
+  String get settingsPinActive => 'Activo';
+
+  @override
+  String get bankEmailRow => 'Correo del banco';
+
+  @override
+  String get accountMoreDetails => 'Más detalles (cupo)';
+
+  @override
+  String get formMoreDetails => 'Más detalles';
+
+  @override
+  String get loanMoreDetails => 'Más detalles (descripción y notas)';
+
+  @override
+  String get formTemplates => 'Plantillas';
+
+  @override
+  String get transactionSourceAccountLabel => 'Cuenta de origen';
+
+  @override
+  String get transactionIncomeAccountLabel => 'Entró a';
+
+  @override
+  String get transactionEdit => 'Editar movimiento';
+
+  @override
+  String get transactionEditTitle => 'Editar movimiento';
+
+  @override
+  String get transactionEditSave => 'Guardar cambios';
+
+  @override
+  String get transactionEdited => 'Movimiento actualizado';
+
+  @override
+  String get transactionBankLocked =>
+      'Llegó del banco: el valor y la fecha no cambian, solo la cuenta.';
+
+  @override
+  String get financeErrorNotEditable =>
+      'Solo se pueden editar ingresos y gastos vigentes.';
+
+  @override
+  String get financeErrorImportedLocked =>
+      'Este movimiento llegó del banco: solo se puede cambiar su cuenta.';
+
+  @override
+  String get financeErrorLinkedMovement =>
+      'Este movimiento está ligado a un pago fijo, un ingreso esperado o un reparto: su valor no se puede cambiar.';
+
+  @override
+  String get availableBalanceBudget => 'En el presupuesto mensual';
+
+  @override
+  String get availableScopeNote =>
+      'Solo cuentan las cuentas de Presupuesto mensual. Lo ahorrado en metas se cubre primero con las demás cuentas.';
+
+  @override
+  String get analysisByAccountTitle => 'De dónde salió';
+
+  @override
+  String analysisAccountShare(String category, int percent) {
+    return '$category · $percent %';
+  }
 }

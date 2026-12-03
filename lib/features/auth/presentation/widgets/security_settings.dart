@@ -1,24 +1,25 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/auth/domain/entities/biometric_kind.dart';
-import 'package:nexo/features/auth/domain/services/pin_rules.dart';
 import 'package:nexo/features/auth/presentation/helpers/lock_helpers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_state.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
-import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
-/// Ajustes → Seguridad: el PIN (obligatorio), la huella o el rostro y
-/// cambiar el PIN.
+/// Ajustes → App (NEXO 3), en lista agrupada: [leading] (la apariencia)
+/// y, con el bloqueo activado, el PIN, la huella o el rostro con su
+/// interruptor y cambiar el PIN.
 class SecuritySettings extends ConsumerWidget {
-  const SecuritySettings({super.key});
+  const SecuritySettings({super.key, this.leading = const <Widget>[]});
+
+  /// Filas que van antes, en la misma tarjeta.
+  final List<Widget> leading;
 
   Future<void> _toggleBiometrics(
     BuildContext context,
@@ -52,44 +53,38 @@ class SecuritySettings extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final AppLockState? lock = ref.watch(appLockControllerProvider).value;
-    if (lock == null || !lock.settings.enabled) return const SizedBox.shrink();
-    final BiometricKind? kind = lock.biometricKind;
-    return NexoCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: <Widget>[
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.lock),
-            title: Text(l10n.settingsPinLock),
-            subtitle: Text(l10n.settingsPinLockOn(pinLength)),
+    final bool locked = lock != null && lock.settings.enabled;
+    final BiometricKind? kind = lock?.biometricKind;
+    if (!locked && leading.isEmpty) return const SizedBox.shrink();
+    return NexoGroupedList(
+      children: <Widget>[
+        ...leading,
+        if (locked) ...<Widget>[
+          NexoListRow(
+            title: l10n.settingsPinLock,
+            value: l10n.settingsPinActive,
           ),
           if (kind != null)
-            SwitchListTile(
-              contentPadding: NexoSizes.tilePadding,
-              secondary: Icon(biometricIcon(kind)),
-              title: Text(
-                l10n.settingsBiometricUnlock(
-                  biometricName(
-                    l10n,
-                    kind: kind,
-                    platform: Theme.of(context).platform,
-                  ),
+            NexoListRow(
+              title: l10n.settingsBiometricUnlock(
+                biometricName(
+                  l10n,
+                  kind: kind,
+                  platform: Theme.of(context).platform,
                 ),
               ),
-              value: lock.settings.biometrics,
-              onChanged: (bool value) =>
-                  _toggleBiometrics(context, ref, enabled: value),
+              trailing: Switch.adaptive(
+                value: lock.settings.biometrics,
+                onChanged: (bool value) =>
+                    _toggleBiometrics(context, ref, enabled: value),
+              ),
             ),
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.key),
-            title: Text(l10n.settingsChangePin),
-            trailing: const Icon(FeatherIcons.chevronRight),
-            onTap: () => const PinChangeRoute().push(context),
+          NexoListRow(
+            title: l10n.settingsChangePin,
+            onTap: () => const PinChangeRoute().push<void>(context),
           ),
         ],
-      ),
+      ],
     );
   }
 }

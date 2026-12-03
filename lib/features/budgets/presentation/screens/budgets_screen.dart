@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/budgets/domain/entities/budget_overview.dart';
 import 'package:nexo/features/budgets/presentation/providers/budgets/budgets_provider.dart';
 import 'package:nexo/features/budgets/presentation/widgets/budget_line_tile.dart';
@@ -19,12 +19,13 @@ import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_summary_card.dart';
 
 /// Presupuestos del mes por categoría (§6.4): cuánto llevan, cuánto queda y
 /// cómo iba el mes pasado. Tocar una categoría cambia su límite. Con
@@ -99,7 +100,7 @@ class BudgetsScreen extends ConsumerWidget {
         embedded ??
         NexoAppBar(
           leading: NexoHeaderButton(
-            icon: FeatherIcons.arrowLeft,
+            icon: LucideIcons.arrowLeft,
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             onPressed: () => context.pop(),
           ),
@@ -118,69 +119,64 @@ class BudgetsScreen extends ConsumerWidget {
                 DateFormat('MMMM y', l10n.localeName).format(value.month),
               ),
             ),
-          if (value.lines.isEmpty)
-            Text(
-              l10n.budgetsEmpty,
-              style: NexoTypography.listRow.copyWith(
-                color: colors.textSecondary,
-              ),
-            )
-          else
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(
-                  l10n.budgetsTotal(
-                    money(value.totalSpent),
-                    money(value.totalLimit),
-                  ),
-                  style: NexoTypography.listRow.copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: NexoSizes.gap),
-                NexoCard(
-                  child: Column(
-                    children: <Widget>[
-                      for (final BudgetLine line in value.lines)
-                        BudgetLineTile(
-                          line: line,
-                          onTap: () => _edit(
-                            context,
-                            ref,
-                            category: line.category,
-                            current: line.limit,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                if (value.unbudgetedSpent.isPositive) ...<Widget>[
-                  const SizedBox(height: NexoSizes.gap),
-                  Text(
-                    l10n.budgetsUnbudgeted(money(value.unbudgetedSpent)),
-                    style: NexoTypography.label.copyWith(
-                      color: colors.textSecondary,
+          if (value.lines.isNotEmpty)
+            NexoSummaryCard(
+              label: l10n.planBudgetSpent,
+              amount: NexoAmount(money: value.totalSpent, showDecimals: false),
+              suffix: l10n.planOf(money(value.totalLimit)),
+              progress: value.totalLimit.isPositive
+                  ? value.totalSpent.minor / value.totalLimit.minor
+                  : 0,
+              progressColor: value.totalSpent.minor > value.totalLimit.minor
+                  ? colors.error
+                  : null,
+              helper: value.totalSpent.minor > value.totalLimit.minor
+                  ? l10n.budgetOver(money(value.totalSpent - value.totalLimit))
+                  : l10n.planBudgetCanSpend(
+                      money(value.totalLimit - value.totalSpent),
                     ),
-                  ),
-                ],
-              ],
+              helperColor: value.totalSpent.minor > value.totalLimit.minor
+                  ? colors.error
+                  : null,
             ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: NexoSizes.gap,
             children: <Widget>[
-              NexoPrimaryButton(
-                label: l10n.budgetAdd,
-                icon: FeatherIcons.plus,
-                onPressed: () => _add(context, ref, overview: value),
+              NexoGroupedList(
+                children: <Widget>[
+                  if (value.lines.isEmpty)
+                    NexoListRow(title: l10n.budgetsEmpty),
+                  for (final BudgetLine line in value.lines)
+                    BudgetLineTile(
+                      line: line,
+                      onTap: () => _edit(
+                        context,
+                        ref,
+                        category: line.category,
+                        current: line.limit,
+                      ),
+                    ),
+                  NexoAddRow(
+                    label: l10n.budgetAdd,
+                    onTap: () => _add(context, ref, overview: value),
+                  ),
+                ],
               ),
-              const SizedBox(height: NexoSizes.gap),
-              Text(
-                l10n.budgetRemoveHelp,
-                style: NexoTypography.label.copyWith(
-                  color: colors.textSecondary,
+              if (value.unbudgetedSpent.isPositive)
+                Text(
+                  l10n.budgetsUnbudgeted(money(value.unbudgetedSpent)),
+                  style: NexoTypography.helper.copyWith(
+                    color: colors.textSecondary,
+                  ),
                 ),
-              ),
+              if (value.lines.isNotEmpty)
+                Text(
+                  l10n.budgetRemoveHelp,
+                  style: NexoTypography.helper.copyWith(
+                    color: colors.textSecondary,
+                  ),
+                ),
             ],
           ),
         ],

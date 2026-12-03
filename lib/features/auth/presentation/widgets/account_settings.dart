@@ -1,4 +1,3 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nexo/features/account/domain/entities/account_profile.dart';
@@ -9,19 +8,18 @@ import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
 import 'package:nexo/features/household/presentation/providers/household/household_provider.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
-import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/failure_message.dart';
 import 'package:nexo/shared/presentation/helpers/result_snack_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
-/// Ajustes → Cuenta: el nombre con el que los ve el hogar, el correo,
-/// «Cerrar sesión» (vuelve a pedir el PIN) y «Desvincular este teléfono»
-/// (cierra la cuenta aquí y lleva a entrar con el correo). No se muestra en
-/// modo local.
+/// Cuenta (Ajustes y Perfil, NEXO 3), en lista agrupada: el nombre con el
+/// que los ve el hogar (tocarlo lo cambia), el correo y «Desvincular este
+/// teléfono» (cierra la cuenta aquí y lleva a entrar con el correo).
+/// «Cerrar sesión» va al final de Ajustes. No se muestra en modo local.
 class AccountSettings extends ConsumerWidget {
   const AccountSettings({super.key});
 
@@ -98,43 +96,22 @@ class AccountSettings extends ConsumerWidget {
     if (email == null) return const SizedBox.shrink();
     final AccountProfile? profile = ref.watch(accountControllerProvider).value;
     final String name = profile?.displayName ?? '';
-    return NexoCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: <Widget>[
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.user),
-            title: Text(l10n.welcomeNameLabel),
-            subtitle: Text(name.isEmpty ? l10n.householdMemberUnnamed : name),
-            trailing: Icon(
-              FeatherIcons.edit2,
-              semanticLabel: l10n.accountNameEdit,
-            ),
-            onTap: () => _editName(context, ref, current: name),
-          ),
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.atSign),
-            title: Text(l10n.accountEmail),
-            subtitle: Text(email),
-          ),
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.lock),
-            title: Text(l10n.signOut),
-            subtitle: Text(l10n.signOutHelp),
-            onTap: () => ref.read(appLockControllerProvider.notifier).lock(),
-          ),
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.logOut),
-            title: Text(l10n.unlinkDevice),
-            subtitle: Text(l10n.unlinkDeviceHelp),
-            onTap: () => _unlink(context, ref),
-          ),
-        ],
-      ),
+    return NexoGroupedList(
+      children: <Widget>[
+        NexoListRow(
+          title: l10n.welcomeNameLabel,
+          value: name.isEmpty ? l10n.householdMemberUnnamed : name,
+          onTap: () => _editName(context, ref, current: name),
+        ),
+        NexoListRow(title: l10n.accountEmail, value: email),
+        NexoListRow(
+          title: l10n.unlinkDevice,
+          subtitle: l10n.unlinkDeviceHelp,
+          destructive: true,
+          showChevron: false,
+          onTap: () => _unlink(context, ref),
+        ),
+      ],
     );
   }
 }

@@ -7,7 +7,8 @@ import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 
 /// Cuentas, movimientos y saldos del hogar. Las escrituras las valida el
-/// servidor; los movimientos no se editan (ADR-003).
+/// servidor. Lo que llega del banco no se reescribe (ADR-003): solo puede
+/// cambiar de cuenta (ADR-022).
 abstract interface class FinanceRepository {
   Future<Result<FinancialSnapshot>> snapshot();
 
@@ -94,6 +95,17 @@ abstract interface class FinanceRepository {
     required String transactionId,
     required TransactionCategory? category,
     required String note,
+  });
+
+  /// Corrige un ingreso o gasto en su sitio, sin crear otro (ADR-022): la
+  /// cuenta de origen siempre; [amount], [occurredOn] y [description] solo
+  /// si se registró a mano (en los del banco deben ser los que ya tiene).
+  Future<Result<void>> editTransaction({
+    required String transactionId,
+    required String accountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
   });
 
   /// Anula un movimiento registrado a mano (las dos partes si es una

@@ -7,7 +7,7 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 class NexoNavigationItem {
   const NexoNavigationItem({required this.icon, required this.label});
 
-  /// Icono del Figma (o Feather), pintado en el color del texto.
+  /// Icono de línea (Lucide), pintado en el color del texto.
   final Widget icon;
 
   /// Nombre de la pestaña, visible bajo el icono y para lectores de

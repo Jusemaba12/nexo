@@ -1,6 +1,4 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,10 +24,9 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Registrar un abono o el pago total de un préstamo, en la cuenta que
@@ -58,6 +55,9 @@ class _LoanRepaymentScreenState extends ConsumerState<LoanRepaymentScreen> {
   String? _accountId;
   DateTime? _receivedOn;
   bool _busy = false;
+
+  /// «Más detalles» desplegado.
+  bool _details = false;
   String? _error;
 
   @override
@@ -129,7 +129,14 @@ class _LoanRepaymentScreenState extends ConsumerState<LoanRepaymentScreen> {
     if (finance == null ||
         loan == null ||
         (widget.fromTransactionId != null && source == null)) {
-      return const Scaffold(body: SafeArea(child: NexoLoadingView()));
+      return const Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(NexoSizes.gutter),
+            child: NexoLoadingView(),
+          ),
+        ),
+      );
     }
     final DateTime today = finance.snapshot.today;
     final List<FinancialAccount> accounts = finance.snapshot.accounts;
@@ -140,126 +147,97 @@ class _LoanRepaymentScreenState extends ConsumerState<LoanRepaymentScreen> {
         : (accounts.isEmpty ? null : accounts.first.id);
     String money(Money m) =>
         formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-            padding: const EdgeInsets.all(NexoSizes.gutter),
+    return NexoFormScaffold(
+      formKey: _form,
+      title: l10n.loanRepayTitle(loan.borrower),
+      submitLabel: l10n.loanRepaySave,
+      loading: _busy,
+      error: _error,
+      onSubmit: () => _save(loan: loan, source: source),
+      children: <Widget>[
+        if (source != null)
+          Text(
+            l10n.loanRepayFromTransaction(
+              source.description,
+              money(source.amount),
+              dayLabel(l10n, day: source.occurredOn, today: today),
+            ),
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
+          )
+        else ...<Widget>[
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoScreenHeader(
-                title: l10n.loanRepayTitle(loan.borrower),
-                subtitle: l10n.loanRepaySubtitle(money(loan.pending)),
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              if (source != null)
-                Text(
-                  l10n.loanRepayFromTransaction(
-                    source.description,
-                    money(source.amount),
-                    dayLabel(l10n, day: source.occurredOn, today: today),
-                  ),
-                  style: NexoTypography.listRow.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                )
-              else ...<Widget>[
-                NexoInput(
-                  label: l10n.loanRepayAmountLabel,
-                  hint: l10n.amountHint,
-                  controller: _amount,
-                  enabled: !_busy,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.next,
-                  inputFormatters: <TextInputFormatter>[
-                    MoneyInputFormatter(locale: l10n.localeName),
-                  ],
-                  validator: (String? v) {
-                    final Money? amount = parseMoneyInput(v ?? '');
-                    if (amount == null || !amount.isPositive) {
-                      return l10n.financeErrorAmount;
-                    }
-                    return amount > loan.pending
-                        ? l10n.loanErrorOverPending
-                        : null;
-                  },
-                ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: _busy
-                        ? null
-                        : () => setState(
-                            () => _amount.text = moneyInputText(
-                              loan.pending,
-                              locale: l10n.localeName,
-                            ),
-                          ),
-                    icon: const Icon(
-                      FeatherIcons.checkSquare,
-                      size: NexoSizes.iconSmall + NexoSizes.hairline,
-                    ),
-                    label: Text(l10n.loanRepayAll),
-                  ),
-                ),
-                const SizedBox(height: NexoSizes.small),
-                LoanAccountField(
-                  label: l10n.loanRepayAccountLabel,
-                  accounts: accounts,
-                  value: _accountId,
-                  enabled: !_busy,
-                  onChanged: (String id) => setState(() => _accountId = id),
-                ),
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                LoanDateTile(
-                  label: l10n.loanRepayDateLabel,
-                  value: _receivedOn,
-                  today: today,
-                  onTap: _busy
-                      ? null
-                      : () => _pickDate(loan: loan, today: today),
-                ),
-              ],
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.loanDescriptionLabel,
-                controller: _description,
+              NexoAmountField(
+                label: l10n.loanRepayAmountLabel,
+                helper: l10n.loanRepaySubtitle(money(loan.pending)),
+                controller: _amount,
                 enabled: !_busy,
-                textInputAction: TextInputAction.done,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(loanDescriptionMaxLength),
-                ],
+                textInputAction: TextInputAction.next,
+                validator: (String? v) {
+                  final Money? amount = parseMoneyInput(v ?? '');
+                  if (amount == null || !amount.isPositive) {
+                    return l10n.financeErrorAmount;
+                  }
+                  return amount > loan.pending
+                      ? l10n.loanErrorOverPending
+                      : null;
+                },
               ),
-              if (_error case final String error?) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  ),
+              Center(
+                child: NexoLinkButton(
+                  label: l10n.loanRepayAll,
+                  onPressed: _busy
+                      ? null
+                      : () => setState(
+                          () => _amount.text = moneyInputText(
+                            loan.pending,
+                            locale: l10n.localeName,
+                          ),
+                        ),
                 ),
-              ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoPrimaryButton(
-                label: l10n.loanRepaySave,
-                loading: _busy,
-                onPressed: () => _save(loan: loan, source: source),
               ),
             ],
           ),
+          NexoGroupedList(
+            children: <Widget>[
+              LoanAccountField(
+                label: l10n.loanRepayAccountLabel,
+                accounts: accounts,
+                value: _accountId,
+                enabled: !_busy,
+                onChanged: (String id) => setState(() => _accountId = id),
+              ),
+              LoanDateTile(
+                label: l10n.loanRepayDateLabel,
+                value: _receivedOn,
+                today: today,
+                onTap: _busy ? null : () => _pickDate(loan: loan, today: today),
+              ),
+            ],
+          ),
+        ],
+        NexoMoreDetails(
+          label: l10n.formMoreDetails,
+          expanded: _details || source != null,
+          onToggle: () => setState(() => _details = !_details),
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.loanDescriptionLabel,
+                  controller: _description,
+                  enabled: !_busy,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(loanDescriptionMaxLength),
+                  ],
+                ),
+              ],
+            ),
+          ],
         ),
-      ),
+      ],
     );
   }
 }

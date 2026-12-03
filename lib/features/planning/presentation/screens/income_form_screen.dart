@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/obligations/domain/entities/obligation.dart';
 import 'package:nexo/features/obligations/presentation/helpers/obligation_helpers.dart';
 import 'package:nexo/features/planning/application/use_cases/planning_use_case.dart';
@@ -22,11 +22,10 @@ import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 
 /// Crear (con plantillas: sueldo, quincena, primas, cesantías) o editar un
 /// ingreso esperado.
@@ -49,6 +48,9 @@ class _IncomeFormScreenState extends ConsumerState<IncomeFormScreen> {
   String? _accountId;
   bool _loaded = false;
   bool _busy = false;
+
+  /// «Más detalles» desplegado.
+  bool _details = false;
   String? _error;
 
   DateTime get _today {
@@ -74,6 +76,7 @@ class _IncomeFormScreenState extends ConsumerState<IncomeFormScreen> {
     _frequency = i.frequency;
     _date = i.nextDate;
     _accountId = i.accountId;
+    _details = i.accountId != null;
   }
 
   @override
@@ -161,32 +164,38 @@ class _IncomeFormScreenState extends ConsumerState<IncomeFormScreen> {
               const <FinancialAccount>[])
         if (!a.isCreditCard) a,
     ];
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            padding: const EdgeInsets.all(NexoSizes.gutter),
+    final FinancialAccount? account = accounts
+        .where((FinancialAccount a) => a.id == _accountId)
+        .firstOrNull;
+    return NexoFormScaffold(
+      formKey: _form,
+      title: editing == null ? l10n.incomeNewTitle : l10n.incomeEditTitle,
+      submitLabel: l10n.obligationSave,
+      loading: _busy,
+      error: _error,
+      onSubmit: _save,
+      children: <Widget>[
+        NexoAmountField(
+          label: l10n.obligationAmountLabel,
+          controller: _amount,
+          enabled: !_busy,
+          validator: (String? value) =>
+              (parseMoneyInput(value ?? '')?.isPositive ?? false)
+              ? null
+              : l10n.financeErrorAmount,
+        ),
+        if (editing == null)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: NexoSizes.small,
             children: <Widget>[
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoScreenHeader(
-                title: editing == null
-                    ? l10n.incomeNewTitle
-                    : l10n.incomeEditTitle,
-              ),
-              if (editing == null) ...<Widget>[
-                const SizedBox(height: NexoSizes.blockGap),
-                Wrap(
-                  spacing: NexoSizes.gap,
-                  runSpacing: NexoSizes.gap / 2,
+              NexoSectionLabel(text: l10n.formTemplates),
+              // En una fila que se desliza, para no empujar el formulario.
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                child: Row(
+                  spacing: NexoSizes.small,
                   children: <Widget>[
                     for (final IncomeTemplate t in IncomeTemplate.values)
                       ActionChip(
@@ -195,135 +204,121 @@ class _IncomeFormScreenState extends ConsumerState<IncomeFormScreen> {
                       ),
                   ],
                 ),
-              ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoInput(
-                label: l10n.obligationNameLabel,
-                controller: _name,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(
-                    PlanningUseCase.maxNameLength,
-                  ),
-                ],
-                validator: (String? value) => (value ?? '').trim().isEmpty
-                    ? l10n.obligationErrorName
-                    : null,
               ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.obligationAmountLabel,
-                hint: l10n.amountHint,
-                controller: _amount,
-                enabled: !_busy,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
-                inputFormatters: <TextInputFormatter>[
-                  MoneyInputFormatter(locale: l10n.localeName),
-                ],
-                validator: (String? value) =>
-                    (parseMoneyInput(value ?? '')?.isPositive ?? false)
-                    ? null
-                    : l10n.financeErrorAmount,
-              ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoCard(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  children: <Widget>[
-                    ListTile(
-                      leading: const Icon(FeatherIcons.refreshCw),
-                      title: Text(l10n.obligationFrequencyLabel),
-                      trailing: DropdownButton<ObligationFrequency>(
-                        value: _frequency,
-                        underline: const SizedBox.shrink(),
-                        items: <DropdownMenuItem<ObligationFrequency>>[
-                          for (final ObligationFrequency f
-                              in ObligationFrequency.values)
-                            DropdownMenuItem<ObligationFrequency>(
-                              value: f,
-                              child: Text(frequencyLabel(l10n, f)),
-                            ),
-                        ],
-                        onChanged: _busy
-                            ? null
-                            : (ObligationFrequency? f) =>
-                                  setState(() => _frequency = f ?? _frequency),
-                      ),
-                    ),
-                    ListTile(
-                      leading: const Icon(FeatherIcons.calendar),
-                      title: Text(l10n.incomeDateLabel),
-                      subtitle: Text(dayLabel(l10n, day: _date, today: _today)),
-                      trailing: const Icon(FeatherIcons.chevronRight),
-                      onTap: _busy ? null : _pickDate,
-                    ),
-                    if (accounts.isNotEmpty)
-                      ListTile(
-                        leading: const Icon(FeatherIcons.pocket),
-                        title: Text(l10n.incomeAccountLabel),
-                        trailing: DropdownButton<String?>(
-                          value:
-                              accounts.any(
-                                (FinancialAccount a) => a.id == _accountId,
-                              )
-                              ? _accountId
-                              : null,
-                          underline: const SizedBox.shrink(),
-                          items: <DropdownMenuItem<String?>>[
-                            DropdownMenuItem<String?>(
-                              child: Text(l10n.obligationAnyAccount),
-                            ),
-                            for (final FinancialAccount a in accounts)
-                              DropdownMenuItem<String?>(
-                                value: a.id,
-                                child: Text(a.name),
-                              ),
-                          ],
-                          onChanged: _busy
-                              ? null
-                              : (String? id) => setState(() => _accountId = id),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: NexoSizes.gap),
-              Text(
-                l10n.incomeHelp,
-                style: NexoTypography.label.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-              if (_error case final String error?) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  ),
-                ),
-              ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoPrimaryButton(
-                label: l10n.obligationSave,
-                loading: _busy,
-                onPressed: _save,
-              ),
-              if (editing != null) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                NexoSecondaryButton(
-                  label: l10n.obligationArchive,
-                  icon: FeatherIcons.archive,
-                  onPressed: _busy ? null : () => _archive(editing),
-                ),
-              ],
             ],
           ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: NexoSizes.small,
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.obligationNameLabel,
+                  controller: _name,
+                  enabled: !_busy,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(
+                      PlanningUseCase.maxNameLength,
+                    ),
+                  ],
+                  validator: (String? value) => (value ?? '').trim().isEmpty
+                      ? l10n.obligationErrorName
+                      : null,
+                ),
+                NexoFormValueRow(
+                  label: l10n.obligationFrequencyLabel,
+                  value: frequencyLabel(l10n, _frequency),
+                  onTap: _busy ? null : _pickFrequency,
+                ),
+                NexoFormValueRow(
+                  label: l10n.incomeDateLabel,
+                  value: dayLabel(l10n, day: _date, today: _today),
+                  onTap: _busy ? null : _pickDate,
+                ),
+              ],
+            ),
+            Text(
+              l10n.incomeHelp,
+              style: NexoTypography.helper.copyWith(
+                color: colors.textSecondary,
+              ),
+            ),
+          ],
         ),
-      ),
+        if (accounts.isNotEmpty)
+          NexoMoreDetails(
+            label: l10n.formMoreDetails,
+            expanded: _details,
+            onToggle: () => setState(() => _details = !_details),
+            children: <Widget>[
+              NexoGroupedList(
+                children: <Widget>[
+                  NexoFormValueRow(
+                    label: l10n.incomeAccountLabel,
+                    value: account?.name ?? l10n.obligationAnyAccount,
+                    placeholder: account == null,
+                    onTap: _busy ? null : () => _pickAccount(accounts),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        if (editing != null)
+          NexoSecondaryButton(
+            label: l10n.obligationArchive,
+            icon: LucideIcons.archive,
+            onPressed: _busy ? null : () => _archive(editing),
+          ),
+      ],
     );
+  }
+
+  Future<void> _pickFrequency() async {
+    final AppLocalizations l10n = context.l10n;
+    final ({ObligationFrequency value})? picked =
+        await showNexoPicker<ObligationFrequency>(
+          context,
+          title: l10n.obligationFrequencyLabel,
+          selected: _frequency,
+          options: <NexoPickerOption<ObligationFrequency>>[
+            for (final ObligationFrequency f in ObligationFrequency.values)
+              (
+                value: f,
+                label: frequencyLabel(l10n, f),
+                subtitle: null,
+                icon: null,
+              ),
+          ],
+        );
+    if (picked != null) setState(() => _frequency = picked.value);
+  }
+
+  Future<void> _pickAccount(List<FinancialAccount> accounts) async {
+    final AppLocalizations l10n = context.l10n;
+    final ({String? value})? picked = await showNexoPicker<String?>(
+      context,
+      title: l10n.incomeAccountLabel,
+      selected: accounts.any((FinancialAccount a) => a.id == _accountId)
+          ? _accountId
+          : null,
+      options: <NexoPickerOption<String?>>[
+        (
+          value: null,
+          label: l10n.obligationAnyAccount,
+          subtitle: null,
+          icon: LucideIcons.layoutGrid,
+        ),
+        for (final FinancialAccount a in accounts)
+          (
+            value: a.id,
+            label: a.name,
+            subtitle: null,
+            icon: accountIcon(a.kind),
+          ),
+      ],
+    );
+    if (picked != null) setState(() => _accountId = picked.value);
   }
 }

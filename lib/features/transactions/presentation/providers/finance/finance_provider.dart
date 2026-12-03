@@ -7,6 +7,7 @@ import 'package:nexo/features/transactions/application/use_cases/convert_to_tran
 import 'package:nexo/features/transactions/application/use_cases/create_account_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_manual_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/create_transfer_use_case.dart';
+import 'package:nexo/features/transactions/application/use_cases/edit_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/read_finance_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/record_balance_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/reverse_transaction_use_case.dart';
@@ -192,6 +193,24 @@ class FinanceController extends _$FinanceController {
     await ref
         .read(convertToTransferUseCaseProvider)
         .call(transaction: transaction, otherAccountId: otherAccountId),
+  );
+
+  Future<Result<void>> editTransaction({
+    required Transaction transaction,
+    required String accountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+  }) async => _reloadIfOk(
+    await ref
+        .read(editTransactionUseCaseProvider)
+        .call(
+          transaction: transaction,
+          accountId: accountId,
+          amount: amount,
+          occurredOn: occurredOn,
+          description: description,
+        ),
   );
 
   Future<Result<void>> reverse(Transaction transaction) async => _reloadIfOk(

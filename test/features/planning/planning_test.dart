@@ -101,7 +101,7 @@ void main() {
       accounts: accounts,
       obligations: obligations,
       incomes: const <ExpectedIncome>[],
-      reserved: _pesos(500000),
+      goalsSaved: _pesos(500000),
     );
     expect(m.balance, _pesos(6000000));
     expect(m.committed, _pesos(3152000));
@@ -126,7 +126,7 @@ void main() {
           nextDate: DateTime(2026, 12, 1),
         ),
       ],
-      reserved: _pesos(0),
+      goalsSaved: _pesos(0),
     );
     expect(m.horizonEnd, DateTime(2026, 11, 30));
     expect(m.nextIncome?.name, 'Sueldo');

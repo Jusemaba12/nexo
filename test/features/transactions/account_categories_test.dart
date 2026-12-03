@@ -15,7 +15,7 @@ import 'package:nexo/features/transactions/infrastructure/di/finance_providers.d
 import 'package:nexo/features/transactions/infrastructure/mappers/finance_mapper.dart';
 import 'package:nexo/features/transactions/infrastructure/repositories/in_memory_finance_repository.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
-import 'package:nexo/features/transactions/presentation/widgets/account_card.dart';
+import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
@@ -47,8 +47,8 @@ double _contrast(Color a, Color b) {
 /// Nombres de las tarjetas de cuenta de Inicio, de arriba abajo.
 List<String> _homeOrder(WidgetTester tester) => <String>[
   for (final Element e
-      in find.byType(AccountCard, skipOffstage: false).evaluate())
-    (e.widget as AccountCard).account.name,
+      in find.byType(AccountTile, skipOffstage: false).evaluate())
+    (e.widget as AccountTile).account.name,
 ];
 
 void main() {
@@ -294,22 +294,12 @@ void main() {
       category: 'Presupuesto mensual',
     );
     expect(_homeOrder(tester), <String>['Gastos', 'Colchón', 'Viajes']);
-    expect(
-      find.descendant(
-        of: find.widgetWithText(AccountCard, 'Gastos', skipOffstage: false),
-        matching: find.text(
-          'Bancolombia · Cuenta de ahorros',
-          skipOffstage: false,
-        ),
-      ),
-      findsOneWidget,
-    );
 
     // Editar: «Viajes» pasa a presupuesto mensual. Dentro del grupo manda
     // la fecha de creación, y «Viajes» se creó antes que «Gastos».
     await tapVisible(
       tester,
-      find.widgetWithText(AccountCard, 'Viajes', skipOffstage: false),
+      find.widgetWithText(AccountTile, 'Viajes', skipOffstage: false),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Editar cuenta'));

@@ -1,6 +1,4 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,10 +23,8 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Registrar un préstamo, o editar uno ([loanId]: persona, devolución,
@@ -56,6 +52,9 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
   DateTime? _dueOn;
   bool _loaded = false;
   bool _busy = false;
+
+  /// «Más detalles» desplegado.
+  bool _details = false;
   String? _error;
 
   bool get _editing => widget.loanId != null;
@@ -75,6 +74,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     _borrower.text = loan.borrower;
     _description.text = loan.description;
     _notes.text = loan.notes;
+    _details = loan.description.isNotEmpty || loan.notes.isNotEmpty;
     _dueOn = loan.dueOn;
   }
 
@@ -163,92 +163,79 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     if (finance == null ||
         (_editing && loan == null) ||
         (widget.fromTransactionId != null && source == null)) {
-      return const Scaffold(body: SafeArea(child: NexoLoadingView()));
+      return const Scaffold(
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.all(NexoSizes.gutter),
+            child: NexoLoadingView(),
+          ),
+        ),
+      );
     }
     if (loan != null) _load(loan);
     final DateTime today = finance.snapshot.today;
     final List<FinancialAccount> accounts = finance.snapshot.accounts;
     _lentOn ??= today;
     _accountId ??= accounts.isEmpty ? null : accounts.first.id;
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            // Construye todos los campos: Form.validate() solo revisa los
-            // que están montados.
-            scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-            padding: const EdgeInsets.all(NexoSizes.gutter),
-            children: <Widget>[
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
+    final bool creating = !_editing && source == null;
+    final TextStyle help = NexoTypography.helper.copyWith(
+      color: colors.textSecondary,
+    );
+    return NexoFormScaffold(
+      formKey: _form,
+      title: _editing ? l10n.loanEditTitle : l10n.loanFormTitle,
+      submitLabel: _editing ? l10n.loanSaveChanges : l10n.loanSave,
+      loading: _busy,
+      error: _error,
+      onSubmit: creating && accounts.isEmpty
+          ? null
+          : () => _save(loan: loan, source: source),
+      children: <Widget>[
+        if (creating)
+          NexoAmountField(
+            label: l10n.loanAmountLabel,
+            helper: l10n.loanFormSubtitle,
+            controller: _amount,
+            enabled: !_busy,
+            textInputAction: TextInputAction.next,
+            validator: (String? v) =>
+                (parseMoneyInput(v ?? '')?.isPositive ?? false)
+                ? null
+                : l10n.financeErrorAmount,
+          )
+        else if (source != null)
+          Text(
+            l10n.loanFromTransaction(
+              source.description,
+              formatMoney(
+                money: source.amount,
+                locale: l10n.localeName,
+                showDecimals: false,
               ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoScreenHeader(
-                title: _editing ? l10n.loanEditTitle : l10n.loanFormTitle,
-                subtitle: _editing
-                    ? l10n.loanEditSubtitle
-                    : l10n.loanFormSubtitle,
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              if (source != null) ...<Widget>[
-                Text(
-                  l10n.loanFromTransaction(
-                    source.description,
-                    formatMoney(
-                      money: source.amount,
-                      locale: l10n.localeName,
-                      showDecimals: false,
-                    ),
-                    dayLabel(l10n, day: source.occurredOn, today: today),
-                  ),
-                  style: NexoTypography.listRow.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: NexoSizes.gap * 1.5),
-              ],
-              NexoInput(
-                label: l10n.loanBorrowerLabel,
-                hint: l10n.loanBorrowerHint,
-                controller: _borrower,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(loanBorrowerMaxLength),
-                ],
-                validator: (String? v) =>
-                    isValidBorrower(v ?? '') ? null : l10n.loanErrorBorrower,
-              ),
-              if (!_editing && source == null) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                NexoInput(
-                  label: l10n.loanAmountLabel,
-                  hint: l10n.amountHint,
-                  controller: _amount,
+              dayLabel(l10n, day: source.occurredOn, today: today),
+            ),
+            style: help,
+          )
+        else
+          Text(l10n.loanEditSubtitle, style: help),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: NexoSizes.small,
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.loanBorrowerLabel,
+                  hint: l10n.loanBorrowerHint,
+                  controller: _borrower,
                   enabled: !_busy,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.next,
                   inputFormatters: <TextInputFormatter>[
-                    MoneyInputFormatter(locale: l10n.localeName),
+                    LengthLimitingTextInputFormatter(loanBorrowerMaxLength),
                   ],
                   validator: (String? v) =>
-                      (parseMoneyInput(v ?? '')?.isPositive ?? false)
-                      ? null
-                      : l10n.financeErrorAmount,
+                      isValidBorrower(v ?? '') ? null : l10n.loanErrorBorrower,
                 ),
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                if (accounts.isEmpty)
-                  Text(
-                    l10n.loanErrorNoAccounts,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  )
-                else
+                if (creating && accounts.isNotEmpty)
                   LoanAccountField(
                     label: l10n.loanSourceLabel,
                     accounts: accounts,
@@ -256,68 +243,64 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                     enabled: !_busy,
                     onChanged: (String id) => setState(() => _accountId = id),
                   ),
-                const SizedBox(height: NexoSizes.gap * 1.5),
+                if (creating)
+                  LoanDateTile(
+                    label: l10n.loanLentOnLabel,
+                    value: _lentOn,
+                    today: today,
+                    onTap: _busy
+                        ? null
+                        : () => _pickDate(today: today, due: false),
+                  ),
                 LoanDateTile(
-                  label: l10n.loanLentOnLabel,
-                  value: _lentOn,
+                  label: l10n.loanDueLabel,
+                  value: _dueOn,
                   today: today,
+                  emptyText: l10n.loanNoDue,
                   onTap: _busy
                       ? null
-                      : () => _pickDate(today: today, due: false),
+                      : () => _pickDate(today: today, due: true),
+                  onClear: _busy ? null : () => setState(() => _dueOn = null),
                 ),
               ],
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              LoanDateTile(
-                label: l10n.loanDueLabel,
-                value: _dueOn,
-                today: today,
-                emptyText: l10n.loanNoDue,
-                onTap: _busy ? null : () => _pickDate(today: today, due: true),
-                onClear: _busy ? null : () => setState(() => _dueOn = null),
+            ),
+            if (creating && accounts.isEmpty)
+              Text(
+                l10n.loanErrorNoAccounts,
+                style: NexoTypography.helper.copyWith(color: colors.error),
               ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.loanDescriptionLabel,
-                hint: l10n.loanDescriptionHint,
-                controller: _description,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(loanDescriptionMaxLength),
-                ],
-              ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.loanNotesLabel,
-                controller: _notes,
-                enabled: !_busy,
-                textInputAction: TextInputAction.done,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(loanNotesMaxLength),
-                ],
-              ),
-              if (_error case final String error?) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  ),
-                ),
-              ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoPrimaryButton(
-                label: _editing ? l10n.loanSaveChanges : l10n.loanSave,
-                loading: _busy,
-                onPressed: !_editing && source == null && accounts.isEmpty
-                    ? null
-                    : () => _save(loan: loan, source: source),
-              ),
-            ],
-          ),
+          ],
         ),
-      ),
+        NexoMoreDetails(
+          label: l10n.loanMoreDetails,
+          expanded: _details,
+          onToggle: () => setState(() => _details = !_details),
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.loanDescriptionLabel,
+                  hint: l10n.loanDescriptionHint,
+                  controller: _description,
+                  enabled: !_busy,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(loanDescriptionMaxLength),
+                  ],
+                ),
+                NexoFormTextField(
+                  label: l10n.loanNotesLabel,
+                  controller: _notes,
+                  enabled: !_busy,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(loanNotesMaxLength),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -1,6 +1,6 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/sources/domain/entities/email_sync_status.dart';
 import 'package:nexo/features/sources/presentation/providers/bank_email/bank_email_provider.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
@@ -9,13 +9,15 @@ import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_notices.dart';
 
 EmailSyncStatus _status(WidgetRef ref) =>
     ref.watch(bankEmailControllerProvider).value?.status ??
     EmailSyncStatus.none;
 
-/// Ajustes → Fuentes de datos: acceso al correo del banco con su estado.
+/// Ajustes → Dinero: «Correo del banco» con su estado (en verde si está
+/// conectado).
 class BankEmailSettings extends ConsumerWidget {
   const BankEmailSettings({super.key});
 
@@ -23,18 +25,18 @@ class BankEmailSettings extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final EmailSyncStatus status = _status(ref);
-    return NexoCard(
-      padding: EdgeInsets.zero,
-      child: ListTile(
-        contentPadding: NexoSizes.tilePadding,
-        leading: const Icon(FeatherIcons.mail),
-        title: Text(l10n.bankEmailTitle),
-        subtitle: Text(
-          status.hasKey ? l10n.bankEmailConnected : l10n.bankEmailNotConnected,
+    final NexoColors colors = context.colors;
+    return NexoGroupedList(
+      children: <Widget>[
+        NexoListRow(
+          title: l10n.bankEmailRow,
+          value: status.hasKey
+              ? l10n.bankEmailConnected
+              : l10n.bankEmailNotConnected,
+          valueColor: status.hasKey ? colors.success : null,
+          onTap: () => const BankEmailRoute().push<void>(context),
         ),
-        trailing: const Icon(FeatherIcons.chevronRight),
-        onTap: () => const BankEmailRoute().push(context),
-      ),
+      ],
     );
   }
 }
@@ -47,17 +49,15 @@ class BankReviewBanner extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final int pending = _status(ref).pending;
     if (pending == 0) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: NexoSizes.gap),
-      child: _Notice(
-        icon: FeatherIcons.inbox,
-        text: context.l10n.bankReviewBanner(pending),
-        onTap: () => const BankReviewRoute().push(context),
-      ),
+    return _Notice(
+      icon: LucideIcons.inbox,
+      text: context.l10n.bankReviewBanner(pending),
+      onTap: () => const BankReviewRoute().push(context),
     );
   }
 }
 
+/// Franja de aviso en ámbar suave (NEXO 3): icono, texto y «Revisar».
 class _Notice extends StatelessWidget {
   const _Notice({required this.icon, required this.text, required this.onTap});
 
@@ -65,23 +65,36 @@ class _Notice extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
 
+  static const double _radius = 14;
+
   @override
   Widget build(BuildContext context) {
     final NexoColors colors = context.colors;
-    return NexoCard(
-      onTap: onTap,
-      child: Row(
-        children: <Widget>[
-          Icon(icon, color: colors.warning),
-          const SizedBox(width: NexoSizes.gap * 1.5),
-          Expanded(
-            child: Text(
-              text,
-              style: NexoTypography.listRow.copyWith(color: colors.textPrimary),
-            ),
+    final TextStyle style = NexoTypography.helper.copyWith(
+      fontWeight: FontWeight.w600,
+      color: colors.warning,
+    );
+    final BorderRadius radius = BorderRadius.circular(_radius);
+    return Material(
+      color: colors.warning.withValues(
+        alpha: NexoInlineError.tintFor(Theme.of(context).brightness),
+      ),
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          child: Row(
+            children: <Widget>[
+              Icon(icon, size: 18, color: colors.warning),
+              const SizedBox(width: NexoSizes.small + 2),
+              Expanded(child: Text(text, style: style)),
+              const SizedBox(width: NexoSizes.small),
+              Text(context.l10n.bankReviewOpen, style: style),
+            ],
           ),
-          Icon(FeatherIcons.chevronRight, color: colors.textSecondary),
-        ],
+        ),
       ),
     );
   }

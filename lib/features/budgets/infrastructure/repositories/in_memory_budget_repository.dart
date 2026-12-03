@@ -1,14 +1,18 @@
 import 'package:nexo/features/budgets/domain/entities/budget_overview.dart';
 import 'package:nexo/features/budgets/domain/repositories/budget_repository.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
+import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/domain/repositories/finance_repository.dart';
+import 'package:nexo/features/transactions/domain/services/budget_scope.dart';
 import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 
 /// Presupuestos en memoria, para el modo local y los tests. Lo gastado sale
 /// de los movimientos de [finance], con las mismas reglas que
-/// `budget_overview` (gastos menos devoluciones del mes).
+/// `budget_overview` (gastos menos devoluciones del mes, solo de las
+/// cuentas del presupuesto mensual: [BudgetScope]).
 class InMemoryBudgetRepository implements BudgetRepository {
   InMemoryBudgetRepository({required this._finance, DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -30,11 +34,16 @@ class InMemoryBudgetRepository implements BudgetRepository {
       Ok<List<Transaction>>(:final List<Transaction> value) => value,
       Err<List<Transaction>>() => const <Transaction>[],
     };
+    final BudgetScope scope = BudgetScope(switch (await _finance.snapshot()) {
+      Ok<FinancialSnapshot>(:final FinancialSnapshot value) => value.accounts,
+      Err<FinancialSnapshot>() => const <FinancialAccount>[],
+    });
     Map<TransactionCategory, Money> spend(DateTime from, DateTime to) {
       final Map<TransactionCategory, Money> totals =
           <TransactionCategory, Money>{};
       for (final Transaction t in all) {
         if (t.status != TransactionStatus.posted) continue;
+        if (!scope.includes(t.accountId)) continue;
         if (t.occurredOn.isBefore(from) || !t.occurredOn.isBefore(to)) continue;
         final Money signed = switch (t.type) {
           TransactionType.expense => t.amount,

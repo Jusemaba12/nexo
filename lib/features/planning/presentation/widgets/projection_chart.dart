@@ -3,31 +3,38 @@ import 'package:nexo/features/planning/domain/entities/forecast.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/domain/money.dart';
 
-/// Línea del saldo proyectado con la línea de lo reservado y la de cero. Es
-/// solo apoyo visual: las cifras están en el texto (accesibilidad).
+/// Línea del saldo proyectado en el acento, con la de lo reservado
+/// punteada en ámbar y la de cero. Con [lowestColor], un punto marca el
+/// saldo más bajo. Es solo apoyo visual: las cifras están en el texto
+/// (accesibilidad).
 class ProjectionChart extends StatelessWidget {
   const ProjectionChart({
     super.key,
     required this.points,
     required this.reserved,
     required this.semanticLabel,
+    this.height = 160,
+    this.lowestColor,
   });
 
   final List<ForecastPoint> points;
   final Money reserved;
   final String semanticLabel;
+  final double height;
+  final Color? lowestColor;
 
   @override
   Widget build(BuildContext context) => Semantics(
     label: semanticLabel,
     child: SizedBox(
-      height: 160,
+      height: height,
       width: double.infinity,
       child: CustomPaint(
         painter: _ChartPainter(
           points: points,
           reserved: reserved,
           colors: context.colors,
+          lowestColor: lowestColor,
         ),
       ),
     ),
@@ -39,11 +46,17 @@ class _ChartPainter extends CustomPainter {
     required this.points,
     required this.reserved,
     required this.colors,
+    required this.lowestColor,
   });
 
   final List<ForecastPoint> points;
   final Money reserved;
   final NexoColors colors;
+  final Color? lowestColor;
+
+  static const double _dash = 3;
+  static const double _gap = 4;
+  static const double _dot = 4;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -65,11 +78,16 @@ class _ChartPainter extends CustomPainter {
       ..strokeWidth = 1
       ..color = colors.textSecondary.withValues(alpha: 0.4);
     canvas.drawLine(Offset(0, y(0)), Offset(size.width, y(0)), guide);
-    canvas.drawLine(
-      Offset(0, y(reserved.minor)),
-      Offset(size.width, y(reserved.minor)),
-      guide..color = colors.warning.withValues(alpha: 0.6),
-    );
+    final Paint dashed = Paint()
+      ..strokeWidth = 1
+      ..color = colors.warning;
+    for (double dx = 0; dx < size.width; dx += _dash + _gap) {
+      canvas.drawLine(
+        Offset(dx, y(reserved.minor)),
+        Offset((dx + _dash).clamp(0, size.width), y(reserved.minor)),
+        dashed,
+      );
+    }
 
     final Path line = Path()..moveTo(x(0), y(points.first.balance.minor));
     for (int i = 1; i < points.length; i++) {
@@ -79,12 +97,29 @@ class _ChartPainter extends CustomPainter {
       line,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..color = colors.primary,
+        ..strokeWidth = 2.2
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round
+        ..color = colors.secondary,
     );
+    final Color? dot = lowestColor;
+    if (dot != null) {
+      int lowest = 0;
+      for (int i = 1; i < points.length; i++) {
+        if (points[i].balance < points[lowest].balance) lowest = i;
+      }
+      canvas.drawCircle(
+        Offset(x(lowest), y(points[lowest].balance.minor)),
+        _dot,
+        Paint()..color = dot,
+      );
+    }
   }
 
   @override
   bool shouldRepaint(_ChartPainter old) =>
-      old.points != points || old.reserved != reserved || old.colors != colors;
+      old.points != points ||
+      old.reserved != reserved ||
+      old.colors != colors ||
+      old.lowestColor != lowestColor;
 }

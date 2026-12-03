@@ -4,34 +4,24 @@ import 'package:nexo/features/account/presentation/providers/account/account_pro
 import 'package:nexo/features/home/presentation/widgets/home_header.dart';
 import 'package:nexo/features/home/presentation/widgets/home_spend_hero.dart';
 import 'package:nexo/features/home/presentation/widgets/home_today_card.dart';
-import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
+import 'package:nexo/features/settings/presentation/providers/amount_privacy/amount_privacy_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
 import 'package:nexo/features/transactions/presentation/widgets/home_accounts.dart';
 import 'package:nexo/features/transactions/presentation/widgets/home_finance.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
-import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/helpers/money_format.dart';
+import 'package:nexo/shared/presentation/widgets/hidden_amounts.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
-/// Inicio (NEXO 2.0): arriba, cuánto pueden gastar; luego «Para hoy» con lo
-/// que pide una acción, las cuentas con su total y los últimos movimientos.
-/// Presupuestos, pagos fijos, metas y préstamos están en Plan; cómo va el
-/// mes, en Análisis. Se registra con
-/// el «+» de la barra. El
-/// subtítulo sale de las cifras del servidor, nunca de un texto inventado.
+/// Inicio (NEXO 3): arriba, los avatares del hogar y el ojo para ocultar
+/// cifras; luego cuánto pueden gastar con el ritmo del mes, «Para hoy» con
+/// lo que pide una acción, las cuentas con su total y los últimos
+/// movimientos. Presupuestos, pagos fijos, metas y préstamos están en Plan;
+/// cómo va el mes, en Análisis. Se registra con el «+» de la barra.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
-
-  String _subtitle(AppLocalizations l10n, {required FinancialSnapshot s}) {
-    if (!s.hasAccounts) return l10n.homeNoDataSubtitle;
-    String money(Money m) =>
-        formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
-    if (s.income.isZero && s.expense.isZero) return l10n.homeQuietMonth;
-    return l10n.homeMonthSubtitle(money(s.income), money(s.expense));
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,32 +32,37 @@ class HomeScreen extends ConsumerWidget {
       financeControllerProvider,
     );
     final FinanceState? data = finance.value;
-    return NexoScaffold(
-      onRefresh: () => ref.read(financeControllerProvider.notifier).refresh(),
-      header: HomeHeader(
-        title: name.isEmpty ? l10n.homeGreeting : l10n.homeGreetingName(name),
-        subtitle: data == null ? null : _subtitle(l10n, s: data.snapshot),
-      ),
-      fill: data == null
-          ? (finance.hasError
-                ? NexoErrorView(
-                    onRetry: () =>
-                        ref.read(financeControllerProvider.notifier).refresh(),
-                  )
-                : const NexoLoadingView())
-          : null,
-      children: <Widget>[
-        if (data != null && !data.snapshot.hasAccounts) const HomeNoAccount(),
-        if (data != null && data.snapshot.hasAccounts) ...<Widget>[
-          const HomeSpendHero(),
-          const HomeTodayCard(),
-          HomeAccounts(snapshot: data.snapshot),
-          HomeRecentTransactions(
-            transactions: data.transactions,
-            accounts: data.snapshot.accounts,
-          ),
+    return HiddenAmounts(
+      hidden: ref.watch(amountPrivacyControllerProvider),
+      child: NexoScaffold(
+        onRefresh: () => ref.read(financeControllerProvider.notifier).refresh(),
+        header: HomeHeader(
+          greeting: name.isEmpty
+              ? l10n.homeGreeting
+              : l10n.homeGreetingName(name),
+        ),
+        fill: data == null
+            ? (finance.hasError
+                  ? NexoErrorView(
+                      onRetry: () => ref
+                          .read(financeControllerProvider.notifier)
+                          .refresh(),
+                    )
+                  : const NexoLoadingView())
+            : null,
+        children: <Widget>[
+          if (data != null && !data.snapshot.hasAccounts) const HomeNoAccount(),
+          if (data != null && data.snapshot.hasAccounts) ...<Widget>[
+            const HomeSpendHero(),
+            const HomeTodayCard(),
+            HomeAccounts(snapshot: data.snapshot),
+            HomeRecentTransactions(
+              transactions: data.transactions,
+              accounts: data.snapshot.accounts,
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

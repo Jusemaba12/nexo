@@ -1,4 +1,3 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,10 +13,12 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_brand_mark.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_notices.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_segmented.dart';
 
 enum _Mode { create, join }
 
@@ -81,107 +82,96 @@ class _HouseholdSetupScreenState extends ConsumerState<HouseholdSetupScreen> {
           child: ListView(
             padding: const EdgeInsets.all(NexoSizes.gutter),
             children: <Widget>[
-              NexoScreenHeader(
+              const SizedBox(height: NexoSizes.blockGap),
+              NexoEntryHeader(
                 title: l10n.householdSetupTitle,
                 subtitle: l10n.householdSetupSubtitle,
               ),
-              const SizedBox(height: NexoSizes.blockGap),
-              SegmentedButton<_Mode>(
-                segments: <ButtonSegment<_Mode>>[
-                  ButtonSegment<_Mode>(
+              const SizedBox(height: 36),
+              NexoSegmented<_Mode>(
+                segments: <NexoSegment<_Mode>>[
+                  NexoSegment<_Mode>(
                     value: _Mode.create,
-                    icon: const Icon(FeatherIcons.plusSquare),
-                    label: Text(l10n.householdSetupCreate),
+                    label: l10n.householdSetupCreate,
                   ),
-                  ButtonSegment<_Mode>(
+                  NexoSegment<_Mode>(
                     value: _Mode.join,
-                    icon: const Icon(FeatherIcons.key),
-                    label: Text(l10n.householdSetupJoin),
+                    label: l10n.householdSetupJoin,
                   ),
                 ],
-                selected: <_Mode>{_mode},
-                onSelectionChanged: _busy
-                    ? null
-                    : (Set<_Mode> selected) => setState(() {
-                        _mode = selected.single;
-                        _error = null;
-                      }),
+                selected: _mode,
+                onChanged: (_Mode mode) {
+                  if (_busy) return;
+                  setState(() {
+                    _mode = mode;
+                    _error = null;
+                  });
+                },
               ),
               const SizedBox(height: NexoSizes.blockGap),
-              NexoCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      creating
-                          ? l10n.householdSetupCreateHelp
-                          : l10n.householdSetupJoinHelp,
-                      style: NexoTypography.listRow.copyWith(
-                        color: colors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: NexoSizes.blockGap),
-                    if (creating)
-                      NexoInput(
-                        key: const ValueKey<String>('householdName'),
-                        label: l10n.householdNameLabel,
-                        hint: l10n.householdNameHint,
-                        controller: _name,
-                        enabled: !_busy,
-                        textInputAction: TextInputAction.done,
-                        inputFormatters: <TextInputFormatter>[
-                          LengthLimitingTextInputFormatter(
-                            householdNameMaxLength,
-                          ),
-                        ],
-                        onSubmitted: (_) => _submit(),
-                        validator: (String? value) =>
-                            (value?.trim().isEmpty ?? true)
-                            ? l10n.householdErrorName
-                            : null,
-                      )
-                    else
-                      NexoInput(
-                        key: const ValueKey<String>('invitationCode'),
-                        label: l10n.householdCodeLabel,
-                        hint: l10n.householdCodeHint,
-                        controller: _code,
-                        enabled: !_busy,
-                        textInputAction: TextInputAction.done,
-                        autofocus: true,
-                        inputFormatters: <TextInputFormatter>[
-                          LengthLimitingTextInputFormatter(
-                            invitationCodeLength + 2,
-                          ),
-                        ],
-                        onSubmitted: (_) => _submit(),
-                        validator: (String? value) =>
-                            isWellFormedInvitationCode(value ?? '')
-                            ? null
-                            : l10n.householdErrorInvalidCode,
-                      ),
-                    if (_error case final String error?) ...<Widget>[
-                      const SizedBox(height: NexoSizes.gap * 1.5),
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          error,
-                          style: NexoTypography.listRow.copyWith(
-                            color: colors.error,
-                          ),
+              NexoGroupedList(
+                children: <Widget>[
+                  if (creating)
+                    NexoFormTextField(
+                      key: const ValueKey<String>('householdName'),
+                      label: l10n.householdNameLabel,
+                      hint: l10n.householdNameHint,
+                      controller: _name,
+                      enabled: !_busy,
+                      textInputAction: TextInputAction.done,
+                      inputFormatters: <TextInputFormatter>[
+                        LengthLimitingTextInputFormatter(
+                          householdNameMaxLength,
                         ),
-                      ),
-                    ],
-                    const SizedBox(height: NexoSizes.blockGap),
-                    NexoPrimaryButton(
-                      label: creating
-                          ? l10n.householdSetupCreateAction
-                          : l10n.householdSetupJoinAction,
-                      loading: _busy,
-                      onPressed: _submit,
+                      ],
+                      onSubmitted: (_) => _submit(),
+                      validator: (String? value) =>
+                          (value?.trim().isEmpty ?? true)
+                          ? l10n.householdErrorName
+                          : null,
+                    )
+                  else
+                    NexoFormTextField(
+                      key: const ValueKey<String>('invitationCode'),
+                      label: l10n.householdCodeLabel,
+                      hint: l10n.householdCodeHint,
+                      controller: _code,
+                      enabled: !_busy,
+                      autofocus: true,
+                      textInputAction: TextInputAction.done,
+                      inputFormatters: <TextInputFormatter>[
+                        LengthLimitingTextInputFormatter(
+                          invitationCodeLength + 2,
+                        ),
+                      ],
+                      onSubmitted: (_) => _submit(),
+                      validator: (String? value) =>
+                          isWellFormedInvitationCode(value ?? '')
+                          ? null
+                          : l10n.householdErrorInvalidCode,
                     ),
-                  ],
+                ],
+              ),
+              const SizedBox(height: NexoSizes.small),
+              Text(
+                creating
+                    ? l10n.householdSetupCreateHelp
+                    : l10n.householdSetupJoinHelp,
+                style: NexoTypography.helper.copyWith(
+                  color: colors.textSecondary,
                 ),
+              ),
+              if (_error case final String error?) ...<Widget>[
+                const SizedBox(height: NexoSizes.gap),
+                NexoInlineError(title: error),
+              ],
+              const SizedBox(height: NexoSizes.blockGap),
+              NexoPrimaryButton(
+                label: creating
+                    ? l10n.householdSetupCreateAction
+                    : l10n.householdSetupJoinAction,
+                loading: _busy,
+                onPressed: _submit,
               ),
               const SizedBox(height: NexoSizes.gap),
               TextButton(

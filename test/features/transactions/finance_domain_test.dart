@@ -221,9 +221,11 @@ void main() {
       required String description,
       TransactionCategory? category,
       DateTime? day,
+      String account = 'a',
+      TransactionStatus status = TransactionStatus.posted,
     }) => Transaction(
       id: id,
-      accountId: 'a',
+      accountId: account,
       source: TransactionSource.manual,
       description: description,
       merchant: description.toLowerCase(),
@@ -233,7 +235,7 @@ void main() {
           ? TransactionDirection.incoming
           : TransactionDirection.outgoing,
       occurredOn: day ?? DateTime(2026, 11, 6),
-      status: TransactionStatus.posted,
+      status: status,
       category: category,
       classification: Classification.rule,
       note: '',
@@ -283,6 +285,90 @@ void main() {
       );
       expect(ids(const TransactionFilter(query: 'EXITO')), <String>['1']);
       expect(ids(const TransactionFilter(query: 'nomina')), <String>['2']);
+    });
+
+    test('por cuenta y por mes', () {
+      final List<Transaction> mixed = <Transaction>[
+        ...all,
+        tx(id: '4', income: false, description: 'Luz', account: 'b'),
+        tx(
+          id: '5',
+          income: false,
+          description: 'Gas',
+          day: DateTime(2026, 10, 20),
+        ),
+      ];
+      List<String> of(TransactionFilter f) => <String>[
+        for (final Transaction t in filterTransactions(mixed, filter: f)) t.id,
+      ];
+      expect(of(const TransactionFilter(accountId: 'b')), <String>['4']);
+      expect(of(TransactionFilter(month: DateTime(2026, 10))), <String>['5']);
+      expect(activeMonths(mixed, today: DateTime(2026, 12, 2)), <DateTime>[
+        DateTime(2026, 12),
+        DateTime(2026, 11),
+        DateTime(2026, 10),
+      ]);
+    });
+
+    test('lo que entró y salió en un mes cuenta solo lo confirmado', () {
+      final List<Transaction> month = <Transaction>[
+        ...all,
+        tx(
+          id: '6',
+          income: false,
+          description: 'Anulado',
+          status: TransactionStatus.reversed,
+        ),
+        tx(
+          id: '7',
+          income: false,
+          description: 'Otro mes',
+          day: DateTime(2026, 10, 1),
+        ),
+      ];
+      final ({Money income, Money expense}) flows = monthFlows(
+        month,
+        month: DateTime(2026, 11),
+      );
+      expect(flows.income, _pesos(1000));
+      expect(flows.expense, _pesos(2000));
+    });
+
+    test('lo gastado por categoría en un mes va de mayor a menor', () {
+      final List<CategorySpend> spend = monthCategorySpend(<Transaction>[
+        tx(
+          id: '1',
+          income: false,
+          description: 'A',
+          category: TransactionCategory.food,
+        ),
+        tx(
+          id: '2',
+          income: false,
+          description: 'B',
+          category: TransactionCategory.food,
+        ),
+        tx(id: '3', income: false, description: 'C'),
+        tx(id: '4', income: true, description: 'Nómina'),
+        tx(
+          id: '5',
+          income: false,
+          description: 'Otro mes',
+          category: TransactionCategory.transport,
+          day: DateTime(2026, 10, 3),
+        ),
+        tx(
+          id: '6',
+          income: false,
+          description: 'Anulado',
+          category: TransactionCategory.transport,
+          status: TransactionStatus.reversed,
+        ),
+      ], month: DateTime(2026, 11));
+      expect(spend, <CategorySpend>[
+        (category: TransactionCategory.food, amount: _pesos(2000)),
+        (category: TransactionCategory.otherExpense, amount: _pesos(1000)),
+      ]);
     });
 
     test('agrupa por día en el mismo orden', () {

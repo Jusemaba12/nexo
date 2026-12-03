@@ -1,13 +1,12 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/presentation/widgets/quick_transaction_sheet.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_figma_icon.dart';
 
 /// Las pestañas con la barra flotante: Inicio, Movimientos, Plan y Análisis
 /// con el «+» de registrar en el centro. Ajustes sigue siendo una rama, pero
@@ -26,8 +25,8 @@ class TabsShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    Widget feather(IconData icon) =>
-        Icon(icon, size: NexoSizes.featherIcon, color: colors.textPrimary);
+    Widget line(IconData icon) =>
+        Icon(icon, size: NexoSizes.lineIcon, color: colors.textPrimary);
     return Scaffold(
       extendBody: true,
       backgroundColor: Colors.transparent,
@@ -47,25 +46,25 @@ class TabsShell extends StatelessWidget {
               );
             },
             action: NexoNavigationAction(
-              icon: FeatherIcons.plus,
+              icon: LucideIcons.plus,
               label: l10n.homeAddTransaction,
               onPressed: () => showQuickTransactionSheet(context),
             ),
             items: <NexoNavigationItem>[
               NexoNavigationItem(
-                icon: const NexoFigmaIconView(icon: NexoFigmaIcon.navGrid),
+                icon: line(LucideIcons.house),
                 label: l10n.tabHome,
               ),
               NexoNavigationItem(
-                icon: const NexoFigmaIconView(icon: NexoFigmaIcon.navCards),
+                icon: line(LucideIcons.arrowRightLeft),
                 label: l10n.tabActivity,
               ),
               NexoNavigationItem(
-                icon: feather(FeatherIcons.target),
+                icon: line(LucideIcons.target),
                 label: l10n.tabPlan,
               ),
               NexoNavigationItem(
-                icon: const NexoFigmaIconView(icon: NexoFigmaIcon.navPie),
+                icon: line(LucideIcons.chartLine),
                 label: l10n.tabIntelligence,
               ),
             ],

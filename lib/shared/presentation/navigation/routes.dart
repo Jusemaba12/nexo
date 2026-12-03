@@ -29,7 +29,6 @@ import 'package:nexo/features/sources/presentation/screens/statement_import_scre
 import 'package:nexo/features/transactions/presentation/screens/account_form_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/activity_screen.dart';
 import 'package:nexo/features/transactions/presentation/screens/transaction_detail_screen.dart';
-import 'package:nexo/features/transactions/presentation/screens/transaction_form_screen.dart';
 import 'package:nexo/shared/presentation/navigation/tabs_shell.dart';
 
 part 'routes.g.dart';
@@ -120,7 +119,6 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
         TypedGoRoute<ActivityRoute>(
           path: '/activity',
           routes: <TypedRoute<RouteData>>[
-            TypedGoRoute<TransactionNewRoute>(path: 'new'),
             TypedGoRoute<BankReviewRoute>(path: 'review'),
             TypedGoRoute<TransactionDetailRoute>(path: ':id'),
           ],
@@ -245,17 +243,6 @@ class PinChangeRoute extends GoRouteData with $PinChangeRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ChangePinScreen();
-}
-
-/// Registrar un movimiento a mano, a pantalla completa.
-class TransactionNewRoute extends GoRouteData with $TransactionNewRoute {
-  const TransactionNewRoute();
-
-  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      const TransactionFormScreen();
 }
 
 class TransactionDetailRoute extends GoRouteData with $TransactionDetailRoute {

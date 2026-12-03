@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/goals/domain/entities/goal.dart';
 import 'package:nexo/features/goals/presentation/helpers/goal_helpers.dart';
 import 'package:nexo/features/goals/presentation/providers/goals/goals_provider.dart';
@@ -15,21 +15,18 @@ import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_summary_card.dart';
 
-/// Una meta con su avance, lo que falta y el aporte mensual para llegar a
-/// tiempo. [compact] es la versión de Inicio (sin botones).
-class GoalCard extends ConsumerWidget {
-  const GoalCard({
-    super.key,
-    required this.goal,
-    this.onTap,
-    this.compact = false,
-  });
+/// Una meta en la lista de Metas (NEXO 3): el icono en caja, lo que falta
+/// y para cuándo, lo ahorrado de la meta, la barra, el aporte mensual para
+/// llegar a tiempo y los enlaces para aportar o retirar.
+class GoalCard extends ConsumerWidget implements NexoIconLeading {
+  const GoalCard({super.key, required this.goal, this.onTap});
 
   final Goal goal;
   final VoidCallback? onTap;
-  final bool compact;
 
   Future<void> _move(
     BuildContext context,
@@ -82,78 +79,102 @@ class GoalCard extends ConsumerWidget {
             if (date != null)
               l10n.goalBy(DateFormat('MMM y', l10n.localeName).format(date)),
           ].join(' · ');
-    final Widget content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
+    final TextStyle small = NexoTypography.helper.copyWith(
+      color: colors.textSecondary,
+    );
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          NexoSizes.cardPadding,
+          NexoSizes.gap,
+          NexoSizes.cardPadding,
+          NexoSizes.small,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Icon(goalKindIcon(goal.kind), color: colors.textSecondary),
-            const SizedBox(width: NexoSizes.gap),
-            Expanded(
-              child: Text(
-                goal.name,
-                style: NexoTypography.listRow.copyWith(
-                  color: colors.textPrimary,
+            Row(
+              children: <Widget>[
+                NexoIconBox(
+                  icon: goalKindIcon(goal.kind),
+                  color: goal.isAchieved ? colors.success : null,
+                  background: goal.isAchieved
+                      ? colors.success.withValues(alpha: 0.14)
+                      : null,
                 ),
-              ),
+                const SizedBox(width: NexoSizes.gap),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        goal.name,
+                        style: NexoTypography.listRow.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        detail,
+                        style: small.copyWith(
+                          color: goal.isAchieved ? colors.success : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: NexoSizes.small),
+                Text(
+                  l10n.budgetSpentOf(money(goal.saved), money(goal.target)),
+                  style: small,
+                ),
+              ],
             ),
-            Text(
-              l10n.budgetSpentOf(money(goal.saved), money(goal.target)),
-              style: NexoTypography.label.copyWith(color: colors.textSecondary),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: NexoIconBox.size + NexoSizes.gap,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  const SizedBox(height: NexoSizes.small),
+                  Semantics(
+                    label: l10n.goalProgress((goal.progress * 100).round()),
+                    child: NexoProgressBar(
+                      value: goal.progress,
+                      color: colors.success,
+                      height: 4,
+                    ),
+                  ),
+                  if (monthly != null && !goal.isAchieved) ...<Widget>[
+                    const SizedBox(height: NexoSizes.small),
+                    Text(
+                      l10n.goalMonthly(money(monthly)),
+                      style: small.copyWith(color: colors.textPrimary),
+                    ),
+                  ],
+                  Wrap(
+                    spacing: NexoSizes.tight,
+                    children: <Widget>[
+                      NexoLinkButton(
+                        label: l10n.goalContribute,
+                        icon: LucideIcons.plus,
+                        onPressed: () => _move(context, ref, withdraw: false),
+                      ),
+                      if (goal.saved.isPositive)
+                        NexoLinkButton(
+                          label: l10n.goalWithdraw,
+                          onPressed: () => _move(context, ref, withdraw: true),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
-        const SizedBox(height: NexoSizes.gap / 2),
-        Semantics(
-          label: l10n.goalProgress((goal.progress * 100).round()),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(NexoSizes.radiusBar),
-            child: LinearProgressIndicator(
-              value: goal.progress,
-              minHeight: 8,
-              color: colors.success,
-              backgroundColor: colors.surfaceElevated,
-            ),
-          ),
-        ),
-        const SizedBox(height: NexoSizes.gap / 2),
-        Text(
-          detail,
-          style: NexoTypography.label.copyWith(
-            color: goal.isAchieved ? colors.success : colors.textSecondary,
-          ),
-        ),
-        if (monthly != null && !goal.isAchieved)
-          Text(
-            l10n.goalMonthly(money(monthly)),
-            style: NexoTypography.label.copyWith(color: colors.textPrimary),
-          ),
-        if (!compact)
-          Wrap(
-            spacing: NexoSizes.gap,
-            children: <Widget>[
-              TextButton.icon(
-                onPressed: () => _move(context, ref, withdraw: false),
-                icon: const Icon(FeatherIcons.plus, size: 18),
-                label: Text(l10n.goalContribute),
-              ),
-              if (goal.saved.isPositive)
-                TextButton(
-                  onPressed: () => _move(context, ref, withdraw: true),
-                  child: Text(l10n.goalWithdraw),
-                ),
-            ],
-          ),
-      ],
+      ),
     );
-    return compact
-        ? InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
-              child: content,
-            ),
-          )
-        : NexoCard(onTap: onTap, child: content);
   }
 }

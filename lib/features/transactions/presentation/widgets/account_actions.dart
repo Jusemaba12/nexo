@@ -1,6 +1,6 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
@@ -36,28 +36,28 @@ Future<void> showAccountActions(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        option(_AccountOption.edit, FeatherIcons.edit2, l10n.accountEdit),
+        option(_AccountOption.edit, LucideIcons.pencil, l10n.accountEdit),
         option(
           _AccountOption.balance,
-          FeatherIcons.refreshCw,
+          LucideIcons.refreshCw,
           account.isCreditCard ? l10n.debtUpdate : l10n.balanceUpdate,
         ),
         if (account.isCreditCard)
           option(
             _AccountOption.limit,
-            FeatherIcons.sliders,
+            LucideIcons.slidersVertical,
             l10n.creditLimitEdit,
           ),
-        option(_AccountOption.digits, FeatherIcons.hash, l10n.digitsEdit),
+        option(_AccountOption.digits, LucideIcons.hash, l10n.digitsEdit),
         if (!account.isCreditCard)
           option(
             _AccountOption.gmf,
-            FeatherIcons.percent,
+            LucideIcons.percent,
             account.gmfExempt ? l10n.gmfUnmarkExempt : l10n.gmfMarkExempt,
           ),
         option(
           _AccountOption.statement,
-          FeatherIcons.upload,
+          LucideIcons.upload,
           l10n.statementTitle,
         ),
       ],

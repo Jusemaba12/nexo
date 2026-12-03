@@ -8,9 +8,10 @@ import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_brand_mark.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
 /// Entrar con el correo: se envía un código y se escribe aquí. Cada miembro
 /// del hogar entra con su propio correo.
@@ -64,58 +65,56 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    NexoScreenHeader(
+                    const SizedBox(height: NexoSizes.blockGap),
+                    NexoEntryHeader(
                       title: l10n.signInTitle,
                       subtitle: sent
                           ? l10n.signInCodeSent(_email.text.trim())
                           : l10n.signInSubtitle,
                     ),
-                    const SizedBox(height: NexoSizes.blockGap * 1.5),
-                    NexoInput(
-                      label: l10n.signInEmail,
-                      controller: _email,
-                      enabled: !sent && !signIn.loading,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const <String>[AutofillHints.email],
-                      onSubmitted: (_) => _submit(),
-                      validator: (String? value) =>
-                          _emailPattern.hasMatch(value?.trim() ?? '')
-                          ? null
-                          : l10n.signInEmailInvalid,
-                    ),
-                    if (sent) ...<Widget>[
-                      const SizedBox(height: NexoSizes.gap * 1.5),
-                      NexoInput(
-                        label: l10n.signInCode,
-                        controller: _code,
-                        enabled: !signIn.loading,
-                        autofocus: true,
-                        keyboardType: TextInputType.number,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const <String>[
-                          AutofillHints.oneTimeCode,
-                        ],
-                        inputFormatters: <TextInputFormatter>[
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(_maxCode),
-                        ],
-                        onSubmitted: (_) => _submit(),
-                        validator: (String? value) {
-                          final int length = value?.trim().length ?? 0;
-                          return length >= _minCode && length <= _maxCode
+                    const SizedBox(height: 36),
+                    NexoGroupedList(
+                      children: <Widget>[
+                        NexoFormTextField(
+                          label: l10n.signInEmail,
+                          controller: _email,
+                          enabled: !sent && !signIn.loading,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.done,
+                          onSubmitted: (_) => _submit(),
+                          validator: (String? value) =>
+                              _emailPattern.hasMatch(value?.trim() ?? '')
                               ? null
-                              : l10n.signInCodeInvalid;
-                        },
-                      ),
-                    ],
+                              : l10n.signInEmailInvalid,
+                        ),
+                        if (sent)
+                          NexoFormTextField(
+                            label: l10n.signInCode,
+                            controller: _code,
+                            enabled: !signIn.loading,
+                            keyboardType: TextInputType.number,
+                            textInputAction: TextInputAction.done,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(_maxCode),
+                            ],
+                            onSubmitted: (_) => _submit(),
+                            validator: (String? value) {
+                              final int length = value?.trim().length ?? 0;
+                              return length >= _minCode && length <= _maxCode
+                                  ? null
+                                  : l10n.signInCodeInvalid;
+                            },
+                          ),
+                      ],
+                    ),
                     if (signIn.failed) ...<Widget>[
                       const SizedBox(height: NexoSizes.gap * 1.5),
                       Semantics(
                         liveRegion: true,
                         child: Text(
                           sent ? l10n.signInVerifyError : l10n.signInSendError,
-                          style: NexoTypography.listRow.copyWith(
+                          style: NexoTypography.helper.copyWith(
                             color: colors.error,
                           ),
                         ),

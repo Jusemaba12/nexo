@@ -1,6 +1,6 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/household/domain/failures/household_failures.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
@@ -31,23 +31,23 @@ String categoryLabel(AppLocalizations l10n, TransactionCategory category) =>
     };
 
 IconData categoryIcon(TransactionCategory? category) => switch (category) {
-  TransactionCategory.housing => FeatherIcons.home,
-  TransactionCategory.food => FeatherIcons.shoppingCart,
-  TransactionCategory.transport => FeatherIcons.truck,
-  TransactionCategory.utilities => FeatherIcons.zap,
-  TransactionCategory.health => FeatherIcons.heart,
-  TransactionCategory.education => FeatherIcons.bookOpen,
-  TransactionCategory.entertainment => FeatherIcons.film,
-  TransactionCategory.shopping => FeatherIcons.shoppingBag,
-  TransactionCategory.restaurants => FeatherIcons.coffee,
-  TransactionCategory.subscriptions => FeatherIcons.tv,
-  TransactionCategory.debt => FeatherIcons.creditCard,
-  TransactionCategory.savings => FeatherIcons.target,
-  TransactionCategory.investments => FeatherIcons.trendingUp,
-  TransactionCategory.otherExpense => FeatherIcons.moreHorizontal,
-  TransactionCategory.salary => FeatherIcons.briefcase,
-  TransactionCategory.otherIncome => FeatherIcons.creditCard,
-  null => FeatherIcons.helpCircle,
+  TransactionCategory.housing => LucideIcons.house,
+  TransactionCategory.food => LucideIcons.shoppingCart,
+  TransactionCategory.transport => LucideIcons.truck,
+  TransactionCategory.utilities => LucideIcons.zap,
+  TransactionCategory.health => LucideIcons.heart,
+  TransactionCategory.education => LucideIcons.bookOpen,
+  TransactionCategory.entertainment => LucideIcons.film,
+  TransactionCategory.shopping => LucideIcons.shoppingBag,
+  TransactionCategory.restaurants => LucideIcons.coffee,
+  TransactionCategory.subscriptions => LucideIcons.tv,
+  TransactionCategory.debt => LucideIcons.creditCard,
+  TransactionCategory.savings => LucideIcons.target,
+  TransactionCategory.investments => LucideIcons.trendingUp,
+  TransactionCategory.otherExpense => LucideIcons.ellipsis,
+  TransactionCategory.salary => LucideIcons.briefcase,
+  TransactionCategory.otherIncome => LucideIcons.creditCard,
+  null => LucideIcons.circleQuestionMark,
 };
 
 String accountKindLabel(AppLocalizations l10n, AccountKind kind) =>
@@ -85,9 +85,9 @@ String accountCategoryLabel(
     : accountCategoryName(l10n, account.category);
 
 IconData accountIcon(AccountKind kind) => switch (kind) {
-  AccountKind.creditCard => FeatherIcons.creditCard,
-  AccountKind.cash => FeatherIcons.dollarSign,
-  _ => FeatherIcons.pocket,
+  AccountKind.creditCard => LucideIcons.creditCard,
+  AccountKind.cash => LucideIcons.dollarSign,
+  _ => LucideIcons.wallet,
 };
 
 String sourceLabel(AppLocalizations l10n, TransactionSource source) =>
@@ -131,6 +131,9 @@ String financeFailureMessage(
   AccountNotFoundFailure() => l10n.financeErrorAccount,
   TransactionNotFoundFailure() => l10n.financeErrorTransaction,
   NotReversibleFailure() => l10n.financeErrorNotReversible,
+  NotEditableFailure() => l10n.financeErrorNotEditable,
+  ImportedLockedFailure() => l10n.financeErrorImportedLocked,
+  LinkedMovementFailure() => l10n.financeErrorLinkedMovement,
   NotHouseholdMemberFailure() => l10n.householdErrorNotMember,
   _ => failureMessage(l10n: l10n, failure: failure, fallback: l10n.saveError),
 };

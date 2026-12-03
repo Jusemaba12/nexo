@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/goals/application/use_cases/goals_use_case.dart';
 import 'package:nexo/features/goals/domain/entities/goal.dart';
 import 'package:nexo/features/goals/domain/services/goal_planning.dart';
@@ -22,11 +22,9 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
 /// Crear o editar una meta. Para el fondo de emergencias sugiere seis meses
 /// del gasto del mes pasado.
@@ -200,154 +198,121 @@ class _GoalFormScreenState extends ConsumerState<GoalFormScreen> {
         ? _emergencySuggestion
         : null;
     final DateTime? date = _date;
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            padding: const EdgeInsets.all(NexoSizes.gutter),
-            children: <Widget>[
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoScreenHeader(
-                title: editing == null ? l10n.goalNewTitle : l10n.goalEditTitle,
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              Wrap(
-                spacing: NexoSizes.gap,
-                runSpacing: NexoSizes.gap / 2,
-                children: <Widget>[
-                  for (final GoalKind k in GoalKind.values)
-                    ChoiceChip(
-                      avatar: Icon(goalKindIcon(k), size: 18),
-                      label: Text(goalKindLabel(l10n, k)),
-                      selected: _kind == k,
-                      onSelected: _busy ? null : (_) => _pickKind(k),
+    return NexoFormScaffold(
+      formKey: _form,
+      title: editing == null ? l10n.goalNewTitle : l10n.goalEditTitle,
+      submitLabel: l10n.goalSave,
+      loading: _busy,
+      error: _error,
+      onSubmit: _save,
+      children: <Widget>[
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            NexoAmountField(
+              label: l10n.goalTargetLabel,
+              controller: _target,
+              enabled: !_busy,
+              helper: suggestion == null
+                  ? null
+                  : l10n.goalEmergencySuggestion(
+                      formatMoney(
+                        money: suggestion,
+                        locale: l10n.localeName,
+                        showDecimals: false,
+                      ),
                     ),
-                ],
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoInput(
-                label: l10n.goalNameLabel,
-                controller: _name,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(GoalsUseCase.maxNameLength),
-                ],
-                validator: (String? value) =>
-                    (value ?? '').trim().isEmpty ? l10n.goalErrorName : null,
-              ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.goalTargetLabel,
-                hint: l10n.amountHint,
-                controller: _target,
-                enabled: !_busy,
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.done,
-                inputFormatters: <TextInputFormatter>[
-                  MoneyInputFormatter(locale: l10n.localeName),
-                ],
-                validator: (String? value) =>
-                    (parseMoneyInput(value ?? '')?.isPositive ?? false)
-                    ? null
-                    : l10n.financeErrorAmount,
-              ),
-              if (suggestion != null) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap),
-                Text(
-                  l10n.goalEmergencySuggestion(
-                    formatMoney(
-                      money: suggestion,
-                      locale: l10n.localeName,
-                      showDecimals: false,
-                    ),
-                  ),
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    onPressed: _busy
-                        ? null
-                        : () => setState(
-                            () => _target.text = moneyInputText(
-                              suggestion,
-                              locale: l10n.localeName,
-                            ),
+              validator: (String? value) =>
+                  (parseMoneyInput(value ?? '')?.isPositive ?? false)
+                  ? null
+                  : l10n.financeErrorAmount,
+            ),
+            if (suggestion != null)
+              Center(
+                child: NexoLinkButton(
+                  label: l10n.goalUseSuggestion,
+                  onPressed: _busy
+                      ? null
+                      : () => setState(
+                          () => _target.text = moneyInputText(
+                            suggestion,
+                            locale: l10n.localeName,
                           ),
-                    child: Text(l10n.goalUseSuggestion),
-                  ),
+                        ),
                 ),
-              ],
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoCard(
-                padding: EdgeInsets.zero,
-                child: ListTile(
-                  leading: const Icon(FeatherIcons.calendar),
-                  title: Text(l10n.goalDateLabel),
-                  subtitle: Text(
-                    date == null
-                        ? l10n.goalNoDate
-                        : dayLabel(l10n, day: date, today: _today),
-                  ),
+              ),
+          ],
+        ),
+        Wrap(
+          spacing: NexoSizes.small,
+          runSpacing: NexoSizes.small,
+          children: <Widget>[
+            for (final GoalKind k in GoalKind.values)
+              ChoiceChip(
+                avatar: Icon(goalKindIcon(k), size: 18),
+                label: Text(goalKindLabel(l10n, k)),
+                selected: _kind == k,
+                onSelected: _busy ? null : (_) => _pickKind(k),
+              ),
+          ],
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: NexoSizes.small,
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.goalNameLabel,
+                  controller: _name,
+                  enabled: !_busy,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(
+                      GoalsUseCase.maxNameLength,
+                    ),
+                  ],
+                  validator: (String? value) =>
+                      (value ?? '').trim().isEmpty ? l10n.goalErrorName : null,
+                ),
+                NexoFormValueRow(
+                  label: l10n.goalDateLabel,
+                  value: date == null
+                      ? l10n.goalNoDate
+                      : dayLabel(l10n, day: date, today: _today),
+                  placeholder: date == null,
+                  onTap: _busy ? null : _pickDate,
                   trailing: date == null
-                      ? const Icon(FeatherIcons.chevronRight)
+                      ? null
                       : IconButton(
                           tooltip: l10n.goalClearDate,
-                          icon: const Icon(FeatherIcons.x),
+                          icon: Icon(
+                            LucideIcons.x,
+                            size: NexoSizes.iconSmall,
+                            color: colors.textSecondary,
+                          ),
                           onPressed: _busy
                               ? null
                               : () => setState(() => _date = null),
                         ),
-                  onTap: _busy ? null : _pickDate,
-                ),
-              ),
-              const SizedBox(height: NexoSizes.gap),
-              Text(
-                l10n.goalVirtualHelp,
-                style: NexoTypography.label.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-              if (_error case final String error?) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  ),
                 ),
               ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoPrimaryButton(
-                label: l10n.goalSave,
-                loading: _busy,
-                onPressed: _save,
+            ),
+            Text(
+              l10n.goalVirtualHelp,
+              style: NexoTypography.helper.copyWith(
+                color: colors.textSecondary,
               ),
-              if (editing != null) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                NexoSecondaryButton(
-                  label: l10n.goalArchive,
-                  icon: FeatherIcons.archive,
-                  onPressed: _busy ? null : () => _archive(editing),
-                ),
-              ],
-            ],
-          ),
+            ),
+          ],
         ),
-      ),
+        if (editing != null)
+          NexoSecondaryButton(
+            label: l10n.goalArchive,
+            icon: LucideIcons.archive,
+            onPressed: _busy ? null : () => _archive(editing),
+          ),
+      ],
     );
   }
 }

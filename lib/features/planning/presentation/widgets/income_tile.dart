@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/obligations/domain/entities/obligation.dart';
 import 'package:nexo/features/obligations/presentation/helpers/obligation_helpers.dart';
 import 'package:nexo/features/planning/domain/entities/expected_income.dart';
@@ -70,7 +70,7 @@ class IncomeTile extends ConsumerWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(FeatherIcons.arrowDownLeft, color: colors.success),
+                Icon(LucideIcons.arrowDownLeft, color: colors.success),
                 const SizedBox(width: NexoSizes.gap * 1.5),
                 Expanded(
                   child: Column(
@@ -127,13 +127,13 @@ class IncomeTile extends ConsumerWidget {
                   ref,
                   transactionId: suggestion.transactionId,
                 ),
-                icon: const Icon(FeatherIcons.check, size: 18),
+                icon: const Icon(LucideIcons.check, size: 18),
                 label: Text(l10n.incomeConfirmSuggestion),
               ),
             ] else if (due)
               TextButton.icon(
                 onPressed: () => _receive(context, ref),
-                icon: const Icon(FeatherIcons.check, size: 18),
+                icon: const Icon(LucideIcons.check, size: 18),
                 label: Text(l10n.incomeMarkReceived),
               ),
           ],

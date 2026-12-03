@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 
-/// Tarjeta del sistema de diseño (ADR-020): la única superficie sobre el
+/// Tarjeta del sistema de diseño (ADR-021): la única superficie sobre el
 /// fondo, sin borde ni sombra y con radio de tarjeta. [elevated] se conserva
 /// por compatibilidad y ya no cambia el aspecto: toda la app usa una sola
 /// capa para que la jerarquía la marquen el tamaño y el texto.

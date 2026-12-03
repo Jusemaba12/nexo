@@ -1,7 +1,7 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/obligations/domain/entities/obligation.dart';
 import 'package:nexo/features/obligations/presentation/helpers/obligation_helpers.dart';
 import 'package:nexo/features/obligations/presentation/providers/obligations/obligations_provider.dart';
@@ -17,11 +17,12 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
 /// Una obligación con su próximo vencimiento. Si NEXO encontró un
 /// movimiento que parece el pago, pregunta; si no, permite confirmarlo a
 /// mano. Nada queda pagado sin que el hogar lo diga (§6.5).
-class ObligationTile extends ConsumerWidget {
+class ObligationTile extends ConsumerWidget implements NexoIconLeading {
   const ObligationTile({
     super.key,
     required this.obligation,
@@ -85,21 +86,26 @@ class ObligationTile extends ConsumerWidget {
     final ObligationSuggestion? suggestion = obligation.suggestion;
     String money(Money m) =>
         formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
+    final Color tone = statusColor(colors, status: status);
+    final bool alert = status != ObligationStatus.upcoming;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(NexoSizes.radiusList),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
+        padding: const EdgeInsets.symmetric(
+          horizontal: NexoSizes.cardPadding,
+          vertical: NexoSizes.gap,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(
-                  categoryIcon(obligation.category),
-                  color: colors.textSecondary,
+                NexoIconBox(
+                  icon: categoryIcon(obligation.category),
+                  color: alert ? tone : null,
+                  background: alert ? tone.withValues(alpha: 0.14) : null,
                 ),
-                const SizedBox(width: NexoSizes.gap * 1.5),
+                const SizedBox(width: NexoSizes.gap),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,18 +113,16 @@ class ObligationTile extends ConsumerWidget {
                       Text(
                         obligation.name,
                         style: NexoTypography.listRow.copyWith(
+                          fontWeight: FontWeight.w600,
                           color: colors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: NexoSizes.hairline),
                       Text(
                         <String>[
                           dueLabel(l10n, obligation: obligation, today: today),
                           frequencyLabel(l10n, obligation.frequency),
                         ].join(' · '),
-                        style: NexoTypography.label.copyWith(
-                          color: statusColor(colors, status: status),
-                        ),
+                        style: NexoTypography.helper.copyWith(color: tone),
                       ),
                     ],
                   ),
@@ -131,7 +135,7 @@ class ObligationTile extends ConsumerWidget {
               ],
             ),
             if (showActions && suggestion != null) ...<Widget>[
-              const SizedBox(height: NexoSizes.gap),
+              const SizedBox(height: NexoSizes.small),
               Text(
                 l10n.obligationSuggestion(
                   suggestion.description,
@@ -141,7 +145,7 @@ class ObligationTile extends ConsumerWidget {
                     l10n.localeName,
                   ).format(suggestion.occurredOn),
                 ),
-                style: NexoTypography.label.copyWith(
+                style: NexoTypography.helper.copyWith(
                   color: colors.textSecondary,
                 ),
               ),
@@ -154,7 +158,7 @@ class ObligationTile extends ConsumerWidget {
                       ref,
                       transactionId: suggestion.transactionId,
                     ),
-                    icon: const Icon(FeatherIcons.check, size: 18),
+                    icon: const Icon(LucideIcons.check, size: 18),
                     label: Text(l10n.obligationConfirmSuggestion),
                   ),
                   TextButton(
@@ -166,7 +170,7 @@ class ObligationTile extends ConsumerWidget {
             ] else if (showActions && status != ObligationStatus.upcoming)
               TextButton.icon(
                 onPressed: () => _pay(context, ref),
-                icon: const Icon(FeatherIcons.check, size: 18),
+                icon: const Icon(LucideIcons.check, size: 18),
                 label: Text(l10n.obligationMarkPaid),
               ),
           ],

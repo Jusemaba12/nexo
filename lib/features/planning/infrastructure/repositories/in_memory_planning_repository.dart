@@ -60,7 +60,7 @@ class InMemoryPlanningRepository implements PlanningRepository {
         accounts: accounts,
         obligations: obligations,
         incomes: incomes,
-        reserved: goals.fold(
+        goalsSaved: goals.fold(
           const Money.zero(currency: Currency.cop),
           (Money total, Goal g) => total + g.saved,
         ),

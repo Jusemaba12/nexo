@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/account/domain/failures/account_failures.dart';
 import 'package:nexo/features/account/presentation/providers/avatar/avatar_provider.dart';
 import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
@@ -18,12 +18,14 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/failure_message.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 
-/// Perfil: la foto y el nombre con los que los ve el hogar, el correo y la
-/// sesión. Se abre desde el encabezado del menú lateral o tocando la foto
-/// en Inicio.
+/// Perfil (NEXO 3): la foto con la que los ve el hogar y cómo cambiarla o
+/// quitarla, y la cuenta (nombre, correo y desvincular) en listas
+/// agrupadas. Se abre desde la tarjeta de perfil de Ajustes.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -81,7 +83,7 @@ class ProfileScreen extends ConsumerWidget {
     return NexoScaffold(
       header: NexoAppBar(
         leading: NexoHeaderButton(
-          icon: FeatherIcons.arrowLeft,
+          icon: LucideIcons.arrowLeft,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => context.pop(),
         ),
@@ -94,48 +96,49 @@ class ProfileScreen extends ConsumerWidget {
         ),
         Column(
           children: <Widget>[
-            const ProfilePhoto(size: _photoSize),
-            const SizedBox(height: NexoSizes.gap * 1.5),
+            const Center(
+              child: ClipOval(child: ProfilePhoto(size: _photoSize)),
+            ),
             if (avatar.hasError)
               Padding(
-                padding: const EdgeInsets.only(bottom: NexoSizes.gap),
+                padding: const EdgeInsets.only(top: NexoSizes.gap),
                 child: Text(
                   l10n.profilePhotoLoadError,
                   textAlign: TextAlign.center,
                   style: NexoTypography.label.copyWith(color: colors.error),
                 ),
               ),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: NexoSizes.gap,
-              runSpacing: NexoSizes.gap,
-              children: <Widget>[
-                FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                  onPressed: avatar.isLoading
-                      ? null
-                      : () => _change(context, ref),
-                  icon: const Icon(FeatherIcons.image),
-                  label: Text(
-                    hasPhoto ? l10n.profilePhotoChange : l10n.profilePhotoAdd,
-                  ),
-                ),
-                if (hasPhoto)
-                  TextButton.icon(
-                    onPressed: () => _remove(context, ref),
-                    icon: const Icon(FeatherIcons.trash2),
-                    label: Text(l10n.profilePhotoRemove),
-                  ),
-              ],
+          ],
+        ),
+        NexoGroupedList(
+          children: <Widget>[
+            NexoListRow(
+              icon: LucideIcons.image,
+              title: hasPhoto ? l10n.profilePhotoChange : l10n.profilePhotoAdd,
+              onTap: avatar.isLoading ? null : () => _change(context, ref),
             ),
+            if (hasPhoto)
+              NexoListRow(
+                title: l10n.profilePhotoRemove,
+                destructive: true,
+                showChevron: false,
+                onTap: () => _remove(context, ref),
+              ),
           ],
         ),
         if (hasAccount)
-          const AccountSettings()
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: NexoSizes.small,
+            children: <Widget>[
+              NexoSectionLabel(text: l10n.settingsAccount),
+              const AccountSettings(),
+            ],
+          )
         else
           Text(
             l10n.profileLocal,
-            style: NexoTypography.text.copyWith(color: colors.textSecondary),
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
           ),
       ],
     );

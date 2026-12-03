@@ -10,6 +10,7 @@ Cómo calcula NEXO cada cifra. Todo vive en funciones SQL (ADR-011) y cada regla
 - Sin hora exacta, cuenta si su fecha es posterior al día del saldo, o es del mismo día y se registró después.
 - Los movimientos de un extracto llevan mediodía como hora: así quedan antes de su saldo de cierre (fin del último día), que ya los incluye.
 - Las tarjetas de crédito tienen saldo negativo cuando se debe (ADR-012).
+- Cada movimiento afecta solo a su cuenta de origen (`account_id`). Editarlo (`edit_transaction`, ADR-022) lo corrige en su sitio: el saldo de la cuenta anterior y el de la nueva se recalculan solos.
 
 Prueba: `transactions_test.sql`, `bank_emails_test.sql`, `statement_import_test.sql`.
 
@@ -19,16 +20,23 @@ Prueba: `transactions_test.sql`, `bank_emails_test.sql`, `statement_import_test.
 - **En cuentas:** suma de los saldos de las cuentas que no son tarjeta.
 - **Deuda de tarjetas:** suma de lo que se debe en tarjetas (positivo).
 
+## Presupuesto mensual (ADR-022)
+
+Si el hogar tiene alguna cuenta activa de categoría «Presupuesto mensual» (`budget_scoped`), los presupuestos, el disponible y la proyección cuentan solo esas cuentas (varias se suman). Si no tiene ninguna, cuentan todas, como antes. Se usa la categoría de hoy (`in_budget`), así que reclasificar una cuenta o cambiar la cuenta de un movimiento recalcula también lo pasado. El mes del hogar («Entró», «Salió», por categoría y por cuenta) sigue sumando todas las cuentas, una vez cada movimiento.
+
+Prueba: `source_account_test.sql` y `test/features/transactions/source_account_test.dart`.
+
 ## Mes en curso
 
 - **Ingresos:** movimientos `income` del mes.
 - **Gastos:** `expense` menos `refund` del mes.
-- **Gasto por categoría:** igual, con la categoría del hogar si la puso (`category_spend`).
+- **Gasto por categoría:** igual, con la categoría del hogar si la puso. Para los presupuestos (`category_spend`), solo el del presupuesto mensual.
+- **Gasto por cuenta** (Análisis → «De dónde salió»): igual, agrupado por la cuenta de origen; suma el «Salió» del mes.
 - Las transferencias entre cuentas propias no son ingreso ni gasto. «Fue entre nuestras cuentas» convierte un ingreso o gasto en transferencia sin editar el original (lo anula).
 
 ## Presupuestos
 
-Límite vigente de un mes = última versión con `valid_from` anterior o igual a ese mes (ADR-015). Gastado = gasto del mes en esa categoría.
+Límite vigente de un mes = última versión con `valid_from` anterior o igual a ese mes (ADR-015). Gastado = gasto del mes en esa categoría desde las cuentas del presupuesto mensual.
 
 ## Pagos fijos y vencimientos
 
@@ -41,12 +49,13 @@ Ahorrado = suma de aportes menos retiros (virtuales, ADR-016). Aporte mensual ne
 ## Dinero disponible
 
 ```
-disponible = en cuentas − comprometido − reservado
+disponible = en el presupuesto mensual − comprometido − reservado
 ```
 
+- **En el presupuesto mensual:** saldo de las cuentas de presupuesto mensual que no son tarjeta (de todas si el hogar no separa el presupuesto).
 - **Horizonte:** hasta el día anterior al próximo ingreso esperado; si no hay ninguno o ya pasó, 30 días.
-- **Comprometido:** cada vencimiento de pago fijo hasta el horizonte (también los vencidos sin pagar y cada repetición de los semanales o quincenales), más su **4x1000** (0,4 %, redondeado al centavo). El 4x1000 no aplica si el pago sale de una tarjeta o de una cuenta marcada como exenta; sin cuenta conocida se asume que aplica.
-- **Reservado:** lo ahorrado en metas más los montos libres reservados en un reparto y no usados.
+- **Comprometido:** cada vencimiento de pago fijo que sale del presupuesto (o sin cuenta elegida) hasta el horizonte (también los vencidos sin pagar y cada repetición de los semanales o quincenales), más su **4x1000** (0,4 %, redondeado al centavo). El 4x1000 no aplica si el pago sale de una tarjeta o de una cuenta marcada como exenta; sin cuenta conocida se asume que aplica.
+- **Reservado:** lo ahorrado en metas que no alcanza a cubrir el saldo positivo de las demás cuentas (Ahorros y otras), más los montos libres reservados en un reparto y no usados.
 - La deuda de las tarjetas no se resta aparte: entra por su pago fijo («Cuota de la tarjeta»). Restarla también la contaría dos veces.
 
 Prueba: `available_money_test.sql` y la misma tabla de casos en `test/features/planning/planning_test.dart`.
@@ -63,7 +72,7 @@ Se proyecta día a día un año desde hoy (hoy incluido):
 saldo(día) = saldo(día anterior) + ingresos esperados del día − pagos fijos del día (con 4x1000) − gasto variable diario
 ```
 
-- **Saldo de partida:** el de las cuentas que no son tarjeta.
+- **Saldo de partida:** el del disponible (presupuesto mensual, sin tarjetas). Los pagos fijos y el gasto variable son también solo los del presupuesto.
 - **Programado:** cada vencimiento de pago fijo. Un vencimiento pasado sin pagar cuenta hoy.
 - **Esperado:** cada fecha de un ingreso esperado desde hoy. Uno que ya pasó sin llegar no se cuenta.
 - **Estimado (gasto variable diario):** gastos menos devoluciones de los últimos 90 días que no pagaron una obligación, entre los días de historia. Con menos de 30 días de historia se usa la suma de los presupuestos ÷ 30; sin presupuestos, lo gastado en esos días repartido en 30 (como gasto del mes); sin nada, cero.

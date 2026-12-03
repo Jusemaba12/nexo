@@ -1,10 +1,9 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/sources/presentation/widgets/bank_email_widgets.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
-import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/domain/services/transaction_filter.dart';
@@ -12,9 +11,8 @@ import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.
 import 'package:nexo/features/transactions/presentation/providers/activity_filter/activity_filter_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
-import 'package:nexo/features/transactions/presentation/widgets/category_sheet.dart';
 import 'package:nexo/features/transactions/presentation/widgets/quick_transaction_sheet.dart';
-import 'package:nexo/features/transactions/presentation/widgets/transaction_tile.dart';
+import 'package:nexo/features/transactions/presentation/widgets/transaction_row.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -25,36 +23,54 @@ import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/nexo_tab_header.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_choice_pill.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_empty_state.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_month_picker.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_pill.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_scaffold.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_section_label.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
-/// Movimientos (NEXO 2.0): búsqueda siempre a mano, filtros en píldoras
-/// (todos, gastos, ingresos y, con un tipo elegido, la categoría), lo que
-/// entró y salió en el mes, y los movimientos por día con el total de cada
-/// día. Se registra con el «+» de la barra.
+/// Movimientos (NEXO 3): el mes a la derecha del título, la búsqueda, los
+/// filtros en píldoras (todos, gastos, ingresos, la categoría con un tipo
+/// elegido y la cuenta), lo que entró y salió en el mes, el aviso de los
+/// correos del banco por confirmar y los movimientos por día en listas
+/// agrupadas con el total de cada día. Se registra con el «+» de la barra.
 class ActivityScreen extends ConsumerWidget {
   const ActivityScreen({super.key});
 
-  Future<void> _pickCategory(
-    BuildContext context,
-    WidgetRef ref, {
-    required TransactionFilter filter,
-  }) async {
-    final TransactionCategory? picked = await showCategorySheet(
-      context: context,
-      income: filter.kind == TransactionKindFilter.income,
-      selected: filter.category,
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
+    final AsyncValue<FinanceState> finance = ref.watch(
+      financeControllerProvider,
     );
-    if (picked != null) {
-      ref
-          .read(activityFilterControllerProvider.notifier)
-          .set(filter.copyWith(category: () => picked));
-    }
+    final Future<void> Function() refresh = ref
+        .read(financeControllerProvider.notifier)
+        .refresh;
+    return switch (finance) {
+      AsyncValue<FinanceState>(:final FinanceState value?) => _ActivityContent(
+        finance: value,
+      ),
+      AsyncError<FinanceState>() => NexoScaffold(
+        onRefresh: refresh,
+        header: NexoTabHeader(title: l10n.tabActivity),
+        fill: NexoErrorView(onRetry: refresh),
+      ),
+      _ => NexoScaffold(
+        onRefresh: refresh,
+        header: NexoTabHeader(title: l10n.tabActivity),
+        fill: const NexoLoadingView(),
+      ),
+    };
   }
+}
+
+class _ActivityContent extends ConsumerWidget {
+  const _ActivityContent({required this.finance});
+
+  final FinanceState finance;
 
   /// La categoría elegida sigue valiendo con el tipo [kind].
   static bool _keepsCategory(
@@ -68,85 +84,60 @@ class ActivityScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final AsyncValue<FinanceState> finance = ref.watch(
-      financeControllerProvider,
-    );
-    final TransactionFilter filter = ref.watch(
+    final NexoColors colors = context.colors;
+    final Future<void> Function() refresh = ref
+        .read(financeControllerProvider.notifier)
+        .refresh;
+    final DateTime today = finance.snapshot.today;
+    final DateTime currentMonth = DateTime(today.year, today.month);
+    final TransactionFilter stored = ref.watch(
       activityFilterControllerProvider,
     );
-    final Future<void> Function() refresh = ref
-        .read(financeControllerProvider.notifier)
-        .refresh;
-    final Widget header = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        NexoTabHeader(title: l10n.tabActivity),
-        const BankReviewBanner(),
-      ],
-    );
-    return switch (finance) {
-      AsyncValue<FinanceState>(:final FinanceState value?) => _content(
-        context,
-        ref,
-        header: header,
-        finance: value,
-        filter: filter,
-      ),
-      AsyncError<FinanceState>() => NexoScaffold(
-        onRefresh: refresh,
-        header: header,
-        fill: NexoErrorView(
-          onRetry: () => ref.read(financeControllerProvider.notifier).refresh(),
-        ),
-      ),
-      _ => NexoScaffold(
-        onRefresh: refresh,
-        header: header,
-        fill: const NexoLoadingView(),
-      ),
-    };
-  }
-
-  Widget _content(
-    BuildContext context,
-    WidgetRef ref, {
-    required Widget header,
-    required FinanceState finance,
-    required TransactionFilter filter,
-  }) {
-    final AppLocalizations l10n = context.l10n;
-    final Future<void> Function() refresh = ref
-        .read(financeControllerProvider.notifier)
-        .refresh;
-    final Map<String, FinancialAccount> accounts = accountsById(
-      finance.snapshot.accounts,
-    );
-    if (finance.transactions.isEmpty) {
-      return NexoScaffold(
-        onRefresh: refresh,
-        header: header,
-        fill: NexoEmptyState(
-          icon: FeatherIcons.fileText,
-          title: l10n.activityEmptyTitle,
-          message: l10n.activityEmptyMessage,
-          action: NexoPrimaryButton(
-            label: l10n.transactionAdd,
-            icon: FeatherIcons.plus,
-            onPressed: () => showQuickTransactionSheet(context),
-          ),
-        ),
-      );
-    }
+    final TransactionFilter filter = stored.month == null
+        ? stored.copyWith(month: currentMonth)
+        : stored;
+    final DateTime month = filter.month!;
     final ActivityFilterController filters = ref.read(
       activityFilterControllerProvider.notifier,
     );
-    final List<Transaction> shown = filterTransactions(
-      finance.transactions,
-      filter: filter,
+    final List<FinancialAccount> accountList = finance.snapshot.accounts;
+    final Map<String, FinancialAccount> accounts = accountsById(accountList);
+    final String monthName = DateFormat('MMMM', l10n.localeName).format(month);
+    final Widget header = NexoTabHeader(
+      title: l10n.tabActivity,
+      action: NexoMonthButton(
+        month: month,
+        onTap: () => _pickMonth(context, filters, filter: filter),
+      ),
     );
+
+    if (finance.transactions.isEmpty) {
+      return NexoScaffold(
+        onRefresh: refresh,
+        header: NexoTabHeader(title: l10n.tabActivity),
+        // Los correos del banco se revisan aunque aún no haya movimientos.
+        children: <Widget>[
+          const BankReviewBanner(),
+          NexoEmptyState(
+            icon: LucideIcons.fileText,
+            title: l10n.activityEmptyTitle,
+            message: l10n.activityEmptyMessage,
+            actionLabel: l10n.transactionAdd,
+            actionIcon: LucideIcons.plus,
+            onAction: () => showQuickTransactionSheet(context),
+          ),
+        ],
+      );
+    }
+
     final List<({DateTime day, List<Transaction> items})> days = groupByDay(
-      shown,
+      filterTransactions(finance.transactions, filter: filter),
     );
+    final ({Money income, Money expense}) flows = monthFlows(
+      finance.transactions,
+      month: month,
+    );
+    final FinancialAccount? account = accounts[filter.accountId];
     return NexoScaffold(
       onRefresh: refresh,
       header: header,
@@ -154,127 +145,282 @@ class ActivityScreen extends ConsumerWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            TextField(
+            _SearchField(
+              initial: filter.query,
+              hint: l10n.activitySearchHint,
               onChanged: (String query) =>
                   filters.set(filter.copyWith(query: query)),
-              textInputAction: TextInputAction.search,
-              decoration: InputDecoration(
-                hintText: l10n.activitySearchHint,
-                prefixIcon: const Icon(FeatherIcons.search),
-              ),
             ),
-            const SizedBox(height: NexoSizes.gap),
-            NexoChoiceRow(
-              children: <Widget>[
-                for (final (TransactionKindFilter kind, String label)
-                    in <(TransactionKindFilter, String)>[
-                      (TransactionKindFilter.all, l10n.filterAll),
-                      (TransactionKindFilter.expense, l10n.filterExpense),
-                      (TransactionKindFilter.income, l10n.filterIncome),
-                    ])
-                  NexoChoicePill(
-                    label: label,
-                    selected: filter.kind == kind,
-                    // La categoría elegida puede no ser de este tipo.
-                    onTap: () => filters.set(
-                      filter.copyWith(
-                        kind: kind,
-                        category: _keepsCategory(filter, kind: kind)
-                            ? null
-                            : () => null,
+            const SizedBox(height: NexoSizes.small),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              clipBehavior: Clip.none,
+              child: Row(
+                spacing: NexoSizes.small,
+                children: <Widget>[
+                  for (final (TransactionKindFilter kind, String label)
+                      in <(TransactionKindFilter, String)>[
+                        (TransactionKindFilter.all, l10n.filterAll),
+                        (TransactionKindFilter.expense, l10n.filterExpense),
+                        (TransactionKindFilter.income, l10n.filterIncome),
+                      ])
+                    NexoPill(
+                      label: label,
+                      selected: filter.kind == kind,
+                      // La categoría elegida puede no ser de este tipo.
+                      onTap: () => filters.set(
+                        filter.copyWith(
+                          kind: kind,
+                          category: _keepsCategory(filter, kind: kind)
+                              ? null
+                              : () => null,
+                        ),
                       ),
                     ),
-                  ),
-                if (filter.kind != TransactionKindFilter.all)
-                  NexoChoicePill(
-                    label: filter.category == null
-                        ? l10n.filterCategory
-                        : categoryLabel(l10n, filter.category!),
-                    icon: categoryIcon(filter.category),
-                    trailingIcon: filter.category == null
-                        ? FeatherIcons.chevronDown
-                        : null,
-                    selected: filter.category != null,
-                    onTap: () => _pickCategory(context, ref, filter: filter),
-                    clearTooltip: MaterialLocalizations.of(context)
-                        .deleteButtonTooltip,
-                    onClear: filter.category == null
-                        ? null
-                        : () => filters.set(
-                            filter.copyWith(category: () => null),
-                          ),
-                  ),
-              ],
+                  if (filter.kind != TransactionKindFilter.all)
+                    NexoPill(
+                      label: filter.category == null
+                          ? l10n.filterCategory
+                          : categoryLabel(l10n, filter.category!),
+                      trailingIcon: LucideIcons.chevronDown,
+                      selected: filter.category != null,
+                      onTap: () =>
+                          _pickCategory(context, filters, filter: filter),
+                    ),
+                  if (accountList.length > 1)
+                    NexoPill(
+                      label: account?.name ?? l10n.filterAccount,
+                      trailingIcon: LucideIcons.chevronDown,
+                      selected: account != null,
+                      onTap: () => _pickAccount(
+                        context,
+                        filters,
+                        filter: filter,
+                        accounts: accountList,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ],
         ),
-        _MonthSummary(snapshot: finance.snapshot),
-        if (days.isEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: NexoSizes.blockGap),
-            child: NexoEmptyState(
-              icon: FeatherIcons.search,
-              title: l10n.activityNoResultsTitle,
-              message: l10n.activityNoResultsMessage,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: NexoSizes.gap,
+          children: <Widget>[
+            _MonthFlows(
+              inLabel: l10n.activityMonthIn(monthName),
+              outLabel: l10n.activityMonthOut(monthName),
+              income: flows.income,
+              expense: flows.expense,
             ),
+            const BankReviewBanner(),
+          ],
+        ),
+        if (days.isEmpty)
+          NexoEmptyState(
+            icon: LucideIcons.search,
+            title: l10n.activityNoResultsTitle,
+            message: l10n.activityNoResultsMessage,
           ),
         for (final ({DateTime day, List<Transaction> items}) group in days)
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              _DayHeader(
-                label: dayLabel(
-                  l10n,
-                  day: group.day,
-                  today: finance.snapshot.today,
-                ),
+              _DayLabel(
+                label: dayLabel(l10n, day: group.day, today: today),
                 net: dayNet(group.items),
+                positive: colors.success,
               ),
-              const SizedBox(height: NexoSizes.gap),
-              NexoCard(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: NexoSizes.cardPadding,
-                  vertical: NexoSizes.gap / 2,
-                ),
-                child: Column(
-                  children: <Widget>[
-                    for (final Transaction t in group.items)
-                      TransactionTile(
-                        transaction: t,
-                        account: accounts[t.accountId],
-                        onTap: () =>
-                            TransactionDetailRoute(id: t.id).push(context),
-                      ),
-                  ],
-                ),
+              const SizedBox(height: NexoSizes.small),
+              NexoGroupedList(
+                children: <Widget>[
+                  for (final Transaction t in group.items)
+                    TransactionRow(
+                      transaction: t,
+                      account: accounts[t.accountId],
+                      onTap: () =>
+                          TransactionDetailRoute(id: t.id).push(context),
+                    ),
+                ],
               ),
             ],
           ),
       ],
     );
   }
+
+  Future<void> _pickMonth(
+    BuildContext context,
+    ActivityFilterController filters, {
+    required TransactionFilter filter,
+  }) async {
+    final DateTime? picked = await showNexoMonthPicker(
+      context,
+      months: activeMonths(finance.transactions, today: finance.snapshot.today),
+      selected: filter.month!,
+    );
+    if (picked != null) filters.set(filter.copyWith(month: picked));
+  }
+
+  Future<void> _pickCategory(
+    BuildContext context,
+    ActivityFilterController filters, {
+    required TransactionFilter filter,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ({TransactionCategory? value})? picked =
+        await showNexoBottomSheet<({TransactionCategory? value})>(
+          context: context,
+          title: l10n.categoryChoose,
+          child: Builder(
+            builder: (BuildContext context) => NexoGroupedList(
+              children: <Widget>[
+                for (final TransactionCategory? c in <TransactionCategory?>[
+                  null,
+                  ...TransactionCategory.forIncome(
+                    income: filter.kind == TransactionKindFilter.income,
+                  ),
+                ])
+                  NexoListRow(
+                    title: c == null
+                        ? l10n.filterAllCategories
+                        : categoryLabel(l10n, c),
+                    icon: c == null ? LucideIcons.layoutGrid : categoryIcon(c),
+                    showChevron: false,
+                    trailing: c == filter.category
+                        ? const NexoCheckMark()
+                        : null,
+                    onTap: () => Navigator.of(context).pop((value: c)),
+                  ),
+              ],
+            ),
+          ),
+        );
+    if (picked != null) {
+      filters.set(filter.copyWith(category: () => picked.value));
+    }
+  }
+
+  Future<void> _pickAccount(
+    BuildContext context,
+    ActivityFilterController filters, {
+    required TransactionFilter filter,
+    required List<FinancialAccount> accounts,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ({String? value})? picked =
+        await showNexoBottomSheet<({String? value})>(
+          context: context,
+          title: l10n.quickChooseAccount,
+          child: Builder(
+            builder: (BuildContext context) => NexoGroupedList(
+              children: <Widget>[
+                for (final FinancialAccount? a in <FinancialAccount?>[
+                  null,
+                  ...accounts,
+                ])
+                  NexoListRow(
+                    title: a?.name ?? l10n.filterAllAccounts,
+                    subtitle: a == null ? null : accountKindLabel(l10n, a.kind),
+                    icon: a == null
+                        ? LucideIcons.layoutGrid
+                        : accountIcon(a.kind),
+                    showChevron: false,
+                    trailing: a?.id == filter.accountId
+                        ? const NexoCheckMark()
+                        : null,
+                    onTap: () => Navigator.of(context).pop((value: a?.id)),
+                  ),
+              ],
+            ),
+          ),
+        );
+    if (picked != null) {
+      filters.set(filter.copyWith(accountId: () => picked.value));
+    }
+  }
 }
 
-/// Lo que entró y salió en el mes, en dos tarjetas.
-class _MonthSummary extends StatelessWidget {
-  const _MonthSummary({required this.snapshot});
+/// Búsqueda sobre la superficie, con la lupa a la izquierda.
+class _SearchField extends StatefulWidget {
+  const _SearchField({
+    required this.initial,
+    required this.hint,
+    required this.onChanged,
+  });
 
-  final FinancialSnapshot snapshot;
+  final String initial;
+  final String hint;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_SearchField> createState() => _SearchFieldState();
+}
+
+class _SearchFieldState extends State<_SearchField> {
+  late final TextEditingController _text = TextEditingController(
+    text: widget.initial,
+  );
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    final String month = DateFormat(
-      'MMMM',
-      l10n.localeName,
-    ).format(snapshot.monthStart);
-    Widget box(String label, Money amount, {Color? color}) => Expanded(
-      child: NexoCard(
-        padding: const EdgeInsets.symmetric(
-          horizontal: NexoSizes.cardPadding * 0.8,
-          vertical: NexoSizes.gap * 1.2,
+    final OutlineInputBorder border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(NexoSizes.radiusList),
+      borderSide: BorderSide.none,
+    );
+    return TextField(
+      controller: _text,
+      onChanged: widget.onChanged,
+      textInputAction: TextInputAction.search,
+      style: NexoTypography.text.copyWith(color: colors.textPrimary),
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        isDense: true,
+        fillColor: colors.surface,
+        contentPadding: const EdgeInsets.symmetric(vertical: 12),
+        prefixIcon: Icon(
+          LucideIcons.search,
+          size: 18,
+          color: colors.textSecondary,
         ),
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border,
+      ),
+    );
+  }
+}
+
+/// Lo que entró y salió en el mes, en una franja partida.
+class _MonthFlows extends StatelessWidget {
+  const _MonthFlows({
+    required this.inLabel,
+    required this.outLabel,
+    required this.income,
+    required this.expense,
+  });
+
+  final String inLabel;
+  final String outLabel;
+  final Money income;
+  final Money expense;
+
+  static const double _radius = 18;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    Widget half(String label, Money amount, {Color? color}) => Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: NexoSizes.cardPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -282,15 +428,18 @@ class _MonthSummary extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: NexoTypography.label.copyWith(color: colors.textSecondary),
+              style: NexoTypography.label.copyWith(
+                fontWeight: FontWeight.w400,
+                color: colors.textSecondary,
+              ),
             ),
-            const SizedBox(height: NexoSizes.tight),
+            const SizedBox(height: 2),
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: NexoAmount(
                 money: amount,
-                size: NexoAmountSize.list,
+                size: NexoAmountSize.tile,
                 showDecimals: false,
                 color: color,
               ),
@@ -299,53 +448,49 @@ class _MonthSummary extends StatelessWidget {
         ),
       ),
     );
-    return Row(
-      children: <Widget>[
-        box(
-          l10n.activityMonthIn(month),
-          snapshot.income,
-          color: colors.success,
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: NexoSizes.gap),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(_radius),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            half(inLabel, income, color: colors.success),
+            VerticalDivider(width: 1, thickness: 1, color: colors.divider),
+            half(outLabel, expense),
+          ],
         ),
-        const SizedBox(width: NexoSizes.gap),
-        box(l10n.activityMonthOut(month), snapshot.expense),
-      ],
+      ),
     );
   }
 }
 
-/// El día y su total (lo que entró menos lo que salió).
-class _DayHeader extends StatelessWidget {
-  const _DayHeader({required this.label, required this.net});
+/// El día y su total (lo que entró menos lo que salió), sobre su lista.
+class _DayLabel extends StatelessWidget {
+  const _DayLabel({
+    required this.label,
+    required this.net,
+    required this.positive,
+  });
 
   final String label;
   final Money net;
+  final Color positive;
 
   @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
-    final TextStyle style = NexoTypography.label.copyWith(
-      color: colors.textSecondary,
-    );
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: NexoSizes.tight),
-      child: Row(
-        children: <Widget>[
-          Expanded(child: Text(label, style: style)),
-          if (!net.isZero)
-            Text(
-              formatMoney(
-                money: net,
-                locale: l10n.localeName,
-                signed: true,
-                showDecimals: false,
-              ),
-              style: style.copyWith(
-                color: net.isPositive ? colors.success : colors.textSecondary,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NexoSectionLabel(
+    text: label,
+    trailing: net.isZero
+        ? null
+        : formatMoney(
+            money: net,
+            locale: context.l10n.localeName,
+            signed: true,
+            showDecimals: false,
+          ),
+    trailingColor: net.isPositive ? positive : null,
+  );
 }

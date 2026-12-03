@@ -8,7 +8,7 @@ import 'package:nexo/features/auth/infrastructure/services/in_memory_biometric_a
 import '../../helpers/app_harness.dart';
 
 const String _home = 'Su resumen financiero';
-const String _locked = 'NEXO está bloqueado';
+const String _locked = 'Hola de nuevo';
 
 late DateTime _now;
 

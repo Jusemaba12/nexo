@@ -38,8 +38,12 @@ void main() {
         decimals.style!.fontSize,
         NexoTypography.amount.fontSize! * NexoTypography.decimalsScale,
       );
-      // La cifra principal va en Poppins, como el «Balance» del Figma.
-      expect(root.style!.fontFamily, NexoTypography.display);
+      // La cifra va en Inter con dígitos tabulares.
+      expect(root.style!.fontFamily, NexoTypography.family);
+      expect(
+        root.style!.fontFeatures,
+        contains(const FontFeature.tabularFigures()),
+      );
     });
 
     testWidgets(
@@ -129,18 +133,21 @@ void main() {
   testWidgets('el estado vacío muestra título, mensaje y acción', (
     WidgetTester tester,
   ) async {
+    int created = 0;
     await pumpNexo(
       tester,
       child: NexoEmptyState(
         icon: Icons.flag_rounded,
         title: 'Sin metas',
         message: 'Creen la primera',
-        action: NexoSecondaryButton(label: 'Crear', onPressed: () {}),
+        actionLabel: 'Crear',
+        onAction: () => created++,
       ),
     );
     expect(find.text('Sin metas'), findsOneWidget);
     expect(find.text('Creen la primera'), findsOneWidget);
-    expect(find.text('Crear'), findsOneWidget);
+    await tester.tap(find.text('Crear'));
+    expect(created, 1);
   });
 
   testWidgets('la vista de error reintenta con su texto por defecto', (
@@ -156,6 +163,8 @@ void main() {
   testWidgets('la vista de carga se anuncia', (WidgetTester tester) async {
     await pumpNexo(tester, child: const NexoLoadingView());
     expect(find.bySemanticsLabel('Cargando'), findsOneWidget);
+    // El esqueleto, nunca una rueda en el centro.
+    expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 
   testWidgets('el campo valida al escribir', (WidgetTester tester) async {

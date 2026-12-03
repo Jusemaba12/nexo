@@ -175,7 +175,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Análisis'));
     await tester.pumpAndSettle();
     // Análisis muestra la proyección a 30 días; tocarla abre la completa.
-    expect(find.textContaining('Punto más bajo'), findsOneWidget);
+    expect(find.textContaining('quedarían en'), findsOneWidget);
     await tester.tap(find.text('Próximos 30 días'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Punto más bajo'), findsOneWidget);
@@ -202,6 +202,8 @@ void main() {
           )
           .first,
     );
+    await tester.ensureVisible(find.text('12 meses'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('12 meses'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Capacidad de ahorro'), findsOneWidget);
@@ -209,8 +211,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // El simulador va después de la proyección en Análisis.
-    await scrollTo(tester, 'Simulador de compras');
-    await tester.tap(find.text('Simulador de compras'));
+    await scrollTo(tester, '¿Nos alcanza?');
+    await tester.tap(find.text('¿Nos alcanza?'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.widgetWithText(TextFormField, '¿Qué quieren comprar?'),

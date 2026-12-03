@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
 import 'package:nexo/features/household/application/use_cases/invite_member_use_case.dart';
 import 'package:nexo/features/household/domain/entities/household.dart';
@@ -22,10 +22,12 @@ import 'package:nexo/shared/presentation/extensions/build_context_extension.dart
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
-/// Ajustes → Hogar: nombre (se puede cambiar), miembros y, si cabe alguien
-/// más, invitarlo.
+/// Ajustes → Hogar (NEXO 3), en lista agrupada: el nombre con cuántos son
+/// (tocarlo lo cambia), cada miembro con su papel y, si cabe alguien más,
+/// «Invitar a su pareja».
 class HouseholdSettings extends ConsumerWidget {
   const HouseholdSettings({super.key});
 
@@ -98,45 +100,28 @@ class HouseholdSettings extends ConsumerWidget {
     final bool canInvite =
         ref.watch(inviteMemberUseCaseProvider).isAvailable &&
         household.members.length < _memberLimit;
-    return NexoCard(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: <Widget>[
-          ListTile(
-            contentPadding: NexoSizes.tilePadding,
-            leading: const Icon(FeatherIcons.grid),
-            title: Text(household.name),
-            subtitle: Text(
-              l10n.householdMembersCount(household.members.length),
-            ),
-            trailing: Icon(
-              FeatherIcons.edit2,
-              semanticLabel: l10n.householdRenameTitle,
-            ),
-            onTap: () => _rename(context, ref, current: household.name),
+    return NexoGroupedList(
+      children: <Widget>[
+        // Tocar el nombre lo cambia.
+        NexoListRow(
+          title: household.name,
+          value: l10n.householdMembersCount(household.members.length),
+          onTap: () => _rename(context, ref, current: household.name),
+        ),
+        for (final HouseholdMember member in household.members)
+          NexoListRow(
+            title: _memberName(l10n, member: member, me: me),
+            value: member.role == HouseholdRole.owner
+                ? l10n.householdRoleOwner
+                : l10n.householdRoleMember,
           ),
-          for (final HouseholdMember member in household.members)
-            ListTile(
-              contentPadding: NexoSizes.tilePadding,
-              leading: const Icon(FeatherIcons.user),
-              title: Text(_memberName(l10n, member: member, me: me)),
-              subtitle: Text(
-                member.role == HouseholdRole.owner
-                    ? l10n.householdRoleOwner
-                    : l10n.householdRoleMember,
-              ),
-            ),
-          if (canInvite)
-            ListTile(
-              contentPadding: NexoSizes.tilePadding,
-              leading: const Icon(FeatherIcons.userPlus),
-              title: Text(l10n.householdInvite),
-              subtitle: Text(l10n.householdInviteHelp),
-              trailing: const Icon(FeatherIcons.chevronRight),
-              onTap: () => _invite(context, ref),
-            ),
-        ],
-      ),
+        if (canInvite)
+          NexoListRow(
+            title: l10n.householdInvite,
+            subtitle: l10n.householdInviteHelp,
+            onTap: () => _invite(context, ref),
+          ),
+      ],
     );
   }
 
@@ -198,7 +183,7 @@ class _InvitationSheet extends StatelessWidget {
         const SizedBox(height: NexoSizes.blockGap),
         NexoPrimaryButton(
           label: l10n.householdInviteCopy,
-          icon: FeatherIcons.copy,
+          icon: LucideIcons.copy,
           onPressed: () async {
             final ScaffoldMessengerState messenger = ScaffoldMessenger.of(
               context,

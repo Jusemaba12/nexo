@@ -1,6 +1,4 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,10 +15,8 @@ import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_screen_header.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_form.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Añadir una cuenta del hogar con lo que tiene hoy, o editar una
@@ -50,6 +46,9 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   AccountCategory _category = AccountCategory.monthlyBudget;
   bool _busy = false;
   bool _loaded = false;
+
+  /// «Más detalles» desplegado.
+  bool _details = false;
   String? _error;
 
   bool get _card => _kind == AccountKind.creditCard;
@@ -87,7 +86,11 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
   }
 
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
+    if (!_form.currentState!.validate()) {
+      // Si el error está en lo plegado, se despliega para verlo.
+      if (_limit.text.trim().isNotEmpty) setState(() => _details = true);
+      return;
+    }
     final AppLocalizations l10n = context.l10n;
     setState(() {
       _busy = true;
@@ -145,115 +148,103 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
           .where((FinancialAccount a) => a.id == id)
           .firstOrNull;
       if (account == null) {
-        return const Scaffold(body: SafeArea(child: NexoLoadingView()));
+        return const Scaffold(
+          body: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(NexoSizes.gutter),
+              child: NexoLoadingView(),
+            ),
+          ),
+        );
       }
       _load(account);
     }
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: _form,
-          child: ListView(
-            // Construye todos los campos: Form.validate() solo revisa los
-            // que están montados.
-            scrollCacheExtent: const ScrollCacheExtent.pixels(100000),
-            padding: const EdgeInsets.all(NexoSizes.gutter),
-            children: <Widget>[
-              NexoAppBar(
-                leading: NexoHeaderButton(
-                  icon: FeatherIcons.x,
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => context.pop(),
-                ),
-                center: const SizedBox.shrink(),
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoScreenHeader(
-                title: _editing ? l10n.accountEditTitle : l10n.accountFormTitle,
-                subtitle: _editing
-                    ? l10n.accountEditSubtitle
-                    : l10n.accountFormSubtitle,
-              ),
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoInput(
-                label: l10n.accountNameLabel,
-                hint: l10n.accountNameHint,
-                controller: _name,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(accountNameMaxLength),
-                ],
-                validator: (String? value) => isValidAccountName(value ?? '')
-                    ? null
-                    : l10n.financeErrorAccountName,
-              ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              NexoInput(
-                label: l10n.accountInstitutionLabel,
-                hint: l10n.accountInstitutionHint,
-                controller: _institution,
-                enabled: !_busy,
-                textInputAction: TextInputAction.next,
-                inputFormatters: <TextInputFormatter>[
-                  LengthLimitingTextInputFormatter(accountNameMaxLength),
-                ],
-              ),
-              const SizedBox(height: NexoSizes.gap),
-              BankPicker(
-                institution: _institution.text,
-                enabled: !_busy,
-                onPicked: (String name) => _institution.text = name,
-              ),
-              const SizedBox(height: NexoSizes.gap * 1.5),
-              AccountCategoryPicker(
-                category: _category,
-                labelController: _categoryLabel,
-                enabled: !_busy,
-                onChanged: (AccountCategory category) =>
-                    setState(() => _category = category),
-              ),
-              if (!_editing) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                DropdownButtonFormField<AccountKind>(
-                  initialValue: _kind,
-                  decoration: InputDecoration(labelText: l10n.accountKindLabel),
-                  items: <DropdownMenuItem<AccountKind>>[
-                    for (final AccountKind kind in AccountKind.values)
-                      DropdownMenuItem<AccountKind>(
-                        value: kind,
-                        child: Text(accountKindLabel(l10n, kind)),
-                      ),
-                  ],
-                  onChanged: _busy
-                      ? null
-                      : (AccountKind? kind) =>
-                            setState(() => _kind = kind ?? _kind),
-                ),
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                NexoInput(
-                  label: _card
-                      ? l10n.accountDebtLabel
-                      : l10n.accountBalanceLabel,
-                  hint: l10n.amountHint,
-                  controller: _balance,
+    return NexoFormScaffold(
+      formKey: _form,
+      title: _editing ? l10n.accountEditTitle : l10n.accountFormTitle,
+      submitLabel: _editing ? l10n.accountSave : l10n.accountCreate,
+      loading: _busy,
+      error: _error,
+      onSubmit: _save,
+      children: <Widget>[
+        if (_editing)
+          Text(
+            l10n.accountEditSubtitle,
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
+          )
+        else
+          NexoAmountField(
+            label: _card ? l10n.accountDebtLabel : l10n.accountBalanceLabel,
+            helper: _card ? l10n.accountDebtHelp : l10n.accountBalanceHelp,
+            controller: _balance,
+            enabled: !_busy,
+            validator: (String? value) => parseMoneyInput(value ?? '') == null
+                ? l10n.financeErrorAmountEmpty
+                : null,
+          ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: NexoSizes.gap,
+          children: <Widget>[
+            NexoGroupedList(
+              children: <Widget>[
+                NexoFormTextField(
+                  label: l10n.accountNameLabel,
+                  hint: l10n.accountNameHint,
+                  controller: _name,
                   enabled: !_busy,
-                  keyboardType: TextInputType.number,
-                  textInputAction: _card
-                      ? TextInputAction.next
-                      : TextInputAction.done,
                   inputFormatters: <TextInputFormatter>[
-                    MoneyInputFormatter(locale: l10n.localeName),
+                    LengthLimitingTextInputFormatter(accountNameMaxLength),
                   ],
-                  onSubmitted: _card ? null : (_) => _save(),
-                  validator: (String? value) =>
-                      parseMoneyInput(value ?? '') == null
-                      ? l10n.financeErrorAmountEmpty
-                      : null,
+                  validator: (String? value) => isValidAccountName(value ?? '')
+                      ? null
+                      : l10n.financeErrorAccountName,
                 ),
-                if (_card) ...<Widget>[
-                  const SizedBox(height: NexoSizes.gap * 1.5),
-                  NexoInput(
+                NexoFormTextField(
+                  label: l10n.accountInstitutionLabel,
+                  hint: l10n.accountInstitutionHint,
+                  controller: _institution,
+                  enabled: !_busy,
+                  inputFormatters: <TextInputFormatter>[
+                    LengthLimitingTextInputFormatter(accountNameMaxLength),
+                  ],
+                ),
+                if (!_editing)
+                  NexoFormValueRow(
+                    label: l10n.accountKindLabel,
+                    value: accountKindLabel(l10n, _kind),
+                    onTap: _busy ? null : _pickKind,
+                  ),
+              ],
+            ),
+            BankPicker(
+              institution: _institution.text,
+              enabled: !_busy,
+              onPicked: (String name) => _institution.text = name,
+            ),
+          ],
+        ),
+        AccountCategoryPicker(
+          category: _category,
+          labelController: _categoryLabel,
+          enabled: !_busy,
+          onChanged: (AccountCategory category) =>
+              setState(() => _category = category),
+        ),
+        if (_editing)
+          Text(
+            l10n.accountEditHelp,
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
+          ),
+        if (_card && !_editing)
+          NexoMoreDetails(
+            label: l10n.accountMoreDetails,
+            expanded: _details,
+            onToggle: () => setState(() => _details = !_details),
+            children: <Widget>[
+              NexoGroupedList(
+                children: <Widget>[
+                  NexoFormTextField(
                     label: l10n.accountLimitLabel,
                     hint: l10n.accountLimitHint,
                     controller: _limit,
@@ -272,36 +263,29 @@ class _AccountFormScreenState extends ConsumerState<AccountFormScreen> {
                     },
                   ),
                 ],
-              ],
-              const SizedBox(height: NexoSizes.gap),
-              Text(
-                _editing
-                    ? l10n.accountEditHelp
-                    : (_card ? l10n.accountDebtHelp : l10n.accountBalanceHelp),
-                style: NexoTypography.label.copyWith(
-                  color: colors.textSecondary,
-                ),
-              ),
-              if (_error case final String error?) ...<Widget>[
-                const SizedBox(height: NexoSizes.gap * 1.5),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    error,
-                    style: NexoTypography.listRow.copyWith(color: colors.error),
-                  ),
-                ),
-              ],
-              const SizedBox(height: NexoSizes.blockGap),
-              NexoPrimaryButton(
-                label: _editing ? l10n.accountSave : l10n.accountCreate,
-                loading: _busy,
-                onPressed: _save,
               ),
             ],
           ),
-        ),
-      ),
+      ],
     );
+  }
+
+  Future<void> _pickKind() async {
+    final AppLocalizations l10n = context.l10n;
+    final ({AccountKind value})? picked = await showNexoPicker<AccountKind>(
+      context,
+      title: l10n.accountKindLabel,
+      selected: _kind,
+      options: <NexoPickerOption<AccountKind>>[
+        for (final AccountKind kind in AccountKind.values)
+          (
+            value: kind,
+            label: accountKindLabel(l10n, kind),
+            subtitle: null,
+            icon: accountIcon(kind),
+          ),
+      ],
+    );
+    if (picked != null) setState(() => _kind = picked.value);
   }
 }

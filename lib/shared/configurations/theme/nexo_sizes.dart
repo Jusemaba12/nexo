@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart';
 
-/// Medidas del sistema de diseño (ADR-020): rejilla de 4, margen lateral
-/// de 20, bloques a 24, radios 12 (controles), 16 (filas y botones) y 20
+/// Medidas del sistema de diseño (ADR-021): rejilla de 4, margen lateral
+/// de 20, bloques a 28, radios 12 (controles), 14 (filas y botones) y 22
 /// (tarjetas).
 abstract final class NexoSizes {
   /// Escala de espacios pequeños: entre una línea y la siguiente (2), dentro
@@ -14,16 +14,16 @@ abstract final class NexoSizes {
   static const double gutter = 20.0;
 
   /// Separación entre bloques.
-  static const double blockGap = 24.0;
+  static const double blockGap = 28.0;
 
   /// Separación pequeña dentro de un bloque.
   static const double gap = 12.0;
 
   /// Relleno interior de las tarjetas.
-  static const double cardPadding = 18.0;
+  static const double cardPadding = 16.0;
 
-  static const double radiusCard = 20.0;
-  static const double radiusList = 16.0;
+  static const double radiusCard = 22.0;
+  static const double radiusList = 14.0;
   static const double radiusAvatar = 12.0;
 
   /// Barras de progreso (presupuestos, metas).
@@ -55,8 +55,8 @@ abstract final class NexoSizes {
   /// Caja de los iconos de la barra (40 en el Figma).
   static const double navigationIcon = 40.0;
 
-  /// Iconos Feather dentro de esa caja y en las filas (24 en el Figma).
-  static const double featherIcon = 24.0;
+  /// Iconos de línea (Lucide) dentro de esa caja y en las filas.
+  static const double lineIcon = 24.0;
 
   /// Alto mínimo de los botones.
   static const double buttonHeight = 52.0;

@@ -1,5 +1,5 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
@@ -85,7 +85,7 @@ class NexoChoicePill extends StatelessWidget {
                       tooltip: clearTooltip,
                       onPressed: clear,
                       visualDensity: VisualDensity.compact,
-                      icon: Icon(FeatherIcons.x, size: 16, color: fg),
+                      icon: Icon(LucideIcons.x, size: 16, color: fg),
                     ),
                 ],
               ),

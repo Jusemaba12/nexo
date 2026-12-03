@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Colores de NEXO (ADR-020): neutros casi negros (oscuro) o blancos sobre
+/// Colores de NEXO (ADR-021): neutros casi negros (oscuro) o blancos sobre
 /// gris claro (claro), la acción principal en el color del texto y el
 /// lavanda como único acento. Verde, ámbar y rojo solo
 /// marcan datos (ingresos, avisos, riesgos), ajustados a WCAG AA (4,5:1).
@@ -24,6 +24,9 @@ class NexoColors extends ThemeExtension<NexoColors> {
     required this.success,
     required this.warning,
     required this.error,
+    required this.divider,
+    required this.partner,
+    required this.controlSelected,
   });
 
   /// Fondo de las pantallas.
@@ -59,34 +62,47 @@ class NexoColors extends ThemeExtension<NexoColors> {
   /// Errores y riesgo de liquidez.
   final Color error;
 
-  // Sistema de diseño de NEXO (ADR-020): un fondo y una sola superficie
+  /// Separadores entre filas de una tarjeta.
+  final Color divider;
+
+  /// Coral de la pareja: su avatar junto al lavanda. No es texto.
+  final Color partner;
+
+  /// Opción elegida de un control segmentado, sobre [surfaceElevated].
+  final Color controlSelected;
+
+  // Sistema de diseño de NEXO (ADR-021): un fondo y una sola superficie
   // para las tarjetas, sin sombras; [surfaceElevated] solo para controles
-  // dentro de una tarjeta (campos, píldoras, iconos en caja). Monocromo con
-  // el lavanda como único acento.
+  // dentro de una tarjeta (campos, píldoras, iconos en caja) y [divider]
+  // para separar filas. Monocromo con el lavanda como acento y el coral
+  // solo para distinguir a la pareja.
   static const NexoColors dark = NexoColors(
-    background: Color(0xFF0E0E10),
-    surface: Color(0xFF17171A),
-    surfaceElevated: Color(0xFF232328),
-    textPrimary: Color(0xFFF5F5F7),
-    textSecondary: Color(0xFFA1A1AA),
-    avatarBackground: Color(0xFFB9BCFF),
-    onAvatar: Color(0xFF111114),
-    primary: Color(0xFFF5F5F7),
-    onPrimary: Color(0xFF0E0E10),
-    secondary: Color(0xFFB9BCFF),
-    success: Color(0xFF34D399),
-    warning: Color(0xFFFBBF24),
+    background: Color(0xFF0B0B0D),
+    surface: Color(0xFF141417),
+    surfaceElevated: Color(0xFF1E1E22),
+    textPrimary: Color(0xFFF2F2F4),
+    textSecondary: Color(0xFF9A9AA3),
+    avatarBackground: Color(0xFFB4B7FF),
+    onAvatar: Color(0xFF101014),
+    primary: Color(0xFFF2F2F4),
+    onPrimary: Color(0xFF0B0B0D),
+    secondary: Color(0xFFB4B7FF),
+    success: Color(0xFF4ADE80),
+    warning: Color(0xFFF5B544),
     error: Color(0xFFF87171),
+    divider: Color(0xFF26262C),
+    partner: Color(0xFFFFB4A2),
+    controlSelected: Color(0xFF2E2E35),
   );
 
   static const NexoColors light = NexoColors(
-    background: Color(0xFFF4F4F6),
+    background: Color(0xFFF5F5F7),
     surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFEBEBEF),
+    surfaceElevated: Color(0xFFEDEDF1),
     textPrimary: Color(0xFF111114),
     textSecondary: Color(0xFF5E5E68),
-    avatarBackground: Color(0xFFB9BCFF),
-    onAvatar: Color(0xFF111114),
+    avatarBackground: Color(0xFFB4B7FF),
+    onAvatar: Color(0xFF101014),
     primary: Color(0xFF111114),
     onPrimary: Color(0xFFFFFFFF),
     // Lavanda oscurecido para llegar a AA como texto sobre las superficies
@@ -95,6 +111,9 @@ class NexoColors extends ThemeExtension<NexoColors> {
     success: Color(0xFF047857),
     warning: Color(0xFFA14A07),
     error: Color(0xFFC81E1E),
+    divider: Color(0xFFE4E4EA),
+    partner: Color(0xFFFFB4A2),
+    controlSelected: Color(0xFFFFFFFF),
   );
 
   @override
@@ -118,6 +137,9 @@ class NexoColors extends ThemeExtension<NexoColors> {
       success: mix(success, other.success),
       warning: mix(warning, other.warning),
       error: mix(error, other.error),
+      divider: mix(divider, other.divider),
+      partner: mix(partner, other.partner),
+      controlSelected: mix(controlSelected, other.controlSelected),
     );
   }
 }

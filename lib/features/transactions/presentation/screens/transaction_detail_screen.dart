@@ -1,7 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/loans/domain/entities/loan.dart';
 import 'package:nexo/features/loans/presentation/providers/loans/loans_provider.dart';
 import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
@@ -17,6 +18,7 @@ import 'package:nexo/features/transactions/presentation/providers/finance/financ
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
 import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
 import 'package:nexo/features/transactions/presentation/widgets/category_sheet.dart';
+import 'package:nexo/features/transactions/presentation/widgets/quick_transaction_sheet.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -30,7 +32,7 @@ import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
-import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
@@ -261,7 +263,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                 for (final Loan loan in open)
                   Builder(
                     builder: (BuildContext context) => ListTile(
-                      leading: const Icon(FeatherIcons.users),
+                      leading: const Icon(LucideIcons.users),
                       title: Text(loan.borrower),
                       subtitle: Text(
                         <String>[
@@ -289,7 +291,6 @@ class TransactionDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
-    final NexoColors colors = context.colors;
     final FinanceState? finance = ref.watch(financeControllerProvider).value;
     final Transaction? t = finance?.byId(transactionId);
     final Widget body;
@@ -300,199 +301,7 @@ class TransactionDetailScreen extends ConsumerWidget {
         child: NexoErrorView(message: l10n.financeErrorTransaction),
       );
     } else {
-      FinancialAccount? accountOf(String? id) => finance.snapshot.accounts
-          .where((FinancialAccount a) => a.id == id)
-          .firstOrNull;
-      final FinancialAccount? account = accountOf(t.accountId);
-      // La otra parte de la transferencia dice de dónde salió o a dónde
-      // llegó la plata.
-      final Transaction? other = t.transferId == null
-          ? null
-          : finance.transactions
-                .where(
-                  (Transaction o) =>
-                      o.transferId == t.transferId && o.id != t.id,
-                )
-                .firstOrNull;
-      final FinancialAccount? otherAccount = accountOf(other?.accountId);
-      final bool outgoing = t.direction == TransactionDirection.outgoing;
-      final bool posted = t.status == TransactionStatus.posted;
-      final Loan? loan = t.isLoan
-          ? ref.watch(loansControllerProvider).value?.byTransaction(t.id)
-          : null;
-      final FinancialAccount? from = outgoing ? account : otherAccount;
-      final FinancialAccount? to = outgoing ? otherAccount : account;
-      body = ListView(
-        padding: const EdgeInsets.symmetric(vertical: NexoSizes.blockGap),
-        children: <Widget>[
-          Text(
-            t.description.isNotEmpty
-                ? t.description
-                : t.isLoan
-                ? l10n.transactionKindLoanOut
-                : t.isTransfer
-                ? l10n.transactionKindTransfer
-                : l10n.transactionNoDescription,
-            style: NexoTypography.cardTitle.copyWith(
-              color: colors.textPrimary,
-              decoration: t.isReversed ? TextDecoration.lineThrough : null,
-            ),
-          ),
-          const SizedBox(height: NexoSizes.gap),
-          NexoAmount(
-            money: t.signedAmount,
-            signed: true,
-            colorBySign: !t.isReversed && !t.isTransfer && !t.isLoan,
-            showDecimals: false,
-          ),
-          if (t.isTransfer) ...<Widget>[
-            const SizedBox(height: NexoSizes.gap),
-            Text(
-              l10n.transferHelp,
-              style: NexoTypography.listRow.copyWith(
-                color: colors.textSecondary,
-              ),
-            ),
-          ],
-          if (t.isReversed) ...<Widget>[
-            const SizedBox(height: NexoSizes.gap),
-            Text(
-              l10n.transactionReversedHelp,
-              style: NexoTypography.listRow.copyWith(color: colors.warning),
-            ),
-          ],
-          const SizedBox(height: NexoSizes.blockGap),
-          NexoCard(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: <Widget>[
-                if (loan != null)
-                  ListTile(
-                    leading: const Icon(FeatherIcons.users),
-                    title: Text(l10n.transactionLoanLink(loan.borrower)),
-                    trailing: const Icon(FeatherIcons.chevronRight),
-                    onTap: () =>
-                        LoanDetailRoute(id: loan.id).push<void>(context),
-                  ),
-                if (!t.isTransfer && !t.isLoan)
-                  ListTile(
-                    leading: Icon(categoryIcon(t.category)),
-                    title: Text(l10n.transactionCategoryLabel),
-                    subtitle: Text(
-                      t.category == null
-                          ? l10n.categoryNone
-                          : <String>[
-                              categoryLabel(l10n, t.category!),
-                              _classificationLabel(l10n, t.classification),
-                            ].join(' · '),
-                    ),
-                    trailing: t.isReversed
-                        ? null
-                        : const Icon(FeatherIcons.chevronRight),
-                    onTap: t.isReversed
-                        ? null
-                        : () => _changeCategory(context, ref, transaction: t),
-                  ),
-                ListTile(
-                  leading: const Icon(FeatherIcons.alignLeft),
-                  title: Text(l10n.transactionNoteLabel),
-                  subtitle: Text(
-                    t.note.isEmpty ? l10n.transactionNoNote : t.note,
-                  ),
-                  trailing: const Icon(FeatherIcons.edit2),
-                  onTap: () => _editNote(context, ref, transaction: t),
-                ),
-                ListTile(
-                  leading: const Icon(FeatherIcons.calendar),
-                  title: Text(l10n.transactionDateLabel),
-                  subtitle: Text(
-                    dayLabel(
-                      l10n,
-                      day: t.occurredOn,
-                      today: finance.snapshot.today,
-                    ),
-                  ),
-                ),
-                if (t.isTransfer) ...<Widget>[
-                  if (from != null)
-                    ListTile(
-                      leading: _AccountMark(account: from),
-                      title: Text(l10n.transferFromLabel),
-                      subtitle: Text(_accountLine(from)),
-                    ),
-                  if (to != null)
-                    ListTile(
-                      leading: _AccountMark(account: to),
-                      title: Text(l10n.transferToLabel),
-                      subtitle: Text(_accountLine(to)),
-                    ),
-                ] else if (account != null)
-                  ListTile(
-                    leading: _AccountMark(account: account),
-                    title: Text(l10n.transactionAccountLabel),
-                    subtitle: Text(_accountLine(account)),
-                  ),
-                ListTile(
-                  leading: const Icon(FeatherIcons.logIn),
-                  title: Text(l10n.transactionSourceLabel),
-                  subtitle: Text(sourceLabel(l10n, t.source)),
-                ),
-              ],
-            ),
-          ),
-          if (t.type == TransactionType.income &&
-              t.status == TransactionStatus.posted) ...<Widget>[
-            const SizedBox(height: NexoSizes.blockGap),
-            NexoPrimaryButton(
-              label: l10n.distributionPrepare,
-              icon: FeatherIcons.zap,
-              onPressed: () => _distribute(context, ref, transaction: t),
-            ),
-          ],
-          if (ConvertToTransferUseCase.canConvert(t) &&
-              finance.snapshot.accounts.length > 1) ...<Widget>[
-            const SizedBox(height: NexoSizes.blockGap),
-            NexoSecondaryButton(
-              label: l10n.convertTransfer,
-              icon: FeatherIcons.repeat,
-              onPressed: () => _convert(
-                context,
-                ref,
-                transaction: t,
-                others: <FinancialAccount>[
-                  for (final FinancialAccount a in finance.snapshot.accounts)
-                    if (a.id != t.accountId) a,
-                ],
-              ),
-            ),
-          ],
-          if (posted && t.type == TransactionType.expense) ...<Widget>[
-            const SizedBox(height: NexoSizes.blockGap),
-            NexoSecondaryButton(
-              label: l10n.transactionToLoan,
-              icon: FeatherIcons.users,
-              onPressed: () =>
-                  LoanNewRoute(transactionId: t.id).push<void>(context),
-            ),
-          ],
-          if (posted && t.type == TransactionType.income) ...<Widget>[
-            const SizedBox(height: NexoSizes.blockGap),
-            NexoSecondaryButton(
-              label: l10n.transactionToRepayment,
-              icon: FeatherIcons.users,
-              onPressed: () => _toRepayment(context, ref, transaction: t),
-            ),
-          ],
-          if (t.canReverse) ...<Widget>[
-            const SizedBox(height: NexoSizes.blockGap),
-            NexoSecondaryButton(
-              label: l10n.transactionReverse,
-              icon: FeatherIcons.rotateCcw,
-              onPressed: () => _reverse(context, ref, transaction: t),
-            ),
-          ],
-        ],
-      );
+      body = _details(context, ref, finance: finance, t: t);
     }
     return Scaffold(
       body: SafeArea(
@@ -503,17 +312,222 @@ class TransactionDetailScreen extends ConsumerWidget {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
+                  icon: LucideIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
                 center: const SizedBox.shrink(),
+                trailing: t != null && t.canEdit
+                    ? NexoHeaderButton(
+                        icon: LucideIcons.pencil,
+                        tooltip: l10n.transactionEdit,
+                        onPressed: () =>
+                            showQuickTransactionSheet(context, editing: t),
+                      )
+                    : null,
               ),
               Expanded(child: body),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// El cuerpo: el movimiento arriba (icono, nombre, valor y categoría), sus
+  /// datos en una lista, lo que se puede hacer con él y, al final, anular.
+  Widget _details(
+    BuildContext context,
+    WidgetRef ref, {
+    required FinanceState finance,
+    required Transaction t,
+  }) {
+    final AppLocalizations l10n = context.l10n;
+    final NexoColors colors = context.colors;
+    FinancialAccount? accountOf(String? id) => finance.snapshot.accounts
+        .where((FinancialAccount a) => a.id == id)
+        .firstOrNull;
+    final FinancialAccount? account = accountOf(t.accountId);
+    // La otra parte de la transferencia dice de dónde salió o a dónde
+    // llegó la plata.
+    final Transaction? other = t.transferId == null
+        ? null
+        : finance.transactions
+              .where(
+                (Transaction o) => o.transferId == t.transferId && o.id != t.id,
+              )
+              .firstOrNull;
+    final FinancialAccount? otherAccount = accountOf(other?.accountId);
+    final bool outgoing = t.direction == TransactionDirection.outgoing;
+    final bool posted = t.status == TransactionStatus.posted;
+    final Loan? loan = t.isLoan
+        ? ref.watch(loansControllerProvider).value?.byTransaction(t.id)
+        : null;
+    final FinancialAccount? from = outgoing ? account : otherAccount;
+    final FinancialAccount? to = outgoing ? otherAccount : account;
+    final bool categorized = !t.isTransfer && !t.isLoan;
+    final bool income =
+        categorized && t.direction == TransactionDirection.incoming;
+    final List<Widget> actions = <Widget>[
+      if (t.type == TransactionType.income && posted)
+        NexoListRow(
+          title: l10n.distributionPrepare,
+          subtitle: l10n.detailDistributeHelp,
+          icon: LucideIcons.zap,
+          onTap: () => _distribute(context, ref, transaction: t),
+        ),
+      if (ConvertToTransferUseCase.canConvert(t) &&
+          finance.snapshot.accounts.length > 1)
+        NexoListRow(
+          title: l10n.convertTransfer,
+          subtitle: l10n.detailTransferHelp,
+          icon: LucideIcons.repeat,
+          onTap: () => _convert(
+            context,
+            ref,
+            transaction: t,
+            others: <FinancialAccount>[
+              for (final FinancialAccount a in finance.snapshot.accounts)
+                if (a.id != t.accountId) a,
+            ],
+          ),
+        ),
+      if (posted && t.type == TransactionType.expense)
+        NexoListRow(
+          title: l10n.transactionToLoan,
+          subtitle: l10n.detailLoanHelp,
+          icon: LucideIcons.users,
+          onTap: () => LoanNewRoute(transactionId: t.id).push<void>(context),
+        ),
+      if (posted && t.type == TransactionType.income)
+        NexoListRow(
+          title: l10n.transactionToRepayment,
+          subtitle: l10n.detailRepaymentHelp,
+          icon: LucideIcons.users,
+          onTap: () => _toRepayment(context, ref, transaction: t),
+        ),
+    ];
+    return ListView(
+      padding: const EdgeInsets.only(
+        top: NexoSizes.gap,
+        bottom: NexoSizes.blockGap,
+      ),
+      children: <Widget>[
+        _Hero(
+          icon: t.isLoan
+              ? LucideIcons.users
+              : t.isTransfer
+              ? LucideIcons.repeat
+              : categoryIcon(t.category),
+          iconColor: income ? colors.success : null,
+          title: t.description.isNotEmpty
+              ? t.description
+              : t.isLoan
+              ? l10n.transactionKindLoanOut
+              : t.isTransfer
+              ? l10n.transactionKindTransfer
+              : l10n.transactionNoDescription,
+          reversed: t.isReversed,
+          amount: NexoAmount(
+            money: t.signedAmount,
+            signed: true,
+            colorBySign: !t.isReversed && categorized,
+            showDecimals: false,
+            size: NexoAmountSize.hero,
+          ),
+          category: categorized
+              ? _CategoryChip(
+                  label: t.category == null
+                      ? l10n.categoryNone
+                      : categoryLabel(l10n, t.category!),
+                  onTap: t.isReversed
+                      ? null
+                      : () => _changeCategory(context, ref, transaction: t),
+                )
+              : null,
+          caption: categorized && t.category != null
+              ? toBeginningOfSentenceCase(
+                  _classificationLabel(l10n, t.classification),
+                )
+              : null,
+        ),
+        if (t.isTransfer || t.isReversed) ...<Widget>[
+          const SizedBox(height: NexoSizes.gap),
+          Text(
+            t.isReversed ? l10n.transactionReversedHelp : l10n.transferHelp,
+            textAlign: TextAlign.center,
+            style: NexoTypography.helper.copyWith(
+              color: t.isReversed ? colors.warning : colors.textSecondary,
+            ),
+          ),
+        ],
+        const SizedBox(height: NexoSizes.blockGap),
+        NexoGroupedList(
+          children: <Widget>[
+            if (loan != null)
+              NexoListRow(
+                title: l10n.transactionLoanLink(loan.borrower),
+                icon: LucideIcons.users,
+                onTap: () => LoanDetailRoute(id: loan.id).push<void>(context),
+              ),
+            if (t.isTransfer) ...<Widget>[
+              if (from != null)
+                _DetailRow(
+                  label: l10n.transferFromLabel,
+                  value: from.name,
+                  leading: _AccountMark(account: from),
+                ),
+              if (to != null)
+                _DetailRow(
+                  label: l10n.transferToLabel,
+                  value: to.name,
+                  leading: _AccountMark(account: to),
+                ),
+            ] else if (account != null)
+              _DetailRow(
+                label: income
+                    ? l10n.transactionIncomeAccountLabel
+                    : l10n.transactionSourceAccountLabel,
+                value: account.name,
+                leading: _AccountMark(account: account),
+                onTap: t.canEdit
+                    ? () => showQuickTransactionSheet(context, editing: t)
+                    : null,
+              ),
+            _DetailRow(
+              label: l10n.transactionDateLabel,
+              value: dayLabel(
+                l10n,
+                day: t.occurredOn,
+                today: finance.snapshot.today,
+              ),
+            ),
+            _DetailRow(
+              label: l10n.transactionSourceLabel,
+              value: sourceLabel(l10n, t.source),
+            ),
+            _DetailRow(
+              label: l10n.quickNoteTitle,
+              value: t.note.isEmpty ? l10n.detailAddNote : t.note,
+              accent: t.note.isEmpty,
+              onTap: () => _editNote(context, ref, transaction: t),
+            ),
+          ],
+        ),
+        if (actions.isNotEmpty) ...<Widget>[
+          const SizedBox(height: NexoSizes.blockGap),
+          NexoGroupedList(children: actions),
+        ],
+        if (t.canReverse) ...<Widget>[
+          const SizedBox(height: NexoSizes.gap),
+          Center(
+            child: NexoDestructiveButton(
+              label: l10n.transactionReverse,
+              onPressed: () => _reverse(context, ref, transaction: t),
+            ),
+          ),
+        ],
+      ],
     );
   }
 
@@ -527,13 +541,7 @@ class TransactionDetailScreen extends ConsumerWidget {
       };
 }
 
-/// «Nombre · Banco» de una cuenta (el banco también en texto, no solo en
-/// color).
-String _accountLine(FinancialAccount account) => account.institution.isEmpty
-    ? account.name
-    : '${account.name} · ${account.institution}';
-
-/// Marca del banco de una cuenta, del tamaño de un icono de fila.
+/// Marca del banco de una cuenta, pequeña, junto a su nombre.
 class _AccountMark extends StatelessWidget {
   const _AccountMark({required this.account});
 
@@ -542,6 +550,193 @@ class _AccountMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BankMark(
     identity: accountIdentity(account: account, colors: context.colors),
-    size: NexoSizes.icon,
+    size: 20,
   );
+}
+
+/// Arriba del detalle: el icono en caja, el nombre, el valor grande y la
+/// categoría, todo centrado.
+class _Hero extends StatelessWidget {
+  const _Hero({
+    required this.icon,
+    required this.title,
+    required this.amount,
+    required this.reversed,
+    this.iconColor,
+    this.category,
+    this.caption,
+  });
+
+  final IconData icon;
+  final Color? iconColor;
+  final String title;
+  final Widget amount;
+  final bool reversed;
+  final Widget? category;
+
+  /// Cómo se eligió la categoría (por ustedes, por el historial…).
+  final String? caption;
+
+  static const double _box = 56;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    final String? how = caption;
+    return Column(
+      children: <Widget>[
+        Container(
+          width: _box,
+          height: _box,
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Icon(icon, size: 24, color: iconColor ?? colors.textPrimary),
+        ),
+        const SizedBox(height: NexoSizes.small + 2),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: NexoTypography.cardTitle.copyWith(
+            color: colors.textPrimary,
+            decoration: reversed ? TextDecoration.lineThrough : null,
+          ),
+        ),
+        const SizedBox(height: NexoSizes.small + 2),
+        FittedBox(fit: BoxFit.scaleDown, child: amount),
+        if (category case final Widget chip?) ...<Widget>[
+          const SizedBox(height: NexoSizes.small + 2),
+          chip,
+        ],
+        if (how != null) ...<Widget>[
+          const SizedBox(height: NexoSizes.tight),
+          Text(
+            how,
+            style: NexoTypography.label.copyWith(
+              fontWeight: FontWeight.w400,
+              color: colors.textSecondary,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// La categoría del movimiento en una píldora que abre el selector.
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    return Material(
+      color: colors.surfaceElevated,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const StadiumBorder(),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 36),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: NexoSizes.gap),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  label,
+                  style: NexoTypography.label.copyWith(
+                    fontSize: 13,
+                    color: colors.textPrimary,
+                  ),
+                ),
+                if (onTap != null) ...<Widget>[
+                  const SizedBox(width: 6),
+                  Icon(
+                    LucideIcons.chevronDown,
+                    size: 14,
+                    color: colors.textPrimary,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Un dato del movimiento: la etiqueta a la izquierda y el valor a la
+/// derecha (en el acento si es una acción, como «Añadir»).
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({
+    required this.label,
+    required this.value,
+    this.leading,
+    this.accent = false,
+    this.onTap,
+  });
+
+  final String label;
+  final String value;
+  final Widget? leading;
+  final bool accent;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    return InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 50),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: NexoSizes.cardPadding,
+            vertical: NexoSizes.gap,
+          ),
+          child: Row(
+            children: <Widget>[
+              Text(
+                label,
+                style: NexoTypography.listRow.copyWith(
+                  fontSize: 14,
+                  color: colors.textSecondary,
+                ),
+              ),
+              const SizedBox(width: NexoSizes.gap),
+              Expanded(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: <Widget>[
+                    if (leading case final Widget leading?) ...<Widget>[
+                      leading,
+                      const SizedBox(width: NexoSizes.small),
+                    ],
+                    Flexible(
+                      child: Text(
+                        value,
+                        textAlign: TextAlign.end,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: NexoTypography.listRow.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: accent ? colors.secondary : colors.textPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

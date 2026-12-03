@@ -45,7 +45,9 @@ Future<void> _signIn(WidgetTester tester, {String code = '12345678'}) async {
 
 Future<void> _acceptPrivacy(WidgetTester tester) async {
   await tester.enterText(find.byType(TextFormField), 'Ana');
+  // Con el campo enfocado, la lista vuelve a él al desplazarse.
   FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
   await scrollTo(tester, 'Acepto y continúo');
   await tester.tap(find.text('Acepto y continúo'));
   await tester.pumpAndSettle();
@@ -211,12 +213,12 @@ void main() {
     await scrollTo(tester, 'Cerrar sesión');
     await tester.tap(find.text('Cerrar sesión'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('NEXO está bloqueado'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hola de nuevo'), findsOneWidget);
     // La cuenta sigue en el teléfono.
     expect(backend.auth.isSignedIn, isTrue);
     await typePin(tester, testPin);
     // Vuelve a la misma pantalla.
-    expect(find.bySemanticsLabel('NEXO está bloqueado'), findsNothing);
+    expect(find.bySemanticsLabel('Hola de nuevo'), findsNothing);
     expect(find.text('Desvincular este teléfono'), findsOneWidget);
   });
 

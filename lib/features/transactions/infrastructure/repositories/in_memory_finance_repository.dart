@@ -441,6 +441,52 @@ class InMemoryFinanceRepository implements FinanceRepository {
   }
 
   @override
+  Future<Result<void>> editTransaction({
+    required String transactionId,
+    required String accountId,
+    required Money amount,
+    required DateTime occurredOn,
+    required String description,
+  }) async {
+    final int index = _transactions.indexWhere(
+      (Transaction t) => t.id == transactionId,
+    );
+    if (index < 0) return const Err<void>(TransactionNotFoundFailure());
+    final Transaction tx = _transactions[index];
+    if (!tx.canEdit) return const Err<void>(NotEditableFailure());
+    if (_account(accountId) == null) {
+      return const Err<void>(AccountNotFoundFailure());
+    }
+    final bool manual = tx.source == TransactionSource.manual;
+    if (!manual && (amount != tx.amount || occurredOn != tx.occurredOn)) {
+      return const Err<void>(ImportedLockedFailure());
+    }
+    if (!amount.isPositive) return const Err<void>(InvalidAmountFailure());
+    if (occurredOn.isAfter(_today)) {
+      return const Err<void>(InvalidDateFailure());
+    }
+    final String text = manual ? description.trim() : tx.description;
+    _transactions[index] = Transaction(
+      id: tx.id,
+      accountId: accountId,
+      source: tx.source,
+      description: text,
+      merchant: text == tx.description ? tx.merchant : text.toLowerCase(),
+      amount: amount,
+      type: tx.type,
+      direction: tx.direction,
+      occurredOn: occurredOn,
+      status: tx.status,
+      category: tx.category,
+      classification: tx.classification,
+      note: tx.note,
+      createdAt: tx.createdAt,
+      transferId: tx.transferId,
+    );
+    return ok;
+  }
+
+  @override
   Future<Result<void>> reverse(String transactionId) async {
     final int index = _transactions.indexWhere(
       (Transaction t) => t.id == transactionId,

@@ -284,18 +284,12 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 
-    await openTransactionForm(tester);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ingreso'));
-    await tester.pumpAndSettle();
-    await enterField(tester, label: 'Valor', text: '4000000');
-    await enterField(tester, label: 'Descripción', text: 'Nómina');
-    FocusManager.instance.primaryFocus?.unfocus();
-    await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Guardar ingreso'));
-    await tester.pumpAndSettle();
+    await registerMovement(
+      tester,
+      kind: 'Ingreso',
+      amount: '4000000',
+      description: 'Nómina',
+    );
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
 

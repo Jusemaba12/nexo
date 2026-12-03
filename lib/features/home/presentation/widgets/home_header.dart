@@ -1,54 +1,87 @@
 import 'package:flutter/material.dart';
-import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:nexo/features/household/domain/entities/household.dart';
+import 'package:nexo/features/household/presentation/providers/household/household_provider.dart';
+import 'package:nexo/features/household/presentation/widgets/household_avatars.dart';
+import 'package:nexo/features/settings/presentation/providers/amount_privacy/amount_privacy_provider.dart';
+import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 
-/// Encabezado de Inicio: la foto abre Ajustes (con el perfil arriba) y al
-/// lado van el saludo y el resumen del mes. Los correos del banco por
-/// revisar están en «Para hoy».
-class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key, required this.title, this.subtitle});
+/// Encabezado de Inicio (NEXO 3): los avatares del hogar (su foto en
+/// lavanda y, si ya se unió, la inicial de su pareja en coral) abren
+/// Ajustes; al lado, el saludo y el nombre del hogar, y a la derecha el ojo
+/// que oculta las cifras.
+class HomeHeader extends ConsumerWidget {
+  const HomeHeader({super.key, required this.greeting});
 
-  final String title;
-  final String? subtitle;
+  final String greeting;
 
-  static const double _photo = 46;
+  static const double _eye = 44;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    final String? sub = subtitle;
+    final Household? household = ref.watch(householdControllerProvider).value;
+    final bool hidden = ref.watch(amountPrivacyControllerProvider);
+    final String householdName = household?.name ?? '';
     return Row(
       children: <Widget>[
-        ProfilePhoto(
-          size: _photo,
-          onTap: () => const SettingsRoute().go(context),
+        Semantics(
+          button: true,
+          label: l10n.homeAvatarsLabel,
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => const SettingsRoute().go(context),
+            child: HouseholdAvatars(ringColor: colors.background),
+          ),
         ),
-        const SizedBox(width: NexoSizes.gap * 1.2),
+        const SizedBox(width: NexoSizes.gap),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                title,
+                greeting,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: NexoTypography.cardTitle.copyWith(
-                  color: colors.textPrimary,
+                style: NexoTypography.helper.copyWith(
+                  color: colors.textSecondary,
                 ),
               ),
-              if (sub != null)
+              if (householdName.isNotEmpty)
                 Text(
-                  sub,
-                  maxLines: 2,
+                  householdName,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: NexoTypography.label.copyWith(
-                    color: colors.textSecondary,
+                  style: NexoTypography.cardTitle.copyWith(
+                    color: colors.textPrimary,
                   ),
                 ),
             ],
+          ),
+        ),
+        const SizedBox(width: NexoSizes.small),
+        SizedBox.square(
+          dimension: _eye,
+          child: IconButton(
+            tooltip: hidden ? l10n.homeShowAmounts : l10n.homeHideAmounts,
+            onPressed: () =>
+                ref.read(amountPrivacyControllerProvider.notifier).toggle(),
+            style: IconButton.styleFrom(
+              backgroundColor: colors.surface,
+              foregroundColor: colors.textPrimary,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(NexoSizes.radiusList),
+              ),
+            ),
+            icon: Icon(hidden ? LucideIcons.eyeOff : LucideIcons.eye, size: 20),
           ),
         ),
       ],

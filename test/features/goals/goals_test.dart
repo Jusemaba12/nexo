@@ -160,7 +160,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Sin metas por ahora'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Nueva meta'));
+    // «Nueva meta» es la última fila de la lista.
+    await tester.tap(find.text('Nueva meta'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Viaje'));
     await tester.pumpAndSettle();

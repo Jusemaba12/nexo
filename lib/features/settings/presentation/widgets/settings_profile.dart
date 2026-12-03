@@ -1,10 +1,10 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/account/presentation/providers/account/account_provider.dart';
-import 'package:nexo/features/account/presentation/widgets/profile_photo.dart';
 import 'package:nexo/features/auth/infrastructure/di/auth_providers.dart';
 import 'package:nexo/features/auth/presentation/providers/app_lock/app_lock_provider.dart';
+import 'package:nexo/features/household/presentation/widgets/household_avatars.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
@@ -13,22 +13,19 @@ import 'package:nexo/shared/infrastructure/services/app_version.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_card.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
-/// Ajustes, arriba: quién usa NEXO (foto, nombre y correo). Lleva al
-/// perfil. Antes vivía en el menú lateral.
+/// Ajustes, arriba (NEXO 3): los avatares del hogar, su nombre y «Nombre,
+/// foto y correo». Lleva al perfil.
 class SettingsProfileHeader extends ConsumerWidget {
   const SettingsProfileHeader({super.key});
-
-  static const double _photo = 56;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
-    ref.watch(sessionChangesProvider);
     final String name =
         ref.watch(accountControllerProvider).value?.displayName ?? '';
-    final String? email = ref.watch(authRepositoryProvider).email;
     return Semantics(
       button: true,
       label: l10n.profileOpen,
@@ -37,8 +34,12 @@ class SettingsProfileHeader extends ConsumerWidget {
         onTap: () => const ProfileRoute().push<void>(context),
         child: Row(
           children: <Widget>[
-            const ProfilePhoto(size: _photo),
-            const SizedBox(width: NexoSizes.gap),
+            HouseholdAvatars(
+              ringColor: colors.surface,
+              size: 48,
+              partnerSize: 40,
+            ),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,12 +52,11 @@ class SettingsProfileHeader extends ConsumerWidget {
                       color: colors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: NexoSizes.hairline),
                   Text(
-                    email == null || email.isEmpty ? l10n.profileOpen : email,
+                    l10n.profileCardHelp,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: NexoTypography.listRow.copyWith(
+                    style: NexoTypography.helper.copyWith(
                       color: colors.textSecondary,
                     ),
                   ),
@@ -64,8 +64,8 @@ class SettingsProfileHeader extends ConsumerWidget {
               ),
             ),
             Icon(
-              FeatherIcons.chevronRight,
-              size: NexoSizes.iconSmall + 2,
+              LucideIcons.chevronRight,
+              size: NexoSizes.iconSmall,
               color: colors.textSecondary,
             ),
           ],
@@ -75,9 +75,9 @@ class SettingsProfileHeader extends ConsumerWidget {
   }
 }
 
-/// Ajustes, al final: cerrar sesión (vuelve a pedir el PIN; solo con el
-/// bloqueo activado y sin cuenta, que ya lo tiene en su sección) y la
-/// versión de la app.
+/// Ajustes, al final (NEXO 3): «Cerrar sesión» en rojo, que vuelve a pedir
+/// el PIN (con cuenta, o sin cuenta con el bloqueo activado), y la versión
+/// de la app.
 class SettingsFooter extends ConsumerWidget {
   const SettingsFooter({super.key});
 
@@ -86,30 +86,27 @@ class SettingsFooter extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     final NexoColors colors = context.colors;
     ref.watch(sessionChangesProvider);
-    // Con cuenta, «Cerrar sesión» ya está en la sección Cuenta.
     final bool hasAccount = ref.watch(authRepositoryProvider).email != null;
     final bool canLock =
-        !hasAccount &&
+        hasAccount ||
         (ref.watch(appLockControllerProvider).value?.settings.enabled ?? false);
     final String? version = ref.watch(appVersionProvider).value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: NexoSizes.blockGap,
       children: <Widget>[
-        if (canLock) ...<Widget>[
-          NexoCard(
-            padding: EdgeInsets.zero,
-            child: ListTile(
-              contentPadding: NexoSizes.tilePadding,
-              leading: Icon(FeatherIcons.logOut, color: colors.error),
-              title: Text(
-                l10n.signOut,
-                style: NexoTypography.text.copyWith(color: colors.error),
+        if (canLock)
+          NexoGroupedList(
+            children: <Widget>[
+              NexoListRow(
+                title: l10n.signOut,
+                destructive: true,
+                showChevron: false,
+                onTap: () =>
+                    ref.read(appLockControllerProvider.notifier).lock(),
               ),
-              onTap: () => ref.read(appLockControllerProvider.notifier).lock(),
-            ),
+            ],
           ),
-          const SizedBox(height: NexoSizes.blockGap),
-        ],
         Text(
           version == null ? l10n.appName : l10n.appVersionLabel(version),
           textAlign: TextAlign.center,

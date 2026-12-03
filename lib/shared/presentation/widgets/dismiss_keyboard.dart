@@ -14,6 +14,9 @@ class DismissKeyboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.translucent,
+    // No es una acción: los lectores de pantalla no deben anunciar toda la
+    // pantalla como un botón sin nombre.
+    excludeFromSemantics: true,
     onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
     child: child,
   );

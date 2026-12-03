@@ -1,6 +1,6 @@
 # ADR-020: Sistema de diseño de NEXO
 
-- Estado: aceptado
+- Estado: sustituido por [ADR-021](021-sistema-de-diseno-nexo-3.md) (1 dic 2026)
 - Fecha: 30 nov 2026
 - Sustituye en lo visual a: ADR-008 (tipografía y contraste) en lo que se contradiga.
 

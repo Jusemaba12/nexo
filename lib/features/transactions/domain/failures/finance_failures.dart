@@ -56,6 +56,23 @@ final class TransactionNotFoundFailure extends Failure {
   const TransactionNotFoundFailure();
 }
 
+/// Solo se editan los ingresos y gastos vigentes.
+final class NotEditableFailure extends Failure {
+  const NotEditableFailure();
+}
+
+/// Lo que llegó del banco solo cambia de cuenta: el valor y la fecha se
+/// conservan.
+final class ImportedLockedFailure extends Failure {
+  const ImportedLockedFailure();
+}
+
+/// El valor no cambia si el movimiento es el pago de un pago fijo, un
+/// ingreso esperado o tiene un reparto: esos guardan el suyo.
+final class LinkedMovementFailure extends Failure {
+  const LinkedMovementFailure();
+}
+
 /// Solo se anulan los movimientos registrados a mano y sin anular.
 final class NotReversibleFailure extends Failure {
   const NotReversibleFailure();

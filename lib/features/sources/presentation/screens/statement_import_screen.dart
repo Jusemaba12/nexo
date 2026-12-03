@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/sources/application/use_cases/statement_import_use_case.dart';
 import 'package:nexo/features/sources/domain/entities/statement_preview.dart';
 import 'package:nexo/features/sources/infrastructure/di/statement_providers.dart';
@@ -127,7 +127,7 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
           children: <Widget>[
             NexoAppBar(
               leading: NexoHeaderButton(
-                icon: FeatherIcons.arrowLeft,
+                icon: LucideIcons.arrowLeft,
                 tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => context.pop(),
               ),
@@ -146,7 +146,7 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
               const SizedBox(height: NexoSizes.blockGap),
               NexoPrimaryButton(
                 label: l10n.statementPick,
-                icon: FeatherIcons.upload,
+                icon: LucideIcons.upload,
                 loading: _busy,
                 onPressed: _pick,
               ),
@@ -197,8 +197,8 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
               children: <Widget>[
                 Icon(
                   preview.balanced
-                      ? FeatherIcons.checkCircle
-                      : FeatherIcons.alertCircle,
+                      ? LucideIcons.circleCheck
+                      : LucideIcons.circleAlert,
                   color: preview.balanced ? colors.success : colors.error,
                 ),
                 const SizedBox(width: NexoSizes.gap),
@@ -261,14 +261,14 @@ class _StatementImportScreenState extends ConsumerState<StatementImportScreen> {
       const SizedBox(height: NexoSizes.gap * 1.5),
       NexoPrimaryButton(
         label: l10n.statementImport(preview.movements.length),
-        icon: FeatherIcons.download,
+        icon: LucideIcons.download,
         loading: _busy,
         onPressed: preview.balanced ? () => _import(preview) : null,
       ),
       const SizedBox(height: NexoSizes.gap * 1.5),
       NexoSecondaryButton(
         label: l10n.statementPickAnother,
-        icon: FeatherIcons.upload,
+        icon: LucideIcons.upload,
         onPressed: _busy ? null : _pick,
       ),
     ];

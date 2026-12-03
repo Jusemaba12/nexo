@@ -1,8 +1,8 @@
-import 'package:feather_icons/feather_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/planning/domain/entities/forecast.dart';
 import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dart';
 import 'package:nexo/features/planning/presentation/providers/projection/projection_provider.dart';
@@ -66,7 +66,7 @@ class _ProjectionScreenState extends ConsumerState<ProjectionScreen> {
               const SizedBox(height: NexoSizes.gap),
               NexoAppBar(
                 leading: NexoHeaderButton(
-                  icon: FeatherIcons.arrowLeft,
+                  icon: LucideIcons.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
                 ),
