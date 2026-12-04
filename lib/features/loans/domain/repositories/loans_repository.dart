@@ -20,13 +20,16 @@ abstract interface class LoansRepository {
 
   Future<Result<void>> reverseRepayment({required String eventId});
 
-  /// Persona, fecha de devolución, descripción y notas.
+  /// Persona, fecha de devolución, descripción, notas y la cuenta de la
+  /// que salió el dinero ([sourceAccountId], ADR-024): al cambiarla, el
+  /// desembolso pasa a descontarse de la nueva.
   Future<Result<void>> update({
     required String loanId,
     required String borrower,
     required DateTime? dueOn,
     required String description,
     required String notes,
+    required String sourceAccountId,
   });
 
   Future<Result<void>> cancel({required String loanId});

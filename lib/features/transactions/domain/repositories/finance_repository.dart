@@ -76,10 +76,14 @@ abstract interface class FinanceRepository {
     required String otherAccountId,
   });
 
-  /// Confirma el saldo actual de una cuenta.
+  /// Confirma el saldo de una cuenta (ADR-023): el de ahora o, con [asOf]
+  /// anterior a hoy, el que tenía al empezar ese día. En ese caso los
+  /// movimientos desde [asOf] cuentan y los saldos confirmados posteriores
+  /// de la cuenta quedan reemplazados (no se borran).
   Future<Result<void>> recordBalance({
     required String accountId,
     required Money balance,
+    DateTime? asOf,
   });
 
   /// Registra un movimiento a mano. Con la misma [idempotencyKey] no se

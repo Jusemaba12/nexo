@@ -7,6 +7,7 @@ import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/widgets/money_sheet.dart';
 import 'package:nexo/features/transactions/presentation/widgets/transaction_row.dart';
+import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
@@ -29,6 +30,25 @@ Future<void> confirmAccountBalance(
   final AppLocalizations l10n = context.l10n;
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   final bool card = account.isCreditCard;
+  final DateTime now = ref.read(clockProvider)();
+  final DateTime today = DateTime(now.year, now.month, now.day);
+  Future<String?> save(Money amount, DateTime? asOf) async {
+    final Result<void> result = await ref
+        .read(financeControllerProvider.notifier)
+        .recordBalance(
+          accountId: account.id,
+          balance: card ? -amount : amount,
+          asOf: asOf,
+        );
+    return switch (result) {
+      Ok<void>() => null,
+      Err<void>(:final Failure failure) => financeFailureMessage(
+        l10n,
+        failure: failure,
+      ),
+    };
+  }
+
   final bool saved = await showMoneySheet(
     context: context,
     title: card
@@ -39,21 +59,14 @@ Future<void> confirmAccountBalance(
     initial: card
         ? account.debt
         : (account.balance.isNegative ? null : account.balance),
-    onSave: (Money amount) async {
-      final Result<void> result = await ref
-          .read(financeControllerProvider.notifier)
-          .recordBalance(
-            accountId: account.id,
-            balance: card ? -amount : amount,
-          );
-      return switch (result) {
-        Ok<void>() => null,
-        Err<void>(:final Failure failure) => financeFailureMessage(
-          l10n,
-          failure: failure,
-        ),
-      };
-    },
+    onSave: (Money amount) => save(amount, null),
+    // Hoy si es el saldo del banco ahora; antes si es el saldo inicial.
+    dated: (
+      label: l10n.balanceAsOfLabel,
+      today: today,
+      onSave: (Money amount, DateTime day) =>
+          save(amount, day == today ? null : day),
+    ),
   );
   if (saved) {
     messenger.showSnackBar(SnackBar(content: Text(l10n.balanceUpdated)));

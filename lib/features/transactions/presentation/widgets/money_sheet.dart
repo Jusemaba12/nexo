@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
@@ -7,11 +8,16 @@ import 'package:nexo/shared/presentation/extensions/build_context_extension.dart
 import 'package:nexo/shared/presentation/helpers/money_input.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
+import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_input.dart';
 
 /// Hoja para escribir un importe en pesos (p. ej. el saldo que muestra el
 /// banco). [onSave] guarda y devuelve el mensaje de error, o nulo si salió
 /// bien; entonces la hoja se cierra y devuelve verdadero.
+///
+/// Con [dated] pide también una fecha (hoy por defecto, nunca futura) y
+/// guarda con su `onSave` en lugar de [onSave] (ADR-023: el saldo
+/// confirmado con fecha).
 Future<bool> showMoneySheet({
   required BuildContext context,
   required String title,
@@ -19,6 +25,7 @@ Future<bool> showMoneySheet({
   required String label,
   required Future<String?> Function(Money amount) onSave,
   Money? initial,
+  DatedSave? dated,
 }) async =>
     await showNexoBottomSheet<bool>(
       context: context,
@@ -28,9 +35,18 @@ Future<bool> showMoneySheet({
         label: label,
         initial: initial,
         onSave: onSave,
+        dated: dated,
       ),
     ) ??
     false;
+
+/// La fecha que pide [showMoneySheet]: su etiqueta, el día de hoy (el
+/// máximo y el valor inicial) y cómo guardar el importe con el día elegido.
+typedef DatedSave = ({
+  String label,
+  DateTime today,
+  Future<String?> Function(Money amount, DateTime day) onSave,
+});
 
 class _MoneyForm extends StatefulWidget {
   const _MoneyForm({
@@ -38,12 +54,14 @@ class _MoneyForm extends StatefulWidget {
     required this.label,
     required this.initial,
     required this.onSave,
+    required this.dated,
   });
 
   final String message;
   final String label;
   final Money? initial;
   final Future<String?> Function(Money amount) onSave;
+  final DatedSave? dated;
 
   @override
   State<_MoneyForm> createState() => _MoneyFormState();
@@ -54,6 +72,17 @@ class _MoneyFormState extends State<_MoneyForm> {
   late final TextEditingController _amount = TextEditingController();
   bool _busy = false;
   String? _error;
+  late DateTime? _day = widget.dated?.today;
+
+  Future<void> _pickDay(DateTime today) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _day ?? today,
+      firstDate: DateTime(today.year - 5),
+      lastDate: today,
+    );
+    if (picked != null) setState(() => _day = picked);
+  }
 
   @override
   void didChangeDependencies() {
@@ -77,7 +106,14 @@ class _MoneyFormState extends State<_MoneyForm> {
       _busy = true;
       _error = null;
     });
-    final String? error = await widget.onSave(parseMoneyInput(_amount.text)!);
+    final Money amount = parseMoneyInput(_amount.text)!;
+    final String? error = switch ((widget.dated, _day)) {
+      (final DatedSave dated, final DateTime day) => await dated.onSave(
+        amount,
+        day,
+      ),
+      _ => await widget.onSave(amount),
+    };
     if (!mounted) return;
     if (error == null) {
       navigator.pop(true);
@@ -123,6 +159,21 @@ class _MoneyFormState extends State<_MoneyForm> {
                   ? context.l10n.financeErrorAmountEmpty
                   : null,
             ),
+            if ((widget.dated, _day) case (
+              final DatedSave dated,
+              final DateTime day,
+            )) ...<Widget>[
+              const SizedBox(height: NexoSizes.gap),
+              NexoGroupedList(
+                children: <Widget>[
+                  NexoListRow(
+                    title: dated.label,
+                    value: dayLabel(context.l10n, day: day, today: dated.today),
+                    onTap: _busy ? null : () => _pickDay(dated.today),
+                  ),
+                ],
+              ),
+            ],
             if (_error case final String error?) ...<Widget>[
               const SizedBox(height: NexoSizes.gap * 1.5),
               Semantics(

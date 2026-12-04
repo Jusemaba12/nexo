@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
@@ -8,6 +9,7 @@ import 'package:nexo/features/transactions/domain/entities/manual_transaction_dr
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
 import 'package:nexo/features/transactions/domain/services/budget_scope.dart';
+import 'package:nexo/features/transactions/domain/services/confirmed_balance.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
@@ -321,6 +323,16 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
             orElse: () => destinations.first,
           );
     final bool transfer = _kind == QuickKind.transfer;
+    // Una fecha anterior al saldo confirmado de la cuenta no lo cambia
+    // (ADR-023): se avisa en lugar de dejar que parezca que no descontó.
+    final FinancialAccount? coveredBy =
+        <FinancialAccount?>[
+          account,
+          if (transfer) destination,
+        ].whereType<FinancialAccount>().where((FinancialAccount a) {
+          final DateTime? confirmed = confirmedDay(a);
+          return confirmed != null && _day.isBefore(confirmed);
+        }).firstOrNull;
     final bool canSave =
         _digits.isNotEmpty && !_busy && (!transfer || destination != null);
     final TextStyle hint = NexoTypography.helper.copyWith(
@@ -459,6 +471,19 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
                 ),
             ],
           ),
+          if (coveredBy != null) ...<Widget>[
+            const SizedBox(height: NexoSizes.small),
+            Text(
+              l10n.transactionBeforeConfirmed(
+                coveredBy.name,
+                DateFormat(
+                  'd MMM',
+                  l10n.localeName,
+                ).format(confirmedDay(coveredBy)!),
+              ),
+              style: hint.copyWith(color: colors.warning),
+            ),
+          ],
           const SizedBox(height: NexoSizes.small),
           if (details)
             _Keypad(onKey: _type, onErase: _erase)

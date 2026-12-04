@@ -269,6 +269,7 @@ class InMemoryLoansRepository implements LoansRepository {
     required DateTime? dueOn,
     required String description,
     required String notes,
+    required String sourceAccountId,
   }) async {
     final _Loan? loan = _loan(loanId);
     if (loan == null) return const Err<void>(LoanNotFoundFailure());
@@ -277,6 +278,21 @@ class InMemoryLoansRepository implements LoansRepository {
     }
     if (dueOn != null && dueOn.isBefore(loan.lentOn)) {
       return const Err<void>(InvalidDueDateFailure());
+    }
+    if (sourceAccountId != loan.sourceAccountId) {
+      if (!_finance.hasAccount(sourceAccountId)) {
+        return const Err<void>(AccountNotFoundFailure());
+      }
+      _finance.moveLoanMovement(
+        transactionId: loan.disbursementTransactionId,
+        accountId: sourceAccountId,
+      );
+      loan
+        ..sourceAccountId = sourceAccountId
+        ..sourceAccountName = _finance.accountName(sourceAccountId);
+      for (final _Event e in loan.events) {
+        if (e.kind == LoanEventKind.disbursed) e.accountId = sourceAccountId;
+      }
     }
     loan
       ..borrower = borrower.trim()
@@ -335,7 +351,7 @@ class _Event {
   final LoanEventKind kind;
   final DateTime occurredOn;
   final Money? amount;
-  final String? accountId;
+  String? accountId;
   final String? transactionId;
   final String description;
   bool reversed = false;
@@ -358,8 +374,8 @@ class _Loan {
   final String id;
   String borrower;
   final Money principal;
-  final String sourceAccountId;
-  final String sourceAccountName;
+  String sourceAccountId;
+  String sourceAccountName;
   final DateTime lentOn;
   DateTime? dueOn;
   String description;

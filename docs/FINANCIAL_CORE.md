@@ -6,6 +6,8 @@ Cómo calcula NEXO cada cifra. Todo vive en funciones SQL (ADR-011) y cada regla
 
 Último saldo confirmado (`balance_snapshots`: escrito por el hogar, el saldo de cierre de un extracto…) más los movimientos `posted` posteriores.
 
+- El saldo confirmado puede llevar fecha (ADR-023). Escrito para hoy, queda con la hora en que se escribe. Con una fecha anterior, queda al inicio de ese día y reemplaza (`superseded_at`, sin borrar) a los saldos posteriores de la cuenta. Se parte del último saldo no reemplazado.
+
 - Un movimiento con hora exacta (`occurred_at`: alertas del banco, extractos) cuenta si ocurrió después del saldo confirmado.
 - Sin hora exacta, cuenta si su fecha es posterior al día del saldo, o es del mismo día y se registró después.
 - Los movimientos de un extracto llevan mediodía como hora: así quedan antes de su saldo de cierre (fin del último día), que ya los incluye.

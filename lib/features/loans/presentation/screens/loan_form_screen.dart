@@ -28,8 +28,9 @@ import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 
 /// Registrar un préstamo, o editar uno ([loanId]: persona, devolución,
-/// descripción y notas). Con [fromTransactionId] un gasto existente pasa a
-/// ser el desembolso: el valor, la cuenta y la fecha salen de él.
+/// descripción, notas y cuenta de origen, ADR-024). Con [fromTransactionId]
+/// un gasto existente pasa a ser el desembolso: el valor, la cuenta y la
+/// fecha salen de él.
 class LoanFormScreen extends ConsumerStatefulWidget {
   const LoanFormScreen({super.key, this.loanId, this.fromTransactionId});
 
@@ -76,6 +77,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
     _notes.text = loan.notes;
     _details = loan.description.isNotEmpty || loan.notes.isNotEmpty;
     _dueOn = loan.dueOn;
+    _accountId = loan.sourceAccountId;
   }
 
   Future<void> _pickDate({required DateTime today, required bool due}) async {
@@ -115,6 +117,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
             dueOn: _dueOn,
             description: _description.text,
             notes: _notes.text,
+            sourceAccountId: _accountId,
           )
         : await loans.create(
             draft: LoanDraft(
@@ -235,7 +238,7 @@ class _LoanFormScreenState extends ConsumerState<LoanFormScreen> {
                   validator: (String? v) =>
                       isValidBorrower(v ?? '') ? null : l10n.loanErrorBorrower,
                 ),
-                if (creating && accounts.isNotEmpty)
+                if ((creating || loan != null) && accounts.isNotEmpty)
                   LoanAccountField(
                     label: l10n.loanSourceLabel,
                     accounts: accounts,

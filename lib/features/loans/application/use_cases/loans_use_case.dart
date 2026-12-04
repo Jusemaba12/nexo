@@ -100,6 +100,7 @@ class LoansUseCase {
     required DateTime? dueOn,
     required String description,
     required String notes,
+    String? sourceAccountId,
   }) {
     final Failure? invalid = !isValidBorrower(borrower)
         ? const InvalidBorrowerFailure()
@@ -116,6 +117,7 @@ class LoansUseCase {
       dueOn: dueOn,
       description: description.trim(),
       notes: notes.trim(),
+      sourceAccountId: sourceAccountId ?? loan.sourceAccountId,
     );
   }
 

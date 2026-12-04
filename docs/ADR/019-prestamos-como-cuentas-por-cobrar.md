@@ -18,7 +18,7 @@ El hogar presta dinero a otras personas y luego lo recupera, a veces en abonos y
 - **Nada se borra:**
   - Un abono equivocado se anula: su movimiento queda anulado y el evento, marcado.
   - Un préstamo equivocado sin abonos se cancela, y su desembolso se anula.
-  - El valor y la cuenta no se editan.
+  - El valor no se edita. La cuenta de origen sí, desde el 3 dic 2026 (ADR-024).
   - `reverse_transaction` rechaza los movimientos de un préstamo (`loan_movement`).
 - **Movimientos que ya existen:** con `p_transaction_id`, un gasto que llegó por correo pasa a ser el desembolso, o un ingreso pasa a ser el abono. El original queda anulado y se conservan su fecha y su descripción. Así no se cuenta dos veces.
 - **Proyección e IA:**

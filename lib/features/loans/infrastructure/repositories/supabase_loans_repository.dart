@@ -92,6 +92,7 @@ class SupabaseLoansRepository implements LoansRepository {
     required DateTime? dueOn,
     required String description,
     required String notes,
+    required String sourceAccountId,
   }) => guard<void>(
     tag: _tag,
     run: () => _rpc(
@@ -102,6 +103,7 @@ class SupabaseLoansRepository implements LoansRepository {
         'p_due_on': dueOn == null ? null : dateKey(dueOn),
         'p_description': description,
         'p_notes': notes,
+        'p_source_account_id': sourceAccountId,
       },
     ),
   );

@@ -73,6 +73,7 @@ class LoansController extends _$LoansController {
     required DateTime? dueOn,
     required String description,
     required String notes,
+    String? sourceAccountId,
   }) => _reload(
     ref
         .read(loansUseCaseProvider)
@@ -82,8 +83,10 @@ class LoansController extends _$LoansController {
           dueOn: dueOn,
           description: description,
           notes: notes,
+          sourceAccountId: sourceAccountId,
         ),
-    money: false,
+    // El saldo solo cambia si el dinero sale de otra cuenta.
+    money: sourceAccountId != null && sourceAccountId != loan.sourceAccountId,
   );
 
   Future<Result<void>> cancel(Loan loan) =>

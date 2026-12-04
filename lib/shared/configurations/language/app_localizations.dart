@@ -1049,7 +1049,7 @@ abstract class AppLocalizations {
   /// No description provided for @balanceUpdateMessage.
   ///
   /// In es, this message translates to:
-  /// **'Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.'**
+  /// **'Escriban el saldo y a qué fecha corresponde: hoy, si es el que muestra el banco ahora, o una fecha anterior si es el saldo con el que empezaron. NEXO suma y resta los movimientos desde esa fecha.'**
   String get balanceUpdateMessage;
 
   /// No description provided for @balanceUpdateTitle.
@@ -1571,7 +1571,7 @@ abstract class AppLocalizations {
   /// No description provided for @debtUpdateMessage.
   ///
   /// In es, this message translates to:
-  /// **'Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.'**
+  /// **'Escriban lo que deben y a qué fecha corresponde: hoy, si es lo que dice el banco ahora, o una fecha anterior si es la deuda con la que empezaron. NEXO suma las compras y resta los pagos desde esa fecha.'**
   String get debtUpdateMessage;
 
   /// No description provided for @debtUpdateTitle.
@@ -3723,7 +3723,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanEditSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.'**
+  /// **'El valor y la fecha no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo. Si el dinero salió de otra cuenta, cámbienla en «Sale de».'**
   String get loanEditSubtitle;
 
   /// No description provided for @loanBorrowerLabel.
@@ -4603,6 +4603,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{category} · {percent} %'**
   String analysisAccountShare(String category, int percent);
+
+  /// Fecha a la que corresponde el saldo confirmado
+  ///
+  /// In es, this message translates to:
+  /// **'Saldo al'**
+  String get balanceAsOfLabel;
+
+  /// Aviso al registrar con fecha anterior al saldo confirmado
+  ///
+  /// In es, this message translates to:
+  /// **'Esta fecha es anterior al saldo confirmado de {account} ({date}): NEXO la da por incluida y no cambiará ese saldo. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».'**
+  String transactionBeforeConfirmed(String account, String date);
+
+  /// Aviso en el detalle de un movimiento incluido en el saldo confirmado
+  ///
+  /// In es, this message translates to:
+  /// **'Es anterior al saldo confirmado de {account} ({date}), así que ya está incluido en ese saldo y no lo cambia. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».'**
+  String transactionInConfirmedBalance(String account, String date);
 }
 
 class _AppLocalizationsDelegate

@@ -573,7 +573,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get balanceUpdateMessage =>
-      'Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.';
+      'Escriban el saldo y a qué fecha corresponde: hoy, si es el que muestra el banco ahora, o una fecha anterior si es el saldo con el que empezaron. NEXO suma y resta los movimientos desde esa fecha.';
 
   @override
   String balanceUpdateTitle(String account) {
@@ -852,7 +852,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get debtUpdateMessage =>
-      'Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.';
+      'Escriban lo que deben y a qué fecha corresponde: hoy, si es lo que dice el banco ahora, o una fecha anterior si es la deuda con la que empezaron. NEXO suma las compras y resta los pagos desde esa fecha.';
 
   @override
   String debtUpdateTitle(String account) {
@@ -2184,7 +2184,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loanEditSubtitle =>
-      'El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.';
+      'El valor y la fecha no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo. Si el dinero salió de otra cuenta, cámbienla en «Sale de».';
 
   @override
   String get loanBorrowerLabel => 'Persona';
@@ -2711,5 +2711,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String analysisAccountShare(String category, int percent) {
     return '$category · $percent %';
+  }
+
+  @override
+  String get balanceAsOfLabel => 'Saldo al';
+
+  @override
+  String transactionBeforeConfirmed(String account, String date) {
+    return 'Esta fecha es anterior al saldo confirmado de $account ($date): NEXO la da por incluida y no cambiará ese saldo. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».';
+  }
+
+  @override
+  String transactionInConfirmedBalance(String account, String date) {
+    return 'Es anterior al saldo confirmado de $account ($date), así que ya está incluido en ese saldo y no lo cambia. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».';
   }
 }

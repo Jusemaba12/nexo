@@ -158,7 +158,7 @@
   "activitySearchHint": "Search by description or note",
   "amountHint": "$ 0",
   "balanceUpdate": "Update with the bank balance",
-  "balanceUpdateMessage": "Enter the balance your bank shows now. NEXO takes it as confirmed and keeps adding and subtracting from here.",
+  "balanceUpdateMessage": "Enter the balance and the date it belongs to: today if it's what the bank shows now, or an earlier date if it's the balance you started with. NEXO adds and subtracts the transactions from that date on.",
   "balanceUpdateTitle": "{account} balance",
   "balanceUpdated": "Balance updated",
   "categoryAutomatic": "Automatic (by merchant)",
@@ -245,7 +245,7 @@
   "creditLimitSaved": "Credit limit saved",
   "creditLimitTitle": "{account} credit limit",
   "debtUpdate": "Update with the bank's debt",
-  "debtUpdateMessage": "Enter what you owe now according to the bank. NEXO takes it as confirmed and keeps adding purchases and subtracting payments from here.",
+  "debtUpdateMessage": "Enter what you owe and the date it belongs to: today if it's what the bank says now, or an earlier date if it's the debt you started with. NEXO adds purchases and subtracts payments from that date on.",
   "debtUpdateTitle": "{account} debt",
   "financeErrorSameAccount": "Pick two different accounts.",
   "transactionKindTransfer": "Transfer",
@@ -603,7 +603,7 @@
   "loanFormTitle": "New loan",
   "loanFormSubtitle": "The money leaves the account you pick and is counted as money owed to you.",
   "loanEditTitle": "Edit loan",
-  "loanEditSubtitle": "The amount and account do not change: to fix them, cancel the loan and record it again.",
+  "loanEditSubtitle": "The amount and date don't change: to fix them, cancel the loan and record it again. If the money came from another account, change it in “From”.",
   "loanBorrowerLabel": "Person",
   "loanBorrowerHint": "Who did you lend to?",
   "loanAmountLabel": "Amount lent",
@@ -748,5 +748,8 @@
   "availableBalanceBudget": "In the monthly budget",
   "availableScopeNote": "Only monthly budget accounts count. Money saved in goals is covered first by the other accounts.",
   "analysisByAccountTitle": "Where it came from",
-  "analysisAccountShare": "{category} · {percent} %"
+  "analysisAccountShare": "{category} · {percent} %",
+  "balanceAsOfLabel": "Balance as of",
+  "transactionBeforeConfirmed": "This date is before the confirmed balance of {account} ({date}): NEXO treats it as included and won't change that balance. If it was the starting balance, change its date in “Update balance”.",
+  "transactionInConfirmedBalance": "It's before the confirmed balance of {account} ({date}), so it's already included in that balance and doesn't change it. If it was the starting balance, change its date in “Update balance”."
 }

@@ -6,7 +6,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'record_balance_use_case.g.dart';
 
-/// Confirma el saldo actual de una cuenta (el que muestra el banco). Desde
+/// Confirma el saldo de una cuenta (ADR-023): el que muestra el banco ahora
+/// o, con [asOf], el que tenía al empezar ese día (un saldo inicial). Desde
 /// ahí se vuelve a calcular el saldo conciliado.
 class RecordBalanceUseCase {
   const RecordBalanceUseCase({required this._repository});
@@ -16,7 +17,12 @@ class RecordBalanceUseCase {
   Future<Result<void>> call({
     required String accountId,
     required Money balance,
-  }) => _repository.recordBalance(accountId: accountId, balance: balance);
+    DateTime? asOf,
+  }) => _repository.recordBalance(
+    accountId: accountId,
+    balance: balance,
+    asOf: asOf,
+  );
 }
 
 @Riverpod(keepAlive: true)

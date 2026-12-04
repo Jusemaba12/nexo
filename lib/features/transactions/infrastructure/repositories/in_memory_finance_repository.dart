@@ -349,13 +349,30 @@ class InMemoryFinanceRepository implements FinanceRepository {
   Future<Result<void>> recordBalance({
     required String accountId,
     required Money balance,
+    DateTime? asOf,
   }) async {
     final _Account? account = _account(accountId);
     if (account == null) return const Err<void>(AccountNotFoundFailure());
-    account
-      ..confirmed = balance
-      ..confirmedAt = _clock()
-      ..confirmedOrder = ++_ids;
+    final DateTime today = _today;
+    final DateTime? day = asOf == null
+        ? null
+        : DateTime(asOf.year, asOf.month, asOf.day);
+    if (day != null && day.isAfter(today)) {
+      return const Err<void>(InvalidDateFailure());
+    }
+    // Como `record_balance`: con una fecha anterior el saldo queda al
+    // empezar ese día (cuentan los movimientos de ese día en adelante) y
+    // reemplaza al confirmado que hubiera después.
+    account.confirmed = balance;
+    if (day != null && day.isBefore(today)) {
+      account
+        ..confirmedAt = day
+        ..confirmedOrder = -1;
+    } else {
+      account
+        ..confirmedAt = _clock()
+        ..confirmedOrder = ++_ids;
+    }
     return ok;
   }
 
@@ -555,6 +572,19 @@ class InMemoryFinanceRepository implements FinanceRepository {
     return tx;
   }
 
+  /// Pasa el desembolso de un préstamo a otra cuenta (modo local de
+  /// `update_loan`, ADR-024).
+  void moveLoanMovement({
+    required String transactionId,
+    required String accountId,
+  }) {
+    final int index = _transactions.indexWhere(
+      (Transaction t) => t.id == transactionId,
+    );
+    if (index < 0) return;
+    _transactions[index] = _copy(_transactions[index], accountId: accountId);
+  }
+
   bool hasAccount(String accountId) => _account(accountId) != null;
 
   Transaction? transactionById(String transactionId) =>
@@ -564,13 +594,14 @@ class InMemoryFinanceRepository implements FinanceRepository {
 
   Transaction _copy(
     Transaction t, {
+    String? accountId,
     TransactionCategory? category,
     Classification? classification,
     String? note,
     TransactionStatus? status,
   }) => Transaction(
     id: t.id,
-    accountId: t.accountId,
+    accountId: accountId ?? t.accountId,
     source: t.source,
     description: t.description,
     merchant: t.merchant,

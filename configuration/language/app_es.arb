@@ -280,7 +280,7 @@
   "activitySearchHint": "Buscar por descripción o nota",
   "amountHint": "$ 0",
   "balanceUpdate": "Actualizar con el saldo del banco",
-  "balanceUpdateMessage": "Escriban el saldo que muestra el banco ahora. NEXO lo toma como confirmado y desde aquí sigue sumando y restando.",
+  "balanceUpdateMessage": "Escriban el saldo y a qué fecha corresponde: hoy, si es el que muestra el banco ahora, o una fecha anterior si es el saldo con el que empezaron. NEXO suma y resta los movimientos desde esa fecha.",
   "balanceUpdateTitle": "Saldo de {account}",
   "@balanceUpdateTitle": {
     "placeholders": {
@@ -388,7 +388,7 @@
     }
   },
   "debtUpdate": "Actualizar con la deuda del banco",
-  "debtUpdateMessage": "Escriban lo que deben ahora según el banco. NEXO lo toma como confirmado y desde aquí sigue sumando compras y restando pagos.",
+  "debtUpdateMessage": "Escriban lo que deben y a qué fecha corresponde: hoy, si es lo que dice el banco ahora, o una fecha anterior si es la deuda con la que empezaron. NEXO suma las compras y resta los pagos desde esa fecha.",
   "debtUpdateTitle": "Deuda de {account}",
   "@debtUpdateTitle": {
     "placeholders": {
@@ -1272,7 +1272,7 @@
   "loanFormTitle": "Nuevo préstamo",
   "loanFormSubtitle": "El dinero sale de la cuenta que elijan y queda como dinero por cobrar.",
   "loanEditTitle": "Editar préstamo",
-  "loanEditSubtitle": "El valor y la cuenta no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo.",
+  "loanEditSubtitle": "El valor y la fecha no cambian: para corregirlos, cancelen el préstamo y regístrenlo de nuevo. Si el dinero salió de otra cuenta, cámbienla en «Sale de».",
   "loanBorrowerLabel": "Persona",
   "loanBorrowerHint": "¿A quién le prestaron?",
   "loanAmountLabel": "Valor prestado",
@@ -1682,6 +1682,34 @@
       },
       "percent": {
         "type": "int"
+      }
+    }
+  },
+  "balanceAsOfLabel": "Saldo al",
+  "@balanceAsOfLabel": {
+    "description": "Fecha a la que corresponde el saldo confirmado"
+  },
+  "transactionBeforeConfirmed": "Esta fecha es anterior al saldo confirmado de {account} ({date}): NEXO la da por incluida y no cambiará ese saldo. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».",
+  "@transactionBeforeConfirmed": {
+    "description": "Aviso al registrar con fecha anterior al saldo confirmado",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionInConfirmedBalance": "Es anterior al saldo confirmado de {account} ({date}), así que ya está incluido en ese saldo y no lo cambia. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».",
+  "@transactionInConfirmedBalance": {
+    "description": "Aviso en el detalle de un movimiento incluido en el saldo confirmado",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
       }
     }
   }

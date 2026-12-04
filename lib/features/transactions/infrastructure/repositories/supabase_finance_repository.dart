@@ -177,6 +177,7 @@ class SupabaseFinanceRepository implements FinanceRepository {
   Future<Result<void>> recordBalance({
     required String accountId,
     required Money balance,
+    DateTime? asOf,
   }) => guard<void>(
     tag: _tag,
     run: () => _rpc(
@@ -184,6 +185,7 @@ class SupabaseFinanceRepository implements FinanceRepository {
       params: <String, Object?>{
         'p_account_id': accountId,
         'p_balance_cents': balance.minor,
+        'p_as_of': asOf == null ? null : dateKey(asOf),
       },
     ),
   );

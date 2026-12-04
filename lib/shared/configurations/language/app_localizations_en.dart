@@ -572,7 +572,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get balanceUpdateMessage =>
-      'Enter the balance your bank shows now. NEXO takes it as confirmed and keeps adding and subtracting from here.';
+      'Enter the balance and the date it belongs to: today if it\'s what the bank shows now, or an earlier date if it\'s the balance you started with. NEXO adds and subtracts the transactions from that date on.';
 
   @override
   String balanceUpdateTitle(String account) {
@@ -849,7 +849,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debtUpdateMessage =>
-      'Enter what you owe now according to the bank. NEXO takes it as confirmed and keeps adding purchases and subtracting payments from here.';
+      'Enter what you owe and the date it belongs to: today if it\'s what the bank says now, or an earlier date if it\'s the debt you started with. NEXO adds purchases and subtracts payments from that date on.';
 
   @override
   String debtUpdateTitle(String account) {
@@ -2178,7 +2178,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loanEditSubtitle =>
-      'The amount and account do not change: to fix them, cancel the loan and record it again.';
+      'The amount and date don\'t change: to fix them, cancel the loan and record it again. If the money came from another account, change it in “From”.';
 
   @override
   String get loanBorrowerLabel => 'Person';
@@ -2703,5 +2703,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String analysisAccountShare(String category, int percent) {
     return '$category · $percent %';
+  }
+
+  @override
+  String get balanceAsOfLabel => 'Balance as of';
+
+  @override
+  String transactionBeforeConfirmed(String account, String date) {
+    return 'This date is before the confirmed balance of $account ($date): NEXO treats it as included and won\'t change that balance. If it was the starting balance, change its date in “Update balance”.';
+  }
+
+  @override
+  String transactionInConfirmedBalance(String account, String date) {
+    return 'It\'s before the confirmed balance of $account ($date), so it\'s already included in that balance and doesn\'t change it. If it was the starting balance, change its date in “Update balance”.';
   }
 }

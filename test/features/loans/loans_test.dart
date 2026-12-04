@@ -180,6 +180,82 @@ void main() {
       expect(disbursement.canReverse, isFalse);
     });
 
+    test('cambiar la cuenta de origen mueve el desembolso, no los '
+        'abonos (ADR-024)', () async {
+      final String id = (await loans.create(
+        draft: LoanDraft(
+          borrower: 'Suegros',
+          amount: _pesos(500000),
+          sourceAccountId: bank,
+          lentOn: today,
+        ),
+        idempotencyKey: 'clave-origen',
+      )).valueOrNull!;
+      await loans.recordRepayment(
+        draft: RepaymentDraft(
+          loanId: id,
+          amount: _pesos(100000),
+          accountId: bank,
+          receivedOn: today,
+        ),
+        loan: await loan(id),
+        idempotencyKey: 'abono-origen',
+      );
+      expect(await balance(bank), _pesos(1600000));
+
+      final Result<void> r = await loans.update(
+        loan: await loan(id),
+        borrower: 'Suegros',
+        dueOn: null,
+        description: '',
+        notes: '',
+        sourceAccountId: nu,
+      );
+      expect(r.isOk, isTrue);
+      final Loan l = await loan(id);
+      expect(l.sourceAccountId, nu);
+      expect(l.sourceAccountName, 'Nu');
+      expect(l.pending, _pesos(400000));
+      // El banco recupera los 500.000 y conserva el abono; Nu los presta.
+      expect(await balance(bank), _pesos(2100000));
+      expect(await balance(nu), _pesos(500000));
+      expect((await snapshot()).expense, _pesos(0));
+      final Transaction disbursement = (await finance.transactions())
+          .valueOrNull!
+          .firstWhere((Transaction t) => t.id == l.disbursementTransactionId);
+      expect(disbursement.accountId, nu);
+      expect(
+        l.events
+            .firstWhere((LoanEvent e) => e.kind == LoanEventKind.disbursed)
+            .accountId,
+        nu,
+      );
+
+      // Sin cuenta (o la misma), no cambia nada.
+      await loans.update(
+        loan: l,
+        borrower: 'Suegros',
+        dueOn: null,
+        description: '',
+        notes: 'Nota',
+      );
+      expect((await loan(id)).sourceAccountId, nu);
+      expect(await balance(nu), _pesos(500000));
+      expect(
+        _failure(
+          await loans.update(
+            loan: l,
+            borrower: 'Suegros',
+            dueOn: null,
+            description: '',
+            notes: '',
+            sourceAccountId: 'no-existe',
+          ),
+        ),
+        isA<AccountNotFoundFailure>(),
+      );
+    });
+
     test('vencido, cancelar sin abonos y pasar un gasto existente', () async {
       final String old = (await loans.create(
         draft: LoanDraft(
@@ -393,13 +469,43 @@ void main() {
     expect(find.text('Parcialmente recuperado'), findsOneWidget);
     expect(find.text('Abono', skipOffstage: false), findsOneWidget);
 
+    // El dinero en realidad salió de «Ahorros»: se corrige al editar
+    // (ADR-024) y el desembolso pasa a esa cuenta.
+    await tapVisible(tester, find.text('Editar', skipOffstage: false));
+    await tester.pumpAndSettle();
+    expect(find.text('Sale de'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(LoanAccountField),
+        matching: find.text('Gastos'),
+      ),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.byType(LoanAccountField));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Ahorros').last);
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Guardar cambios', skipOffstage: false));
+    await tester.pumpAndSettle();
+    expect(find.text('Préstamo actualizado'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    // «Editar» quedó abajo: se vuelve arriba, donde está «Atrás».
+    await tester.fling(
+      find.byType(Scrollable).first,
+      const Offset(0, 3000),
+      3000,
+    );
+    await tester.pumpAndSettle();
+
     // Inicio muestra el saldo de cada cuenta: del detalle se vuelve a Plan
     // y de ahí a Inicio.
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
-    // Cada cuenta con su saldo: «Gastos» prestó y «Ahorros» recibió.
+    // Cada cuenta con su saldo: «Gastos» ya no prestó y «Ahorros» prestó
+    // 500.000 y recibió el abono de 200.000.
     Finder card(String name) => find.widgetWithText(AccountTile, name);
     await tester.scrollUntilVisible(
       card('Ahorros'),
@@ -410,14 +516,14 @@ void main() {
     expect(
       find.descendant(
         of: card('Gastos'),
-        matching: find.text(r'$ 500.000', findRichText: true),
+        matching: find.text(r'$ 1.000.000', findRichText: true),
       ),
       findsOneWidget,
     );
     expect(
       find.descendant(
         of: card('Ahorros'),
-        matching: find.text(r'$ 1.200.000', findRichText: true),
+        matching: find.text(r'$ 700.000', findRichText: true),
       ),
       findsOneWidget,
     );

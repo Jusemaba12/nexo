@@ -12,6 +12,7 @@ import 'package:nexo/features/transactions/application/use_cases/convert_to_tran
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/domain/services/confirmed_balance.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
@@ -514,6 +515,27 @@ class TransactionDetailScreen extends ConsumerWidget {
             ),
           ],
         ),
+        if (posted &&
+            account != null &&
+            inConfirmedBalance(t, account: account))
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              NexoSizes.cardPadding,
+              NexoSizes.small,
+              NexoSizes.cardPadding,
+              0,
+            ),
+            child: Text(
+              l10n.transactionInConfirmedBalance(
+                account.name,
+                DateFormat(
+                  'd MMM',
+                  l10n.localeName,
+                ).format(confirmedDay(account)!),
+              ),
+              style: NexoTypography.helper.copyWith(color: colors.warning),
+            ),
+          ),
         if (actions.isNotEmpty) ...<Widget>[
           const SizedBox(height: NexoSizes.blockGap),
           NexoGroupedList(children: actions),

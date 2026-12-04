@@ -143,10 +143,11 @@ class FinanceController extends _$FinanceController {
   Future<Result<void>> recordBalance({
     required String accountId,
     required Money balance,
+    DateTime? asOf,
   }) async => _reloadIfOk(
     await ref
         .read(recordBalanceUseCaseProvider)
-        .call(accountId: accountId, balance: balance),
+        .call(accountId: accountId, balance: balance, asOf: asOf),
   );
 
   Future<Result<void>> addTransaction({
