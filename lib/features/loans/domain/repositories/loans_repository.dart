@@ -18,6 +18,15 @@ abstract interface class LoansRepository {
     required String idempotencyKey,
   });
 
+  /// Reparte un ingreso que ya existe (el que llegó del banco) entre uno o
+  /// varios préstamos: el ingreso deja de contar y cada parte vuelve como
+  /// abono a la cuenta de origen de su préstamo (ADR-025).
+  Future<Result<void>> recordRepaymentsFromIncome({
+    required String transactionId,
+    required List<RepaymentShare> shares,
+    required String idempotencyKey,
+  });
+
   Future<Result<void>> reverseRepayment({required String eventId});
 
   /// Persona, fecha de devolución, descripción, notas y la cuenta de la

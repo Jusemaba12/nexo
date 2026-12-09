@@ -4,9 +4,11 @@ import 'package:nexo/features/loans/domain/failures/loan_failures.dart';
 import 'package:nexo/features/loans/domain/repositories/loans_repository.dart';
 import 'package:nexo/features/loans/domain/services/loan_rules.dart';
 import 'package:nexo/features/loans/infrastructure/di/loans_providers.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/failures/finance_failures.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
+import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -76,6 +78,9 @@ class LoansUseCase {
         : draft.amount > loan.pending
         ? const OverPendingFailure()
         : draft.fromTransactionId == null &&
+              draft.accountId != loan.sourceAccountId
+        ? const NotSourceAccountFailure()
+        : draft.fromTransactionId == null &&
               (draft.receivedOn.isAfter(_today) ||
                   draft.receivedOn.isBefore(loan.lentOn))
         ? const InvalidDateFailure()
@@ -85,6 +90,45 @@ class LoansUseCase {
     if (invalid != null) return Future<Result<void>>.value(Err<void>(invalid));
     return _repository.recordRepayment(
       draft: draft,
+      idempotencyKey: idempotencyKey,
+    );
+  }
+
+  /// Reparte [income] entre préstamos abiertos: la suma tiene que ser el
+  /// ingreso y ninguna parte pasa de lo que falta de su préstamo.
+  Future<Result<void>> recordRepaymentsFromIncome({
+    required Transaction income,
+    required List<({Loan loan, Money amount})> shares,
+    required String idempotencyKey,
+  }) {
+    final Money total = shares.fold(
+      const Money.zero(currency: Currency.cop),
+      (Money sum, ({Loan loan, Money amount}) s) => sum + s.amount,
+    );
+    final Failure? invalid =
+        income.type != TransactionType.income ||
+            income.status != TransactionStatus.posted
+        ? const NotConvertibleFailure()
+        : shares.isEmpty
+        ? const AmountMismatchFailure()
+        : shares.any((({Loan loan, Money amount}) s) => !s.loan.status.isOpen)
+        ? const LoanNotActiveFailure()
+        : shares.any((({Loan loan, Money amount}) s) => !s.amount.isPositive)
+        ? const InvalidAmountFailure()
+        : shares.any(
+            (({Loan loan, Money amount}) s) => s.amount > s.loan.pending,
+          )
+        ? const OverPendingFailure()
+        : total != income.amount
+        ? const AmountMismatchFailure()
+        : null;
+    if (invalid != null) return Future<Result<void>>.value(Err<void>(invalid));
+    return _repository.recordRepaymentsFromIncome(
+      transactionId: income.id,
+      shares: <RepaymentShare>[
+        for (final ({Loan loan, Money amount}) s in shares)
+          RepaymentShare(loanId: s.loan.id, amount: s.amount),
+      ],
       idempotencyKey: idempotencyKey,
     );
   }

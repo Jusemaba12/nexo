@@ -39,7 +39,7 @@ final class LoansControllerProvider
   LoansController create() => LoansController();
 }
 
-String _$loansControllerHash() => r'bdd18f822e972f77b59ec39d43eb189bd07022f0';
+String _$loansControllerHash() => r'942de6bde657d3cd7a30cd90ef5614fb69ebe236';
 
 /// Préstamos del hogar; nulo sin hogar. Cada acción que mueve dinero vuelve
 /// a leer los préstamos y las finanzas (cambian los saldos).

@@ -4,7 +4,9 @@ import 'package:nexo/features/household/presentation/providers/household/househo
 import 'package:nexo/features/loans/application/use_cases/loans_use_case.dart';
 import 'package:nexo/features/loans/domain/entities/loan.dart';
 import 'package:nexo/features/loans/domain/entities/loan_draft.dart';
+import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
+import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -60,6 +62,20 @@ class LoansController extends _$LoansController {
         .recordRepayment(
           draft: draft,
           loan: loan,
+          idempotencyKey: idempotencyKey,
+        ),
+  );
+
+  Future<Result<void>> recordRepaymentsFromIncome({
+    required Transaction income,
+    required List<({Loan loan, Money amount})> shares,
+    required String idempotencyKey,
+  }) => _reload(
+    ref
+        .read(loansUseCaseProvider)
+        .recordRepaymentsFromIncome(
+          income: income,
+          shares: shares,
           idempotencyKey: idempotencyKey,
         ),
   );

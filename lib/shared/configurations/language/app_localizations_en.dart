@@ -2237,7 +2237,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String loanRepaySubtitle(String amount) {
-    return '$amount left. The money goes to the account you pick and does not count as income.';
+    return '$amount left. The money goes back to the account the loan came from and doesn\'t count as income.';
   }
 
   @override
@@ -2247,7 +2247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanRepayAll => 'Paid it all';
 
   @override
-  String get loanRepayAccountLabel => 'Into';
+  String get loanRepayAccountLabel => 'Goes back to';
 
   @override
   String get loanRepayDateLabel => 'Date';
@@ -2257,15 +2257,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loanRepaid => 'Payment recorded';
-
-  @override
-  String loanRepayFromTransaction(
-    String description,
-    String amount,
-    String date,
-  ) {
-    return 'Using the transaction “$description” ($amount, $date): it stops counting as income.';
-  }
 
   @override
   String get loanEdit => 'Edit';
@@ -2359,7 +2350,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transactionToLoan => 'It was a loan';
 
   @override
-  String get transactionToRepayment => 'It is a loan payment';
+  String get transactionToRepayment => 'It\'s a loan repayment';
 
   @override
   String transactionLoanLink(String name) {
@@ -2371,9 +2362,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transactionKindLoanIn => 'Loan payment';
-
-  @override
-  String get loansPickTitle => 'Which loan is it?';
 
   @override
   String get loansNoneOpen => 'No loans with money left to recover.';
@@ -2537,7 +2525,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailLoanHelp => 'Recorded as money to get back';
 
   @override
-  String get detailRepaymentHelp => 'Part of a loan was paid back';
+  String get detailRepaymentHelp => 'One or more loans were paid back';
 
   @override
   String get detailAddNote => 'Add';
@@ -2716,5 +2704,58 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String transactionInConfirmedBalance(String account, String date) {
     return 'It\'s before the confirmed balance of $account ($date), so it\'s already included in that balance and doesn\'t change it. If it was the starting balance, change its date in “Update balance”.';
+  }
+
+  @override
+  String get loanErrorNotSourceAccount =>
+      'The repayment has to go back to the account the loan came from.';
+
+  @override
+  String get loanErrorAmountMismatch =>
+      'The split has to add up to the income.';
+
+  @override
+  String get loanIncomeTitle => 'Loan repayment';
+
+  @override
+  String get loanIncomeSave => 'Save repayment';
+
+  @override
+  String loanIncomeSubtitle(String description, String amount, String date) {
+    return 'Split “$description” ($amount, $date) among the loans it paid. It stops counting as income and each part goes back to the account its loan came from.';
+  }
+
+  @override
+  String loanIncomeLoanInfo(String pending, String account) {
+    return '$pending left · goes back to $account';
+  }
+
+  @override
+  String loanIncomeShareMessage(String pending) {
+    return 'How much of this income is for this loan. $pending left; 0 removes it.';
+  }
+
+  @override
+  String loanIncomeLeft(String amount) {
+    return '$amount left to split.';
+  }
+
+  @override
+  String loanIncomeOver(String amount) {
+    return '$amount over: take some off a loan.';
+  }
+
+  @override
+  String get loanIncomeComplete => 'The whole income is split.';
+
+  @override
+  String loanIncomeDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repayments saved',
+      one: 'Repayment saved',
+    );
+    return '$_temp0';
   }
 }

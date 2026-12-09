@@ -14,7 +14,7 @@ El hogar presta dinero a otras personas y luego lo recupera, a veces en abonos y
 - **Escrituras solo por funciones** (`create_loan`, `record_loan_repayment`, `reverse_loan_repayment`, `update_loan`, `cancel_loan`):
   - Validan, son idempotentes con su clave y dejan cada paso en el historial.
   - Un abono no puede pasar de lo pendiente.
-  - El dinero vuelve a la cuenta que elijan, que no tiene que ser la de origen.
+  - El dinero vuelve a la cuenta de origen (desde el 9 dic 2026, ADR-025).
 - **Nada se borra:**
   - Un abono equivocado se anula: su movimiento queda anulado y el evento, marcado.
   - Un préstamo equivocado sin abonos se cancela, y su desembolso se anula.

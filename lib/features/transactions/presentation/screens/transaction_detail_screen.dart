@@ -27,7 +27,6 @@ import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
-import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
@@ -235,60 +234,6 @@ class TransactionDetailScreen extends ConsumerWidget {
     }
   }
 
-  /// Elegir a qué préstamo abierto corresponde un ingreso y registrar el
-  /// abono a partir de él.
-  Future<void> _toRepayment(
-    BuildContext context,
-    WidgetRef ref, {
-    required Transaction transaction,
-  }) async {
-    final AppLocalizations l10n = context.l10n;
-    final List<Loan> open = <Loan>[
-      for (final Loan l
-          in (await ref.read(loansControllerProvider.future))?.loans ??
-              const <Loan>[])
-        if (l.status.isOpen && !(transaction.amount > l.pending)) l,
-    ];
-    if (!context.mounted) return;
-    final Loan? picked = await showNexoBottomSheet<Loan>(
-      context: context,
-      title: l10n.loansPickTitle,
-      child: open.isEmpty
-          ? Padding(
-              padding: const EdgeInsets.all(NexoSizes.cardPadding),
-              child: Text(l10n.loansNoneOpen),
-            )
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                for (final Loan loan in open)
-                  Builder(
-                    builder: (BuildContext context) => ListTile(
-                      leading: const Icon(LucideIcons.users),
-                      title: Text(loan.borrower),
-                      subtitle: Text(
-                        <String>[
-                          l10n.loansPending,
-                          formatMoney(
-                            money: loan.pending,
-                            locale: l10n.localeName,
-                            showDecimals: false,
-                          ),
-                        ].join(': '),
-                      ),
-                      onTap: () => Navigator.of(context).pop(loan),
-                    ),
-                  ),
-              ],
-            ),
-    );
-    if (picked == null || !context.mounted) return;
-    await LoanRepaymentRoute(
-      id: picked.id,
-      transactionId: transaction.id,
-    ).push<void>(context);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = context.l10n;
@@ -405,7 +350,7 @@ class TransactionDetailScreen extends ConsumerWidget {
           title: l10n.transactionToRepayment,
           subtitle: l10n.detailRepaymentHelp,
           icon: LucideIcons.users,
-          onTap: () => _toRepayment(context, ref, transaction: t),
+          onTap: () => LoanIncomeRoute(transactionId: t.id).push<void>(context),
         ),
     ];
     return ListView(

@@ -1310,7 +1310,7 @@
       }
     }
   },
-  "loanRepaySubtitle": "Falta {amount}. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.",
+  "loanRepaySubtitle": "Falta {amount}. El dinero vuelve a la cuenta de la que salió el préstamo y no cuenta como ingreso del mes.",
   "@loanRepaySubtitle": {
     "placeholders": {
       "amount": {
@@ -1320,24 +1320,10 @@
   },
   "loanRepayAmountLabel": "Valor recibido",
   "loanRepayAll": "Pagó todo",
-  "loanRepayAccountLabel": "Entró a",
+  "loanRepayAccountLabel": "Vuelve a",
   "loanRepayDateLabel": "Fecha",
   "loanRepaySave": "Guardar abono",
   "loanRepaid": "Abono registrado",
-  "loanRepayFromTransaction": "Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como ingreso.",
-  "@loanRepayFromTransaction": {
-    "placeholders": {
-      "description": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "loanEdit": "Editar",
   "loanCancel": "Cancelar préstamo",
   "loanCancelConfirmTitle": "¿Cancelar este préstamo?",
@@ -1373,7 +1359,7 @@
   "loanErrorText": "La descripción o las notas son demasiado largas.",
   "loanErrorNoAccounts": "Primero añadan una cuenta.",
   "transactionToLoan": "Fue un préstamo",
-  "transactionToRepayment": "Es un abono de un préstamo",
+  "transactionToRepayment": "Es la devolución de un préstamo",
   "transactionLoanLink": "Préstamo de {name}",
   "@transactionLoanLink": {
     "placeholders": {
@@ -1384,7 +1370,6 @@
   },
   "transactionKindLoanOut": "Préstamo",
   "transactionKindLoanIn": "Abono de préstamo",
-  "loansPickTitle": "¿De qué préstamo es?",
   "loansNoneOpen": "No hay préstamos con dinero por recuperar.",
   "projectionReceivables": "Por recuperar: {total}. {probable} tiene fecha de devolución; {unconfirmed} está vencido o sin fecha. No se suma al saldo.",
   "@projectionReceivables": {
@@ -1505,7 +1490,7 @@
   "detailDistributeHelp": "Reparte el ingreso entre pagos, metas y gastos",
   "detailTransferHelp": "Movieron plata entre sus propias cuentas",
   "detailLoanHelp": "Se registra como dinero por recuperar",
-  "detailRepaymentHelp": "Les devolvieron parte de un préstamo",
+  "detailRepaymentHelp": "Les devolvieron uno o varios préstamos",
   "detailAddNote": "Añadir",
   "planTabPayments": "Pagos",
   "planMonthLeft": "{month} · {days, plural, =0{último día} =1{queda 1 día} other{quedan {days} días}}",
@@ -1710,6 +1695,68 @@
       },
       "date": {
         "type": "String"
+      }
+    }
+  },
+  "loanErrorNotSourceAccount": "El abono tiene que volver a la cuenta de la que salió el préstamo.",
+  "loanErrorAmountMismatch": "Lo repartido tiene que sumar el valor del ingreso.",
+  "loanIncomeTitle": "Devolución de préstamos",
+  "loanIncomeSave": "Guardar devolución",
+  "loanIncomeSubtitle": "Repartan «{description}» ({amount}, {date}) entre los préstamos que les pagaron. Deja de contar como ingreso y cada parte vuelve a la cuenta de la que salió su préstamo.",
+  "@loanIncomeSubtitle": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanIncomeLoanInfo": "Falta {pending} · vuelve a {account}",
+  "@loanIncomeLoanInfo": {
+    "placeholders": {
+      "pending": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "loanIncomeShareMessage": "Cuánto de este ingreso es para este préstamo. Falta {pending}; con 0 se quita.",
+  "@loanIncomeShareMessage": {
+    "placeholders": {
+      "pending": {
+        "type": "String"
+      }
+    }
+  },
+  "loanIncomeLeft": "Falta repartir {amount}.",
+  "@loanIncomeLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loanIncomeOver": "Se pasaron por {amount}: quiten de algún préstamo.",
+  "@loanIncomeOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loanIncomeComplete": "Ya está repartido todo el ingreso.",
+  "loanIncomeDone": "{count, plural, =1{Abono registrado} other{{count} abonos registrados}}",
+  "@loanIncomeDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   }

@@ -2243,7 +2243,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String loanRepaySubtitle(String amount) {
-    return 'Falta $amount. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.';
+    return 'Falta $amount. El dinero vuelve a la cuenta de la que salió el préstamo y no cuenta como ingreso del mes.';
   }
 
   @override
@@ -2253,7 +2253,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loanRepayAll => 'Pagó todo';
 
   @override
-  String get loanRepayAccountLabel => 'Entró a';
+  String get loanRepayAccountLabel => 'Vuelve a';
 
   @override
   String get loanRepayDateLabel => 'Fecha';
@@ -2263,15 +2263,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loanRepaid => 'Abono registrado';
-
-  @override
-  String loanRepayFromTransaction(
-    String description,
-    String amount,
-    String date,
-  ) {
-    return 'Se usa el movimiento «$description» ($amount, $date): deja de contar como ingreso.';
-  }
 
   @override
   String get loanEdit => 'Editar';
@@ -2367,7 +2358,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get transactionToLoan => 'Fue un préstamo';
 
   @override
-  String get transactionToRepayment => 'Es un abono de un préstamo';
+  String get transactionToRepayment => 'Es la devolución de un préstamo';
 
   @override
   String transactionLoanLink(String name) {
@@ -2379,9 +2370,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get transactionKindLoanIn => 'Abono de préstamo';
-
-  @override
-  String get loansPickTitle => '¿De qué préstamo es?';
 
   @override
   String get loansNoneOpen => 'No hay préstamos con dinero por recuperar.';
@@ -2545,7 +2533,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get detailLoanHelp => 'Se registra como dinero por recuperar';
 
   @override
-  String get detailRepaymentHelp => 'Les devolvieron parte de un préstamo';
+  String get detailRepaymentHelp => 'Les devolvieron uno o varios préstamos';
 
   @override
   String get detailAddNote => 'Añadir';
@@ -2724,5 +2712,58 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String transactionInConfirmedBalance(String account, String date) {
     return 'Es anterior al saldo confirmado de $account ($date), así que ya está incluido en ese saldo y no lo cambia. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».';
+  }
+
+  @override
+  String get loanErrorNotSourceAccount =>
+      'El abono tiene que volver a la cuenta de la que salió el préstamo.';
+
+  @override
+  String get loanErrorAmountMismatch =>
+      'Lo repartido tiene que sumar el valor del ingreso.';
+
+  @override
+  String get loanIncomeTitle => 'Devolución de préstamos';
+
+  @override
+  String get loanIncomeSave => 'Guardar devolución';
+
+  @override
+  String loanIncomeSubtitle(String description, String amount, String date) {
+    return 'Repartan «$description» ($amount, $date) entre los préstamos que les pagaron. Deja de contar como ingreso y cada parte vuelve a la cuenta de la que salió su préstamo.';
+  }
+
+  @override
+  String loanIncomeLoanInfo(String pending, String account) {
+    return 'Falta $pending · vuelve a $account';
+  }
+
+  @override
+  String loanIncomeShareMessage(String pending) {
+    return 'Cuánto de este ingreso es para este préstamo. Falta $pending; con 0 se quita.';
+  }
+
+  @override
+  String loanIncomeLeft(String amount) {
+    return 'Falta repartir $amount.';
+  }
+
+  @override
+  String loanIncomeOver(String amount) {
+    return 'Se pasaron por $amount: quiten de algún préstamo.';
+  }
+
+  @override
+  String get loanIncomeComplete => 'Ya está repartido todo el ingreso.';
+
+  @override
+  String loanIncomeDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count abonos registrados',
+      one: 'Abono registrado',
+    );
+    return '$_temp0';
   }
 }

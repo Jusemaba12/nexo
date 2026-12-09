@@ -55,5 +55,7 @@ String loanFailureMessage(AppLocalizations l10n, {required Failure failure}) =>
       HasRepaymentsFailure() => l10n.loanErrorHasRepayments,
       LoanNotFoundFailure() => l10n.loanErrorNotFound,
       InvalidLoanTextFailure() => l10n.loanErrorText,
+      NotSourceAccountFailure() => l10n.loanErrorNotSourceAccount,
+      AmountMismatchFailure() => l10n.loanErrorAmountMismatch,
       _ => financeFailureMessage(l10n, failure: failure),
     };

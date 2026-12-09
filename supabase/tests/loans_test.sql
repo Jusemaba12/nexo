@@ -1,6 +1,6 @@
 -- Prueba de los préstamos: prestar baja el saldo de la cuenta de origen sin
--- contar como gasto; un abono sube el saldo de la cuenta de destino (otra)
--- sin contar como ingreso; lo pendiente baja; no se abona más de lo que
+-- contar como gasto; un abono vuelve a la cuenta de origen (no a otra,
+-- ADR-025) sin contar como ingreso; lo pendiente baja; no se abona más de lo que
 -- falta; vencidos, recuperados, anular un abono, cancelar, pasar un gasto o
 -- un ingreso existente al préstamo, idempotencia, los movimientos de un
 -- préstamo no se anulan sueltos y otro hogar no ve ni toca nada. Pegar en
@@ -50,6 +50,7 @@ begin
   perform public.create_household('Hogar A');
   bank := public.create_account('Bancolombia', 'Bancolombia', 'savings', 200000000);
   nu := public.create_account('Nu', 'Nu', 'savings', 100000000);
+  perform pg_sleep(0.02);
 
   -- Prestan $500.000 desde Bancolombia, para devolver en 30 días.
   loan := public.create_loan('Carlos', 50000000, bank, today, today + 30,
@@ -71,17 +72,25 @@ begin
     raise exception 'préstamo nuevo: %', l;
   end if;
 
-  -- Carlos devuelve $200.000 a Nu (no a la cuenta de origen).
-  ev := public.record_loan_repayment(loan, 20000000, nu, today, '',
+  -- El abono no puede entrar a otra cuenta: vuelve a la de origen.
+  begin
+    perform public.record_loan_repayment(loan, 20000000, nu, today, '',
+      'clave-abono-otra');
+    raise exception 'aceptó un abono a otra cuenta';
+  exception when others then
+    if sqlerrm <> 'not_source_account' then raise; end if;
+  end;
+  -- Carlos devuelve $200.000 al banco, de donde salió.
+  ev := public.record_loan_repayment(loan, 20000000, bank, today, '',
     'clave-abono-1');
-  ev2 := public.record_loan_repayment(loan, 20000000, nu, today, '',
+  ev2 := public.record_loan_repayment(loan, 20000000, bank, today, '',
     'clave-abono-1');
   if ev2 <> ev then
     raise exception 'el abono se duplicó';
   end if;
   snap := public.financial_snapshot();
   l := pg_temp.loan(loan);
-  if pg_temp.balance(nu) <> 120000000 or pg_temp.balance(bank) <> 150000000
+  if pg_temp.balance(nu) <> 100000000 or pg_temp.balance(bank) <> 170000000
     or (snap ->> 'income_cents')::bigint <> 0
     or (l ->> 'pending_cents')::bigint <> 30000000
     or (l ->> 'recovered_cents')::bigint <> 20000000
@@ -92,7 +101,7 @@ begin
 
   -- No se abona más de lo que falta.
   begin
-    perform public.record_loan_repayment(loan, 30000001, nu, today, '',
+    perform public.record_loan_repayment(loan, 30000001, bank, today, '',
       'clave-abono-demas');
     raise exception 'aceptó un abono mayor a lo pendiente';
   exception when others then
@@ -131,7 +140,7 @@ begin
   perform public.reverse_loan_repayment(ev2);
   l := pg_temp.loan(loan);
   if l ->> 'status' <> 'partial' or (l ->> 'pending_cents')::bigint <> 30000000
-    or pg_temp.balance(bank) <> 150000000 then
+    or pg_temp.balance(bank) <> 170000000 then
     raise exception 'anular el abono: %, saldo %', l, pg_temp.balance(bank);
   end if;
   begin
@@ -160,11 +169,11 @@ begin
   -- es anterior al saldo confirmado al crear la cuenta: no lo cambia.)
   small := public.create_loan('Pedro', 5000000, bank, today, null, '', '',
     'clave-prestamo-error');
-  if pg_temp.balance(bank) <> 145000000 then
+  if pg_temp.balance(bank) <> 165000000 then
     raise exception 'antes de cancelar: %', pg_temp.balance(bank);
   end if;
   perform public.cancel_loan(small);
-  if pg_temp.balance(bank) <> 150000000
+  if pg_temp.balance(bank) <> 170000000
     or pg_temp.loan(small) ->> 'status' <> 'cancelled'
     or (pg_temp.loan(small) ->> 'pending_cents')::bigint <> 0 then
     raise exception 'cancelar: saldo %, préstamo %', pg_temp.balance(bank),
@@ -181,7 +190,7 @@ begin
   loan := public.create_loan('Ana', 7000000, nu, today, null, '', '',
     'clave-prestamo-ana', expense_tx);
   snap := public.financial_snapshot();
-  if (snap ->> 'expense_cents')::bigint <> 0 or pg_temp.balance(nu) <> 113000000
+  if (snap ->> 'expense_cents')::bigint <> 0 or pg_temp.balance(nu) <> 93000000
     or (select status from public.transactions where id = expense_tx) <> 'reversed'
     or pg_temp.loan(loan) ->> 'description' <> 'Transferencia a Ana' then
     raise exception 'pasar el gasto: gasto %, saldo nu %', snap ->> 'expense_cents',
@@ -193,7 +202,7 @@ begin
   perform public.record_loan_repayment(loan, 7000000, nu, today, '',
     'clave-abono-ana', income_tx);
   snap := public.financial_snapshot();
-  if (snap ->> 'income_cents')::bigint <> 0 or pg_temp.balance(nu) <> 120000000
+  if (snap ->> 'income_cents')::bigint <> 0 or pg_temp.balance(nu) <> 100000000
     or pg_temp.loan(loan) ->> 'status' <> 'repaid' then
     raise exception 'pasar el ingreso: ingresos %, saldo nu %, préstamo %',
       snap ->> 'income_cents', pg_temp.balance(nu), pg_temp.loan(loan);

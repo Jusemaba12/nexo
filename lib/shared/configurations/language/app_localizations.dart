@@ -3831,7 +3831,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanRepaySubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Falta {amount}. El dinero entra a la cuenta que elijan y no cuenta como ingreso del mes.'**
+  /// **'Falta {amount}. El dinero vuelve a la cuenta de la que salió el préstamo y no cuenta como ingreso del mes.'**
   String loanRepaySubtitle(String amount);
 
   /// No description provided for @loanRepayAmountLabel.
@@ -3849,7 +3849,7 @@ abstract class AppLocalizations {
   /// No description provided for @loanRepayAccountLabel.
   ///
   /// In es, this message translates to:
-  /// **'Entró a'**
+  /// **'Vuelve a'**
   String get loanRepayAccountLabel;
 
   /// No description provided for @loanRepayDateLabel.
@@ -3869,16 +3869,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abono registrado'**
   String get loanRepaid;
-
-  /// No description provided for @loanRepayFromTransaction.
-  ///
-  /// In es, this message translates to:
-  /// **'Se usa el movimiento «{description}» ({amount}, {date}): deja de contar como ingreso.'**
-  String loanRepayFromTransaction(
-    String description,
-    String amount,
-    String date,
-  );
 
   /// No description provided for @loanEdit.
   ///
@@ -4051,7 +4041,7 @@ abstract class AppLocalizations {
   /// No description provided for @transactionToRepayment.
   ///
   /// In es, this message translates to:
-  /// **'Es un abono de un préstamo'**
+  /// **'Es la devolución de un préstamo'**
   String get transactionToRepayment;
 
   /// No description provided for @transactionLoanLink.
@@ -4071,12 +4061,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Abono de préstamo'**
   String get transactionKindLoanIn;
-
-  /// No description provided for @loansPickTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'¿De qué préstamo es?'**
-  String get loansPickTitle;
 
   /// No description provided for @loansNoneOpen.
   ///
@@ -4337,7 +4321,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailRepaymentHelp.
   ///
   /// In es, this message translates to:
-  /// **'Les devolvieron parte de un préstamo'**
+  /// **'Les devolvieron uno o varios préstamos'**
   String get detailRepaymentHelp;
 
   /// No description provided for @detailAddNote.
@@ -4621,6 +4605,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Es anterior al saldo confirmado de {account} ({date}), así que ya está incluido en ese saldo y no lo cambia. Si era el saldo inicial, cambien su fecha en «Actualizar saldo».'**
   String transactionInConfirmedBalance(String account, String date);
+
+  /// No description provided for @loanErrorNotSourceAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'El abono tiene que volver a la cuenta de la que salió el préstamo.'**
+  String get loanErrorNotSourceAccount;
+
+  /// No description provided for @loanErrorAmountMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo repartido tiene que sumar el valor del ingreso.'**
+  String get loanErrorAmountMismatch;
+
+  /// No description provided for @loanIncomeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Devolución de préstamos'**
+  String get loanIncomeTitle;
+
+  /// No description provided for @loanIncomeSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar devolución'**
+  String get loanIncomeSave;
+
+  /// No description provided for @loanIncomeSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Repartan «{description}» ({amount}, {date}) entre los préstamos que les pagaron. Deja de contar como ingreso y cada parte vuelve a la cuenta de la que salió su préstamo.'**
+  String loanIncomeSubtitle(String description, String amount, String date);
+
+  /// No description provided for @loanIncomeLoanInfo.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta {pending} · vuelve a {account}'**
+  String loanIncomeLoanInfo(String pending, String account);
+
+  /// No description provided for @loanIncomeShareMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto de este ingreso es para este préstamo. Falta {pending}; con 0 se quita.'**
+  String loanIncomeShareMessage(String pending);
+
+  /// No description provided for @loanIncomeLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta repartir {amount}.'**
+  String loanIncomeLeft(String amount);
+
+  /// No description provided for @loanIncomeOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pasaron por {amount}: quiten de algún préstamo.'**
+  String loanIncomeOver(String amount);
+
+  /// No description provided for @loanIncomeComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya está repartido todo el ingreso.'**
+  String get loanIncomeComplete;
+
+  /// No description provided for @loanIncomeDone.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Abono registrado} other{{count} abonos registrados}}'**
+  String loanIncomeDone(int count);
 }
 
 class _AppLocalizationsDelegate

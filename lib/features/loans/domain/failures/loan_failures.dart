@@ -33,3 +33,13 @@ final class LoanNotFoundFailure extends Failure {
 final class InvalidLoanTextFailure extends Failure {
   const InvalidLoanTextFailure();
 }
+
+/// El abono tiene que volver a la cuenta de origen del préstamo (ADR-025).
+final class NotSourceAccountFailure extends Failure {
+  const NotSourceAccountFailure();
+}
+
+/// Lo repartido entre los préstamos no suma el ingreso.
+final class AmountMismatchFailure extends Failure {
+  const AmountMismatchFailure();
+}

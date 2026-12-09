@@ -190,6 +190,12 @@ RouteBase get $tabsShellRoute => StatefulShellRouteData.$route(
                   factory: $LoanNewRoute._fromState,
                 ),
                 GoRouteData.$route(
+                  path: 'from-income',
+                  hasOverriddenOnExit: false,
+                  parentNavigatorKey: LoanIncomeRoute.$parentNavigatorKey,
+                  factory: $LoanIncomeRoute._fromState,
+                ),
+                GoRouteData.$route(
                   path: ':id',
                   hasOverriddenOnExit: false,
                   parentNavigatorKey: LoanDetailRoute.$parentNavigatorKey,
@@ -586,6 +592,33 @@ mixin $LoanNewRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
+mixin $LoanIncomeRoute on GoRouteData {
+  static LoanIncomeRoute _fromState(GoRouterState state) => LoanIncomeRoute(
+    transactionId: state.uri.queryParameters['transaction-id']!,
+  );
+
+  LoanIncomeRoute get _self => this as LoanIncomeRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/home/loans/from-income',
+    queryParams: {'transaction-id': _self.transactionId},
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
 mixin $LoanDetailRoute on GoRouteData {
   static LoanDetailRoute _fromState(GoRouterState state) =>
       LoanDetailRoute(id: state.pathParameters['id']!);
@@ -637,19 +670,13 @@ mixin $LoanEditRoute on GoRouteData {
 
 mixin $LoanRepaymentRoute on GoRouteData {
   static LoanRepaymentRoute _fromState(GoRouterState state) =>
-      LoanRepaymentRoute(
-        id: state.pathParameters['id']!,
-        transactionId: state.uri.queryParameters['transaction-id'],
-      );
+      LoanRepaymentRoute(id: state.pathParameters['id']!);
 
   LoanRepaymentRoute get _self => this as LoanRepaymentRoute;
 
   @override
   String get location => GoRouteData.$location(
     '/home/loans/${Uri.encodeComponent(_self.id)}/repay',
-    queryParams: {
-      if (_self.transactionId != null) 'transaction-id': _self.transactionId,
-    },
   );
 
   @override

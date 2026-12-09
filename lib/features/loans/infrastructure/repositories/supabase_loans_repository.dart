@@ -76,6 +76,29 @@ class SupabaseLoansRepository implements LoansRepository {
   );
 
   @override
+  Future<Result<void>> recordRepaymentsFromIncome({
+    required String transactionId,
+    required List<RepaymentShare> shares,
+    required String idempotencyKey,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'record_loan_repayments_from_income',
+      params: <String, Object?>{
+        'p_transaction_id': transactionId,
+        'p_items': <Map<String, Object>>[
+          for (final RepaymentShare s in shares)
+            <String, Object>{
+              'loan_id': s.loanId,
+              'amount_cents': s.amount.minor,
+            },
+        ],
+        'p_idempotency_key': idempotencyKey,
+      },
+    ),
+  );
+
+  @override
   Future<Result<void>> reverseRepayment({required String eventId}) =>
       guard<void>(
         tag: _tag,

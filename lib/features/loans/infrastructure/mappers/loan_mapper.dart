@@ -77,5 +77,7 @@ Failure? loanFailureFromMessage(String message) => switch (message) {
   'has_repayments' => const HasRepaymentsFailure(),
   'loan_not_found' => const LoanNotFoundFailure(),
   'invalid_text' => const InvalidLoanTextFailure(),
+  'not_source_account' => const NotSourceAccountFailure(),
+  'amount_mismatch' => const AmountMismatchFailure(),
   _ => financeFailureFromMessage(message),
 };

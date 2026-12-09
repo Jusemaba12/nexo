@@ -40,9 +40,17 @@ class RepaymentDraft {
   final String loanId;
   final Money amount;
 
-  /// Cuenta donde entró el dinero (no tiene que ser la de origen).
+  /// La cuenta de origen del préstamo: el dinero vuelve a ella (ADR-025).
   final String accountId;
   final DateTime receivedOn;
   final String description;
   final String? fromTransactionId;
+}
+
+/// La parte de un ingreso que corresponde a un préstamo (ADR-025).
+class RepaymentShare {
+  const RepaymentShare({required this.loanId, required this.amount});
+
+  final String loanId;
+  final Money amount;
 }

@@ -188,6 +188,10 @@ class InMemoryLoansRepository implements LoansRepository {
     if (!_finance.hasAccount(draft.accountId)) {
       return const Err<void>(AccountNotFoundFailure());
     }
+    if (draft.fromTransactionId == null &&
+        draft.accountId != loan.sourceAccountId) {
+      return const Err<void>(NotSourceAccountFailure());
+    }
     DateTime receivedOn = draft.receivedOn;
     String description = draft.description.trim();
     if (draft.fromTransactionId case final String txId?) {
@@ -229,6 +233,66 @@ class InMemoryLoansRepository implements LoansRepository {
     );
     if (loan.pending.isZero) loan.status = _Stored.repaid;
     _keys['repay:$idempotencyKey'] = txId;
+    return _ok;
+  }
+
+  @override
+  Future<Result<void>> recordRepaymentsFromIncome({
+    required String transactionId,
+    required List<RepaymentShare> shares,
+    required String idempotencyKey,
+  }) async {
+    if (_keys.containsKey('split:$idempotencyKey')) return _ok;
+    final Transaction? income = _finance.transactionById(transactionId);
+    if (income == null) return const Err<void>(TransactionNotFoundFailure());
+    if (income.status != TransactionStatus.posted ||
+        income.type != TransactionType.income) {
+      return const Err<void>(NotConvertibleFailure());
+    }
+    if (shares.isEmpty ||
+        shares.map((RepaymentShare s) => s.loanId).toSet().length !=
+            shares.length) {
+      return const Err<void>(NotConvertibleFailure());
+    }
+    Money total = const Money.zero(currency: Currency.cop);
+    for (final RepaymentShare s in shares) {
+      if (!s.amount.isPositive) return const Err<void>(InvalidAmountFailure());
+      total = total + s.amount;
+    }
+    if (total != income.amount) {
+      return const Err<void>(AmountMismatchFailure());
+    }
+    // Se valida todo antes de tocar nada (en el servidor lo hace la
+    // transacción).
+    for (final RepaymentShare s in shares) {
+      final _Loan? loan = _loan(s.loanId);
+      if (loan == null) return const Err<void>(LoanNotFoundFailure());
+      if (loan.status != _Stored.active) {
+        return const Err<void>(LoanNotActiveFailure());
+      }
+      if (s.amount > loan.pending) {
+        return const Err<void>(OverPendingFailure());
+      }
+      if (income.occurredOn.isBefore(loan.lentOn)) {
+        return const Err<void>(InvalidDateFailure());
+      }
+    }
+    _finance.markReversed(transactionId);
+    int n = 0;
+    for (final RepaymentShare s in shares) {
+      final _Loan loan = _loan(s.loanId)!;
+      await recordRepayment(
+        draft: RepaymentDraft(
+          loanId: loan.id,
+          amount: s.amount,
+          accountId: loan.sourceAccountId,
+          receivedOn: income.occurredOn,
+          description: income.description,
+        ),
+        idempotencyKey: '$idempotencyKey:${++n}',
+      );
+    }
+    _keys['split:$idempotencyKey'] = transactionId;
     return _ok;
   }
 

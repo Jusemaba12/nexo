@@ -12,6 +12,7 @@ import 'package:nexo/features/household/presentation/screens/household_setup_scr
 import 'package:nexo/features/intelligence/presentation/screens/intelligence_screen.dart';
 import 'package:nexo/features/loans/presentation/screens/loan_detail_screen.dart';
 import 'package:nexo/features/loans/presentation/screens/loan_form_screen.dart';
+import 'package:nexo/features/loans/presentation/screens/loan_income_screen.dart';
 import 'package:nexo/features/loans/presentation/screens/loan_repayment_screen.dart';
 import 'package:nexo/features/loans/presentation/screens/loans_screen.dart';
 import 'package:nexo/features/obligations/presentation/screens/obligation_form_screen.dart';
@@ -101,6 +102,7 @@ class HouseholdSetupRoute extends GoRouteData with $HouseholdSetupRoute {
               path: 'loans',
               routes: <TypedRoute<RouteData>>[
                 TypedGoRoute<LoanNewRoute>(path: 'new'),
+                TypedGoRoute<LoanIncomeRoute>(path: 'from-income'),
                 TypedGoRoute<LoanDetailRoute>(
                   path: ':id',
                   routes: <TypedRoute<RouteData>>[
@@ -292,6 +294,19 @@ class LoanNewRoute extends GoRouteData with $LoanNewRoute {
       LoanFormScreen(fromTransactionId: transactionId);
 }
 
+/// Un ingreso es la devolución de uno o varios préstamos (ADR-025).
+class LoanIncomeRoute extends GoRouteData with $LoanIncomeRoute {
+  const LoanIncomeRoute({required this.transactionId});
+
+  final String transactionId;
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      LoanIncomeScreen(transactionId: transactionId);
+}
+
 class LoanDetailRoute extends GoRouteData with $LoanDetailRoute {
   const LoanDetailRoute({required this.id});
 
@@ -318,16 +333,15 @@ class LoanEditRoute extends GoRouteData with $LoanEditRoute {
 
 /// Registrar un abono; con [transactionId], a partir de ese ingreso.
 class LoanRepaymentRoute extends GoRouteData with $LoanRepaymentRoute {
-  const LoanRepaymentRoute({required this.id, this.transactionId});
+  const LoanRepaymentRoute({required this.id});
 
   final String id;
-  final String? transactionId;
 
   static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      LoanRepaymentScreen(loanId: id, fromTransactionId: transactionId);
+      LoanRepaymentScreen(loanId: id);
 }
 
 /// Perfil: foto, nombre, correo y sesión.
