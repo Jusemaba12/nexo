@@ -777,22 +777,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transactionNoteLabel => 'Note (optional)';
 
   @override
-  String get transactionReverse => 'Void transaction';
-
-  @override
-  String get transactionReverseAction => 'Void';
-
-  @override
-  String get transactionReverseConfirmMessage =>
-      'It stops counting in the balance and the month summary. It isn\'t deleted: it stays in Activity as voided.';
-
-  @override
-  String get transactionReverseConfirmTitle => 'Void this transaction?';
-
-  @override
-  String get transactionReverseDone => 'Transaction voided';
-
-  @override
   String get transactionReversed => 'Voided';
 
   @override
@@ -2757,5 +2741,170 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'Repayment saved',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get financeErrorLoanMovement =>
+      'It\'s a loan movement: fix it from the loan (reverse the repayment or cancel the loan).';
+
+  @override
+  String get financeErrorHasDistribution =>
+      'This income has an approved split plan: it can\'t be deleted.';
+
+  @override
+  String get financeErrorHasLaterPayment =>
+      'This movement paid a fixed payment that already has later payments: it can\'t be deleted.';
+
+  @override
+  String get financeErrorNotSplittable =>
+      'Only active income or expenses that didn\'t pay a fixed payment or have a split plan can be divided.';
+
+  @override
+  String get financeErrorSplitMismatch =>
+      'The parts must add up exactly to the movement\'s amount.';
+
+  @override
+  String get financeErrorInvalidParts =>
+      'Check the accounts: up to 10, no repeats (at least 2 when dividing).';
+
+  @override
+  String get financeErrorSplitLocked =>
+      'It\'s part of a divided movement: change the division instead.';
+
+  @override
+  String get transactionDelete => 'Delete movement';
+
+  @override
+  String get transactionDeleteConfirmTitle => 'Delete this movement?';
+
+  @override
+  String transactionDeleteConfirmMessage(String description, String amount) {
+    return '“$description” for $amount stops counting in balances, budget and statistics, and leaves Activity.';
+  }
+
+  @override
+  String get transactionDeleteTransfer =>
+      'All parts of the transfer are deleted.';
+
+  @override
+  String transactionDeleteSplit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count parts are deleted.',
+      one: 'Its part is deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get transactionDeleteBank =>
+      'It came from the bank: it won\'t come back when syncing.';
+
+  @override
+  String get transactionDeleteAction => 'Delete';
+
+  @override
+  String get transactionDeleteDone => 'Movement deleted';
+
+  @override
+  String get transactionLoanDeleteHelp =>
+      'It belongs to a loan: to fix it, open the loan.';
+
+  @override
+  String get transactionDateTimeLabel => 'Date and time';
+
+  @override
+  String transactionDateTimeValue(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String get transactionArrivedLabel => 'Arrived in NEXO';
+
+  @override
+  String get splitAction => 'Divide between accounts';
+
+  @override
+  String get splitChange => 'Change division';
+
+  @override
+  String get splitHelp => 'Have several accounts pay part of this amount.';
+
+  @override
+  String splitMessage(String total) {
+    return 'Tap each account that pays: it takes what\'s left, then you can change the amount (0 removes it). Total: $total.';
+  }
+
+  @override
+  String splitShareTitle(String account) {
+    return 'What $account pays';
+  }
+
+  @override
+  String get splitShareLabel => 'Amount';
+
+  @override
+  String splitLeft(String amount) {
+    return '$amount left to assign.';
+  }
+
+  @override
+  String splitOver(String amount) {
+    return '$amount over: take some off an account.';
+  }
+
+  @override
+  String get splitComplete => 'The whole amount is assigned.';
+
+  @override
+  String splitMinimum(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pick at least $count accounts.',
+      one: 'Pick at least one account.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get splitDone => 'Done';
+
+  @override
+  String get splitSaved => 'Division saved';
+
+  @override
+  String splitPartsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Divided between $count accounts',
+      one: 'From one account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String splitAccounts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get quickSplit => 'Divide';
+
+  @override
+  String get quickSplitMismatch =>
+      'The parts don\'t add up to the amount: divide again.';
+
+  @override
+  String transferFromManyLabel(String account) {
+    return 'From $account';
   }
 }

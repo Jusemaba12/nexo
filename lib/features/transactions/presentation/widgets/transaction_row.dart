@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
@@ -7,20 +8,24 @@ import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.
 import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
+import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
 
 /// Fila de un movimiento en una lista agrupada (NEXO 3): el icono de la
 /// categoría en caja (verde suave si es un ingreso), el comercio o la
-/// descripción, la categoría con la cuenta y el importe con signo. Los
-/// anulados se ven atenuados y lo dicen debajo.
+/// descripción, la hora (si se sabe), la categoría con la cuenta y el
+/// importe con signo. Los anulados se ven atenuados y lo dicen debajo. Un
+/// movimiento dividido (ADR-026) muestra el [total] y en cuántas cuentas.
 class TransactionRow extends StatelessWidget {
   const TransactionRow({
     super.key,
     required this.transaction,
     this.account,
     this.onTap,
+    this.total,
+    this.accounts = 1,
   });
 
   final Transaction transaction;
@@ -28,6 +33,12 @@ class TransactionRow extends StatelessWidget {
   /// Cuenta del movimiento; nula si no se encuentra.
   final FinancialAccount? account;
   final VoidCallback? onTap;
+
+  /// Total de un movimiento dividido; nulo, el del movimiento.
+  final Money? total;
+
+  /// En cuántas cuentas se dividió.
+  final int accounts;
 
   static const double _tint = 0.14;
   static const double _badge = 16;
@@ -57,13 +68,16 @@ class TransactionRow extends StatelessWidget {
         : (t.category == null && !t.isTransfer && loanKind == null
               ? l10n.transactionNoDescription
               : kind);
-    final FinancialAccount? account = this.account;
+    final FinancialAccount? account = accounts > 1 ? null : this.account;
+    final DateTime? time = t.time;
     // Sin descripción, el título ya es la categoría: debajo va solo la
     // cuenta.
     final List<String> parts = <String>[
+      if (time != null) DateFormat.jm(l10n.localeName).format(time),
       if (reversed) l10n.transactionReversed else if (titled) kind,
-      ?account?.name,
+      if (accounts > 1) l10n.splitAccounts(accounts) else ?account?.name,
     ];
+    final Money amount = total ?? t.amount;
     final bool income =
         !t.isTransfer &&
         !t.isLoan &&
@@ -96,7 +110,9 @@ class TransactionRow extends StatelessWidget {
               ),
         onTap: onTap,
         trailing: NexoAmount(
-          money: t.signedAmount,
+          money: t.direction == TransactionDirection.incoming
+              ? amount
+              : -amount,
           size: NexoAmountSize.list,
           signed: true,
           // Una transferencia o un préstamo no es ingreso ni gasto: sin

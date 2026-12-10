@@ -1,3 +1,4 @@
+import 'package:nexo/features/transactions/domain/entities/account_share.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
@@ -31,6 +32,9 @@ class InMemoryFinanceRepository implements FinanceRepository {
   /// `clock_timestamp()`, que siempre avanza.
   final Map<String, int> _order = <String, int>{};
   int _ids = 0;
+
+  /// Eliminados (ADR-026): siguen guardados y anulados, pero no se listan.
+  final Set<String> _deleted = <String>{};
 
   static const Money _zero = Money.zero(currency: Currency.cop);
 
@@ -142,7 +146,10 @@ class InMemoryFinanceRepository implements FinanceRepository {
 
   @override
   Future<Result<List<Transaction>>> transactions() async =>
-      Ok<List<Transaction>>(_transactions.reversed.toList());
+      Ok<List<Transaction>>(<Transaction>[
+        for (final Transaction t in _transactions.reversed)
+          if (!_deleted.contains(t.id) && !(t.isSplit && t.isReversed)) t,
+      ]);
 
   @override
   Future<Result<void>> createAccount({
@@ -377,13 +384,15 @@ class InMemoryFinanceRepository implements FinanceRepository {
   }
 
   @override
-  Future<Result<void>> createManual({
+  Future<Result<String>> createManual({
     required ManualTransactionDraft draft,
     required String idempotencyKey,
   }) async {
-    if (_keys.containsKey(idempotencyKey)) return ok;
+    if (_keys[idempotencyKey] case final String existing) {
+      return Ok<String>(existing);
+    }
     if (!_accounts.any((_Account a) => a.id == draft.accountId)) {
-      return const Err<void>(AccountNotFoundFailure());
+      return const Err<String>(AccountNotFoundFailure());
     }
     final String merchant = draft.description.trim().toLowerCase();
     final TransactionCategory? learned = _rules[merchant];
@@ -414,7 +423,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
         createdAt: _clock(),
       ),
     );
-    return ok;
+    return Ok<String>(id);
   }
 
   @override
@@ -499,6 +508,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
       note: tx.note,
       createdAt: tx.createdAt,
       transferId: tx.transferId,
+      occurredAt: tx.occurredAt,
     );
     return ok;
   }
@@ -518,6 +528,177 @@ class InMemoryFinanceRepository implements FinanceRepository {
       if (i == index || sameTransfer) {
         _transactions[i] = _copy(other, status: TransactionStatus.reversed);
       }
+    }
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> delete(String transactionId) async {
+    final Transaction? tx = transactionById(transactionId);
+    if (tx == null) return const Err<void>(TransactionNotFoundFailure());
+    if (_deleted.contains(tx.id)) return ok;
+    if (tx.isLoan) return const Err<void>(LoanMovementFailure());
+    for (int i = 0; i < _transactions.length; i++) {
+      final Transaction other = _transactions[i];
+      final bool group =
+          other.id == tx.id ||
+          (tx.transferId != null && other.transferId == tx.transferId) ||
+          (tx.splitId != null && other.splitId == tx.splitId);
+      if (!group || _deleted.contains(other.id)) continue;
+      _deleted.add(other.id);
+      _transactions[i] = _copy(other, status: TransactionStatus.reversed);
+    }
+    return ok;
+  }
+
+  @override
+  Future<Result<void>> split({
+    required String transactionId,
+    required List<AccountShare> shares,
+    required String idempotencyKey,
+  }) async {
+    if (_keys.containsKey('split:$idempotencyKey')) return ok;
+    final Set<String> accounts = <String>{
+      for (final AccountShare s in shares) s.accountId,
+    };
+    if (shares.length < 2 ||
+        shares.length > 10 ||
+        accounts.length != shares.length) {
+      return const Err<void>(InvalidPartsFailure());
+    }
+    if (shares.any((AccountShare s) => !s.amount.isPositive)) {
+      return const Err<void>(InvalidAmountFailure());
+    }
+    if (accounts.any((String id) => _account(id) == null)) {
+      return const Err<void>(AccountNotFoundFailure());
+    }
+    final Transaction? tx = transactionById(transactionId);
+    if (tx == null || _deleted.contains(tx.id)) {
+      return const Err<void>(TransactionNotFoundFailure());
+    }
+    if (!tx.canSplit) return const Err<void>(NotSplittableFailure());
+    // El original da el valor y los datos; si ya estaba dividido, sus
+    // partes de ahora se reemplazan.
+    final String? splitId = tx.splitId;
+    final Transaction original = splitId == null
+        ? tx
+        : _transactions.firstWhere(
+            (Transaction t) => t.splitId == splitId && !_partIds.contains(t.id),
+          );
+    final Money total = shares.fold(
+      _zero,
+      (Money sum, AccountShare s) => sum + s.amount,
+    );
+    if (total != original.amount) {
+      return const Err<void>(SplitMismatchFailure());
+    }
+    final String sid = splitId ?? _id('split');
+    _keys['split:$idempotencyKey'] = sid;
+    for (int i = 0; i < _transactions.length; i++) {
+      final Transaction t = _transactions[i];
+      if (t.id == original.id || (t.splitId == sid && !t.isReversed)) {
+        _transactions[i] = _copy(
+          t,
+          status: TransactionStatus.reversed,
+          splitId: sid,
+        );
+      }
+    }
+    for (final AccountShare share in shares) {
+      final String id = _id('tx');
+      _order[id] = _order[original.id] ?? _ids;
+      _partIds.add(id);
+      _transactions.add(
+        Transaction(
+          id: id,
+          accountId: share.accountId,
+          source: TransactionSource.manual,
+          description: original.description,
+          merchant: original.merchant,
+          amount: share.amount,
+          type: original.type,
+          direction: original.direction,
+          occurredOn: original.occurredOn,
+          status: TransactionStatus.posted,
+          category: original.category,
+          classification: original.classification,
+          note: original.note,
+          createdAt: original.createdAt,
+          occurredAt: original.occurredAt,
+          splitId: sid,
+        ),
+      );
+    }
+    return ok;
+  }
+
+  /// Partes creadas al dividir (para encontrar el original de un grupo).
+  final Set<String> _partIds = <String>{};
+
+  @override
+  Future<Result<void>> createTransferFromMany({
+    required List<AccountShare> sources,
+    required String toAccountId,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  }) async {
+    if (_keys.containsKey('transfer:$idempotencyKey')) return ok;
+    final Set<String> accounts = <String>{
+      for (final AccountShare s in sources) s.accountId,
+    };
+    if (sources.isEmpty ||
+        sources.length > 10 ||
+        accounts.length != sources.length) {
+      return const Err<void>(InvalidPartsFailure());
+    }
+    if (_account(toAccountId) == null ||
+        accounts.any((String id) => _account(id) == null)) {
+      return const Err<void>(AccountNotFoundFailure());
+    }
+    if (accounts.contains(toAccountId)) {
+      return const Err<void>(SameAccountFailure());
+    }
+    if (sources.any((AccountShare s) => !s.amount.isPositive)) {
+      return const Err<void>(InvalidAmountFailure());
+    }
+    if (occurredOn.isAfter(_today)) {
+      return const Err<void>(InvalidDateFailure());
+    }
+    final String transferId = _id('transfer');
+    _keys['transfer:$idempotencyKey'] = transferId;
+    final Money total = sources.fold(
+      _zero,
+      (Money sum, AccountShare s) => sum + s.amount,
+    );
+    for (final (String accountId, Money amount, TransactionDirection d)
+        in <(String, Money, TransactionDirection)>[
+          for (final AccountShare s in sources)
+            (s.accountId, s.amount, TransactionDirection.outgoing),
+          (toAccountId, total, TransactionDirection.incoming),
+        ]) {
+      final String id = _id('tx');
+      _order[id] = _ids;
+      _transactions.add(
+        Transaction(
+          id: id,
+          accountId: accountId,
+          source: TransactionSource.manual,
+          description: description.trim(),
+          merchant: description.trim().toLowerCase(),
+          amount: amount,
+          type: TransactionType.transfer,
+          direction: d,
+          occurredOn: occurredOn,
+          status: TransactionStatus.posted,
+          category: null,
+          classification: Classification.user,
+          note: note.trim(),
+          createdAt: _clock(),
+          transferId: transferId,
+        ),
+      );
     }
     return ok;
   }
@@ -599,6 +780,7 @@ class InMemoryFinanceRepository implements FinanceRepository {
     Classification? classification,
     String? note,
     TransactionStatus? status,
+    String? splitId,
   }) => Transaction(
     id: t.id,
     accountId: accountId ?? t.accountId,
@@ -615,6 +797,8 @@ class InMemoryFinanceRepository implements FinanceRepository {
     note: note ?? t.note,
     createdAt: t.createdAt,
     transferId: t.transferId,
+    occurredAt: t.occurredAt,
+    splitId: splitId ?? t.splitId,
   );
 }
 

@@ -66,7 +66,7 @@ void main() {
     expect(find.text('Añadir cuenta'), findsOneWidget);
   });
 
-  testWidgets('cuenta, gasto, saldo, Actividad y anular', (
+  testWidgets('cuenta, gasto, saldo, Actividad y eliminar', (
     WidgetTester tester,
   ) async {
     await pumpUnlockedApp(tester);
@@ -97,7 +97,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '');
     await tester.pumpAndSettle();
 
-    // Detalle: categoría y anular.
+    // Detalle: categoría, hora y eliminar.
     await tester.tap(find.text('Mercado Éxito'));
     await tester.pumpAndSettle();
     // La categoría es la píldora bajo el valor.
@@ -113,18 +113,25 @@ void main() {
     expect(find.text('Alimentación'), findsOneWidget);
     expect(find.text('La eligieron ustedes'), findsOneWidget);
 
+    // Registrado hoy a mano: se ve la hora del registro.
+    expect(find.text('Fecha y hora', skipOffstage: false), findsOneWidget);
+
     await tapVisible(
       tester,
-      find.text('Anular movimiento', skipOffstage: false),
+      find.text('Eliminar movimiento', skipOffstage: false),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Anular'));
+    // La confirmación dice qué se elimina y su valor.
+    expect(
+      find.textContaining('«Mercado Éxito» por \$ 150.000'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(TextButton, 'Eliminar'));
     await tester.pumpAndSettle();
-    expect(find.text('Movimiento anulado'), findsOneWidget);
-    expect(find.text('Anular movimiento'), findsNothing);
+    expect(find.text('Movimiento eliminado'), findsOneWidget);
+    // Vuelve a Actividad y ya no está.
+    expect(find.text('Mercado Éxito'), findsNothing);
 
-    await tester.tap(find.byTooltip('Atrás'));
-    await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Inicio'));
     await tester.pumpAndSettle();
     await _expectBalance(tester, <String>[r'$ 1.000.000']);

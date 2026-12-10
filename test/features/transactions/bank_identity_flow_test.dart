@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/services/bank_catalog.dart';
@@ -34,7 +35,8 @@ Transaction _tx({String description = 'Netflix Colombia'}) => Transaction(
   category: null,
   classification: Classification.unclassified,
   note: '',
-  createdAt: DateTime(2026, 11, 24),
+  // Registrado otro día: no se sabe la hora.
+  createdAt: DateTime(2026, 11, 25, 9),
 );
 
 void main() {
@@ -58,6 +60,38 @@ void main() {
   ) async {
     await pumpNexo(child: TransactionRow(transaction: _tx()), tester);
     expect(find.text('Sin categoría'), findsOneWidget);
+  });
+
+  testWidgets('con la hora del banco la muestra antes de la categoría', (
+    WidgetTester tester,
+  ) async {
+    final Transaction t = _tx();
+    await pumpNexo(
+      tester,
+      child: TransactionRow(
+        transaction: Transaction(
+          id: t.id,
+          accountId: t.accountId,
+          source: TransactionSource.emailAlert,
+          description: t.description,
+          merchant: t.merchant,
+          amount: t.amount,
+          type: t.type,
+          direction: t.direction,
+          occurredOn: t.occurredOn,
+          status: t.status,
+          category: t.category,
+          classification: t.classification,
+          note: t.note,
+          createdAt: t.createdAt,
+          // 15:42 UTC son las 10:42 en Bogotá.
+          occurredAt: DateTime.utc(2026, 11, 24, 15, 42),
+        ),
+      ),
+    );
+    final String time = DateFormat.jm('es')
+        .format(DateTime(2026, 1, 1, 10, 42));
+    expect(find.text('$time · Sin categoría'), findsOneWidget);
   });
 
   test('el color sale de la entidad de la cuenta, no de su nombre', () {

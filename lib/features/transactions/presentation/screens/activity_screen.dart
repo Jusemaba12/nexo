@@ -235,12 +235,18 @@ class _ActivityContent extends ConsumerWidget {
               const SizedBox(height: NexoSizes.small),
               NexoGroupedList(
                 children: <Widget>[
-                  for (final Transaction t in group.items)
+                  for (final TransactionEntry e
+                      in filter.accountId == null
+                          ? collapseSplits(group.items)
+                          : singleEntries(group.items))
                     TransactionRow(
-                      transaction: t,
-                      account: accounts[t.accountId],
+                      transaction: e.transaction,
+                      account: accounts[e.transaction.accountId],
+                      total: e.total,
+                      accounts: e.accounts,
                       onTap: () =>
-                          TransactionDetailRoute(id: t.id).push(context),
+                          TransactionDetailRoute(id: e.transaction.id)
+                              .push(context),
                     ),
                 ],
               ),

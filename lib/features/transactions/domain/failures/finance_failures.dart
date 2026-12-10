@@ -77,3 +77,41 @@ final class LinkedMovementFailure extends Failure {
 final class NotReversibleFailure extends Failure {
   const NotReversibleFailure();
 }
+
+/// Los movimientos de un préstamo se corrigen desde el préstamo.
+final class LoanMovementFailure extends Failure {
+  const LoanMovementFailure();
+}
+
+/// Un ingreso con un reparto aprobado no se elimina.
+final class HasDistributionFailure extends Failure {
+  const HasDistributionFailure();
+}
+
+/// Pagó un pago fijo que ya tiene pagos posteriores.
+final class HasLaterPaymentFailure extends Failure {
+  const HasLaterPaymentFailure();
+}
+
+/// Solo se divide un ingreso o gasto vigente que no pagó un pago fijo ni
+/// tiene un reparto.
+final class NotSplittableFailure extends Failure {
+  const NotSplittableFailure();
+}
+
+/// Las partes tienen que sumar exactamente el valor del movimiento.
+final class SplitMismatchFailure extends Failure {
+  const SplitMismatchFailure();
+}
+
+/// De 2 a 10 partes (1 a 10 orígenes en una transferencia), sin repetir
+/// cuenta.
+final class InvalidPartsFailure extends Failure {
+  const InvalidPartsFailure();
+}
+
+/// Una parte de un movimiento dividido no cambia de valor ni de fecha
+/// suelta: se vuelve a dividir.
+final class SplitLockedFailure extends Failure {
+  const SplitLockedFailure();
+}

@@ -51,6 +51,8 @@ class Transaction {
     required this.note,
     required this.createdAt,
     this.transferId,
+    this.occurredAt,
+    this.splitId,
   });
 
   final String id;
@@ -79,6 +81,31 @@ class Transaction {
   /// Los dos lados de una transferencia entre cuentas comparten este id.
   final String? transferId;
 
+  /// Hora real del movimiento si la conocemos (la da el banco o se registró
+  /// a mano el mismo día).
+  final DateTime? occurredAt;
+
+  /// Las partes de un movimiento dividido entre cuentas comparten este id
+  /// (ADR-026).
+  final String? splitId;
+
+  /// Dividido entre varias cuentas.
+  bool get isSplit => splitId != null;
+
+  /// Hora del movimiento en Bogotá, o nula si no se sabe (no se inventa):
+  /// la del banco o, si se registró a mano ese mismo día, la del registro.
+  DateTime? get time {
+    final DateTime? at = occurredAt;
+    if (at != null) return bogotaClock(at);
+    if (source != TransactionSource.manual) return null;
+    final DateTime created = bogotaClock(createdAt);
+    return created.year == occurredOn.year &&
+            created.month == occurredOn.month &&
+            created.day == occurredOn.day
+        ? created
+        : null;
+  }
+
   /// Movimiento entre cuentas del hogar: no es ingreso ni gasto.
   bool get isTransfer => type == TransactionType.transfer;
 
@@ -98,6 +125,7 @@ class Transaction {
   /// banco se conserva).
   bool get canEdit =>
       status == TransactionStatus.posted &&
+      !isSplit &&
       (type == TransactionType.income || type == TransactionType.expense);
 
   /// Valor, fecha y descripción editables: solo los registrados a mano.
@@ -110,6 +138,16 @@ class Transaction {
       status == TransactionStatus.posted &&
       !isLoan;
 
+  /// Se puede eliminar (ADR-026) todo menos lo de un préstamo, que se
+  /// corrige desde el préstamo.
+  bool get canDelete => !isLoan;
+
+  /// Un ingreso o gasto vigente se puede dividir entre cuentas (o cambiar
+  /// su división).
+  bool get canSplit =>
+      status == TransactionStatus.posted &&
+      (type == TransactionType.income || type == TransactionType.expense);
+
   @override
   bool operator ==(Object other) =>
       other is Transaction &&
@@ -121,7 +159,8 @@ class Transaction {
       other.status == status &&
       other.category == category &&
       other.classification == classification &&
-      other.note == note;
+      other.note == note &&
+      other.splitId == splitId;
 
   @override
   int get hashCode => Object.hash(
@@ -135,4 +174,10 @@ class Transaction {
     classification,
     note,
   );
+}
+
+/// Hora de pared de Bogotá (UTC-5, sin horario de verano) de un instante.
+DateTime bogotaClock(DateTime instant) {
+  final DateTime utc = instant.toUtc().subtract(const Duration(hours: 5));
+  return DateTime(utc.year, utc.month, utc.day, utc.hour, utc.minute);
 }

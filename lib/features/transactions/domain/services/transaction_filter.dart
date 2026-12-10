@@ -228,3 +228,42 @@ List<({String accountId, Money amount})> monthAccountSpend(
     ) => b.amount.compareTo(a.amount),
   );
 }
+
+/// Un movimiento de la lista: un movimiento dividido se ve como uno solo
+/// (ADR-026), con su primera parte, el total y cuántas cuentas pusieron.
+typedef TransactionEntry = ({
+  Transaction transaction,
+  Money total,
+  int accounts,
+});
+
+/// Junta las partes de cada movimiento dividido en una sola entrada, en el
+/// lugar de la primera; el resto queda igual.
+List<TransactionEntry> collapseSplits(List<Transaction> items) {
+  final Map<String, int> at = <String, int>{};
+  final List<TransactionEntry> entries = <TransactionEntry>[];
+  for (final Transaction t in items) {
+    final String? splitId = t.splitId;
+    final int? index = splitId == null || t.isReversed ? null : at[splitId];
+    if (index == null) {
+      if (splitId != null && !t.isReversed) at[splitId] = entries.length;
+      entries.add((transaction: t, total: t.amount, accounts: 1));
+      continue;
+    }
+    final TransactionEntry e = entries[index];
+    entries[index] = (
+      transaction: e.transaction,
+      total: e.total + t.amount,
+      accounts: e.accounts + 1,
+    );
+  }
+  return entries;
+}
+
+/// Cada movimiento por separado (al filtrar por una cuenta se ve lo que
+/// puso esa cuenta).
+List<TransactionEntry> singleEntries(List<Transaction> items) =>
+    <TransactionEntry>[
+      for (final Transaction t in items)
+        (transaction: t, total: t.amount, accounts: 1),
+    ];

@@ -1442,36 +1442,6 @@ abstract class AppLocalizations {
   /// **'Nota (opcional)'**
   String get transactionNoteLabel;
 
-  /// No description provided for @transactionReverse.
-  ///
-  /// In es, this message translates to:
-  /// **'Anular movimiento'**
-  String get transactionReverse;
-
-  /// No description provided for @transactionReverseAction.
-  ///
-  /// In es, this message translates to:
-  /// **'Anular'**
-  String get transactionReverseAction;
-
-  /// No description provided for @transactionReverseConfirmMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Deja de contar en el saldo y en el resumen del mes. No se borra: queda en Actividad como anulado.'**
-  String get transactionReverseConfirmMessage;
-
-  /// No description provided for @transactionReverseConfirmTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Anular este movimiento?'**
-  String get transactionReverseConfirmTitle;
-
-  /// No description provided for @transactionReverseDone.
-  ///
-  /// In es, this message translates to:
-  /// **'Movimiento anulado'**
-  String get transactionReverseDone;
-
   /// No description provided for @transactionReversed.
   ///
   /// In es, this message translates to:
@@ -4671,6 +4641,222 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =1{Abono registrado} other{{count} abonos registrados}}'**
   String loanIncomeDone(int count);
+
+  /// No description provided for @financeErrorLoanMovement.
+  ///
+  /// In es, this message translates to:
+  /// **'Es un movimiento de un préstamo: se corrige desde el préstamo (anulando el abono o cancelando el préstamo).'**
+  String get financeErrorLoanMovement;
+
+  /// No description provided for @financeErrorHasDistribution.
+  ///
+  /// In es, this message translates to:
+  /// **'Este ingreso tiene un reparto aprobado: no se puede eliminar.'**
+  String get financeErrorHasDistribution;
+
+  /// No description provided for @financeErrorHasLaterPayment.
+  ///
+  /// In es, this message translates to:
+  /// **'Este movimiento pagó un pago fijo que ya tiene pagos posteriores: no se puede eliminar.'**
+  String get financeErrorHasLaterPayment;
+
+  /// No description provided for @financeErrorNotSplittable.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se dividen ingresos o gastos vigentes que no pagaron un pago fijo ni tienen un reparto.'**
+  String get financeErrorNotSplittable;
+
+  /// No description provided for @financeErrorSplitMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Las partes tienen que sumar exactamente el valor del movimiento.'**
+  String get financeErrorSplitMismatch;
+
+  /// No description provided for @financeErrorInvalidParts.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisen las cuentas: hasta 10 y sin repetir (al dividir, al menos 2).'**
+  String get financeErrorInvalidParts;
+
+  /// No description provided for @financeErrorSplitLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una parte de un movimiento dividido: cambien la división.'**
+  String get financeErrorSplitLocked;
+
+  /// No description provided for @transactionDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar movimiento'**
+  String get transactionDelete;
+
+  /// No description provided for @transactionDeleteConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar este movimiento?'**
+  String get transactionDeleteConfirmTitle;
+
+  /// No description provided for @transactionDeleteConfirmMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'«{description}» por {amount} deja de contar en los saldos, el presupuesto y las estadísticas, y sale de Actividad.'**
+  String transactionDeleteConfirmMessage(String description, String amount);
+
+  /// No description provided for @transactionDeleteTransfer.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminan todas las partes de la transferencia.'**
+  String get transactionDeleteTransfer;
+
+  /// No description provided for @transactionDeleteSplit.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Se elimina su parte.} other{Se eliminan sus {count} partes.}}'**
+  String transactionDeleteSplit(int count);
+
+  /// No description provided for @transactionDeleteBank.
+  ///
+  /// In es, this message translates to:
+  /// **'Vino del banco: no vuelve a aparecer al sincronizar.'**
+  String get transactionDeleteBank;
+
+  /// No description provided for @transactionDeleteAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get transactionDeleteAction;
+
+  /// No description provided for @transactionDeleteDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Movimiento eliminado'**
+  String get transactionDeleteDone;
+
+  /// No description provided for @transactionLoanDeleteHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Es de un préstamo: para corregirlo, ábranlo desde el préstamo.'**
+  String get transactionLoanDeleteHelp;
+
+  /// No description provided for @transactionDateTimeLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha y hora'**
+  String get transactionDateTimeLabel;
+
+  /// No description provided for @transactionDateTimeValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{day}, {time}'**
+  String transactionDateTimeValue(String day, String time);
+
+  /// No description provided for @transactionArrivedLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegó a NEXO'**
+  String get transactionArrivedLabel;
+
+  /// No description provided for @splitAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Dividir entre cuentas'**
+  String get splitAction;
+
+  /// No description provided for @splitChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar división'**
+  String get splitChange;
+
+  /// No description provided for @splitHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Que varias cuentas pongan parte de este valor.'**
+  String get splitHelp;
+
+  /// No description provided for @splitMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Toquen cada cuenta que pone plata: toma lo que falta y luego pueden cambiar el valor (0 la quita). Total: {total}.'**
+  String splitMessage(String total);
+
+  /// No description provided for @splitShareTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que pone {account}'**
+  String splitShareTitle(String account);
+
+  /// No description provided for @splitShareLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get splitShareLabel;
+
+  /// No description provided for @splitLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta repartir {amount}.'**
+  String splitLeft(String amount);
+
+  /// No description provided for @splitOver.
+  ///
+  /// In es, this message translates to:
+  /// **'Se pasaron por {amount}: quiten de alguna cuenta.'**
+  String splitOver(String amount);
+
+  /// No description provided for @splitComplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya está repartido todo el valor.'**
+  String get splitComplete;
+
+  /// No description provided for @splitMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Elijan al menos una cuenta.} other{Elijan al menos {count} cuentas.}}'**
+  String splitMinimum(int count);
+
+  /// No description provided for @splitDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get splitDone;
+
+  /// No description provided for @splitSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'División guardada'**
+  String get splitSaved;
+
+  /// No description provided for @splitPartsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{De una cuenta} other{Dividido entre {count} cuentas}}'**
+  String splitPartsTitle(int count);
+
+  /// No description provided for @splitAccounts.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 cuenta} other{{count} cuentas}}'**
+  String splitAccounts(int count);
+
+  /// No description provided for @quickSplit.
+  ///
+  /// In es, this message translates to:
+  /// **'Dividir'**
+  String get quickSplit;
+
+  /// No description provided for @quickSplitMismatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Las partes no suman el valor: vuelvan a dividir.'**
+  String get quickSplitMismatch;
+
+  /// No description provided for @transferFromManyLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Desde {account}'**
+  String transferFromManyLabel(String account);
 }
 
 class _AppLocalizationsDelegate

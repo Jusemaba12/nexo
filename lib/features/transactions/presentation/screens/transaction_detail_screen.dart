@@ -9,6 +9,7 @@ import 'package:nexo/features/planning/presentation/helpers/planning_helpers.dar
 import 'package:nexo/features/planning/presentation/providers/planning/planning_provider.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
 import 'package:nexo/features/transactions/application/use_cases/convert_to_transfer_use_case.dart';
+import 'package:nexo/features/transactions/domain/entities/account_share.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
@@ -17,16 +18,20 @@ import 'package:nexo/features/transactions/presentation/helpers/bank_identity.da
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_state.dart';
+import 'package:nexo/features/transactions/presentation/widgets/account_split_sheet.dart';
 import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
 import 'package:nexo/features/transactions/presentation/widgets/category_sheet.dart';
 import 'package:nexo/features/transactions/presentation/widgets/quick_transaction_sheet.dart';
+import 'package:nexo/shared/application/services/unique_key.dart';
 import 'package:nexo/shared/configurations/language/app_localizations.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_sizes.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
 import 'package:nexo/shared/domain/failures/failure.dart';
+import 'package:nexo/shared/domain/money.dart';
 import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
+import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_amount.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_app_bar.dart';
@@ -37,7 +42,8 @@ import 'package:nexo/shared/presentation/widgets/nexo_status_views.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_text_edit_sheet.dart';
 
 /// Detalle de un movimiento: lo que llegó (no se edita), la categoría y la
-/// nota del hogar, y anularlo si se registró a mano.
+/// nota del hogar, la fecha y la hora, de qué cuentas salió (puede estar
+/// dividido, ADR-026) y eliminarlo.
 class TransactionDetailScreen extends ConsumerWidget {
   const TransactionDetailScreen({super.key, required this.transactionId});
 
@@ -117,18 +123,34 @@ class TransactionDetailScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _reverse(
+  /// Pide confirmación mostrando qué se elimina y su valor, y lo elimina
+  /// con todo su grupo (ADR-026).
+  Future<void> _delete(
     BuildContext context,
     WidgetRef ref, {
     required Transaction transaction,
+    required Money total,
+    required int parts,
   }) async {
     final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final List<String> notes = <String>[
+      l10n.transactionDeleteConfirmMessage(
+        transaction.description.isEmpty
+            ? l10n.transactionNoDescription
+            : transaction.description,
+        formatMoney(money: total, locale: l10n.localeName, showDecimals: false),
+      ),
+      if (transaction.isTransfer) l10n.transactionDeleteTransfer,
+      if (transaction.isSplit) l10n.transactionDeleteSplit(parts),
+      if (transaction.source != TransactionSource.manual)
+        l10n.transactionDeleteBank,
+    ];
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
-        title: Text(l10n.transactionReverseConfirmTitle),
-        content: Text(l10n.transactionReverseConfirmMessage),
+        title: Text(l10n.transactionDeleteConfirmTitle),
+        content: Text(notes.join('\n\n')),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -136,7 +158,7 @@ class TransactionDetailScreen extends ConsumerWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.transactionReverseAction),
+            child: Text(l10n.transactionDeleteAction),
           ),
         ],
       ),
@@ -144,13 +166,56 @@ class TransactionDetailScreen extends ConsumerWidget {
     if (confirmed != true || !context.mounted) return;
     final Result<void> result = await ref
         .read(financeControllerProvider.notifier)
-        .reverse(transaction);
+        .delete(transaction);
     if (!context.mounted) return;
     switch (result) {
       case Ok<void>():
         messenger.showSnackBar(
-          SnackBar(content: Text(l10n.transactionReverseDone)),
+          SnackBar(content: Text(l10n.transactionDeleteDone)),
         );
+        context.pop();
+      case Err<void>(:final Failure failure):
+        _showError(context, messenger: messenger, failure: failure);
+    }
+  }
+
+  /// Divide el movimiento entre cuentas o cambia su división.
+  Future<void> _split(
+    BuildContext context,
+    WidgetRef ref, {
+    required Transaction transaction,
+    required List<Transaction> parts,
+    required Money total,
+    required List<FinancialAccount> accounts,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final List<AccountShare>? shares = await showAccountSplitSheet(
+      context: context,
+      title: transaction.isSplit ? l10n.splitChange : l10n.splitAction,
+      total: total,
+      accounts: accounts,
+      initial: <AccountShare>[
+        for (final Transaction p in parts)
+          AccountShare(accountId: p.accountId, amount: p.amount),
+      ],
+    );
+    if (shares == null || !context.mounted) return;
+    final Result<void> result = await ref
+        .read(financeControllerProvider.notifier)
+        .split(
+          transaction: transaction,
+          total: total,
+          shares: shares,
+          idempotencyKey: ref.read(uniqueKeyProvider)(),
+        );
+    if (!context.mounted) return;
+    switch (result) {
+      case Ok<void>():
+        messenger.showSnackBar(SnackBar(content: Text(l10n.splitSaved)));
+        // Lo que se veía (el original o una parte) se reemplazó: se vuelve
+        // a la lista, donde está entero.
+        context.pop();
       case Err<void>(:final Failure failure):
         _showError(context, messenger: messenger, failure: failure);
     }
@@ -294,28 +359,55 @@ class TransactionDetailScreen extends ConsumerWidget {
         .where((FinancialAccount a) => a.id == id)
         .firstOrNull;
     final FinancialAccount? account = accountOf(t.accountId);
-    // La otra parte de la transferencia dice de dónde salió o a dónde
-    // llegó la plata.
-    final Transaction? other = t.transferId == null
-        ? null
-        : finance.transactions
-              .where(
-                (Transaction o) => o.transferId == t.transferId && o.id != t.id,
-              )
-              .firstOrNull;
-    final FinancialAccount? otherAccount = accountOf(other?.accountId);
-    final bool outgoing = t.direction == TransactionDirection.outgoing;
+    // Las demás puntas de la transferencia dicen de dónde salió (de una o
+    // varias cuentas) y a dónde llegó la plata.
+    final List<Transaction> legs = finance.legsOf(t);
+    final List<Transaction> sources = <Transaction>[
+      for (final Transaction o in legs)
+        if (o.direction == TransactionDirection.outgoing) o,
+    ];
+    final Transaction? target = legs
+        .where((Transaction o) => o.direction == TransactionDirection.incoming)
+        .firstOrNull;
+    // Un movimiento dividido se ve entero: el total y lo que puso cada
+    // cuenta.
+    final List<Transaction> parts = finance.partsOf(t);
+    final Money total = parts.fold(
+      Money.zero(currency: t.amount.currency),
+      (Money sum, Transaction p) => sum + p.amount,
+    );
     final bool posted = t.status == TransactionStatus.posted;
+    final bool linkable = posted && !t.isSplit;
+    String money(Money m) =>
+        formatMoney(money: m, locale: l10n.localeName, showDecimals: false);
+    final DateTime? time = t.time;
+    final DateTime? arrived =
+        t.occurredAt != null && t.source != TransactionSource.manual
+        ? bogotaClock(t.createdAt)
+        : null;
     final Loan? loan = t.isLoan
         ? ref.watch(loansControllerProvider).value?.byTransaction(t.id)
         : null;
-    final FinancialAccount? from = outgoing ? account : otherAccount;
-    final FinancialAccount? to = outgoing ? otherAccount : account;
+    final FinancialAccount? to = accountOf(target?.accountId);
     final bool categorized = !t.isTransfer && !t.isLoan;
     final bool income =
         categorized && t.direction == TransactionDirection.incoming;
     final List<Widget> actions = <Widget>[
-      if (t.type == TransactionType.income && posted)
+      if (t.canSplit && finance.snapshot.accounts.length > 1)
+        NexoListRow(
+          title: t.isSplit ? l10n.splitChange : l10n.splitAction,
+          subtitle: l10n.splitHelp,
+          icon: LucideIcons.split,
+          onTap: () => _split(
+            context,
+            ref,
+            transaction: t,
+            parts: parts,
+            total: total,
+            accounts: finance.snapshot.accounts,
+          ),
+        ),
+      if (t.type == TransactionType.income && linkable)
         NexoListRow(
           title: l10n.distributionPrepare,
           subtitle: l10n.detailDistributeHelp,
@@ -338,14 +430,14 @@ class TransactionDetailScreen extends ConsumerWidget {
             ],
           ),
         ),
-      if (posted && t.type == TransactionType.expense)
+      if (linkable && t.type == TransactionType.expense)
         NexoListRow(
           title: l10n.transactionToLoan,
           subtitle: l10n.detailLoanHelp,
           icon: LucideIcons.users,
           onTap: () => LoanNewRoute(transactionId: t.id).push<void>(context),
         ),
-      if (posted && t.type == TransactionType.income)
+      if (linkable && t.type == TransactionType.income)
         NexoListRow(
           title: l10n.transactionToRepayment,
           subtitle: l10n.detailRepaymentHelp,
@@ -375,7 +467,9 @@ class TransactionDetailScreen extends ConsumerWidget {
               : l10n.transactionNoDescription,
           reversed: t.isReversed,
           amount: NexoAmount(
-            money: t.signedAmount,
+            money: t.direction == TransactionDirection.incoming
+                ? total
+                : -total,
             signed: true,
             colorBySign: !t.isReversed && categorized,
             showDecimals: false,
@@ -397,6 +491,14 @@ class TransactionDetailScreen extends ConsumerWidget {
                 )
               : null,
         ),
+        if (t.isSplit) ...<Widget>[
+          const SizedBox(height: NexoSizes.gap),
+          Text(
+            l10n.splitPartsTitle(parts.length),
+            textAlign: TextAlign.center,
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
+          ),
+        ],
         if (t.isTransfer || t.isReversed) ...<Widget>[
           const SizedBox(height: NexoSizes.gap),
           Text(
@@ -417,19 +519,36 @@ class TransactionDetailScreen extends ConsumerWidget {
                 onTap: () => LoanDetailRoute(id: loan.id).push<void>(context),
               ),
             if (t.isTransfer) ...<Widget>[
-              if (from != null)
-                _DetailRow(
-                  label: l10n.transferFromLabel,
-                  value: from.name,
-                  leading: _AccountMark(account: from),
-                ),
+              for (final Transaction source in sources)
+                if (accountOf(source.accountId) case final FinancialAccount a?)
+                  sources.length > 1
+                      ? _DetailRow(
+                          label: l10n.transferFromManyLabel(a.name),
+                          value: money(source.amount),
+                          leading: _AccountMark(account: a),
+                        )
+                      : _DetailRow(
+                          label: l10n.transferFromLabel,
+                          value: a.name,
+                          leading: _AccountMark(account: a),
+                        ),
               if (to != null)
                 _DetailRow(
                   label: l10n.transferToLabel,
                   value: to.name,
                   leading: _AccountMark(account: to),
                 ),
-            ] else if (account != null)
+            ] else if (t.isSplit)
+              for (final Transaction part in parts)
+                if (accountOf(part.accountId) case final FinancialAccount a?)
+                  _DetailRow(
+                    label: a.name,
+                    value: money(part.amount),
+                    leading: _AccountMark(account: a),
+                  )
+                else
+                  const SizedBox.shrink()
+            else if (account != null)
               _DetailRow(
                 label: income
                     ? l10n.transactionIncomeAccountLabel
@@ -441,13 +560,33 @@ class TransactionDetailScreen extends ConsumerWidget {
                     : null,
               ),
             _DetailRow(
-              label: l10n.transactionDateLabel,
-              value: dayLabel(
-                l10n,
-                day: t.occurredOn,
-                today: finance.snapshot.today,
-              ),
+              label: time == null
+                  ? l10n.transactionDateLabel
+                  : l10n.transactionDateTimeLabel,
+              value: time == null
+                  ? dayLabel(
+                      l10n,
+                      day: t.occurredOn,
+                      today: finance.snapshot.today,
+                    )
+                  : l10n.transactionDateTimeValue(
+                      dayLabel(
+                        l10n,
+                        day: t.occurredOn,
+                        today: finance.snapshot.today,
+                      ),
+                      DateFormat.jm(l10n.localeName).format(time),
+                    ),
             ),
+            // Lo del banco: cuándo llegó a NEXO, si no es la misma hora.
+            if (arrived != null && time != null && arrived != time)
+              _DetailRow(
+                label: l10n.transactionArrivedLabel,
+                value: l10n.transactionDateTimeValue(
+                  dayLabel(l10n, day: arrived, today: finance.snapshot.today),
+                  DateFormat.jm(l10n.localeName).format(arrived),
+                ),
+              ),
             _DetailRow(
               label: l10n.transactionSourceLabel,
               value: sourceLabel(l10n, t.source),
@@ -485,13 +624,26 @@ class TransactionDetailScreen extends ConsumerWidget {
           const SizedBox(height: NexoSizes.blockGap),
           NexoGroupedList(children: actions),
         ],
-        if (t.canReverse) ...<Widget>[
+        if (t.canDelete) ...<Widget>[
           const SizedBox(height: NexoSizes.gap),
           Center(
             child: NexoDestructiveButton(
-              label: l10n.transactionReverse,
-              onPressed: () => _reverse(context, ref, transaction: t),
+              label: l10n.transactionDelete,
+              onPressed: () => _delete(
+                context,
+                ref,
+                transaction: t,
+                total: total,
+                parts: parts.length,
+              ),
             ),
+          ),
+        ] else ...<Widget>[
+          const SizedBox(height: NexoSizes.gap),
+          Text(
+            l10n.transactionLoanDeleteHelp,
+            textAlign: TextAlign.center,
+            style: NexoTypography.helper.copyWith(color: colors.textSecondary),
           ),
         ],
       ],

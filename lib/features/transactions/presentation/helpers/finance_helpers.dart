@@ -134,6 +134,13 @@ String financeFailureMessage(
   NotEditableFailure() => l10n.financeErrorNotEditable,
   ImportedLockedFailure() => l10n.financeErrorImportedLocked,
   LinkedMovementFailure() => l10n.financeErrorLinkedMovement,
+  LoanMovementFailure() => l10n.financeErrorLoanMovement,
+  HasDistributionFailure() => l10n.financeErrorHasDistribution,
+  HasLaterPaymentFailure() => l10n.financeErrorHasLaterPayment,
+  NotSplittableFailure() => l10n.financeErrorNotSplittable,
+  SplitMismatchFailure() => l10n.financeErrorSplitMismatch,
+  InvalidPartsFailure() => l10n.financeErrorInvalidParts,
+  SplitLockedFailure() => l10n.financeErrorSplitLocked,
   NotHouseholdMemberFailure() => l10n.householdErrorNotMember,
   _ => failureMessage(l10n: l10n, failure: failure, fallback: l10n.saveError),
 };

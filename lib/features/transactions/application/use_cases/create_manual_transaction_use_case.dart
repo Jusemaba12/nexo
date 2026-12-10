@@ -22,27 +22,27 @@ class CreateManualTransactionUseCase {
   final FinanceRepository _repository;
   final DateTime Function() _clock;
 
-  Future<Result<void>> call({
+  Future<Result<String>> call({
     required ManualTransactionDraft draft,
     required String idempotencyKey,
   }) {
     final DateTime now = _clock();
     final DateTime today = DateTime(now.year, now.month, now.day);
-    final Result<void>? invalid = switch (draft) {
+    final Result<String>? invalid = switch (draft) {
       ManualTransactionDraft(:final Money amount) when !amount.isPositive =>
-        const Err<void>(InvalidAmountFailure()),
+        const Err<String>(InvalidAmountFailure()),
       ManualTransactionDraft(:final DateTime occurredOn)
           when occurredOn.isAfter(today) =>
-        const Err<void>(InvalidDateFailure()),
+        const Err<String>(InvalidDateFailure()),
       ManualTransactionDraft(
         :final TransactionCategory category?,
         :final bool isIncome,
       )
           when category.isIncome != isIncome =>
-        const Err<void>(InvalidCategoryFailure()),
+        const Err<String>(InvalidCategoryFailure()),
       _ => null,
     };
-    if (invalid != null) return Future<Result<void>>.value(invalid);
+    if (invalid != null) return Future<Result<String>>.value(invalid);
     return _repository.createManual(
       draft: draft,
       idempotencyKey: idempotencyKey,

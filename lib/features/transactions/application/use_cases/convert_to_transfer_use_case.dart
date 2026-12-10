@@ -18,6 +18,7 @@ class ConvertToTransferUseCase {
 
   static bool canConvert(Transaction transaction) =>
       transaction.status == TransactionStatus.posted &&
+      !transaction.isSplit &&
       (transaction.type == TransactionType.income ||
           transaction.type == TransactionType.expense);
 

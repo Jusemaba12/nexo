@@ -1,3 +1,4 @@
+import 'package:nexo/features/transactions/domain/entities/account_share.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
@@ -12,7 +13,8 @@ import 'package:nexo/shared/domain/result.dart';
 abstract interface class FinanceRepository {
   Future<Result<FinancialSnapshot>> snapshot();
 
-  /// Del más reciente al más antiguo.
+  /// Del más reciente al más antiguo (día y hora), sin los eliminados ni
+  /// los originales reemplazados al dividir.
   Future<Result<List<Transaction>>> transactions();
 
   /// Crea una cuenta con su saldo de hoy (negativo si es la deuda de una
@@ -86,9 +88,9 @@ abstract interface class FinanceRepository {
     DateTime? asOf,
   });
 
-  /// Registra un movimiento a mano. Con la misma [idempotencyKey] no se
-  /// duplica.
-  Future<Result<void>> createManual({
+  /// Registra un movimiento a mano y devuelve su id. Con la misma
+  /// [idempotencyKey] no se duplica (devuelve el mismo).
+  Future<Result<String>> createManual({
     required ManualTransactionDraft draft,
     required String idempotencyKey,
   });
@@ -115,4 +117,27 @@ abstract interface class FinanceRepository {
   /// Anula un movimiento registrado a mano (las dos partes si es una
   /// transferencia).
   Future<Result<void>> reverse(String transactionId);
+
+  /// Elimina un movimiento (ADR-026): deja de contar y sale del historial,
+  /// sin borrarse. Se va el grupo entero: las puntas de una transferencia o
+  /// las partes de un movimiento dividido. Lo de un préstamo no.
+  Future<Result<void>> delete(String transactionId);
+
+  /// Divide un ingreso o gasto entre cuentas (o cambia su división): cada
+  /// cuenta pone su parte y las partes suman el valor del movimiento.
+  Future<Result<void>> split({
+    required String transactionId,
+    required List<AccountShare> shares,
+    required String idempotencyKey,
+  });
+
+  /// Transferencia desde varias cuentas a [toAccountId]: entra la suma.
+  Future<Result<void>> createTransferFromMany({
+    required List<AccountShare> sources,
+    required String toAccountId,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  });
 }

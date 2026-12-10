@@ -353,11 +353,6 @@
   "transactionNeedsAccountTitle": "Falta la cuenta",
   "transactionNoDescription": "Sin descripción",
   "transactionNoteLabel": "Nota (opcional)",
-  "transactionReverse": "Anular movimiento",
-  "transactionReverseAction": "Anular",
-  "transactionReverseConfirmMessage": "Deja de contar en el saldo y en el resumen del mes. No se borra: queda en Actividad como anulado.",
-  "transactionReverseConfirmTitle": "¿Anular este movimiento?",
-  "transactionReverseDone": "Movimiento anulado",
   "transactionReversed": "Anulado",
   "transactionReversedHelp": "Anulado: no cuenta en el saldo ni en el resumen.",
   "transactionSaveExpense": "Guardar gasto",
@@ -1757,6 +1752,125 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "financeErrorLoanMovement": "Es un movimiento de un préstamo: se corrige desde el préstamo (anulando el abono o cancelando el préstamo).",
+  "financeErrorHasDistribution": "Este ingreso tiene un reparto aprobado: no se puede eliminar.",
+  "financeErrorHasLaterPayment": "Este movimiento pagó un pago fijo que ya tiene pagos posteriores: no se puede eliminar.",
+  "financeErrorNotSplittable": "Solo se dividen ingresos o gastos vigentes que no pagaron un pago fijo ni tienen un reparto.",
+  "financeErrorSplitMismatch": "Las partes tienen que sumar exactamente el valor del movimiento.",
+  "financeErrorInvalidParts": "Revisen las cuentas: hasta 10 y sin repetir (al dividir, al menos 2).",
+  "financeErrorSplitLocked": "Es una parte de un movimiento dividido: cambien la división.",
+  "transactionDelete": "Eliminar movimiento",
+  "transactionDeleteConfirmTitle": "¿Eliminar este movimiento?",
+  "transactionDeleteConfirmMessage": "«{description}» por {amount} deja de contar en los saldos, el presupuesto y las estadísticas, y sale de Actividad.",
+  "@transactionDeleteConfirmMessage": {
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionDeleteTransfer": "Se eliminan todas las partes de la transferencia.",
+  "transactionDeleteSplit": "{count, plural, =1{Se elimina su parte.} other{Se eliminan sus {count} partes.}}",
+  "@transactionDeleteSplit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transactionDeleteBank": "Vino del banco: no vuelve a aparecer al sincronizar.",
+  "transactionDeleteAction": "Eliminar",
+  "transactionDeleteDone": "Movimiento eliminado",
+  "transactionLoanDeleteHelp": "Es de un préstamo: para corregirlo, ábranlo desde el préstamo.",
+  "transactionDateTimeLabel": "Fecha y hora",
+  "transactionDateTimeValue": "{day}, {time}",
+  "@transactionDateTimeValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionArrivedLabel": "Llegó a NEXO",
+  "splitAction": "Dividir entre cuentas",
+  "splitChange": "Cambiar división",
+  "splitHelp": "Que varias cuentas pongan parte de este valor.",
+  "splitMessage": "Toquen cada cuenta que pone plata: toma lo que falta y luego pueden cambiar el valor (0 la quita). Total: {total}.",
+  "@splitMessage": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "splitShareTitle": "Lo que pone {account}",
+  "@splitShareTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "splitShareLabel": "Valor",
+  "splitLeft": "Falta repartir {amount}.",
+  "@splitLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitOver": "Se pasaron por {amount}: quiten de alguna cuenta.",
+  "@splitOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitComplete": "Ya está repartido todo el valor.",
+  "splitMinimum": "{count, plural, =1{Elijan al menos una cuenta.} other{Elijan al menos {count} cuentas.}}",
+  "@splitMinimum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitDone": "Listo",
+  "splitSaved": "División guardada",
+  "splitPartsTitle": "{count, plural, =1{De una cuenta} other{Dividido entre {count} cuentas}}",
+  "@splitPartsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "splitAccounts": "{count, plural, =1{1 cuenta} other{{count} cuentas}}",
+  "@splitAccounts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSplit": "Dividir",
+  "quickSplitMismatch": "Las partes no suman el valor: vuelvan a dividir.",
+  "transferFromManyLabel": "Desde {account}",
+  "@transferFromManyLabel": {
+    "placeholders": {
+      "account": {
+        "type": "String"
       }
     }
   }

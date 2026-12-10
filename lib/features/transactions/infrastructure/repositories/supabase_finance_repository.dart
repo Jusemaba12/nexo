@@ -1,3 +1,4 @@
+import 'package:nexo/features/transactions/domain/entities/account_share.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_snapshot.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
@@ -191,12 +192,12 @@ class SupabaseFinanceRepository implements FinanceRepository {
   );
 
   @override
-  Future<Result<void>> createManual({
+  Future<Result<String>> createManual({
     required ManualTransactionDraft draft,
     required String idempotencyKey,
-  }) => guard<void>(
+  }) => guard<String>(
     tag: _tag,
-    run: () => _rpc(
+    run: () async => await _rpc(
       'create_manual_transaction',
       params: <String, Object?>{
         'p_account_id': draft.accountId,
@@ -208,7 +209,7 @@ class SupabaseFinanceRepository implements FinanceRepository {
         'p_note': draft.note,
         'p_idempotency_key': idempotencyKey,
       },
-    ),
+    ) as String,
   );
 
   @override
@@ -257,4 +258,62 @@ class SupabaseFinanceRepository implements FinanceRepository {
       params: <String, Object?>{'p_transaction_id': transactionId},
     ),
   );
+
+  @override
+  Future<Result<void>> delete(String transactionId) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'delete_transaction',
+      params: <String, Object?>{'p_transaction_id': transactionId},
+    ),
+  );
+
+  @override
+  Future<Result<void>> split({
+    required String transactionId,
+    required List<AccountShare> shares,
+    required String idempotencyKey,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'split_transaction',
+      params: <String, Object?>{
+        'p_transaction_id': transactionId,
+        'p_parts': _shares(shares),
+        'p_idempotency_key': idempotencyKey,
+      },
+    ),
+  );
+
+  @override
+  Future<Result<void>> createTransferFromMany({
+    required List<AccountShare> sources,
+    required String toAccountId,
+    required DateTime occurredOn,
+    required String description,
+    required String note,
+    required String idempotencyKey,
+  }) => guard<void>(
+    tag: _tag,
+    run: () => _rpc(
+      'create_transfer_multi',
+      params: <String, Object?>{
+        'p_sources': _shares(sources),
+        'p_to_account_id': toAccountId,
+        'p_occurred_on': dateKey(occurredOn),
+        'p_description': description,
+        'p_note': note,
+        'p_idempotency_key': idempotencyKey,
+      },
+    ),
+  );
+
+  List<Map<String, Object?>> _shares(List<AccountShare> shares) =>
+      <Map<String, Object?>>[
+        for (final AccountShare s in shares)
+          <String, Object?>{
+            'account_id': s.accountId,
+            'amount_cents': s.amount.minor,
+          },
+      ];
 }

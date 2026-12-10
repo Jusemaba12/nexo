@@ -132,6 +132,8 @@ Transaction transactionFromJson(Map<String, dynamic> json) => Transaction(
   note: json['note'] as String? ?? '',
   createdAt: _date(json['created_at']),
   transferId: json['transfer_id'] as String?,
+  occurredAt: json['occurred_at'] == null ? null : _date(json['occurred_at']),
+  splitId: json['split_id'] as String?,
 );
 
 /// Las funciones financieras lanzan el motivo como mensaje; nulo si es otro
@@ -143,7 +145,13 @@ Failure? financeFailureFromMessage(String message) => switch (message) {
   'invalid_name' => const InvalidAccountNameFailure(),
   'invalid_account_category' => const InvalidAccountCategoryFailure(),
   'account_not_found' => const AccountNotFoundFailure(),
-  'loan_movement' => const NotReversibleFailure(),
+  'loan_movement' => const LoanMovementFailure(),
+  'has_distribution' => const HasDistributionFailure(),
+  'has_later_payment' => const HasLaterPaymentFailure(),
+  'not_splittable' => const NotSplittableFailure(),
+  'amount_mismatch' => const SplitMismatchFailure(),
+  'invalid_parts' => const InvalidPartsFailure(),
+  'split_locked' => const SplitLockedFailure(),
   'transaction_not_found' => const TransactionNotFoundFailure(),
   'not_reversible' => const NotReversibleFailure(),
   'not_editable' => const NotEditableFailure(),

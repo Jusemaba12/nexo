@@ -4,15 +4,18 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/application/use_cases/annotate_transaction_use_case.dart';
+import 'package:nexo/features/transactions/domain/entities/account_share.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/manual_transaction_draft.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction_category.dart';
+import 'package:nexo/features/transactions/domain/services/account_shares.dart';
 import 'package:nexo/features/transactions/domain/services/budget_scope.dart';
 import 'package:nexo/features/transactions/domain/services/confirmed_balance.dart';
 import 'package:nexo/features/transactions/presentation/helpers/bank_identity.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
+import 'package:nexo/features/transactions/presentation/widgets/account_split_sheet.dart';
 import 'package:nexo/features/transactions/presentation/widgets/bank_mark.dart';
 import 'package:nexo/shared/application/services/clock.dart';
 import 'package:nexo/shared/application/services/unique_key.dart';
@@ -58,7 +61,9 @@ enum QuickKind { expense, income, transfer }
 /// hoja. Arriba el tipo y el valor grande; debajo una lista con la
 /// categoría (o la automática por el comercio), la cuenta (desde y hacia en
 /// una transferencia), la descripción y la fecha con «+ Nota», cada fila
-/// abre su selector; luego el teclado propio y el botón de guardar.
+/// abre su selector; luego el teclado propio y el botón de guardar. Al
+/// registrar, «Dividir» reparte el valor entre varias cuentas de origen
+/// (ADR-026).
 ///
 /// La cuenta de origen propuesta es la de presupuesto mensual
 /// ([defaultSourceAccount]). Con [editing] no se elige el tipo ni la
@@ -87,6 +92,9 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
   TransactionCategory? _category;
   String? _accountId;
   String? _toAccountId;
+
+  /// Reparto entre cuentas de origen; nulo, todo sale de una.
+  List<AccountShare>? _shares;
   String _description = '';
   String _note = '';
   bool _busy = false;
@@ -137,6 +145,7 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
   void _setKind(QuickKind kind) => setState(() {
     _kind = kind;
     _category = null;
+    _shares = null;
     _error = null;
   });
 
@@ -180,6 +189,35 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
           ),
         );
     if (picked != null) setState(() => _category = picked.value);
+  }
+
+  Future<void> _split({
+    required List<FinancialAccount> accounts,
+    required FinancialAccount account,
+    required FinancialAccount? destination,
+  }) async {
+    final AppLocalizations l10n = context.l10n;
+    final List<AccountShare>? shares = await showAccountSplitSheet(
+      context: context,
+      title: l10n.splitAction,
+      total: _amount,
+      accounts: accounts,
+      initial:
+          _shares ??
+          <AccountShare>[
+            if (_amount.isPositive)
+              AccountShare(accountId: account.id, amount: _amount),
+          ],
+      excluded: <String>{
+        if (_kind == QuickKind.transfer && destination != null) destination.id,
+      },
+    );
+    if (shares != null) {
+      setState(() {
+        _shares = shares;
+        _error = null;
+      });
+    }
   }
 
   Future<void> _pickAccount({
@@ -254,6 +292,15 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
         occurredOn: _day,
         description: _description,
       ),
+      QuickKind.transfer when _shares != null =>
+        await finance.addTransferFromMany(
+          sources: _shares!,
+          toAccountId: toAccountId!,
+          occurredOn: _day,
+          description: _description,
+          note: _note,
+          idempotencyKey: _key,
+        ),
       QuickKind.transfer => await finance.addTransfer(
         fromAccountId: accountId,
         toAccountId: toAccountId!,
@@ -274,6 +321,7 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
           note: _note,
         ),
         idempotencyKey: _key,
+        shares: _shares,
       ),
     };
     if (!mounted) return;
@@ -313,9 +361,20 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
     );
     final bool editing = widget.editing != null;
     final bool details = _detailsEditable;
+    final List<AccountShare>? shares = _shares;
+    final Set<String> sourceIds = <String>{
+      account.id,
+      ...?shares?.map((AccountShare s) => s.accountId),
+    };
     final List<FinancialAccount> destinations = accounts
-        .where((FinancialAccount a) => a.id != account.id)
+        .where((FinancialAccount a) => !sourceIds.contains(a.id))
         .toList();
+    // Dividir solo al registrar y con más de una cuenta; si el valor cambió
+    // después de dividir, hay que volver a dividir.
+    final bool splittable = !editing && accounts.length > 1;
+    final bool splitMismatch =
+        shares != null &&
+        sharesTotal(shares, currency: _amount.currency) != _amount;
     final FinancialAccount? destination = destinations.isEmpty
         ? null
         : destinations.firstWhere(
@@ -334,7 +393,18 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
           return confirmed != null && _day.isBefore(confirmed);
         }).firstOrNull;
     final bool canSave =
-        _digits.isNotEmpty && !_busy && (!transfer || destination != null);
+        _digits.isNotEmpty &&
+        !_busy &&
+        !splitMismatch &&
+        (!transfer || destination != null);
+    Future<void> split() =>
+        _split(accounts: accounts, account: account, destination: destination);
+    final Widget? splitAction = splittable && shares == null
+        ? TextButton(
+            onPressed: _amount.isPositive ? split : null,
+            child: Text(l10n.quickSplit),
+          )
+        : null;
     final TextStyle hint = NexoTypography.helper.copyWith(
       color: colors.textSecondary,
     );
@@ -387,13 +457,18 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
               if (transfer) ...<Widget>[
                 _FieldRow(
                   label: l10n.transferFromLabel,
-                  leading: _mark(account),
-                  value: account.name,
-                  onTap: () => _pickAccount(
-                    accounts: accounts,
-                    selected: account.id,
-                    onPicked: (String id) => _accountId = id,
-                  ),
+                  leading: shares == null ? _mark(account) : null,
+                  value: shares == null
+                      ? account.name
+                      : l10n.splitAccounts(shares.length),
+                  action: splitAction,
+                  onTap: shares != null
+                      ? split
+                      : () => _pickAccount(
+                          accounts: accounts,
+                          selected: account.id,
+                          onPicked: (String id) => _accountId = id,
+                        ),
                 ),
                 _FieldRow(
                   label: l10n.transferToLabel,
@@ -421,9 +496,14 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
                   label: _kind == QuickKind.income
                       ? l10n.transactionIncomeAccountLabel
                       : l10n.transactionSourceAccountLabel,
-                  leading: _mark(account),
-                  value: account.name,
-                  onTap: accounts.length < 2
+                  leading: shares == null ? _mark(account) : null,
+                  value: shares == null
+                      ? account.name
+                      : l10n.splitAccounts(shares.length),
+                  action: splitAction,
+                  onTap: shares != null
+                      ? split
+                      : accounts.length < 2
                       ? null
                       : () => _pickAccount(
                           accounts: accounts,
@@ -471,6 +551,13 @@ class _QuickTransactionSheetState extends ConsumerState<QuickTransactionSheet> {
                 ),
             ],
           ),
+          if (splitMismatch) ...<Widget>[
+            const SizedBox(height: NexoSizes.small),
+            Text(
+              l10n.quickSplitMismatch,
+              style: hint.copyWith(color: colors.warning),
+            ),
+          ],
           if (coveredBy != null) ...<Widget>[
             const SizedBox(height: NexoSizes.small),
             Text(

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/features/transactions/domain/entities/financial_account.dart';
 import 'package:nexo/features/transactions/domain/entities/transaction.dart';
+import 'package:nexo/features/transactions/domain/services/transaction_filter.dart';
 import 'package:nexo/features/transactions/presentation/helpers/finance_helpers.dart';
 import 'package:nexo/features/transactions/presentation/providers/finance/finance_provider.dart';
 import 'package:nexo/features/transactions/presentation/widgets/money_sheet.dart';
@@ -161,11 +162,17 @@ class HomeRecentTransactions extends StatelessWidget {
             if (transactions.isEmpty)
               NexoListRow(title: l10n.homeRecentEmpty)
             else
-              for (final Transaction t in transactions.take(_shown))
+              for (final TransactionEntry e in collapseSplits(
+                transactions,
+              ).take(_shown))
                 TransactionRow(
-                  transaction: t,
-                  account: byId[t.accountId],
-                  onTap: () => TransactionDetailRoute(id: t.id).push(context),
+                  transaction: e.transaction,
+                  account: byId[e.transaction.accountId],
+                  total: e.total,
+                  accounts: e.accounts,
+                  onTap: () =>
+                      TransactionDetailRoute(id: e.transaction.id)
+                          .push(context),
                 ),
           ],
         ),

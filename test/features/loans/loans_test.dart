@@ -517,10 +517,7 @@ void main() {
       loanFailureFromMessage('has_repayments'),
       isA<HasRepaymentsFailure>(),
     );
-    expect(
-      loanFailureFromMessage('loan_movement'),
-      isA<NotReversibleFailure>(),
-    );
+    expect(loanFailureFromMessage('loan_movement'), isA<LoanMovementFailure>());
   });
 
   testWidgets('registrar un préstamo desde Plan, abonar a la cuenta de '
