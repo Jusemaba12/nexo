@@ -8,6 +8,7 @@ import 'package:nexo/shared/configurations/theme/nexo_theme.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/navigation/app_router.dart';
 import 'package:nexo/shared/presentation/widgets/dismiss_keyboard.dart';
+import 'package:nexo/shared/presentation/widgets/wide_frame.dart';
 
 class NexoApp extends ConsumerWidget {
   const NexoApp({super.key, this.locale});
@@ -24,8 +25,10 @@ class NexoApp extends ConsumerWidget {
     themeMode: themeModeFor(ref.watch(appearanceControllerProvider)),
     locale: locale,
     routerConfig: ref.watch(appRouterProvider),
-    builder: (BuildContext context, Widget? child) => DismissKeyboard(
-      child: AppLockGate(child: child ?? const SizedBox.shrink()),
+    builder: (BuildContext context, Widget? child) => WideFrame(
+      child: DismissKeyboard(
+        child: AppLockGate(child: child ?? const SizedBox.shrink()),
+      ),
     ),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

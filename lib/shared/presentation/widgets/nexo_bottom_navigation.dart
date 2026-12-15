@@ -199,3 +199,129 @@ class _CenterAction extends StatelessWidget {
     );
   }
 }
+
+/// Navegación lateral para pantallas anchas (la web en un computador): las
+/// mismas pestañas que [NexoBottomNavigation], en columna con su nombre al
+/// lado, y la [action] arriba como botón con texto.
+class NexoSideNavigation extends StatelessWidget {
+  const NexoSideNavigation({
+    super.key,
+    required this.items,
+    required this.selectedIndex,
+    required this.onSelected,
+    this.action,
+  });
+
+  final List<NexoNavigationItem> items;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+  final NexoNavigationAction? action;
+
+  static const double width = 224;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    final NexoNavigationAction? top = action;
+    return Material(
+      color: colors.surface,
+      child: SafeArea(
+        right: false,
+        child: SizedBox(
+          width: width,
+          child: Padding(
+            padding: const EdgeInsets.all(NexoSizes.gap),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (top != null) ...<Widget>[
+                  FilledButton.icon(
+                    onPressed: top.onPressed,
+                    icon: Icon(top.icon),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(top.label, maxLines: 1),
+                    ),
+                  ),
+                  const SizedBox(height: NexoSizes.blockGap),
+                ],
+                for (int i = 0; i < items.length; i++)
+                  _SideButton(
+                    item: items[i],
+                    selected: i == selectedIndex,
+                    onTap: () => onSelected(i),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SideButton extends StatelessWidget {
+  const _SideButton({
+    required this.item,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final NexoNavigationItem item;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final NexoColors colors = context.colors;
+    final BorderRadius radius = BorderRadius.circular(NexoSizes.radiusList);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: NexoSizes.tight),
+      child: Semantics(
+        selected: selected,
+        button: true,
+        label: item.label,
+        excludeSemantics: true,
+        child: Material(
+          color: selected ? colors.surfaceElevated : Colors.transparent,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: radius,
+            child: Opacity(
+              opacity: selected ? 1 : 0.7,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: NexoSizes.gap,
+                  vertical: NexoSizes.gap,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    SizedBox.square(
+                      dimension: 22,
+                      child: FittedBox(child: item.icon),
+                    ),
+                    const SizedBox(width: NexoSizes.gap),
+                    Expanded(
+                      child: Text(
+                        item.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: NexoTypography.listRow.copyWith(
+                          color: colors.textPrimary,
+                          fontWeight: selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

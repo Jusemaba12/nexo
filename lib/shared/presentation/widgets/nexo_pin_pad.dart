@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/configurations/theme/nexo_typography.dart';
+import 'package:nexo/shared/presentation/widgets/digit_keys.dart';
 
 /// Puntos del PIN (NEXO 3): los [filled] primeros rellenos en el color del
 /// texto y los demás como un aro gris. Con [error] se pintan todos del
@@ -116,28 +117,33 @@ class NexoPinPad extends StatelessWidget {
       ),
       _ => SizedBox.square(dimension: size),
     };
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      spacing: compact ? 8 : 14,
-      children: <Widget>[
-        for (final List<String> row in <List<String>>[
-          <String>['1', '2', '3'],
-          <String>['4', '5', '6'],
-          <String>['7', '8', '9'],
-        ])
-          _row(<Widget>[for (final String value in row) digit(value)]),
-        _row(<Widget>[
-          biometrics,
-          digit('0'),
-          _PadKey(
-            label: deleteLabel,
-            enabled: enabled,
-            onTap: onDelete,
-            size: size,
-            child: const Icon(LucideIcons.delete, size: 26),
-          ),
-        ]),
-      ],
+    return DigitKeys(
+      enabled: enabled,
+      onDigit: onDigit,
+      onDelete: onDelete,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: compact ? 8 : 14,
+        children: <Widget>[
+          for (final List<String> row in <List<String>>[
+            <String>['1', '2', '3'],
+            <String>['4', '5', '6'],
+            <String>['7', '8', '9'],
+          ])
+            _row(<Widget>[for (final String value in row) digit(value)]),
+          _row(<Widget>[
+            biometrics,
+            digit('0'),
+            _PadKey(
+              label: deleteLabel,
+              enabled: enabled,
+              onTap: onDelete,
+              size: size,
+              child: const Icon(LucideIcons.delete, size: 26),
+            ),
+          ]),
+        ],
+      ),
     );
   }
 

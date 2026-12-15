@@ -29,6 +29,7 @@ import 'package:nexo/shared/domain/result.dart';
 import 'package:nexo/shared/presentation/extensions/build_context_extension.dart';
 import 'package:nexo/shared/presentation/helpers/money_format.dart';
 import 'package:nexo/shared/presentation/navigation/routes.dart';
+import 'package:nexo/shared/presentation/widgets/digit_keys.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_sheet.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_button.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_grouped_list.dart';
@@ -933,46 +934,50 @@ class _Keypad extends StatelessWidget {
       fontSize: 24,
       color: colors.textPrimary,
     );
-    return Column(
-      children: <Widget>[
-        for (final List<String> row in _rows)
-          Row(
-            children: <Widget>[
-              for (final String key in row)
-                Expanded(
-                  child: key.isEmpty
-                      ? IconButton(
-                          tooltip: context.l10n.quickErase,
-                          onPressed: onErase,
-                          icon: Icon(
-                            LucideIcons.delete,
-                            color: colors.textPrimary,
-                          ),
-                          constraints: const BoxConstraints(
-                            minHeight: _keyHeight,
-                          ),
-                        )
-                      : InkWell(
-                          onTap: () => onKey(key),
-                          borderRadius: BorderRadius.circular(
-                            NexoSizes.radiusList,
-                          ),
-                          child: SizedBox(
-                            height: _keyHeight,
-                            child: Center(
-                              child: Text(
-                                key,
-                                style: key.length > 1
-                                    ? style.copyWith(fontSize: 22)
-                                    : style,
+    return DigitKeys(
+      onDigit: onKey,
+      onDelete: onErase,
+      child: Column(
+        children: <Widget>[
+          for (final List<String> row in _rows)
+            Row(
+              children: <Widget>[
+                for (final String key in row)
+                  Expanded(
+                    child: key.isEmpty
+                        ? IconButton(
+                            tooltip: context.l10n.quickErase,
+                            onPressed: onErase,
+                            icon: Icon(
+                              LucideIcons.delete,
+                              color: colors.textPrimary,
+                            ),
+                            constraints: const BoxConstraints(
+                              minHeight: _keyHeight,
+                            ),
+                          )
+                        : InkWell(
+                            onTap: () => onKey(key),
+                            borderRadius: BorderRadius.circular(
+                              NexoSizes.radiusList,
+                            ),
+                            child: SizedBox(
+                              height: _keyHeight,
+                              child: Center(
+                                child: Text(
+                                  key,
+                                  style: key.length > 1
+                                      ? style.copyWith(fontSize: 22)
+                                      : style,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                ),
-            ],
-          ),
-      ],
+                  ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexo/shared/configurations/theme/nexo_colors.dart';
 import 'package:nexo/shared/presentation/widgets/nexo_bottom_navigation.dart';
+import 'package:nexo/shared/presentation/widgets/wide_frame.dart';
 
 import 'helpers/app_harness.dart';
 
@@ -40,6 +41,25 @@ void main() {
     expect(find.bySemanticsLabel('Registrar un movimiento'), findsOneWidget);
     // Ajustes se abre desde el menú, no desde la barra.
     expect(find.bySemanticsLabel('Ajustes'), findsNothing);
+  });
+
+  testWidgets('en pantallas anchas: menú lateral y contenido centrado', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await _pumpApp(tester);
+    expect(find.byType(NexoBottomNavigation), findsNothing);
+    final Finder side = find.byType(NexoSideNavigation);
+    expect(side, findsOneWidget);
+    expect(find.descendant(of: side, matching: find.text('Plan')), findsOne);
+    // La app ocupa como mucho el marco, centrada en la ventana.
+    final Rect frame = tester.getRect(side);
+    expect(frame.left, (1440 - WideFrame.maxWidth) / 2);
+    await tester.tap(find.descendant(of: side, matching: find.text('Plan')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('el «+» abre el registro rápido y guarda un gasto', (
